@@ -31,12 +31,46 @@ catch(e)
 //Keep track of the code we are generating for each endpoint, service, type, and response type
 var endpointsOutput = {};
 var servicesOutput = "export const enum Service\n{";
+var referenceComponents = {};
 var typesOutput = {};
 var enumsOutput = {};
 var responseOutput = {};
 var errorOutput = {};
 var errorsByGroup = {};
 var warningsByGroup = {};
+
+function replaceReferences(param)
+{
+    if(param.type == 'array'
+    && param.items != null)
+    {
+        param.items = replaceReferences(param.items);
+    }
+    else if(param.properties != null)
+    {
+        const keys = Object.keys(param.properties);
+        for(let i = 0; i < keys.length; i++)
+        {
+            //This check isn't logically necessary but it prevents unnecessary recursive calls which can cause overflow due to max stacks reached
+            if(param.properties[keys[i]].items != null
+            || param.properties[keys[i]]['$ref'] != null)
+            {
+                param.properties[keys[i]] = replaceReferences(param.properties[keys[i]]);
+            }
+        }
+    }
+    else if(param["$ref"] != null
+    && (param['type'] == null || param['type'] == undefined))
+    {
+        if(param["$ref"] != '#/components/schemas/CoreResponseMessage')
+        {
+            let temp = param['$ref'].split('/');
+            param = referenceComponents[temp[temp.length - 1]];
+        }
+    }
+
+    return param;
+}
 
 //Return the type of the input parameter json object
 function checkType(service, group, name, paramName, param)
@@ -45,6 +79,18 @@ function checkType(service, group, name, paramName, param)
     {
         return "any | null";
     }
+
+    /*if(param.description != 'Type: BaseMessageType' && param.description != 'Base message type')
+    {
+        console.log("-------------------------------");
+        console.log(param);
+    }*/
+    param = replaceReferences(param);
+    /*if(param.description != 'Type: BaseMessageType' && param.description != 'Base message type')
+    {
+        console.log(param);
+        console.log("-------------------------------");
+    }*/
     
     //Handle custom Enums and Types
     var paramType = checkCustomType(service, group, name, paramName, param);
@@ -131,7 +177,7 @@ function checkCustomType(service, group, name, paramName, param)
         return "Types." + param.description.substring(6);
     }
     //Core Respose status
-    else if(paramName === "Status" && param.description.startsWith("Response status:") && param.enum == "[-1, 0, 1, 2, 3]")
+    else if(paramName === "Status" && param.description != null && param.description.startsWith("Response status:") && param.enum == "[-1, 0, 1, 2, 3]")
     {
         console.log("ENUMS CORE RESPONSE STATUS")
         return "Enums.CoreResponseStatus"
@@ -165,8 +211,8 @@ function generateCustomEnum(service, group, name, paramName, paramType, param)
         //Generate the type declaration
         enumsOutput[paramType] = 'export enum ' + paramType + '\n{';
 
-        console.log(param.enum);
-        console.log(typeof(param.enum))
+        //console.log(param.enum);
+        //console.log(typeof(param.enum))
         if(Array.isArray(param.enum))
         {
             for(let i = 0; i < param.enum.length; i ++)
@@ -197,16 +243,23 @@ function generateCustomType(service, group, name, paramName, paramType, param)
     if(typesOutput[paramType] == null)
     {
         //Generate the type declaration
-        typesOutput[paramType] = 'export type ' + paramType + ' =' + '\n{';
-
-        const keys = Object.keys(param.properties);
-        for(let i = 0; i < keys.length; i ++)
+        if(param.properties == null)
         {
-            const subparam = param.properties[keys[i]];
-            const subparamName = keys[i];
-            typesOutput[paramType] += '\n\t' + subparamName + ': ' + checkType(service, group, name, paramName, subparam).replaceAll("Types.", "");
+            typesOutput[paramType] = 'export type ' + paramType + ' =' + ' any';
         }
-        typesOutput[paramType] += '\n}'
+        else
+        {
+            typesOutput[paramType] = 'export type ' + paramType + ' =' + '\n{';
+
+            const keys = Object.keys(param.properties);
+            for(let i = 0; i < keys.length; i ++)
+            {
+                const subparam = param.properties[keys[i]];
+                const subparamName = keys[i];
+                typesOutput[paramType] += '\n\t' + subparamName + ': ' + checkType(service, group, name, paramName, subparam).replaceAll("Types.", "");
+            }
+            typesOutput[paramType] += '\n}'
+        }
 
         //Add the type to the anyMaintainType intersection
         if(typesOutput["anyMaintainType"] == null)
@@ -244,6 +297,18 @@ function processOpenAPIFiles()
         }
 
         const data = JSON.parse(fs.readFileSync(directory + 'openApiDocs/' + apiFiles[i]));
+
+        //Loop through all the reference components in the file and log them for later use
+        referenceComponents = {};
+        if(data.components != null && data.components.schemas != null)
+        {
+            const keys = Object.keys(data.components.schemas);
+            for(let j = 0; j < keys.length; j++)
+            {
+                referenceComponents[keys[j]] = data.components.schemas[keys[j]];
+            }
+        }
+        //console.log(referenceComponents);
 
         //Loop through all the endpoints in this file
         const keys = Object.keys(data.paths);
@@ -298,7 +363,7 @@ function processOpenAPIFiles()
                     endpointsOutput[service][group] += '\n * @param {' + paramType + '} ' + paramName
                     if(param.description != null)
                     {
-                        endpointsOutput[service][group] += ' - ' + param.description;
+                        endpointsOutput[service][group] += ' - ' + param.description.replaceAll(`"`, `'`);
                     }
 
                     //Update strings for use when building function definition
@@ -316,7 +381,7 @@ function processOpenAPIFiles()
 
                     if(param.description != null)
                     {
-                        parametersObj += '"' + paramName + '": {name: "' + paramName + '", type: "' + paramType + '", required: ' + required + ', description: "' + param.description + '"}';
+                        parametersObj += '"' + paramName + '": {name: "' + paramName + '", type: "' + paramType + '", required: ' + required + ', description: "' + param.description.replaceAll(`"`, `'`) + '"}';
                     }
                     else
                     {
@@ -378,6 +443,11 @@ function processOpenAPIFiles()
 
                     for(let m = 0; m < responseList.length; m++)
                     {
+                        /*if(responseName == "AddCodeDescriptionResponse")
+                        {
+                            console.log("-------------------------")
+                            console.log(responseList[m]);
+                        }*/
                         const currentResponse = responseList[m];
                         
                         if(currentResponse.description !== "Base response schema with common properties"
@@ -387,8 +457,14 @@ function processOpenAPIFiles()
                             //console.log(responseName);
                             if(responseOutput[responseName] == null)
                             {
-                                responseOutput[responseName] = 'export type ' + responseName + ' =' + '\n{';
+                                responseOutput[responseName] = 'export type ' + responseName + ' =';
                             }
+                            else
+                            {
+                                responseOutput[responseName] += '\n|';
+                            }
+
+                            responseOutput[responseName] += '\n{';
 
                             //console.log(currentResponse);
                             const value = currentResponse.properties.Value;
@@ -400,8 +476,14 @@ function processOpenAPIFiles()
                         {
                             if(responseOutput[responseName] == null)
                             {
-                                responseOutput[responseName] = 'export type ' + responseName + ' =' + '\n{';
+                                responseOutput[responseName] = 'export type ' + responseName + ' =';
                             }
+                            else
+                            {
+                                responseOutput[responseName] += '\n|';
+                            }
+
+                            responseOutput[responseName] += '\n{';
 
                             //console.log(currentResponse.properties);
                             const subpropertyKeys = Object.keys(currentResponse.properties);
@@ -424,7 +506,7 @@ function processOpenAPIFiles()
 
                                 if(subpropertyType === "[Types.BaseMessageType]")
                                 {
-                                    console.log(group);
+                                    //console.log(group);
                                     if(byGroup != null && byGroup[group] != null)
                                     {
                                         responseOutput[responseName] += '\n\t' + subpropertyName + ': ' + "[" + byGroup[group] + "]";
@@ -442,9 +524,17 @@ function processOpenAPIFiles()
                                 }
                             }
                         }
+
+                        responseOutput[responseName] += '\n}';
+
+                        /*if(responseName == "AddCodeDescriptionResponse")
+                        {
+                            console.log(responseOutput[responseName]);
+                            console.log("-------------------------")
+                        }*/
                     }
 
-                    responseOutput[responseName] += '\n}';
+                    //responseOutput[responseName] += '\n}';
 
                     /*if(endpointsOutput[service][group].search("as Promise<Responses.") != -1)
                     {
@@ -540,13 +630,13 @@ function processErrorFiles()
         var eData = errorArray[i];
         var errors = eData.split("message-item").slice(1);
 
-        console.log("-----------------------------------")
-        console.log(eName);
+        //console.log("-----------------------------------")
+        //console.log(eName);
 
         for(let j = 0; j < errors.length; j++)
         {
             var data = errors[j];
-            console.log(data);
+            //console.log(data);
             var mType = "Error";
             if(data.search("message-type danger") === -1)
             {
@@ -566,7 +656,7 @@ function processErrorFiles()
             if(data.search("parameter-item") != -1)
             {
                 const parameterData = data.split("parameter-item").slice(1);
-                console.log(parameterData);
+                //console.log(parameterData);
                 for(let k = 0; k < parameterData.length; k++)
                 {
                     const pNameRe = new RegExp('parameter-name">[^>]*</span', 'g');
@@ -696,6 +786,13 @@ function writeResponses()
     const responseKeys = Object.keys(responseOutput);
     for(let i = 0; i < responseKeys.length; i++)
     {
+        if(responseOutput[responseKeys[i]].includes("AddCodeDescriptionResponse"))
+        {
+            //console.log(responseKeys[i]);
+            //console.log(responseOutput[responseKeys[i]]);
+            //console.log("-----------------------------");
+        }
+
         fs.appendFileSync(outputLocation, '\n' + responseOutput[responseKeys[i]]);
     }
 }

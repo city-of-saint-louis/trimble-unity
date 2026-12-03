@@ -2,9 +2,10 @@
 
 export const enum Service
 {
-	Pll = "Pll",
 	Ams = "Ams",
 	General = "General",
+	Gis = "Gis",
+	Pll = "Pll",
 }
 export enum CoreResponseMessageType
 {

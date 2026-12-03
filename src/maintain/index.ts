@@ -160,33 +160,17 @@ class TrimbleUnityMaintain {
         headers,
         timeout: 30000
       }).then((response) => {
+        //console.log(response.data);
         const obj = response.data
         if (typeof (obj) === 'undefined') {
           reject(new TUError(10, 'No response received from Trimble Unity Maintain API.'))
         } else if (typeof (obj.Status) !== 'undefined') {
-          switch (obj.Status) {
-            case 1:
-              reject(new TUError(1, obj.Message || 'API error.', obj))
-              break
-            case 2:
-              reject(new TUError(2, 'Unauthorized.', obj))
-              break
-            case 3:
-              reject(new TUError(3, 'Invalid credentials.', obj))
-              break
-            case 0:
-            default:
-              if (typeof (obj.Value) === 'undefined' && obj.Status === 0) {
-                resolve(true)
-              } else {
-                resolve(obj)
-              }
-              break
-          }
+          reject(obj);
         } else {
           resolve(obj)
         }
       }).catch((error) => {
+        //console.log(error);
         if (error.response) {
           const status = error.response.status
           const data = error.response.data

@@ -12,6 +12,8 @@ import * as maintain from './maintain/index'
 
 import _ from 'lodash'
 import axios from 'axios'
+import { AuthenticateResponse } from './maintain/apiDefinitions/responseDefinitions'
+import { textSpanContainsPosition } from 'typescript'
 
 interface TrimbleUnitySettings {
   path: string

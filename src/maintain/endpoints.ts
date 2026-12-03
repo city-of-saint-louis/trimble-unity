@@ -71,6 +71,8 @@ class endpoint
      */
     public run(...inputs: [Types.anyMaintainType])
     {
+        inputs = inputs[0];
+        //console.log(inputs);
         var post_data = {};
 
         //Run through the inputs
@@ -83,8 +85,8 @@ class endpoint
 
             //Check for the required inputs
             if(currentParam.required === true
-            && currentValue == undefined
-            || currentValue == null)
+            && (currentValue == undefined
+            || currentValue == null))
             {
                 throw "Required input is missing for API call: " + this.getPath();
             }
