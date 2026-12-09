@@ -164,7 +164,9 @@ class TrimbleUnityMaintain {
         const obj = response.data
         if (typeof (obj) === 'undefined') {
           reject(new TUError(10, 'No response received from Trimble Unity Maintain API.'))
-        } else if (typeof (obj.Status) !== 'undefined') {
+        } else if (typeof (obj.Status) !== 'undefined' && obj.Status !== 0) {
+          // Status 0 is "Ok"; anything else (-1 ConnectionError, 1 Error,
+          // 2 Unauthorized, 3 InvalidCredentials) is a failure.
           reject(obj);
         } else {
           resolve(obj)

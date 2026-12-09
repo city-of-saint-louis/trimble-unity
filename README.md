@@ -277,7 +277,20 @@ TUPASSWORD=yourpassword
 MAINTAIN_HOST=cityworksonline
 MAINTAIN_LOGIN=your.login
 MAINTAIN_PASSWORD=yourpassword
+
+# Opt-in live contract tests that create, update and delete records.
+# Only point these at a test tenant.
+MAINTAIN_ALLOW_WRITES=true
+MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE
 ```
+
+### Contract tests
+
+`test/contracts/` holds snapshots of Trimble's published OpenAPI documents. Contract
+tests check that the wrapper's requests and the service's responses match them, using
+a local stub server, so they run without credentials. When Trimble publishes a new API
+version, refresh the snapshot from the docs page named in its `info.x-source` field and
+re-run `npm test` to see what changed.
 
 ---
 
