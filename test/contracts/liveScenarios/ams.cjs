@@ -21,7 +21,7 @@ const { contractInputs, MISSING_ID } = require('./contractInputs.cjs')
  * lifecycles instead: each scenario creates a tagged record, exercises the
  * operation against it and deletes it again (see LIFECYCLES).
  * Projects/Create has no matching delete, so each run leaves one tagged
- * project behind.
+ * project behind. Reads that need real inputs are in READS.
  */
 
 // Writes are named for what they change. Everything else only reads.
@@ -227,7 +227,6 @@ const OUTCOMES = {
   'Designer/CctvCodes': accepted(),
   'Designer/CodeDescriptions': accepted(),
   'Designer/CodeDescScores': accepted(),
-  'Designer/CodeTypes': accepted(),
   'Designer/CreateUser': refused('InvalidField'),
   'Designer/DeleteCodeType': accepted(),
   'Designer/DeleteLogin': accepted(),
@@ -1298,6 +1297,23 @@ const LIFECYCLES = {
   'Search/DeleteDefinitions': deletesRecord('savedSearch', 'saved search')
 }
 
+// Reads that need real inputs rather than ones built from the contract.
+const READS = {
+  // Format is undocumented; "STD" is the value that lists the standard code types (see README).
+  'Designer/CodeTypes': {
+    kind: 'read',
+    expect: 'ok',
+    note: 'Lists the standard code types with Format "STD"; the tenant must have at least one.',
+    run: async api => {
+      const response = await callNamed(api.Ams.Designer.CodeTypes, { Format: 'STD' })
+      if (!Array.isArray(response.Value) || response.Value.length === 0) {
+        throw new Error('Designer/CodeTypes with Format "STD" returned no code types')
+      }
+      return response
+    }
+  }
+}
+
 const operations = new Map(loadMaintainOperations().map(operation => [operation.path, operation]))
 
 function scenarioFor (shortPath, outcome) {
@@ -1319,13 +1335,14 @@ function scenarioFor (shortPath, outcome) {
   }
 }
 
-for (const shortPath of Object.keys(LIFECYCLES)) {
+for (const shortPath of [...Object.keys(LIFECYCLES), ...Object.keys(READS)]) {
   if (OUTCOMES[shortPath]) {
-    throw new Error(`Ams/${shortPath} has both an outcome and a lifecycle`)
+    throw new Error(`Ams/${shortPath} has both an outcome and its own scenario`)
   }
 }
 
 module.exports = {
   ...Object.fromEntries(Object.entries(OUTCOMES).map(([shortPath, outcome]) => ['/Ams/' + shortPath, scenarioFor(shortPath, outcome)])),
-  ...Object.fromEntries(Object.entries(LIFECYCLES).map(([shortPath, scenario]) => ['/Ams/' + shortPath, scenario]))
+  ...Object.fromEntries(Object.entries(LIFECYCLES).map(([shortPath, scenario]) => ['/Ams/' + shortPath, scenario])),
+  ...Object.fromEntries(Object.entries(READS).map(([shortPath, scenario]) => ['/Ams/' + shortPath, scenario]))
 }
