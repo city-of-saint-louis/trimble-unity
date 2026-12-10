@@ -1,7 +1,13 @@
-TUHOST=api2.e-builder.net
-TULOGIN=your@email.com
-TUPASSWORD=yourpassword
+CONSTRUCT_HOST=api2.e-builder.net
+CONSTRUCT_LOGIN=your@email.com
+CONSTRUCT_PASSWORD=yourpassword
 
-MAINTAIN_HOST=cityworksonline
+MAINTAIN_HOST=PASTE_SITE_ROOT_OR_PROTECTED_SERVICES_BASE_URL
+MAINTAIN_GATEWAY_ENABLED=false
 MAINTAIN_LOGIN=your.login
 MAINTAIN_PASSWORD=yourpassword
+
+# Opt-in live tests that create, update, and delete records.
+# Keep disabled unless using a test tenant and a disposable code type.
+# MAINTAIN_ALLOW_WRITES=true
+# MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE

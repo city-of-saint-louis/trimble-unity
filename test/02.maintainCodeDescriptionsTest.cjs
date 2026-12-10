@@ -2,6 +2,7 @@
 
 const http = require('node:http')
 const { expect } = require('chai')
+const axios = require('axios')
 const tu = require('../dist/index.js')
 const contract = require('./contracts/ams-designer-code-descriptions.openapi.json')
 const { validate, requestDataSchema, responseSchema } = require('./contracts/openapiValidator.cjs')
@@ -26,7 +27,7 @@ try {
  *   5. (opt-in) a live tenant still honours the contract end to end.
  */
 
-const maintain = tu.maintain.tu_maintain
+const maintain = tu.maintain
 const designer = () => maintain.API.Ams.Designer
 
 /**
@@ -92,18 +93,23 @@ const ERROR_RESPONSE = {
 
 const argsFor = (name, values) => ENDPOINTS[name].args.map(a => values[a])
 
-/** Replace runRequest on the shared Maintain instance and record each call. */
+/** Stub the HTTP transport and record requests made by the generated API methods. */
+let originalAxiosPost
 function captureRequests () {
   const calls = []
-  maintain.runRequest = function (servicePath, postData) {
+  originalAxiosPost = axios.post
+  axios.post = async function (url, body) {
+    const servicePath = new URL(url).pathname.replace(/^\/api\/protected\//, '')
+    const form = new URLSearchParams(body)
+    const postData = JSON.parse(form.get('data'))
     calls.push({ servicePath, postData })
-    return Promise.resolve(SUCCESS_RESPONSES[servicePath.split('/').pop()] || OK)
+    return { data: SUCCESS_RESPONSES[servicePath.split('/').pop()] || OK }
   }
   return calls
 }
 
 function restoreRunRequest () {
-  delete maintain.runRequest // fall back to the prototype method
+  axios.post = originalAxiosPost
 }
 
 describe('Maintain: Ams/Designer Code Descriptions', function () {
@@ -133,7 +139,10 @@ describe('Maintain: Ams/Designer Code Descriptions', function () {
   describe('request contract', function () {
     let calls
 
-    beforeEach(function () { calls = captureRequests() })
+    beforeEach(function () {
+      maintain.configure('https://contract.test/api/protected')
+      calls = captureRequests()
+    })
     afterEach(restoreRunRequest)
 
     for (const [name, ep] of Object.entries(ENDPOINTS)) {
@@ -204,11 +213,11 @@ describe('Maintain: Ams/Designer Code Descriptions', function () {
     let received
     let respondWith
     let savedHost
-    let savedVersion
+    const tenant = 'CLIENT_INSTANCENAME'
+    const protectedPath = `/v1/api/protected/${tenant}`
 
     before(function (done) {
       savedHost = maintain.getBaseUrl()
-      savedVersion = maintain.v()
       server = http.createServer((req, res) => {
         let body = ''
         req.on('data', chunk => { body += chunk })
@@ -228,7 +237,7 @@ describe('Maintain: Ams/Designer Code Descriptions', function () {
         })
       })
       server.listen(0, '127.0.0.1', () => {
-        maintain.configure(`127.0.0.1:${server.address().port}`, { path: 'cityworks', secure: false, version: 23 })
+        maintain.configure(`http://127.0.0.1:${server.address().port}/v1/${tenant}`, { gatewayEnabled: true })
         maintain.setToken('contract-test-token')
         done()
       })
@@ -236,29 +245,30 @@ describe('Maintain: Ams/Designer Code Descriptions', function () {
 
     after(function (done) {
       maintain.setToken('')
-      maintain.configure(savedHost, { version: savedVersion })
+      if (savedHost) maintain.configure(savedHost)
       server.close(done)
     })
 
     beforeEach(function () {
       received = undefined
       respondWith = undefined
+      maintain.setToken('contract-test-token')
     })
 
     for (const [name, ep] of Object.entries(ENDPOINTS)) {
       describe(name, function () {
-        it('POSTs form-encoded JSON `data` to /{path}/services' + ep.path, async function () {
+        it('POSTs form-encoded JSON `data` under the protected base URL', async function () {
           await designer()[name](...argsFor(name, ep.sample))
           expect(received.method).to.equal('POST')
-          expect(received.url).to.equal('/cityworks/services' + ep.path)
+          expect(received.url).to.equal(`${protectedPath}${ep.path}`)
           expect(received.headers['content-type']).to.include('application/x-www-form-urlencoded')
           expect(received.data).to.deep.equal(ep.sample)
           expect(validate(requestDataSchema(contract, ep.path), received.data, contract)).to.deep.equal([])
         })
 
-        it('sends the token in the Authorization header (v23+), not the body', async function () {
+        it('sends a bearer token in the Authorization header, not the body', async function () {
           await designer()[name](...argsFor(name, ep.sample))
-          expect(received.headers.authorization).to.equal('cityworks contract-test-token')
+          expect(received.headers.authorization).to.equal('bearer contract-test-token')
           expect(received.form.has('token')).to.equal(false)
         })
 
@@ -281,12 +291,30 @@ describe('Maintain: Ams/Designer Code Descriptions', function () {
         })
       })
     }
+
+    it('authenticates on the public scope without sending an existing bearer token', async function () {
+      respondWith = name => name === 'Authenticate' ? { ...OK, Value: { Token: 'new-token' } } : undefined
+      await maintain.authenticate('user', 'password')
+      expect(received.url).to.equal(`/v1/api/public/${tenant}/General/Authentication/Authenticate`)
+      expect(received.headers.authorization).to.equal(undefined)
+      expect(received.data).to.deep.equal({ LoginName: 'user', Password: 'password' })
+      expect(maintain.getToken()).to.equal('new-token')
+    })
+
+    it('routes attachment downloads through api-download/protected', async function () {
+      respondWith = () => OK
+      await maintain.API.Ams.Attachments.DownloadWorkOrderAttachment(123)
+      expect(received.url).to.equal(`/v1/api-download/protected/${tenant}/Ams/Attachments/DownloadWorkOrderAttachment`)
+      expect(received.headers.authorization).to.equal('bearer contract-test-token')
+      expect(received.data).to.deep.equal({ AttachmentId: 123 })
+    })
   })
 
   // ─── Live contract (opt-in; writes to the tenant) ──────────────────────────
 
   describe('live contract (Unity Maintain tenant)', function () {
-    const host = process.env.MAINTAIN_HOST
+    const baseUrl = process.env.MAINTAIN_HOST
+    const gatewayEnabled = process.env.MAINTAIN_GATEWAY_ENABLED === 'true'
     const login = process.env.MAINTAIN_LOGIN
     const password = process.env.MAINTAIN_PASSWORD
     const codeType = process.env.MAINTAIN_CODE_DESC_CODE_TYPE
@@ -303,10 +331,10 @@ describe('Maintain: Ams/Designer Code Descriptions', function () {
     }
 
     before(async function () {
-      if (!host || !login || !password || !codeType || !allowWrites) {
+      if (!baseUrl || !login || !password || !codeType || !allowWrites) {
         this.skip()
       }
-      maintain.configure(host, { path: 'cityworks', version: 23 })
+      maintain.configure(baseUrl, { gatewayEnabled })
       await maintain.authenticate(login, password)
     })
 
