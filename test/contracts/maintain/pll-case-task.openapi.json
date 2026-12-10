@@ -1,0 +1,4243 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Pll/CaseTask",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/pll-case-task/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "CaseTask"
+    }
+  ],
+  "paths": {
+    "/Pll/CaseTask/Add": {
+      "post": {
+        "tags": [
+          "CaseTask"
+        ],
+        "summary": "Add Case Task",
+        "description": "Adds a task to the case specified by the CaObectId.",
+        "operationId": "Post_Pll_CaseTask_Add",
+        "requestBody": {
+          "description": "Request parameters for Add",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "EndPoint": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "StartPoint": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "TaskId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "DisciplineId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "HearingTypeId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "InsertBeforeStartPoint": {
+                        "type": "boolean"
+                      },
+                      "LocationNotes": {
+                        "type": "string"
+                      },
+                      "ResponsibleDeptId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ResponsibleDivId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ResponsibleUserId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ResultSetId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "TargetEndDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "TaskSequence": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "Unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "CaObjectId",
+                      "EndPoint",
+                      "StartPoint",
+                      "TaskId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: CaTaskItemBase",
+                          "properties": {
+                            "ActualEndDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "ActualStartDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "AutoSchduleInspFlg": {
+                              "type": "string"
+                            },
+                            "CalWeekDayFlag": {
+                              "type": "string"
+                            },
+                            "CaObjectId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaTaskId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CorrGroupId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateExpired": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DefDurationDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DefDurationTime": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DisciplineId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "EndPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ExpiredFlag": {
+                              "type": "string"
+                            },
+                            "GeoAreaId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "GeoDetailId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "HearingTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "LeadDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "LocationNotes": {
+                              "type": "string"
+                            },
+                            "ModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "RescheduleAfterDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleDeptId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleDivId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleUserId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResultCode": {
+                              "type": "string"
+                            },
+                            "ResultId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResultSetDesc": {
+                              "type": "string"
+                            },
+                            "ResultSetId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "StartPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TargetEndDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TargetStartDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskAvailableDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskAvailableFlag": {
+                              "type": "string"
+                            },
+                            "TaskCode": {
+                              "type": "string"
+                            },
+                            "TaskCompleteDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskCompletedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TaskCompleteFlag": {
+                              "type": "string"
+                            },
+                            "TaskDesc": {
+                              "type": "string"
+                            },
+                            "TaskGeoFlag": {
+                              "type": "string"
+                            },
+                            "TaskId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TaskType": {
+                              "type": "string"
+                            },
+                            "TimeCut": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "Unit": {
+                              "type": "string"
+                            },
+                            "WorkUnit": {
+                              "type": "integer",
+                              "format": "int64"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseTask/AvailableInspectionTimes": {
+      "post": {
+        "tags": [
+          "CaseTask"
+        ],
+        "summary": "Get available times when an inspection task could be scheduled",
+        "operationId": "Post_Pll_CaseTask_AvailableInspectionTimes",
+        "requestBody": {
+          "description": "Request parameters for AvailableInspectionTimes",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaTaskId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "RequestedDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Date to start looking for available inspection times. Default is the current date."
+                      },
+                      "SearchDays": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Number of days past the RequestedDate to look for available inspection times. Default is 7."
+                      }
+                    },
+                    "required": [
+                      "CaTaskId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AvailableInspectionTimesResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: InspectionAvailableTimeItem",
+                            "properties": {
+                              "InspectorUserIds": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              },
+                              "StartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseTask/ByCaObjectId": {
+      "post": {
+        "tags": [
+          "CaseTask"
+        ],
+        "summary": "Get Case Tasks by Case ObjectId",
+        "operationId": "Post_Pll_CaseTask_ByCaObjectId",
+        "requestBody": {
+          "description": "Request parameters for ByCaObjectId",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "CheckRelatedItems": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "CaObjectId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: ByCaObjectIdResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CaTaskItemBase",
+                            "properties": {
+                              "ActualEndDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ActualStartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "AutoSchduleInspFlg": {
+                                "type": "string"
+                              },
+                              "CalWeekDayFlag": {
+                                "type": "string"
+                              },
+                              "CaObjectId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaTaskId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CorrGroupId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "DateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateExpired": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DefDurationDays": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "DefDurationTime": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "DisciplineId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "EndPoint": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ExpiredFlag": {
+                                "type": "string"
+                              },
+                              "GeoAreaId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "GeoDetailId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "HearingTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "LeadDays": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "LocationNotes": {
+                                "type": "string"
+                              },
+                              "ModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "RescheduleAfterDays": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ResponsibleDeptId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ResponsibleDivId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ResponsibleUserId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ResultCode": {
+                                "type": "string"
+                              },
+                              "ResultId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ResultSetDesc": {
+                                "type": "string"
+                              },
+                              "ResultSetId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "StartPoint": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "TargetEndDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TargetStartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TaskAvailableDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TaskAvailableFlag": {
+                                "type": "string"
+                              },
+                              "TaskCode": {
+                                "type": "string"
+                              },
+                              "TaskCompleteDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TaskCompletedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "TaskCompleteFlag": {
+                                "type": "string"
+                              },
+                              "TaskDesc": {
+                                "type": "string"
+                              },
+                              "TaskGeoFlag": {
+                                "type": "string"
+                              },
+                              "TaskId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "TaskType": {
+                                "type": "string"
+                              },
+                              "TimeCut": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "Unit": {
+                                "type": "string"
+                              },
+                              "WorkUnit": {
+                                "type": "integer",
+                                "format": "int64"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseTask/ByIds": {
+      "post": {
+        "tags": [
+          "CaseTask"
+        ],
+        "summary": "Get CaTaskItems by CaTaskIds",
+        "operationId": "Post_Pll_CaseTask_ByIds",
+        "requestBody": {
+          "description": "Request parameters for ByIds",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaTaskIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int64"
+                        }
+                      },
+                      "CheckRelatedItems": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: ByIdsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CaTaskItemBase",
+                            "properties": {
+                              "ActualEndDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ActualStartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "AutoSchduleInspFlg": {
+                                "type": "string"
+                              },
+                              "CalWeekDayFlag": {
+                                "type": "string"
+                              },
+                              "CaObjectId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaTaskId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CorrGroupId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "DateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateExpired": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DefDurationDays": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "DefDurationTime": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "DisciplineId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "EndPoint": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ExpiredFlag": {
+                                "type": "string"
+                              },
+                              "GeoAreaId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "GeoDetailId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "HearingTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "LeadDays": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "LocationNotes": {
+                                "type": "string"
+                              },
+                              "ModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "RescheduleAfterDays": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ResponsibleDeptId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ResponsibleDivId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ResponsibleUserId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ResultCode": {
+                                "type": "string"
+                              },
+                              "ResultId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ResultSetDesc": {
+                                "type": "string"
+                              },
+                              "ResultSetId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "StartPoint": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "TargetEndDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TargetStartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TaskAvailableDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TaskAvailableFlag": {
+                                "type": "string"
+                              },
+                              "TaskCode": {
+                                "type": "string"
+                              },
+                              "TaskCompleteDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TaskCompletedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "TaskCompleteFlag": {
+                                "type": "string"
+                              },
+                              "TaskDesc": {
+                                "type": "string"
+                              },
+                              "TaskGeoFlag": {
+                                "type": "string"
+                              },
+                              "TaskId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "TaskType": {
+                                "type": "string"
+                              },
+                              "TimeCut": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "Unit": {
+                                "type": "string"
+                              },
+                              "WorkUnit": {
+                                "type": "integer",
+                                "format": "int64"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseTask/CancelInspection": {
+      "post": {
+        "tags": [
+          "CaseTask"
+        ],
+        "summary": "Cancel Inspection by CaTaskId",
+        "operationId": "Post_Pll_CaseTask_CancelInspection",
+        "requestBody": {
+          "description": "Request parameters for CancelInspection",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaTaskId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "SendPANotification": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: CancelInspectionResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseTask/Delete": {
+      "post": {
+        "tags": [
+          "CaseTask"
+        ],
+        "summary": "Delete a Case Task by Id",
+        "description": "Delete a specific case Task by Id (CaTaskId)",
+        "operationId": "Post_Pll_CaseTask_Delete",
+        "requestBody": {
+          "description": "Request parameters for Delete",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaTaskId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "CaTaskId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: CaTaskItemBase",
+                          "properties": {
+                            "ActualEndDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "ActualStartDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "AutoSchduleInspFlg": {
+                              "type": "string"
+                            },
+                            "CalWeekDayFlag": {
+                              "type": "string"
+                            },
+                            "CaObjectId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaTaskId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CorrGroupId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateExpired": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DefDurationDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DefDurationTime": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DisciplineId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "EndPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ExpiredFlag": {
+                              "type": "string"
+                            },
+                            "GeoAreaId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "GeoDetailId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "HearingTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "LeadDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "LocationNotes": {
+                              "type": "string"
+                            },
+                            "ModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "RescheduleAfterDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleDeptId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleDivId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleUserId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResultCode": {
+                              "type": "string"
+                            },
+                            "ResultId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResultSetDesc": {
+                              "type": "string"
+                            },
+                            "ResultSetId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "StartPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TargetEndDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TargetStartDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskAvailableDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskAvailableFlag": {
+                              "type": "string"
+                            },
+                            "TaskCode": {
+                              "type": "string"
+                            },
+                            "TaskCompleteDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskCompletedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TaskCompleteFlag": {
+                              "type": "string"
+                            },
+                            "TaskDesc": {
+                              "type": "string"
+                            },
+                            "TaskGeoFlag": {
+                              "type": "string"
+                            },
+                            "TaskId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TaskType": {
+                              "type": "string"
+                            },
+                            "TimeCut": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "Unit": {
+                              "type": "string"
+                            },
+                            "WorkUnit": {
+                              "type": "integer",
+                              "format": "int64"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseTask/DeleteByCaObjectId": {
+      "post": {
+        "tags": [
+          "CaseTask"
+        ],
+        "summary": "Delete Case Tasks by Case ObjectId",
+        "description": "Delete from the system all Tasks linked to a specific Case as specified by the Case Id parameter (CaObjectId)",
+        "operationId": "Post_Pll_CaseTask_DeleteByCaObjectId",
+        "requestBody": {
+          "description": "Request parameters for DeleteByCaObjectId",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "CaObjectId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteByCaObjectIdResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseTask/ScheduleInspection": {
+      "post": {
+        "tags": [
+          "CaseTask"
+        ],
+        "summary": "Set Responsible User and Target Dates for an inspection task",
+        "operationId": "Post_Pll_CaseTask_ScheduleInspection",
+        "requestBody": {
+          "description": "Request parameters for ScheduleInspection",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaTaskId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ResponsibleUserId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "TargetStartDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "ConcurrentCaTaskIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int64"
+                        }
+                      }
+                    },
+                    "required": [
+                      "CaTaskId",
+                      "ResponsibleUserId",
+                      "TargetStartDate"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: ScheduleInspectionResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: CaTaskItem",
+                          "properties": {
+                            "AcceptedEndPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "AcceptedStartPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ActualEndDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "ActualStartDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "AnonymousFlag": {
+                              "type": "string"
+                            },
+                            "AutoSchduleInspDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "AutoSchduleInspFlg": {
+                              "type": "string"
+                            },
+                            "AutoSchduleInspTime": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CalWeekDayFlag": {
+                              "type": "string"
+                            },
+                            "CaObjectId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaseName": {
+                              "type": "string"
+                            },
+                            "CaseNumber": {
+                              "type": "string"
+                            },
+                            "CaseStatus": {
+                              "type": "string"
+                            },
+                            "CaseStatusID": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaseType": {
+                              "type": "string"
+                            },
+                            "CaseTypeDesc": {
+                              "type": "string"
+                            },
+                            "CaseTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaTaskCommentsItemList": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: CaTaskCommentsItem",
+                                "properties": {
+                                  "CaObjectId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CaseNumber": {
+                                    "type": "string"
+                                  },
+                                  "CaseType": {
+                                    "type": "string"
+                                  },
+                                  "CaseTypeId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CaTaskCommentId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CaTaskId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CommentId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "Commenttext": {
+                                    "type": "string"
+                                  },
+                                  "CreatedBy": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CreatedByExternalFlag": {
+                                    "type": "string"
+                                  },
+                                  "CreatedByInspectorId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CreatedByInternalFlag": {
+                                    "type": "string"
+                                  },
+                                  "CreatedByLoginId": {
+                                    "type": "string"
+                                  },
+                                  "DateCreated": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "DateModified": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "GeneralComment": {
+                                    "type": "string"
+                                  },
+                                  "IsDBValue": {
+                                    "type": "string"
+                                  },
+                                  "IsSingleEntry": {
+                                    "type": "boolean"
+                                  },
+                                  "ModifiedBy": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "ModifiedByLoginId": {
+                                    "type": "string"
+                                  },
+                                  "ParentCommentId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "UserFlag": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "CaTaskCommentsJsonString": {
+                              "type": "string"
+                            },
+                            "CaTaskId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaTaskTimeAccountingItemList": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: CaTaskTimeAccountingItem",
+                                "properties": {
+                                  "CaObjectId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CaseNumber": {
+                                    "type": "string"
+                                  },
+                                  "CaseType": {
+                                    "type": "string"
+                                  },
+                                  "CaseTypeId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CaTaskId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CaTaskTimeAccountingId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CommentText": {
+                                    "type": "string"
+                                  },
+                                  "CreatedBy": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CreatedByLoginId": {
+                                    "type": "string"
+                                  },
+                                  "DateCreated": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "DateModified": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "DateTimeSpent": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "IsDBValue": {
+                                    "type": "string"
+                                  },
+                                  "IsSingleEntry": {
+                                    "type": "boolean"
+                                  },
+                                  "ModifiedBy": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "ModifiedByLoginId": {
+                                    "type": "string"
+                                  },
+                                  "TimeAccountingCode": {
+                                    "type": "string"
+                                  },
+                                  "TimeAccountingDesc": {
+                                    "type": "string"
+                                  },
+                                  "TimeAccountingId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "TimeSpent": {
+                                    "type": "number"
+                                  },
+                                  "TimeSpentBy": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "TimeSpentByLoginId": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "CloseTaskFlag": {
+                              "type": "string"
+                            },
+                            "CommentsCount": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "ConfirmationId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CorrectionsCount": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "CorrGroupCode": {
+                              "type": "string"
+                            },
+                            "CorrGroupDesc": {
+                              "type": "string"
+                            },
+                            "CorrGroupId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CreatedByLoginId": {
+                              "type": "string"
+                            },
+                            "CX": {
+                              "type": "number"
+                            },
+                            "CY": {
+                              "type": "number"
+                            },
+                            "CZ": {
+                              "type": "number"
+                            },
+                            "DateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateExpired": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "Db2BAdjustedFrom": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DefDurationDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DefDurationTime": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DepartmentCode": {
+                              "type": "string"
+                            },
+                            "DepartmentName": {
+                              "type": "string"
+                            },
+                            "DisciplineCode": {
+                              "type": "string"
+                            },
+                            "DisciplineDesc": {
+                              "type": "string"
+                            },
+                            "DisciplineId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DivisionCode": {
+                              "type": "string"
+                            },
+                            "DivisionName": {
+                              "type": "string"
+                            },
+                            "EndPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ExpiredFlag": {
+                              "type": "string"
+                            },
+                            "ExtendExpirationDateFlag": {
+                              "type": "string"
+                            },
+                            "FirstName": {
+                              "type": "string"
+                            },
+                            "GeoArea": {
+                              "type": "string"
+                            },
+                            "GeoAreaDesc": {
+                              "type": "string"
+                            },
+                            "GeoAreaId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "GeoDetail": {
+                              "type": "string"
+                            },
+                            "GeoDetailDesc": {
+                              "type": "string"
+                            },
+                            "GeoDetailId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "HasComments": {
+                              "type": "boolean"
+                            },
+                            "HasCorrections": {
+                              "type": "boolean"
+                            },
+                            "HasRelDocs": {
+                              "type": "boolean"
+                            },
+                            "HasSignature": {
+                              "type": "boolean"
+                            },
+                            "HasTimeAccounting": {
+                              "type": "boolean"
+                            },
+                            "HearingDesc": {
+                              "type": "string"
+                            },
+                            "HearingType": {
+                              "type": "string"
+                            },
+                            "HearingTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "InsertFlag": {
+                              "type": "string"
+                            },
+                            "IsCaseObjectChanged": {
+                              "type": "boolean"
+                            },
+                            "IsChangedUserAcceptedValues": {
+                              "type": "boolean"
+                            },
+                            "IsDBAdjusted": {
+                              "type": "boolean"
+                            },
+                            "IsInsertBetweenLevel": {
+                              "type": "boolean"
+                            },
+                            "IsReinspection": {
+                              "type": "boolean"
+                            },
+                            "IsScheduler": {
+                              "type": "boolean"
+                            },
+                            "IsSingleEntry": {
+                              "type": "boolean"
+                            },
+                            "LastName": {
+                              "type": "string"
+                            },
+                            "LeadDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "Location": {
+                              "type": "string"
+                            },
+                            "LocationNotes": {
+                              "type": "string"
+                            },
+                            "LoginId": {
+                              "type": "string"
+                            },
+                            "ModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ModifiedByLoginId": {
+                              "type": "string"
+                            },
+                            "NextTaskFlag": {
+                              "type": "string"
+                            },
+                            "OrgId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "PaMultiInspFlag": {
+                              "type": "string"
+                            },
+                            "ProjectCode": {
+                              "type": "string"
+                            },
+                            "ProjectDesc": {
+                              "type": "string"
+                            },
+                            "ProjectId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "RegisteredFlag": {
+                              "type": "string"
+                            },
+                            "ReInsertFlag": {
+                              "type": "string"
+                            },
+                            "RelDocsCount": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "ReqCorrectionsFlag": {
+                              "type": "string"
+                            },
+                            "RescheduleAfterDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleDeptId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleDivId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleUserId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResultCode": {
+                              "type": "string"
+                            },
+                            "ResultDisplay": {
+                              "type": "string"
+                            },
+                            "ResultId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResultSetDesc": {
+                              "type": "string"
+                            },
+                            "ResultSetId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ShowSignatureFlag": {
+                              "type": "string"
+                            },
+                            "SignaturesCount": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "SkipTaskFlag": {
+                              "type": "string"
+                            },
+                            "StartPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "StatusCode": {
+                              "type": "string"
+                            },
+                            "SubType": {
+                              "type": "string"
+                            },
+                            "SubTypeDesc": {
+                              "type": "string"
+                            },
+                            "SubTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TableName": {
+                              "type": "string"
+                            },
+                            "TargetEndDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TargetStartDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskAvailableDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskAvailableFlag": {
+                              "type": "string"
+                            },
+                            "TaskCode": {
+                              "type": "string"
+                            },
+                            "TaskCompleteDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskCompletedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TaskCompletedByFirstName": {
+                              "type": "string"
+                            },
+                            "TaskCompletedByLastName": {
+                              "type": "string"
+                            },
+                            "TaskCompletedByLoginID": {
+                              "type": "string"
+                            },
+                            "TaskCompleteFlag": {
+                              "type": "string"
+                            },
+                            "TaskDesc": {
+                              "type": "string"
+                            },
+                            "TaskGeoFlag": {
+                              "type": "string"
+                            },
+                            "TaskId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TaskSequence": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TaskType": {
+                              "type": "string"
+                            },
+                            "TimeAccountingCount": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "TimeCut": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "UniqueKeyForAdvQry": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "Unit": {
+                              "type": "string"
+                            },
+                            "WorkUnit": {
+                              "type": "integer",
+                              "format": "int64"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseTask/Search": {
+      "post": {
+        "tags": [
+          "CaseTask"
+        ],
+        "summary": "Search for Case Tasks",
+        "description": "Include one or more of the listed search fields. A logical 'and' operation is applied for muliple search fields",
+        "operationId": "Post_Pll_CaseTask_Search",
+        "requestBody": {
+          "description": "Request parameters for Search",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "ResponsibleUserId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "TaskAvailable": {
+                        "type": "boolean"
+                      },
+                      "TaskComplete": {
+                        "type": "boolean"
+                      },
+                      "TaskType": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: SearchResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "format": "int64"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseTask/SetResult": {
+      "post": {
+        "tags": [
+          "CaseTask"
+        ],
+        "summary": "Get CaTaskItem set result",
+        "operationId": "Post_Pll_CaseTask_SetResult",
+        "requestBody": {
+          "description": "Request parameters for SetResult",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaTaskId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ResultCode": {
+                        "type": "string"
+                      },
+                      "TaskCompleteDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "TaskCompletedBy": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "CaTaskId",
+                      "ResultCode"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: SetResultResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: CaTaskItemBase",
+                          "properties": {
+                            "ActualEndDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "ActualStartDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "AutoSchduleInspFlg": {
+                              "type": "string"
+                            },
+                            "CalWeekDayFlag": {
+                              "type": "string"
+                            },
+                            "CaObjectId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaTaskId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CorrGroupId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateExpired": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DefDurationDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DefDurationTime": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DisciplineId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "EndPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ExpiredFlag": {
+                              "type": "string"
+                            },
+                            "GeoAreaId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "GeoDetailId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "HearingTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "LeadDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "LocationNotes": {
+                              "type": "string"
+                            },
+                            "ModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "RescheduleAfterDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleDeptId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleDivId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleUserId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResultCode": {
+                              "type": "string"
+                            },
+                            "ResultId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResultSetDesc": {
+                              "type": "string"
+                            },
+                            "ResultSetId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "StartPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TargetEndDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TargetStartDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskAvailableDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskAvailableFlag": {
+                              "type": "string"
+                            },
+                            "TaskCode": {
+                              "type": "string"
+                            },
+                            "TaskCompleteDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskCompletedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TaskCompleteFlag": {
+                              "type": "string"
+                            },
+                            "TaskDesc": {
+                              "type": "string"
+                            },
+                            "TaskGeoFlag": {
+                              "type": "string"
+                            },
+                            "TaskId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TaskType": {
+                              "type": "string"
+                            },
+                            "TimeCut": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "Unit": {
+                              "type": "string"
+                            },
+                            "WorkUnit": {
+                              "type": "integer",
+                              "format": "int64"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseTask/Update": {
+      "post": {
+        "tags": [
+          "CaseTask"
+        ],
+        "summary": "Update CaTaskItem",
+        "operationId": "Post_Pll_CaseTask_Update",
+        "requestBody": {
+          "description": "Request parameters for Update",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "ActualEndDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "ActualStartDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "AutoSchduleInspFlg": {
+                        "type": "string"
+                      },
+                      "CalWeekDayFlag": {
+                        "type": "string"
+                      },
+                      "CaTaskId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "DateExpired": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "Db2BAdjustedFrom": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "DisciplineId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "EndPoint": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ExpiredFlag": {
+                        "type": "string"
+                      },
+                      "HearingTypeId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "IsInsertBetweenLevel": {
+                        "type": "boolean"
+                      },
+                      "LocationNotes": {
+                        "type": "string"
+                      },
+                      "LoginId": {
+                        "type": "string"
+                      },
+                      "ResponsibleDeptId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ResponsibleDivId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ResponsibleUserId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ResultCode": {
+                        "type": "string"
+                      },
+                      "StartPoint": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "TargetEndDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "TargetStartDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "TaskAvailableDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "TaskAvailableFlag": {
+                        "type": "string"
+                      },
+                      "TaskCompleteDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "TaskCompletedBy": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "TaskCompleteFlag": {
+                        "type": "string"
+                      },
+                      "TaskGeoFlag": {
+                        "type": "string"
+                      },
+                      "TaskSequence": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "Unit": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: UpdateResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: CaTaskItemBase",
+                          "properties": {
+                            "ActualEndDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "ActualStartDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "AutoSchduleInspFlg": {
+                              "type": "string"
+                            },
+                            "CalWeekDayFlag": {
+                              "type": "string"
+                            },
+                            "CaObjectId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaTaskId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CorrGroupId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateExpired": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DefDurationDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DefDurationTime": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DisciplineId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "EndPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ExpiredFlag": {
+                              "type": "string"
+                            },
+                            "GeoAreaId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "GeoDetailId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "HearingTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "LeadDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "LocationNotes": {
+                              "type": "string"
+                            },
+                            "ModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "RescheduleAfterDays": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleDeptId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleDivId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResponsibleUserId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResultCode": {
+                              "type": "string"
+                            },
+                            "ResultId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ResultSetDesc": {
+                              "type": "string"
+                            },
+                            "ResultSetId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "StartPoint": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TargetEndDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TargetStartDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskAvailableDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskAvailableFlag": {
+                              "type": "string"
+                            },
+                            "TaskCode": {
+                              "type": "string"
+                            },
+                            "TaskCompleteDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "TaskCompletedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TaskCompleteFlag": {
+                              "type": "string"
+                            },
+                            "TaskDesc": {
+                              "type": "string"
+                            },
+                            "TaskGeoFlag": {
+                              "type": "string"
+                            },
+                            "TaskId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TaskType": {
+                              "type": "string"
+                            },
+                            "TimeCut": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "Unit": {
+                              "type": "string"
+                            },
+                            "WorkUnit": {
+                              "type": "integer",
+                              "format": "int64"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}

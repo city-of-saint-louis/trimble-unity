@@ -1,0 +1,474 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Pll/PaBusCaseLabel",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/pll-pa-bus-case-label/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "PaBusCaseLabel"
+    }
+  ],
+  "paths": {
+    "/Pll/PaBusCaseLabel/LabelTree": {
+      "post": {
+        "tags": [
+          "PaBusCaseLabel"
+        ],
+        "summary": "Get PA business case labels organized in a tree structure",
+        "operationId": "Post_Pll_PaBusCaseLabel_LabelTree",
+        "requestBody": {
+          "description": "Request parameters for LabelTree",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "Expired": {
+                        "type": "boolean",
+                        "description": "Filter by expired flag"
+                      },
+                      "IncludeEmptyNodes": {
+                        "type": "boolean"
+                      },
+                      "OrgId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "PaParentBusCaseId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "QuickCreateOnly": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: LabelTreeResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: PABusinessCaseLabelItem",
+                            "properties": {
+                              "AnonymousFlag": {
+                                "type": "string"
+                              },
+                              "BusCaseCode": {
+                                "type": "string"
+                              },
+                              "BusCaseId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaseTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CheckQuickCreate": {
+                                "type": "string"
+                              },
+                              "Children": {
+                                "type": "array",
+                                "items": {
+                                  "$ref": "#/components/schemas/PABusinessCaseLabelItem"
+                                }
+                              },
+                              "CreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "DateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ExpiredFlag": {
+                                "type": "string"
+                              },
+                              "InfoFlag": {
+                                "type": "string"
+                              },
+                              "InfoText": {
+                                "type": "string"
+                              },
+                              "LabelDescription": {
+                                "type": "string"
+                              },
+                              "LabelImage": {
+                                "type": "string"
+                              },
+                              "LabelImageURL": {
+                                "type": "string"
+                              },
+                              "LabelText": {
+                                "type": "string"
+                              },
+                              "ModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "OrgId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "PABusCaseLabelId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ParentId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "RegisteredFlag": {
+                                "type": "string"
+                              },
+                              "ShowQuickCreate": {
+                                "type": "string"
+                              },
+                              "SubTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      },
+      "PABusinessCaseLabelItem": {
+        "type": "object",
+        "description": "Type: PABusinessCaseLabelItem",
+        "properties": {
+          "AnonymousFlag": {
+            "type": "string"
+          },
+          "BusCaseCode": {
+            "type": "string"
+          },
+          "BusCaseId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "CaseTypeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "CheckQuickCreate": {
+            "type": "string"
+          },
+          "Children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PABusinessCaseLabelItem"
+            }
+          },
+          "CreatedBy": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "DateCreated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "DateModified": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ExpiredFlag": {
+            "type": "string"
+          },
+          "InfoFlag": {
+            "type": "string"
+          },
+          "InfoText": {
+            "type": "string"
+          },
+          "LabelDescription": {
+            "type": "string"
+          },
+          "LabelImage": {
+            "type": "string"
+          },
+          "LabelImageURL": {
+            "type": "string"
+          },
+          "LabelText": {
+            "type": "string"
+          },
+          "ModifiedBy": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "OrgId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "PABusCaseLabelId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ParentId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "RegisteredFlag": {
+            "type": "string"
+          },
+          "ShowQuickCreate": {
+            "type": "string"
+          },
+          "SubTypeId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}

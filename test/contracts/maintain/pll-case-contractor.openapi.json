@@ -1,0 +1,2837 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Pll/CaseContractor",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/pll-case-contractor/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "CaseContractor"
+    }
+  ],
+  "paths": {
+    "/Pll/CaseContractor/Add": {
+      "post": {
+        "tags": [
+          "CaseContractor"
+        ],
+        "summary": "Add Case Contractor",
+        "description": "Adds a contractor to the case specified by the CaObectId.",
+        "operationId": "Post_Pll_CaseContractor_Add",
+        "requestBody": {
+          "description": "Request parameters for Add",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ContractorTypeId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "CompanyEmployeeId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ContractorCompanyId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "LicenseId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "CaObjectId",
+                      "ContractorTypeId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: CaContractorItemBase",
+                          "properties": {
+                            "AddressLine1": {
+                              "type": "string"
+                            },
+                            "AddressLine2": {
+                              "type": "string"
+                            },
+                            "AddressLine3": {
+                              "type": "string"
+                            },
+                            "AvailableEscrowAmount": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "BusinessName": {
+                              "type": "string"
+                            },
+                            "CaContractorId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaObjectId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CityName": {
+                              "type": "string"
+                            },
+                            "CommentText": {
+                              "type": "string"
+                            },
+                            "CompanyEmployeeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ContractorCompanyId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ContractorCreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ContractorCreatedByLoginId": {
+                              "type": "string"
+                            },
+                            "ContractorDateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "ContractorDateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "ContractorDesc": {
+                              "type": "string"
+                            },
+                            "ContractorFirstName": {
+                              "type": "string"
+                            },
+                            "ContractorLastName": {
+                              "type": "string"
+                            },
+                            "ContractorModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ContractorModifiedByLoginId": {
+                              "type": "string"
+                            },
+                            "ContractorType": {
+                              "type": "string"
+                            },
+                            "ContractorTypeExpiredFlag": {
+                              "type": "string"
+                            },
+                            "ContractorTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CreatedByLoginId": {
+                              "type": "string"
+                            },
+                            "DateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "Email": {
+                              "type": "string"
+                            },
+                            "EscrowAmount": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "FaxNumber": {
+                              "type": "string"
+                            },
+                            "GenLiability": {
+                              "type": "string"
+                            },
+                            "GenLiabilityExpDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "LicenseExpirationDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "LicenseId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "LicenseNumber": {
+                              "type": "string"
+                            },
+                            "ModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ModifiedByLoginId": {
+                              "type": "string"
+                            },
+                            "PhoneHome": {
+                              "type": "string"
+                            },
+                            "PhoneMobile": {
+                              "type": "string"
+                            },
+                            "PhoneWork": {
+                              "type": "string"
+                            },
+                            "StateCode": {
+                              "type": "string"
+                            },
+                            "WcLiabilityCompany": {
+                              "type": "string"
+                            },
+                            "WCLiabilityExpDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "ZipCode": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseContractor/ByCaObjectId": {
+      "post": {
+        "tags": [
+          "CaseContractor"
+        ],
+        "summary": "Get Case Contractor by Case ObjectId",
+        "operationId": "Post_Pll_CaseContractor_ByCaObjectId",
+        "requestBody": {
+          "description": "Request parameters for ByCaObjectId",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: ByCaObjectIdResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CaContractorItemBase",
+                            "properties": {
+                              "AddressLine1": {
+                                "type": "string"
+                              },
+                              "AddressLine2": {
+                                "type": "string"
+                              },
+                              "AddressLine3": {
+                                "type": "string"
+                              },
+                              "AvailableEscrowAmount": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "BusinessName": {
+                                "type": "string"
+                              },
+                              "CaContractorId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaObjectId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CityName": {
+                                "type": "string"
+                              },
+                              "CommentText": {
+                                "type": "string"
+                              },
+                              "CompanyEmployeeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorCompanyId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorCreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorCreatedByLoginId": {
+                                "type": "string"
+                              },
+                              "ContractorDateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ContractorDateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ContractorDesc": {
+                                "type": "string"
+                              },
+                              "ContractorFirstName": {
+                                "type": "string"
+                              },
+                              "ContractorLastName": {
+                                "type": "string"
+                              },
+                              "ContractorModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorModifiedByLoginId": {
+                                "type": "string"
+                              },
+                              "ContractorType": {
+                                "type": "string"
+                              },
+                              "ContractorTypeExpiredFlag": {
+                                "type": "string"
+                              },
+                              "ContractorTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CreatedByLoginId": {
+                                "type": "string"
+                              },
+                              "DateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Email": {
+                                "type": "string"
+                              },
+                              "EscrowAmount": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "FaxNumber": {
+                                "type": "string"
+                              },
+                              "GenLiability": {
+                                "type": "string"
+                              },
+                              "GenLiabilityExpDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "LicenseExpirationDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "LicenseId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "LicenseNumber": {
+                                "type": "string"
+                              },
+                              "ModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ModifiedByLoginId": {
+                                "type": "string"
+                              },
+                              "PhoneHome": {
+                                "type": "string"
+                              },
+                              "PhoneMobile": {
+                                "type": "string"
+                              },
+                              "PhoneWork": {
+                                "type": "string"
+                              },
+                              "StateCode": {
+                                "type": "string"
+                              },
+                              "WcLiabilityCompany": {
+                                "type": "string"
+                              },
+                              "WCLiabilityExpDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ZipCode": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseContractor/DeleteByCaObjectId": {
+      "post": {
+        "tags": [
+          "CaseContractor"
+        ],
+        "summary": "Delete Case Contractors by Case ObjectId",
+        "description": "Delete from the system all Contractors linked to a specific Case as specified by the Case Id parameter (CaObjectId)",
+        "operationId": "Post_Pll_CaseContractor_DeleteByCaObjectId",
+        "requestBody": {
+          "description": "Request parameters for DeleteByCaObjectId",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "CaObjectId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteByCaObjectIdResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseContractor/Search": {
+      "post": {
+        "tags": [
+          "CaseContractor"
+        ],
+        "summary": "Search for Case Contractor",
+        "description": "Include one or more of the listed search fields. A logical 'and' operation is applied for muliple search fields",
+        "operationId": "Post_Pll_CaseContractor_Search",
+        "requestBody": {
+          "description": "Request parameters for Search",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "BusinessName": {
+                        "type": "string"
+                      },
+                      "CaContractorId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "CityName": {
+                        "type": "string"
+                      },
+                      "ContractorCompanyId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ContractorDesc": {
+                        "type": "string"
+                      },
+                      "ContractorType": {
+                        "type": "string"
+                      },
+                      "ContractorTypeId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "FirstName": {
+                        "type": "string"
+                      },
+                      "LastName": {
+                        "type": "string"
+                      },
+                      "LicenseId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "LicenseNum": {
+                        "type": "string"
+                      },
+                      "WcLiabilityCompany": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: SearchResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "format": "int64"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseContractor/SearchObject": {
+      "post": {
+        "tags": [
+          "CaseContractor"
+        ],
+        "summary": "SearchObject for Case Contractor",
+        "description": "Include one or more of the listed search fields. A logical 'and' operation is applied for muliple search fields",
+        "operationId": "Post_Pll_CaseContractor_SearchObject",
+        "requestBody": {
+          "description": "Request parameters for SearchObject",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "BusinessName": {
+                        "type": "string"
+                      },
+                      "CaContractorId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "CityName": {
+                        "type": "string"
+                      },
+                      "ContractorCompanyId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "ContractorDesc": {
+                        "type": "string"
+                      },
+                      "ContractorType": {
+                        "type": "string"
+                      },
+                      "ContractorTypeId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "FirstName": {
+                        "type": "string"
+                      },
+                      "LastName": {
+                        "type": "string"
+                      },
+                      "LicenseId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "LicenseNum": {
+                        "type": "string"
+                      },
+                      "WcLiabilityCompany": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: SearchObjectResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CaContractorItemBase",
+                            "properties": {
+                              "AddressLine1": {
+                                "type": "string"
+                              },
+                              "AddressLine2": {
+                                "type": "string"
+                              },
+                              "AddressLine3": {
+                                "type": "string"
+                              },
+                              "AvailableEscrowAmount": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "BusinessName": {
+                                "type": "string"
+                              },
+                              "CaContractorId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaObjectId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CityName": {
+                                "type": "string"
+                              },
+                              "CommentText": {
+                                "type": "string"
+                              },
+                              "CompanyEmployeeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorCompanyId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorCreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorCreatedByLoginId": {
+                                "type": "string"
+                              },
+                              "ContractorDateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ContractorDateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ContractorDesc": {
+                                "type": "string"
+                              },
+                              "ContractorFirstName": {
+                                "type": "string"
+                              },
+                              "ContractorLastName": {
+                                "type": "string"
+                              },
+                              "ContractorModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorModifiedByLoginId": {
+                                "type": "string"
+                              },
+                              "ContractorType": {
+                                "type": "string"
+                              },
+                              "ContractorTypeExpiredFlag": {
+                                "type": "string"
+                              },
+                              "ContractorTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CreatedByLoginId": {
+                                "type": "string"
+                              },
+                              "DateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Email": {
+                                "type": "string"
+                              },
+                              "EscrowAmount": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "FaxNumber": {
+                                "type": "string"
+                              },
+                              "GenLiability": {
+                                "type": "string"
+                              },
+                              "GenLiabilityExpDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "LicenseExpirationDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "LicenseId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "LicenseNumber": {
+                                "type": "string"
+                              },
+                              "ModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ModifiedByLoginId": {
+                                "type": "string"
+                              },
+                              "PhoneHome": {
+                                "type": "string"
+                              },
+                              "PhoneMobile": {
+                                "type": "string"
+                              },
+                              "PhoneWork": {
+                                "type": "string"
+                              },
+                              "StateCode": {
+                                "type": "string"
+                              },
+                              "WcLiabilityCompany": {
+                                "type": "string"
+                              },
+                              "WCLiabilityExpDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ZipCode": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseContractor/WIPInsert": {
+      "post": {
+        "tags": [
+          "CaseContractor"
+        ],
+        "summary": "Set contractors and sub contractors on a WIP case",
+        "description": "This method removes any previously added contractors and sub contractors from the WIP case",
+        "operationId": "Post_Pll_CaseContractor_WIPInsert",
+        "requestBody": {
+          "description": "Request parameters for WIPInsert",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaContractorItems": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "description": "Type: CaContractorItemWithSubContractors",
+                          "properties": {
+                            "AddressLine1": {
+                              "type": "string"
+                            },
+                            "AddressLine2": {
+                              "type": "string"
+                            },
+                            "AddressLine3": {
+                              "type": "string"
+                            },
+                            "AvailableEscrowAmount": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "BusinessName": {
+                              "type": "string"
+                            },
+                            "CaContractorId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaObjectId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaseName": {
+                              "type": "string"
+                            },
+                            "CaseNumber": {
+                              "type": "string"
+                            },
+                            "CaseStatus": {
+                              "type": "string"
+                            },
+                            "CaseStatusID": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaseType": {
+                              "type": "string"
+                            },
+                            "CaseTypeDesc": {
+                              "type": "string"
+                            },
+                            "CaseTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CityName": {
+                              "type": "string"
+                            },
+                            "CommentText": {
+                              "type": "string"
+                            },
+                            "CompanyEmployeeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ContractorCompanyId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ContractorCreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ContractorCreatedByLoginId": {
+                              "type": "string"
+                            },
+                            "ContractorDateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "ContractorDateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "ContractorDesc": {
+                              "type": "string"
+                            },
+                            "ContractorFirstName": {
+                              "type": "string"
+                            },
+                            "ContractorId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ContractorLastName": {
+                              "type": "string"
+                            },
+                            "ContractorModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ContractorModifiedByLoginId": {
+                              "type": "string"
+                            },
+                            "ContractorType": {
+                              "type": "string"
+                            },
+                            "ContractorTypeExpiredFlag": {
+                              "type": "string"
+                            },
+                            "ContractorTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CreatedByLoginId": {
+                              "type": "string"
+                            },
+                            "DateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "Email": {
+                              "type": "string"
+                            },
+                            "EmployeeEmail": {
+                              "type": "string"
+                            },
+                            "EmployeeFax": {
+                              "type": "string"
+                            },
+                            "EmployeeMobile": {
+                              "type": "string"
+                            },
+                            "EmployeePhoneHome": {
+                              "type": "string"
+                            },
+                            "EmployeePhoneWork": {
+                              "type": "string"
+                            },
+                            "EmployeePhoneWorkExt": {
+                              "type": "string"
+                            },
+                            "EscrowAmount": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "FaxNumber": {
+                              "type": "string"
+                            },
+                            "FirstName": {
+                              "type": "string"
+                            },
+                            "GenLiability": {
+                              "type": "string"
+                            },
+                            "GenLiabilityExpDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "IsSingleEntry": {
+                              "type": "boolean"
+                            },
+                            "LastName": {
+                              "type": "string"
+                            },
+                            "LicenseExpirationDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "LicenseId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "LicenseNum": {
+                              "type": "string"
+                            },
+                            "LicenseNumber": {
+                              "type": "string"
+                            },
+                            "LocalLicenseId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "Location": {
+                              "type": "string"
+                            },
+                            "ModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ModifiedByLoginId": {
+                              "type": "string"
+                            },
+                            "PhoneHome": {
+                              "type": "string"
+                            },
+                            "PhoneMobile": {
+                              "type": "string"
+                            },
+                            "PhoneWork": {
+                              "type": "string"
+                            },
+                            "ProjectCode": {
+                              "type": "string"
+                            },
+                            "ProjectDesc": {
+                              "type": "string"
+                            },
+                            "ProjectId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "StateCode": {
+                              "type": "string"
+                            },
+                            "StateLicenseId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "StatusCode": {
+                              "type": "string"
+                            },
+                            "SubContractors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: CaSubContractorItem",
+                                "properties": {
+                                  "AddressLine1": {
+                                    "type": "string"
+                                  },
+                                  "AddressLine2": {
+                                    "type": "string"
+                                  },
+                                  "AddressLine3": {
+                                    "type": "string"
+                                  },
+                                  "AvailableEscrowAmount": {
+                                    "type": "number"
+                                  },
+                                  "BusinessName": {
+                                    "type": "string"
+                                  },
+                                  "CaContractorId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CaObjectId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CaseName": {
+                                    "type": "string"
+                                  },
+                                  "CaseNumber": {
+                                    "type": "string"
+                                  },
+                                  "CaseStatus": {
+                                    "type": "string"
+                                  },
+                                  "CaseStatusID": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CaseType": {
+                                    "type": "string"
+                                  },
+                                  "CaseTypeDesc": {
+                                    "type": "string"
+                                  },
+                                  "CaseTypeId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CaSubContractorId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CityName": {
+                                    "type": "string"
+                                  },
+                                  "CommentText": {
+                                    "type": "string"
+                                  },
+                                  "CompanyEmployeeId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "ContractorCompanyId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "ContractorDesc": {
+                                    "type": "string"
+                                  },
+                                  "ContractorType": {
+                                    "type": "string"
+                                  },
+                                  "ContractorTypeId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CountryCode": {
+                                    "type": "string"
+                                  },
+                                  "CreatedBy": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CreatedByLoginId": {
+                                    "type": "string"
+                                  },
+                                  "DateCreated": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "DateModified": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "Email": {
+                                    "type": "string"
+                                  },
+                                  "EscrowAmount": {
+                                    "type": "number"
+                                  },
+                                  "FaxNumber": {
+                                    "type": "string"
+                                  },
+                                  "FirstName": {
+                                    "type": "string"
+                                  },
+                                  "GenLiability": {
+                                    "type": "string"
+                                  },
+                                  "GenLiabilityExpDate": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "IsSingleEntry": {
+                                    "type": "boolean"
+                                  },
+                                  "LastName": {
+                                    "type": "string"
+                                  },
+                                  "LicenseExpirationDate": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "LicenseId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "LicenseNumber": {
+                                    "type": "string"
+                                  },
+                                  "Location": {
+                                    "type": "string"
+                                  },
+                                  "ModifiedBy": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "ModifiedByLoginId": {
+                                    "type": "string"
+                                  },
+                                  "PhoneHome": {
+                                    "type": "string"
+                                  },
+                                  "PhoneMobile": {
+                                    "type": "string"
+                                  },
+                                  "PhoneWork": {
+                                    "type": "string"
+                                  },
+                                  "ProjectCode": {
+                                    "type": "string"
+                                  },
+                                  "ProjectDesc": {
+                                    "type": "string"
+                                  },
+                                  "ProjectId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "StateCode": {
+                                    "type": "string"
+                                  },
+                                  "StatusCode": {
+                                    "type": "string"
+                                  },
+                                  "SubContractorCreatedBy": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "SubContractorCreatedByLoginId": {
+                                    "type": "string"
+                                  },
+                                  "SubContractorDateCreated": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "SubContractorDateModified": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "SubContractorModifiedBy": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "SubContractorModifiedByLoginId": {
+                                    "type": "string"
+                                  },
+                                  "SubType": {
+                                    "type": "string"
+                                  },
+                                  "SubTypeDesc": {
+                                    "type": "string"
+                                  },
+                                  "SubTypeId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "TableName": {
+                                    "type": "string"
+                                  },
+                                  "TempTableName": {
+                                    "type": "string"
+                                  },
+                                  "UniqueKeyForAdvQry": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "WcLiabilityCompany": {
+                                    "type": "string"
+                                  },
+                                  "WCLiabilityExpDate": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "ZipCode": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "SubType": {
+                              "type": "string"
+                            },
+                            "SubTypeDesc": {
+                              "type": "string"
+                            },
+                            "SubTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "TableName": {
+                              "type": "string"
+                            },
+                            "TempTableName": {
+                              "type": "string"
+                            },
+                            "UniqueKeyForAdvQry": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "WcLiabilityCompany": {
+                              "type": "string"
+                            },
+                            "WCLiabilityExpDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "ZipCode": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "CaContractorItems",
+                      "CaObjectId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: WIPInsertResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseContractor/WIPSearch": {
+      "post": {
+        "tags": [
+          "CaseContractor"
+        ],
+        "summary": "Get contractors on a WIP case",
+        "operationId": "Post_Pll_CaseContractor_WIPSearch",
+        "requestBody": {
+          "description": "Request parameters for WIPSearch",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "CaObjectId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: WIPSearchResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CaContractorItem",
+                            "properties": {
+                              "AddressLine1": {
+                                "type": "string"
+                              },
+                              "AddressLine2": {
+                                "type": "string"
+                              },
+                              "AddressLine3": {
+                                "type": "string"
+                              },
+                              "AvailableEscrowAmount": {
+                                "type": "number"
+                              },
+                              "BusinessName": {
+                                "type": "string"
+                              },
+                              "CaContractorId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaObjectId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaseName": {
+                                "type": "string"
+                              },
+                              "CaseNumber": {
+                                "type": "string"
+                              },
+                              "CaseStatus": {
+                                "type": "string"
+                              },
+                              "CaseStatusID": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaseType": {
+                                "type": "string"
+                              },
+                              "CaseTypeDesc": {
+                                "type": "string"
+                              },
+                              "CaseTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CityName": {
+                                "type": "string"
+                              },
+                              "CommentText": {
+                                "type": "string"
+                              },
+                              "CompanyEmployeeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorCompanyId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorCreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorCreatedByLoginId": {
+                                "type": "string"
+                              },
+                              "ContractorDateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ContractorDateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ContractorDesc": {
+                                "type": "string"
+                              },
+                              "ContractorFirstName": {
+                                "type": "string"
+                              },
+                              "ContractorId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorLastName": {
+                                "type": "string"
+                              },
+                              "ContractorModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContractorModifiedByLoginId": {
+                                "type": "string"
+                              },
+                              "ContractorType": {
+                                "type": "string"
+                              },
+                              "ContractorTypeExpiredFlag": {
+                                "type": "string"
+                              },
+                              "ContractorTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CreatedByLoginId": {
+                                "type": "string"
+                              },
+                              "DateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Email": {
+                                "type": "string"
+                              },
+                              "EmployeeEmail": {
+                                "type": "string"
+                              },
+                              "EmployeeFax": {
+                                "type": "string"
+                              },
+                              "EmployeeMobile": {
+                                "type": "string"
+                              },
+                              "EmployeePhoneHome": {
+                                "type": "string"
+                              },
+                              "EmployeePhoneWork": {
+                                "type": "string"
+                              },
+                              "EmployeePhoneWorkExt": {
+                                "type": "string"
+                              },
+                              "EscrowAmount": {
+                                "type": "number"
+                              },
+                              "FaxNumber": {
+                                "type": "string"
+                              },
+                              "FirstName": {
+                                "type": "string"
+                              },
+                              "GenLiability": {
+                                "type": "string"
+                              },
+                              "GenLiabilityExpDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "IsSingleEntry": {
+                                "type": "boolean"
+                              },
+                              "LastName": {
+                                "type": "string"
+                              },
+                              "LicenseExpirationDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "LicenseId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "LicenseNum": {
+                                "type": "string"
+                              },
+                              "LicenseNumber": {
+                                "type": "string"
+                              },
+                              "LocalLicenseId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "Location": {
+                                "type": "string"
+                              },
+                              "ModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ModifiedByLoginId": {
+                                "type": "string"
+                              },
+                              "PhoneHome": {
+                                "type": "string"
+                              },
+                              "PhoneMobile": {
+                                "type": "string"
+                              },
+                              "PhoneWork": {
+                                "type": "string"
+                              },
+                              "ProjectCode": {
+                                "type": "string"
+                              },
+                              "ProjectDesc": {
+                                "type": "string"
+                              },
+                              "ProjectId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "StateCode": {
+                                "type": "string"
+                              },
+                              "StateLicenseId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "StatusCode": {
+                                "type": "string"
+                              },
+                              "SubType": {
+                                "type": "string"
+                              },
+                              "SubTypeDesc": {
+                                "type": "string"
+                              },
+                              "SubTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "TableName": {
+                                "type": "string"
+                              },
+                              "TempTableName": {
+                                "type": "string"
+                              },
+                              "UniqueKeyForAdvQry": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "WcLiabilityCompany": {
+                                "type": "string"
+                              },
+                              "WCLiabilityExpDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ZipCode": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}
