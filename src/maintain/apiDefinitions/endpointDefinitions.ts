@@ -14190,6 +14190,11 @@ export const API = {
 			 */
 			"Groups": function(DomainId?: number){return Endpoints.getEndpointObject("Groups", "Authentication", service.General, {"DomainId": {name: "DomainId", type: "number", required: false, description: "Defaults to current user domainId"}}).run([DomainId]) as Promise<Responses.GroupsResponse>;},
 			/**
+			 * Get session context
+			 * 
+			 */
+			"SessionContext": function(){return Endpoints.getEndpointObject("SessionContext", "Authentication", service.General, {}).run([]) as Promise<Responses.SessionContextResponse>;},
+			/**
 			 * Get user information by login name
 			 * 
 			 * @param {string} LoginName
@@ -14248,11 +14253,13 @@ export const API = {
 		},
 		"Batch": {			
 			/**
-			 * Execute multiple requests with a single call
+			 * Execute multiple requests with a single call. When RunInParallel is true, sub-requests run concurrently with isolated scopes; use only for independent operations.
 			 * 
 			 * @param {[Types.BatchRequest]} Requests
+			 * @param {number} MaxDegreeOfParallelism
+			 * @param {boolean} RunInParallel
 			 */
-			"Execute": function(Requests?: [Types.BatchRequest]){return Endpoints.getEndpointObject("Execute", "Batch", service.General, {"Requests": {name: "Requests", type: "[Types.BatchRequest]", required: false, description: ""}}).run([Requests]) as Promise<Responses.ExecuteResponse>;},
+			"Execute": function(Requests?: [Types.BatchRequest], MaxDegreeOfParallelism?: number, RunInParallel?: boolean){return Endpoints.getEndpointObject("Execute", "Batch", service.General, {"Requests": {name: "Requests", type: "[Types.BatchRequest]", required: false, description: ""}, "MaxDegreeOfParallelism": {name: "MaxDegreeOfParallelism", type: "number", required: false, description: ""}, "RunInParallel": {name: "RunInParallel", type: "boolean", required: false, description: ""}}).run([Requests, MaxDegreeOfParallelism, RunInParallel]) as Promise<Responses.ExecuteResponse>;},
 		},
 		"CostSummary": {			
 			/**
@@ -14653,6 +14660,11 @@ export const API = {
 			 */
 			"LogoutLinks": function(){return Endpoints.getEndpointObject("LogoutLinks", "Oauth2", service.General, {}).run([]) as Promise<Responses.LogoutLinksResponse>;},
 			/**
+			 * Get oauth2 scopes required for each configured client. For TID clients this includes run-file Tid.Scopes (and any Trimble Cloud API scopes registered with the site), plus the client SiteName.
+			 * 
+			 */
+			"Scopes": function(){return Endpoints.getEndpointObject("Scopes", "Oauth2", service.General, {}).run([]) as Promise<Responses.ScopesResponse>;},
+			/**
 			 * Get gis integration name from TID oauth2 configuration
 			 * 
 			 * @param {number} Id - Oauth2 client id
@@ -15033,9 +15045,10 @@ export const API = {
 			/**
 			 * Wildcard search for Inspections, Permits, Work Orders and Service Requests.
 			 * 
-			 * @param {string} QuickSearchText
+			 * @param {string} QuickSearchText - "Starts with" search term
+			 * @param {number} MaxResults - Maximum number of results to return for a given activity type.  Defaults to 100 per activity type
 			 */
-			"QuickSearch": function(QuickSearchText?: string){return Endpoints.getEndpointObject("QuickSearch", "QuickSearch", service.General, {"QuickSearchText": {name: "QuickSearchText", type: "string", required: false, description: ""}}).run([QuickSearchText]) as Promise<Responses.QuickSearchResponse>;},
+			"QuickSearch": function(QuickSearchText?: string, MaxResults?: number){return Endpoints.getEndpointObject("QuickSearch", "QuickSearch", service.General, {"QuickSearchText": {name: "QuickSearchText", type: "string", required: false, description: "\"Starts with\" search term"}, "MaxResults": {name: "MaxResults", type: "number", required: false, description: "Maximum number of results to return for a given activity type.  Defaults to 100 per activity type"}}).run([QuickSearchText, MaxResults]) as Promise<Responses.QuickSearchResponse>;},
 		},
 		"ScheduleEvent": {			
 			/**
