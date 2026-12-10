@@ -358,23 +358,3 @@ records, tagged `TU-CONTRACT-…`, and delete them afterwards. The API cannot de
 everything it creates, so some tagged records stay behind: each run with writes leaves
 one Ams project (`Projects/Create`) and one Permit work-in-progress row
 (`CasePeople/WIPInsert`). Run them only against a non-production tenant.
-
----
-
-## Building
-
-```sh
-npm run build
-```
-
-## Testing
-
-```sh
-npm test
-```
-
-## API documentation
-
-```sh
-npm run docs
-```
