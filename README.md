@@ -13,6 +13,9 @@ A JavaScript/TypeScript API wrapper for the **Trimble Unity** SaaS platform, cov
 npm install trimble-unity
 ```
 
+Requires Node.js 18 or later. The package ships CommonJS and ES module builds with
+TypeScript declarations for both, so no separate `@types` package is needed.
+
 ---
 
 ## Usage
