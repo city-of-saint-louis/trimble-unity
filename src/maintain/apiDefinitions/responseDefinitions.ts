@@ -12143,6 +12143,18 @@ export type ApiVersionResponse =
 {
 	Value: string | null
 }
+export type SessionContextResponse =
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Errors.Authentication_UnknownError | Errors.Authentication_EmployeeNotFoundByLoginName | Errors.Authentication_InactiveUser | Errors.Authentication_InvalidCredentials | Errors.Authentication_OauthUserNotFound | Errors.Authentication_MfaEmailError | Errors.Authentication_MfaEmailNotVerifiedError | Errors.Authentication_InvalidField] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+|
+{
+	Value: Types.CwSessionContext | null
+}
 export type AuthenticateResponse =
 {
 	Status: number
@@ -12622,6 +12634,18 @@ export type LogoutLinksResponse =
 |
 {
 	Value: [Types.Oauth2LogoutLink] | null
+}
+export type ScopesResponse =
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Errors.Oauth2_UnknownError | Errors.Oauth2_ErrorIntegrationConfiguration | Errors.Oauth2_InvalidField] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+|
+{
+	Value: [Types.Oauth2ClientScopes] | null
 }
 export type TidIntegrationNameResponse =
 {

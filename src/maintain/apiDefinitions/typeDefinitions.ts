@@ -4916,6 +4916,19 @@ export type CityworksOnlineSite =
 	Description: string
 	Url: string
 }
+export type CwSessionContext =
+{
+	DomainId: number
+	EmployeeSid: number
+	MembershipUserId: number
+	OrgId: number
+	Roles: [string]
+	StoreroomDomainId: number
+	TenantUrl: string
+	UserId: number
+	UserName: string
+	UUid: string
+}
 export type BatchRequest =
 {
 	Id: number
@@ -5223,6 +5236,15 @@ export type PlatformInfo =
 	MinimumVersion: string
 	Platform: Enums.MobilePlatformType
 	RecommendedVersion: string
+}
+export type Oauth2ClientScopes =
+{
+	ClientConfigurationId: number
+	ClientType: Enums.TokenType
+	DisplayName: string
+	Scope: string
+	Scopes: [string]
+	SiteName: string
 }
 export type Oauth2LoginLink =
 {

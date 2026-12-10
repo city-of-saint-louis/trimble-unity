@@ -3,80 +3,31 @@
 /**
  * Live contract scenarios for Unity Maintain & Permit operations, keyed by
  * contract path. Every operation with a snapshot in test/contracts/maintain/
- * must have an entry here; 04.maintainLiveContractTest.cjs enforces that.
+ * must have an entry; 04.maintainLiveContractTest.cjs enforces that.
  *
- * A scenario is:
+ * Scenarios live in test/contracts/liveScenarios/, one file per area. A scenario is:
  *
  *   {
  *     kind: 'read' | 'write',   // write scenarios run only with MAINTAIN_ALLOW_WRITES=true
  *     expect: 'ok' | 'error',   // 'error' checks a rejected call still matches the contract
  *     note: string,             // why the scenario calls the operation this way
+ *     known?: string,           // a known service defect; the test is reported as pending
+ *     deviations?: RegExp[],    // contract mismatches the live service is known to produce;
+ *                               // any other mismatch fails, and so does a listed one that stops occurring
  *     run: async (api, context) => response
  *   }
  *
- * `api` is maintain.API. `context` is shared by the scenarios of one run, so a
- * write scenario can create a record that later scenarios read, update, and
- * delete. Write scenarios must only touch records they created, and must tag
- * them with `context.tag` so leftovers are easy to find.
+ * `api` is maintain.API. `context` carries:
+ *   - tag: a unique `TU-CONTRACT-…` marker for records the run creates,
+ *   - session: the signed-in user's General/Authentication/SessionContext value,
+ *   - credentials: { LoginName, Password } for authentication scenarios,
+ *   - reauthenticate(): signs in again, for scenarios that revoke the token.
+ *
+ * Write scenarios must only touch records they create, and must delete them
+ * before returning, even when the call under test fails.
  */
 
-const GIS_SCENARIOS = {
-  '/Gis/GisIntegration/Assignments': {
-    kind: 'read',
-    expect: 'ok',
-    note: 'Assignments for the signed-in user.',
-    run: api => api.Gis.GisIntegration.Assignments()
-  },
-  '/Gis/MapService/Configuration': {
-    kind: 'read',
-    expect: 'ok',
-    note: 'Configuration for the signed-in user.',
-    run: api => api.Gis.MapService.Configuration()
-  },
-  '/Gis/MapService/Domain': {
-    kind: 'read',
-    expect: 'ok',
-    note: 'Map services for the signed-in user\'s domain.',
-    run: api => api.Gis.MapService.Domain()
-  },
-  '/Gis/MapService/DownloadMobileMapCache': {
-    kind: 'read',
-    expect: 'error',
-    note: 'The sandbox has no mobile map caches, so an unknown ID checks the download route and the error response shape.',
-    run: api => api.Gis.MapService.DownloadMobileMapCache(-1)
-  },
-  '/Gis/MapService/InitialExtent': {
-    kind: 'read',
-    expect: 'ok',
-    note: 'Initial extent for the signed-in user (null when none is saved).',
-    run: api => api.Gis.MapService.InitialExtent()
-  },
-  '/Gis/MapService/InspectionConfiguration': {
-    kind: 'read',
-    expect: 'ok',
-    note: 'No InspectionId: the service answers Status 0 with an empty list and a warning.',
-    run: api => api.Gis.MapService.InspectionConfiguration()
-  },
-  '/Gis/MapService/ServiceRequestConfiguration': {
-    kind: 'read',
-    expect: 'ok',
-    note: 'No RequestId: the service answers Status 0 with an empty list and a warning.',
-    run: api => api.Gis.MapService.ServiceRequestConfiguration()
-  },
-  '/Gis/MapService/User': {
-    kind: 'read',
-    expect: 'ok',
-    note: 'Map services for the signed-in user, with every optional input left out.',
-    run: api => api.Gis.MapService.User()
-  },
-  '/Gis/MapService/WorkOrderConfiguration': {
-    kind: 'read',
-    expect: 'ok',
-    note: 'No WorkOrderSid: the service answers Status 0 with an empty list and a warning.',
-    run: api => api.Gis.MapService.WorkOrderConfiguration()
-  }
-}
-
 module.exports = {
-  ...GIS_SCENARIOS
+  ...require('./liveScenarios/gis.cjs'),
+  ...require('./liveScenarios/general.cjs')
 }
