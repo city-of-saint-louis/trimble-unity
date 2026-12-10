@@ -28,5 +28,6 @@
  */
 
 module.exports = {
-  ...require('./liveScenarios/gis.cjs')
+  ...require('./liveScenarios/gis.cjs'),
+  ...require('./liveScenarios/general.cjs')
 }

@@ -1,0 +1,1039 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — General/CostSummary",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/general-cost-summary/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "CostSummary"
+    }
+  ],
+  "paths": {
+    "/General/CostSummary/WorkOrderEntity": {
+      "post": {
+        "tags": [
+          "CostSummary"
+        ],
+        "summary": "Get cost summary for work order entities",
+        "operationId": "Post_General_CostSummary_WorkOrderEntity",
+        "requestBody": {
+          "description": "Request parameters for WorkOrderEntity",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "ObjectIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        },
+                        "description": "List of WorkOrderEntity.ObjectId values"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: WorkOrderEntityResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: WorkOrderEntityCostSummary",
+                            "properties": {
+                              "ActualFinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ActualStartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Address": {
+                                "type": "string"
+                              },
+                              "Cancel": {
+                                "type": "boolean"
+                              },
+                              "CancelledBy": {
+                                "type": "string"
+                              },
+                              "CancelledBySid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "ClosedBySid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Date1": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Date2": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Date3": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Date4": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Date5": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateCancelled": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateSubmitTo": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateWoClosed": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EntitySid": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "EntityType": {
+                                "type": "string"
+                              },
+                              "EntityUid": {
+                                "type": "string"
+                              },
+                              "EquipmentCost": {
+                                "type": "number"
+                              },
+                              "Facility_Id": {
+                                "type": "string"
+                              },
+                              "FeatureId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "FeatureType": {
+                                "type": "string"
+                              },
+                              "FeatureUid": {
+                                "type": "string"
+                              },
+                              "InitiatedByApp": {
+                                "type": "string"
+                              },
+                              "IsReactive": {
+                                "type": "boolean"
+                              },
+                              "LaborCost": {
+                                "type": "number"
+                              },
+                              "LegacyId": {
+                                "type": "string"
+                              },
+                              "Level_Id": {
+                                "type": "string"
+                              },
+                              "LineItemCost": {
+                                "type": "number"
+                              },
+                              "Location": {
+                                "type": "string"
+                              },
+                              "MaterialCost": {
+                                "type": "number"
+                              },
+                              "Num1": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Num2": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Num3": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Num4": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Num5": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "ObjectId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Priority": {
+                                "type": "string"
+                              },
+                              "ProjFinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ProjStartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Sequence": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Status": {
+                                "type": "string"
+                              },
+                              "SubmitTo": {
+                                "type": "string"
+                              },
+                              "SubmitToSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Text1": {
+                                "type": "string"
+                              },
+                              "Text10": {
+                                "type": "string"
+                              },
+                              "Text11": {
+                                "type": "string"
+                              },
+                              "Text12": {
+                                "type": "string"
+                              },
+                              "Text13": {
+                                "type": "string"
+                              },
+                              "Text14": {
+                                "type": "string"
+                              },
+                              "Text15": {
+                                "type": "string"
+                              },
+                              "Text16": {
+                                "type": "string"
+                              },
+                              "Text17": {
+                                "type": "string"
+                              },
+                              "Text18": {
+                                "type": "string"
+                              },
+                              "Text19": {
+                                "type": "string"
+                              },
+                              "Text2": {
+                                "type": "string"
+                              },
+                              "Text20": {
+                                "type": "string"
+                              },
+                              "Text3": {
+                                "type": "string"
+                              },
+                              "Text4": {
+                                "type": "string"
+                              },
+                              "Text5": {
+                                "type": "string"
+                              },
+                              "Text6": {
+                                "type": "string"
+                              },
+                              "Text7": {
+                                "type": "string"
+                              },
+                              "Text8": {
+                                "type": "string"
+                              },
+                              "Text9": {
+                                "type": "string"
+                              },
+                              "TileNo": {
+                                "type": "string"
+                              },
+                              "TotalCost": {
+                                "type": "number"
+                              },
+                              "TotalHours": {
+                                "type": "number"
+                              },
+                              "WarrantyDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "WoCategory": {
+                                "type": "string"
+                              },
+                              "WoClosedBy": {
+                                "type": "string"
+                              },
+                              "WorkCompleted": {
+                                "type": "boolean"
+                              },
+                              "WorkOrderId": {
+                                "type": "string"
+                              },
+                              "WorkOrderSid": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "WoTemplateId": {
+                                "type": "string"
+                              },
+                              "X": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Y": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Z": {
+                                "type": "number",
+                                "format": "double"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/General/CostSummary/WorkOrderEntitySearch": {
+      "post": {
+        "tags": [
+          "CostSummary"
+        ],
+        "summary": "Get cost summary for work order entities selected through a search definition",
+        "operationId": "Post_General_CostSummary_WorkOrderEntitySearch",
+        "requestBody": {
+          "description": "Request parameters for WorkOrderEntitySearch",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "SearchId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Search Definition Id"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: WorkOrderEntitySearchResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: WorkOrderEntityCostSummary",
+                            "properties": {
+                              "ActualFinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ActualStartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Address": {
+                                "type": "string"
+                              },
+                              "Cancel": {
+                                "type": "boolean"
+                              },
+                              "CancelledBy": {
+                                "type": "string"
+                              },
+                              "CancelledBySid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "ClosedBySid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Date1": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Date2": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Date3": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Date4": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Date5": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateCancelled": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateSubmitTo": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateWoClosed": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EntitySid": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "EntityType": {
+                                "type": "string"
+                              },
+                              "EntityUid": {
+                                "type": "string"
+                              },
+                              "EquipmentCost": {
+                                "type": "number"
+                              },
+                              "Facility_Id": {
+                                "type": "string"
+                              },
+                              "FeatureId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "FeatureType": {
+                                "type": "string"
+                              },
+                              "FeatureUid": {
+                                "type": "string"
+                              },
+                              "InitiatedByApp": {
+                                "type": "string"
+                              },
+                              "IsReactive": {
+                                "type": "boolean"
+                              },
+                              "LaborCost": {
+                                "type": "number"
+                              },
+                              "LegacyId": {
+                                "type": "string"
+                              },
+                              "Level_Id": {
+                                "type": "string"
+                              },
+                              "LineItemCost": {
+                                "type": "number"
+                              },
+                              "Location": {
+                                "type": "string"
+                              },
+                              "MaterialCost": {
+                                "type": "number"
+                              },
+                              "Num1": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Num2": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Num3": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Num4": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Num5": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "ObjectId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Priority": {
+                                "type": "string"
+                              },
+                              "ProjFinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "ProjStartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Sequence": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Status": {
+                                "type": "string"
+                              },
+                              "SubmitTo": {
+                                "type": "string"
+                              },
+                              "SubmitToSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Text1": {
+                                "type": "string"
+                              },
+                              "Text10": {
+                                "type": "string"
+                              },
+                              "Text11": {
+                                "type": "string"
+                              },
+                              "Text12": {
+                                "type": "string"
+                              },
+                              "Text13": {
+                                "type": "string"
+                              },
+                              "Text14": {
+                                "type": "string"
+                              },
+                              "Text15": {
+                                "type": "string"
+                              },
+                              "Text16": {
+                                "type": "string"
+                              },
+                              "Text17": {
+                                "type": "string"
+                              },
+                              "Text18": {
+                                "type": "string"
+                              },
+                              "Text19": {
+                                "type": "string"
+                              },
+                              "Text2": {
+                                "type": "string"
+                              },
+                              "Text20": {
+                                "type": "string"
+                              },
+                              "Text3": {
+                                "type": "string"
+                              },
+                              "Text4": {
+                                "type": "string"
+                              },
+                              "Text5": {
+                                "type": "string"
+                              },
+                              "Text6": {
+                                "type": "string"
+                              },
+                              "Text7": {
+                                "type": "string"
+                              },
+                              "Text8": {
+                                "type": "string"
+                              },
+                              "Text9": {
+                                "type": "string"
+                              },
+                              "TileNo": {
+                                "type": "string"
+                              },
+                              "TotalCost": {
+                                "type": "number"
+                              },
+                              "TotalHours": {
+                                "type": "number"
+                              },
+                              "WarrantyDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "WoCategory": {
+                                "type": "string"
+                              },
+                              "WoClosedBy": {
+                                "type": "string"
+                              },
+                              "WorkCompleted": {
+                                "type": "boolean"
+                              },
+                              "WorkOrderId": {
+                                "type": "string"
+                              },
+                              "WorkOrderSid": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "WoTemplateId": {
+                                "type": "string"
+                              },
+                              "X": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Y": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "Z": {
+                                "type": "number",
+                                "format": "double"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}
