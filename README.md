@@ -142,34 +142,31 @@ Wraps the Cityworks REST API as hosted in the Trimble Unity Maintain SaaS platfo
 
 ### Configure and authenticate
 
-**Cityworks Online / Unity Maintain SaaS** (default):
+**Unity Maintain SaaS**:
 
 ```js
-tu.maintain.tu_maintain.configure('cityworksonline')
+require('dotenv').config()
 
-tu.maintain.tu_maintain.authenticate('yourlogin', 'yourpassword').then(() => {
-  console.log('Authenticated!')
-}).catch(err => {
-  console.error(err.message)
+const maintain = tu.maintain
+maintain.configure(process.env.MAINTAIN_HOST, {
+  gatewayEnabled: process.env.MAINTAIN_GATEWAY_ENABLED === 'true'
 })
+await maintain.authenticate(process.env.MAINTAIN_LOGIN, process.env.MAINTAIN_PASSWORD)
 ```
 
-**Unity Maintain SaaS tenant**:
-
-```js
-tu.maintain.tu_maintain.configure('your-maintain-hostname', {
-  path: 'cityworks',
-  version: 23,
-  secure: true
-})
-await tu.maintain.tu_maintain.authenticate('yourlogin', 'yourpassword')
-```
+Set the site/gateway root in `MAINTAIN_HOST`; it can omit
+`/api/protected`. A copied `ProtectedServicesBaseUrl` is also accepted. The SDK
+normalizes either form, appends `{Area}/{Controller}/{Action}`, uses the matching
+`/api/public` route for authentication, and sends a `bearer` token on protected
+requests. Set `MAINTAIN_GATEWAY_ENABLED=true` for a gateway root ending in
+`/vN/{tenant}`, or `false` for a site root; the default is `false`. Maintain has
+no default base URL, so configure it before authenticating or calling API methods.
 
 Store/restore a token:
 
 ```js
-const token = tu.maintain.tu_maintain.getToken()
-tu.maintain.tu_maintain.setToken(token)
+const token = tu.maintain.getToken()
+tu.maintain.setToken(token)
 ```
 
 ### Maintain modules
@@ -180,7 +177,7 @@ tu.maintain.tu_maintain.setToken(token)
 tu.maintain.workorder.search({ Status: 'Open', EntityType: 'WATER_MAIN' })
 tu.maintain.workorder.getById([woid1, woid2])
 tu.maintain.workorder.create({ EntityType: 'WATER_MAIN', Description: 'Fix leak' })
-tu.maintain.workorder.update({ WorkOrderSID: 1234, Status: 'Closed' })
+tu.maintain.workorder.update({ WorkOrderSid: 1234, Status: 'Closed' })
 tu.maintain.workorder.close([1234])
 tu.maintain.workorder.getComments(1234)
 tu.maintain.workorder.addComment(1234, 'Work completed.')
@@ -237,13 +234,13 @@ tu.maintain.employee.getWorkOrders(empSid)
 ```js
 // Work order costs
 tu.maintain.cost.getWorkOrderLabor(woid)
-tu.maintain.cost.addWorkOrderLabor({ WorkOrderSID: woid, EmployeeSID: empSid, Hours: 4 })
+tu.maintain.cost.addWorkOrderLabor({ WorkOrderSid: woid, EmployeeSid: empSid, Hours: 4 })
 tu.maintain.cost.getWorkOrderMaterial(woid)
 tu.maintain.cost.getWorkOrderEquipment(woid)
 
 // Inspection costs
 tu.maintain.cost.getInspectionLabor(inspId)
-tu.maintain.cost.addInspectionLabor({ InspectionSID: inspId, Hours: 2 })
+tu.maintain.cost.addInspectionLabor({ InspectionId: inspId, Hours: 2 })
 
 // Service request costs
 tu.maintain.cost.getServiceRequestLabor(reqId)
@@ -263,21 +260,43 @@ tu.maintain.workorder.search({ Status: 'Open' }).catch(err => {
 
 ---
 
-## Environment variables (for testing)
+## Environment variables
 
-Copy `dotenv` to `.env` and fill in your credentials:
+Copy the tracked `dotenv` template to `.env`, paste the `ProtectedServicesBaseUrl`
+from the Unity Maintain navbar, and fill in your credentials. The live Maintain
+tests load `.env` with `dotenv`.
 
 ```
 # Trimble Unity Construct (e-Builder)
-TUHOST=api2.e-builder.net
-TULOGIN=your@email.com
-TUPASSWORD=yourpassword
+CONSTRUCT_HOST=api2.e-builder.net
+CONSTRUCT_LOGIN=your@email.com
+CONSTRUCT_PASSWORD=yourpassword
 
 # Trimble Unity Maintain (Cityworks)
-MAINTAIN_HOST=cityworksonline
+MAINTAIN_HOST=PASTE_SITE_ROOT_OR_PROTECTED_SERVICES_BASE_URL
+MAINTAIN_GATEWAY_ENABLED=false
 MAINTAIN_LOGIN=your.login
 MAINTAIN_PASSWORD=yourpassword
+
+# Opt-in live contract tests that create, update and delete records.
+# Uncomment only when using a test tenant and disposable code type.
+# MAINTAIN_ALLOW_WRITES=true
+# MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE
 ```
+
+For a site root such as `https://sandbox.maintain.unity.trimble.com/SANDBOX_StLouisMO`,
+the SDK adds `/api/protected`. With gateway enabled, a root ending in `/v1/{tenant}`
+is normalized to `/v1/api/protected/{tenant}`. Do not use the API documentation
+URL. Authentication uses `/api/public`, while attachment downloads use
+`/api-download/protected`.
+
+### Contract tests
+
+`test/contracts/` holds snapshots of Trimble's published OpenAPI documents. Contract
+tests check that the wrapper's requests and the service's responses match them, using
+a local stub server, so they run without credentials. When Trimble publishes a new API
+version, refresh the snapshot from the docs page named in its `info.x-source` field and
+re-run `npm test` to see what changed.
 
 ---
 

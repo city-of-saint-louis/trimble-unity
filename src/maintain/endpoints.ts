@@ -1,6 +1,6 @@
 import * as Types from './apiDefinitions/typeDefinitions'
 import * as Enums from './apiDefinitions/enumDefinitions'
-import { tu_maintain } from './index'
+import { runDownloadRequest, runRequest } from './index'
 import * as Responses from './apiDefinitions/responseDefinitions'
 import * as Errors from './apiDefinitions/errorDefinitions'
 
@@ -103,7 +103,11 @@ class endpoint
         }
 
         //run the api request through our Trimble unity object
-        return tu_maintain.runRequest(this.getPath(), post_data);
+        if (this.name.startsWith("Download"))
+        {
+            return runDownloadRequest(this.getPath(), post_data);
+        }
+        return runRequest(this.getPath(), post_data);
     }
 }
 

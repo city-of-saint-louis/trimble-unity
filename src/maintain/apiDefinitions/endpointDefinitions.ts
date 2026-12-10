@@ -2068,10 +2068,11 @@ export const API = {
 			 * @param {string} Code
 			 * @param {string} CodeType
 			 * @param {string} Description
+			 * @param {string} CategoryCode - The category code of the status code.
 			 * @param {boolean} IsActive
 			 * @param {boolean} WorkflowOnly - When true and CodeType is INSPSTAT, SRSTATUS, or WOSTATUS, the status is workflow-only.
 			 */
-			"AddCodeDescription": function(Code: string, CodeType: string, Description: string, IsActive?: boolean, WorkflowOnly?: boolean){return Endpoints.getEndpointObject("AddCodeDescription", "Designer", service.Ams, {"Code": {name: "Code", type: "string", required: true, description: ""}, "CodeType": {name: "CodeType", type: "string", required: true, description: ""}, "Description": {name: "Description", type: "string", required: true, description: ""}, "IsActive": {name: "IsActive", type: "boolean", required: false, description: ""}, "WorkflowOnly": {name: "WorkflowOnly", type: "boolean", required: false, description: "When true and CodeType is INSPSTAT, SRSTATUS, or WOSTATUS, the status is workflow-only."}}).run([Code, CodeType, Description, IsActive, WorkflowOnly]) as Promise<Responses.AddCodeDescriptionResponse>;},
+			"AddCodeDescription": function(Code: string, CodeType: string, Description: string, CategoryCode?: string, IsActive?: boolean, WorkflowOnly?: boolean){return Endpoints.getEndpointObject("AddCodeDescription", "Designer", service.Ams, {"Code": {name: "Code", type: "string", required: true, description: ""}, "CodeType": {name: "CodeType", type: "string", required: true, description: ""}, "Description": {name: "Description", type: "string", required: true, description: ""}, "CategoryCode": {name: "CategoryCode", type: "string", required: false, description: "The category code of the status code."}, "IsActive": {name: "IsActive", type: "boolean", required: false, description: ""}, "WorkflowOnly": {name: "WorkflowOnly", type: "boolean", required: false, description: "When true and CodeType is INSPSTAT, SRSTATUS, or WOSTATUS, the status is workflow-only."}}).run([Code, CodeType, Description, CategoryCode, IsActive, WorkflowOnly]) as Promise<Responses.AddCodeDescriptionResponse>;},
 			/**
 			 * Add code desc score
 			 * 
@@ -2314,10 +2315,11 @@ export const API = {
 			 * @param {string} Code
 			 * @param {string} CodeType
 			 * @param {string} Description
+			 * @param {string} CategoryCode - The category code of the status code. Empty string clears the category in the database. Null keeps the existing value.
 			 * @param {boolean} IsActive
 			 * @param {boolean} WorkflowOnly - When true and CodeType is INSPSTAT, SRSTATUS, or WOSTATUS, the status is workflow-only (excluded from respond list).
 			 */
-			"UpdateCodeDescription": function(Code: string, CodeType: string, Description: string, IsActive?: boolean, WorkflowOnly?: boolean){return Endpoints.getEndpointObject("UpdateCodeDescription", "Designer", service.Ams, {"Code": {name: "Code", type: "string", required: true, description: ""}, "CodeType": {name: "CodeType", type: "string", required: true, description: ""}, "Description": {name: "Description", type: "string", required: true, description: ""}, "IsActive": {name: "IsActive", type: "boolean", required: false, description: ""}, "WorkflowOnly": {name: "WorkflowOnly", type: "boolean", required: false, description: "When true and CodeType is INSPSTAT, SRSTATUS, or WOSTATUS, the status is workflow-only (excluded from respond list)."}}).run([Code, CodeType, Description, IsActive, WorkflowOnly]) as Promise<Responses.UpdateCodeDescriptionResponse>;},
+			"UpdateCodeDescription": function(Code: string, CodeType: string, Description: string, CategoryCode?: string, IsActive?: boolean, WorkflowOnly?: boolean){return Endpoints.getEndpointObject("UpdateCodeDescription", "Designer", service.Ams, {"Code": {name: "Code", type: "string", required: true, description: ""}, "CodeType": {name: "CodeType", type: "string", required: true, description: ""}, "Description": {name: "Description", type: "string", required: true, description: ""}, "CategoryCode": {name: "CategoryCode", type: "string", required: false, description: "The category code of the status code. Empty string clears the category in the database. Null keeps the existing value."}, "IsActive": {name: "IsActive", type: "boolean", required: false, description: ""}, "WorkflowOnly": {name: "WorkflowOnly", type: "boolean", required: false, description: "When true and CodeType is INSPSTAT, SRSTATUS, or WOSTATUS, the status is workflow-only (excluded from respond list)."}}).run([Code, CodeType, Description, CategoryCode, IsActive, WorkflowOnly]) as Promise<Responses.UpdateCodeDescriptionResponse>;},
 			/**
 			 * Update code desc score
 			 * 

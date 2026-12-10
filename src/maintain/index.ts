@@ -1,47 +1,36 @@
 import { TUError } from '../error'
 import * as Enums from './apiDefinitions/enumDefinitions'
 import * as Types from "./apiDefinitions/typeDefinitions";
-import { API } from './apiDefinitions/endpointDefinitions'
+import { API as MaintainAPI } from './apiDefinitions/endpointDefinitions'
+import { createMaintainServiceModules } from './services'
 
-import _ from 'lodash'
 import axios from 'axios'
 
-interface TrimbleUnityMaintainSettings {
-  path: string
-  secure: boolean
-  version: number
-  default_domain?: string
-}
+type MaintainRequestScope = 'protected' | 'public' | 'download'
 
 interface TrimbleUnityMaintainConfig {
-  path?: string
-  secure?: boolean
-  version?: number
-  default_domain?: string
+  gatewayEnabled?: boolean
 }
 
 /**
  * Core class TrimbleUnityMaintain — wraps the Trimble Unity Maintain (formerly Cityworks) API.
  *
- * Unity Maintain uses the Cityworks REST API conventions:
- *  - All requests POST to `/{path}/services/{ServicePath}`
- *  - Authentication via `General/Authentication/CityworksOnlineAuthenticate`
- *  - Token passed in `Authorization: cityworks {token}` header (v23+)
+ * Unity Maintain requests use the copied ProtectedServicesBaseUrl. Authentication
+ * uses the public scope; other service calls use the protected scope and bearer token.
  *
  * Usage:
  * ```ts
  * import { maintain } from 'trimble-unity'
- * maintain.TrimbleUnityMaintain.configure('your-org.maintain.trimble.com', { path: 'cityworks', version: 23 })
- * await maintain.TrimbleUnityMaintain.authenticate('mylogin', 'mypassword')
+ * maintain.configure('https://host/v1/api/protected/tenant')
+ * await maintain.authenticate('mylogin', 'mypassword')
  * const wos = await maintain.workorder.search({ Status: 'Open' })
  * ```
  */
 class TrimbleUnityMaintain {
   /**
-   * The hostname of the Unity Maintain / Cityworks install.
-   * Defaults to 'cityworksonline' for Cityworks Online (SaaS).
+   * The ProtectedServicesBaseUrl copied from the Unity Maintain navbar.
    */
-  private base_url: string
+  private base_url?: string
   /**
    * Stores the currently in use authentication token
    */
@@ -55,85 +44,133 @@ class TrimbleUnityMaintain {
    */
   private password?: string
   /**
-   * Stores settings for path, secure, and API version
-   */
-  private settings: TrimbleUnityMaintainSettings
-  /**
    * Contains all the api calls, sorted by service and group
    */
-  public API = API;
+  public API = MaintainAPI;
+  public readonly workorder: ReturnType<typeof createMaintainServiceModules>['workorder']
+  public readonly inspection: ReturnType<typeof createMaintainServiceModules>['inspection']
+  public readonly service_request: ReturnType<typeof createMaintainServiceModules>['service_request']
+  public readonly asset: ReturnType<typeof createMaintainServiceModules>['asset']
+  public readonly employee: ReturnType<typeof createMaintainServiceModules>['employee']
+  public readonly cost: ReturnType<typeof createMaintainServiceModules>['cost']
 
   /**
    * Constructor for a new TrimbleUnityMaintain instance
    *
-   * @param {string} [base_url] - The hostname of your Unity Maintain / Cityworks instance
-   * @param {object} [settings] - Settings: { path, secure, version, default_domain }
-   *   path defaults to 'cityworks', secure defaults to true, version defaults to 23
+   * @param {string} [base_url] - The ProtectedServicesBaseUrl copied from the navbar
    */
-  constructor(base_url?: string, settings?: TrimbleUnityMaintainConfig) {
-    this.base_url = 'cityworksonline'
-    this.settings = {
-      path: 'cityworks',
-      secure: true,
-      version: 23
+  constructor(base_url?: string, config?: TrimbleUnityMaintainConfig) {
+    const serviceModules = createMaintainServiceModules(
+      (servicePath, data) => this.runRequest(servicePath, data),
+      () => this.login
+    )
+    this.workorder = serviceModules.workorder
+    this.inspection = serviceModules.inspection
+    this.service_request = serviceModules.service_request
+    this.asset = serviceModules.asset
+    this.employee = serviceModules.employee
+    this.cost = serviceModules.cost
+
+    if (typeof base_url !== 'undefined') {
+      this.configure(base_url, config)
     }
-    this.configure(base_url, settings);
   }
 
   /**
    * Configure the Unity Maintain instance connection settings
    *
-   * @param {string} [base_url] - Hostname of the Cityworks/Maintain server
-   * @param {object} [settings] - Settings object
+   * @param {string} [base_url] - A site/gateway root or ProtectedServicesBaseUrl
+   * @param {object} [config] - Optional routing settings
    * @return {boolean} Returns true if successful
    */
-  public configure(base_url?: string, settings?: TrimbleUnityMaintainConfig) {
-    if (typeof base_url !== 'undefined') {
-      this.base_url = base_url
+  public configure(base_url: string, config?: TrimbleUnityMaintainConfig) {
+    let parsedBaseUrl: URL
+    try {
+      parsedBaseUrl = new URL(base_url)
+    } catch {
+      throw new Error('Provide a full HTTP(S) Unity Maintain site or gateway base URL.')
+    }
+
+    const basePath = parsedBaseUrl.pathname.replace(/\/+$/, '')
+    if (!['http:', 'https:'].includes(parsedBaseUrl.protocol) || parsedBaseUrl.search || parsedBaseUrl.hash) {
+      throw new Error('Maintain base URL must be an HTTP(S) URL without query or fragment.')
+    }
+
+    if (/(?:^|\/)api\/protected(?:\/[^/]+)?$/.test(basePath)) {
+      parsedBaseUrl.pathname = basePath
+    } else if (/\/api(?:-download)?\/(?:protected|public)(?:\/|$)/.test(basePath)) {
+      throw new Error('Provide a site/gateway root or a ProtectedServicesBaseUrl, not a public or download scope URL.')
     } else {
-      this.base_url = 'cityworksonline'
-    }
-    this.settings = {
-      path: 'cityworks',
-      secure: true,
-      version: 23
-    }
-    if (typeof (settings) !== 'undefined') {
-      _.forEach(settings, (v, k) => {
-        if (typeof ((this.settings as any)[k]) !== 'undefined') {
-          (this.settings as any)[k] = v
+      const versionedTenant = basePath.match(/^(.*\/v\d+)\/([^/]+)$/i)
+      if (config?.gatewayEnabled === true) {
+        if (!versionedTenant) {
+          throw new Error('Gateway-enabled roots must end in /vN/{tenant}.')
         }
-      })
+        parsedBaseUrl.pathname = `${versionedTenant[1]}/api/protected/${versionedTenant[2]}`
+      } else if (config?.gatewayEnabled === false || !versionedTenant) {
+        parsedBaseUrl.pathname = `${basePath}/api/protected`
+      } else {
+        parsedBaseUrl.pathname = `${versionedTenant[1]}/api/protected/${versionedTenant[2]}`
+      }
     }
+
+    this.base_url = `${parsedBaseUrl.origin}${parsedBaseUrl.pathname}`
     return true
   }
 
   /**
-   * Build the full service URL for a given Cityworks service path
+   * Build a full service URL from the configured protected-services base.
    *
-   * @param {string} service_path - The Cityworks service path (e.g., 'AMS/WorkOrder/Search')
+   * @param {string} service_path - The service path (e.g., 'Ams/WorkOrder/ById')
    * @return {string} The full URL
    */
-  private buildUrl(service_path: string): string {
-    const protocol = this.settings.secure ? 'https' : 'http'
-    return `${protocol}://${this.base_url}/${this.settings.path}/services/${service_path}`
+  private buildUrl(service_path: string, scope: MaintainRequestScope): string {
+    if (!this.base_url) {
+      throw new Error('Configure Maintain with a base URL before making API requests.')
+    }
+
+    const scopedPrefix = scope === 'public'
+      ? '/api/public'
+      : scope === 'download'
+        ? '/api-download/protected'
+        : '/api/protected'
+    const scopedBaseUrl = this.base_url.replace(/\/api\/protected(?=\/|$)/, scopedPrefix)
+    return `${scopedBaseUrl}/${service_path.replace(/^\/+/, '')}`
   }
 
   /**
-   * Send a request to the Trimble Unity Maintain / Cityworks REST API.
+   * Send a request to a protected Unity Maintain API endpoint.
    *
    * If one ever needs to access or call an unimplemented service endpoint, one can call
    * this method directly:
    *
    * `tu.runRequest(service_path, post_data)`
    *
-   * @param {string} service_path - The Cityworks service path (e.g., 'AMS/WorkOrder/Search')
+   * @param {string} service_path - The service path (e.g., 'Ams/WorkOrder/ById')
    * @param {any} [post_data] - The data object to be sent to the API
    * @return {Object} Returns Promise object that represents the JSON object returned from the API
    */
   public runRequest(service_path: string, post_data?: any) {
+    return this.sendRequest(service_path, post_data, 'protected')
+  }
+
+  /**
+   * Send a request to an anonymous Unity Maintain endpoint.
+   */
+  public runPublicRequest(service_path: string, post_data?: any) {
+    return this.sendRequest(service_path, post_data, 'public')
+  }
+
+  /**
+   * Send a request to a file download endpoint.
+   */
+  public runDownloadRequest(service_path: string, post_data?: any) {
+    return this.sendRequest(service_path, post_data, 'download')
+  }
+
+  private sendRequest(service_path: string, post_data: any, scope: MaintainRequestScope) {
     return new Promise((resolve, reject) => {
-      const url = this.buildUrl(service_path)
+      const url = this.buildUrl(service_path, scope)
       const headers: Record<string, string> = {
         'Content-Type': 'application/x-www-form-urlencoded'
       }
@@ -144,12 +181,8 @@ class TrimbleUnityMaintain {
         payload.data = JSON.stringify(post_data)
       }
 
-      // Version 23+ uses Authorization header instead of token query param
-      if (this.settings.version >= 23 && typeof (this.Token) !== 'undefined' && this.Token !== '') {
-        headers['Authorization'] = 'cityworks ' + this.Token
-      } else if (typeof (this.Token) !== 'undefined' && this.Token !== '') {
-        // Pre-v23: pass token in post data
-        payload.token = this.Token
+      if (scope !== 'public' && this.Token) {
+        headers['Authorization'] = 'bearer ' + this.Token
       }
 
       const formBody = Object.keys(payload)
@@ -164,7 +197,9 @@ class TrimbleUnityMaintain {
         const obj = response.data
         if (typeof (obj) === 'undefined') {
           reject(new TUError(10, 'No response received from Trimble Unity Maintain API.'))
-        } else if (typeof (obj.Status) !== 'undefined') {
+        } else if (typeof (obj.Status) !== 'undefined' && obj.Status !== 0) {
+          // Status 0 is "Ok"; anything else (-1 ConnectionError, 1 Error,
+          // 2 Unauthorized, 3 InvalidCredentials) is a failure.
           reject(obj);
         } else {
           resolve(obj)
@@ -194,7 +229,7 @@ class TrimbleUnityMaintain {
    * Authenticate with the Trimble Unity Maintain / Cityworks API.
    * Stores the token internally for use in subsequent requests.
    *
-   * Uses Cityworks Online / Unity Maintain SaaS authentication.
+   * Uses the public API scope and stores the returned bearer token.
    *
    * @param {string} login - User's login name
    * @param {string} password - User's password
@@ -209,7 +244,7 @@ class TrimbleUnityMaintain {
 
       const data = { LoginName: login, Password: password }
 
-      this.runRequest(service_path, data).then((response: any) => {
+      this.runPublicRequest(service_path, data).then((response: any) => {
         if (response === true) {
           reject(new TUError(100, 'Authentication failed. No token in response.'))
         } else if (typeof (response.Value) !== 'undefined' && typeof (response.Value.Token) !== 'undefined') {
@@ -247,29 +282,44 @@ class TrimbleUnityMaintain {
   }
 
   /**
-   * Get the currently configured API version
+   * Get the currently configured ProtectedServicesBaseUrl
    *
-   * @return {number} Returns the configured API version number
+   * @return {string|undefined} Returns the configured base URL, if set
    */
-  public v(): number {
-    return this.settings.version
-  }
-
-  /**
-   * Get the currently configured base URL/hostname
-   *
-   * @return {string} Returns the configured base URL
-   */
-  public getBaseUrl(): string {
+  public getBaseUrl(): string | undefined {
     return this.base_url
   }
 }
 
-const tu_maintain = new TrimbleUnityMaintain()
+const maintainClient = new TrimbleUnityMaintain()
+const configure = maintainClient.configure.bind(maintainClient)
+const runRequest = maintainClient.runRequest.bind(maintainClient)
+const runPublicRequest = maintainClient.runPublicRequest.bind(maintainClient)
+const runDownloadRequest = maintainClient.runDownloadRequest.bind(maintainClient)
+const authenticate = maintainClient.authenticate.bind(maintainClient)
+const getToken = maintainClient.getToken.bind(maintainClient)
+const setToken = maintainClient.setToken.bind(maintainClient)
+const getBaseUrl = maintainClient.getBaseUrl.bind(maintainClient)
+const API = maintainClient.API
+const { workorder, inspection, service_request, asset, employee, cost } = maintainClient
 
 export {
   TrimbleUnityMaintain,
-  tu_maintain,
+  configure,
+  runRequest,
+  runPublicRequest,
+  runDownloadRequest,
+  authenticate,
+  getToken,
+  setToken,
+  getBaseUrl,
+  API,
+  workorder,
+  inspection,
+  service_request,
+  asset,
+  employee,
+  cost,
   Types as tuTypes,
   Enums as tuEnums,
 }

@@ -12,7 +12,7 @@ try {
  * Unit tests for trimble-unity package.
  *
  * Live API tests (authenticate/runRequest) are skipped unless
- * TUHOST / TULOGIN / TUPASSWORD env vars are set.
+ * CONSTRUCT_HOST / CONSTRUCT_LOGIN / CONSTRUCT_PASSWORD env vars are set.
  *
  * MAINTAIN_ prefixed vars enable Unity Maintain live tests.
  */
@@ -169,60 +169,99 @@ describe('trimble-unity package', function () {
       expect(instance).to.be.an('object')
     })
 
-    it('has configure method', function () {
-      expect(tu.maintain.tu_maintain.configure).to.be.a('function')
+    it('has configure method directly on the maintain namespace', function () {
+      expect(tu.maintain.configure).to.be.a('function')
     })
 
     it('has authenticate method', function () {
-      expect(tu.maintain.tu_maintain.authenticate).to.be.a('function')
+      expect(tu.maintain.authenticate).to.be.a('function')
     })
 
     it('has runRequest method', function () {
-      expect(tu.maintain.tu_maintain.runRequest).to.be.a('function')
+      expect(tu.maintain.runRequest).to.be.a('function')
     })
 
     it('has getToken method', function () {
-      expect(tu.maintain.tu_maintain.getToken).to.be.a('function')
+      expect(tu.maintain.getToken).to.be.a('function')
     })
 
     it('has setToken method', function () {
-      expect(tu.maintain.tu_maintain.setToken).to.be.a('function')
+      expect(tu.maintain.setToken).to.be.a('function')
     })
 
-    it('defaults base_url to cityworksonline', function () {
+    it('does not expose the old tu_maintain alias', function () {
+      expect(tu.maintain).not.to.have.property('tu_maintain')
+    })
+
+    it('has no base URL until configured', function () {
       const instance = new tu.maintain.TrimbleUnityMaintain()
-      expect(instance.getBaseUrl()).to.equal('cityworksonline')
+      expect(instance.getBaseUrl()).to.equal(undefined)
+    })
+
+    it('rejects requests until a base URL is configured', async function () {
+      const instance = new tu.maintain.TrimbleUnityMaintain()
+      try {
+        await instance.runRequest('Ams/WorkOrder/ById', { WorkOrderId: '12345' })
+        expect.fail('Expected request without a base URL to reject')
+      } catch (error) {
+        expect(error.message).to.equal('Configure Maintain with a base URL before making API requests.')
+      }
     })
 
     it('configure sets the base url', function () {
-      tu.maintain.tu_maintain.configure('maintain.example.com')
-      expect(tu.maintain.tu_maintain.getBaseUrl()).to.equal('maintain.example.com')
+      const baseUrl = 'https://maintain.example.com/CLIENT_INSTANCENAME'
+      tu.maintain.configure(baseUrl)
+      expect(tu.maintain.getBaseUrl()).to.equal(`${baseUrl}/api/protected`)
+    })
+
+    it('adds the protected scope to a tenant site root', function () {
+      const instance = new tu.maintain.TrimbleUnityMaintain()
+      instance.configure('https://sandbox.maintain.unity.trimble.com/SANDBOX_StLouisMO', { gatewayEnabled: false })
+      expect(instance.getBaseUrl()).to.equal('https://sandbox.maintain.unity.trimble.com/SANDBOX_StLouisMO/api/protected')
+    })
+
+    it('inserts the protected scope before a gateway tenant', function () {
+      const instance = new tu.maintain.TrimbleUnityMaintain()
+      instance.configure('https://gateway.example.com/v1/SANDBOX_StLouisMO', { gatewayEnabled: true })
+      expect(instance.getBaseUrl()).to.equal('https://gateway.example.com/v1/api/protected/SANDBOX_StLouisMO')
+    })
+
+    it('keeps the scope after the root when the gateway is disabled', function () {
+      const instance = new tu.maintain.TrimbleUnityMaintain()
+      instance.configure('https://gateway.example.com/v1/SANDBOX_StLouisMO', { gatewayEnabled: false })
+      expect(instance.getBaseUrl()).to.equal('https://gateway.example.com/v1/SANDBOX_StLouisMO/api/protected')
     })
 
     it('setToken stores and retrieves a token', function () {
-      tu.maintain.tu_maintain.setToken('maintain-token-abc')
-      expect(tu.maintain.tu_maintain.getToken()).to.equal('maintain-token-abc')
-      tu.maintain.tu_maintain.setToken('')
+      tu.maintain.setToken('maintain-token-abc')
+      expect(tu.maintain.getToken()).to.equal('maintain-token-abc')
+      tu.maintain.setToken('')
     })
 
     it('configure returns true on success', function () {
-      const result = tu.maintain.tu_maintain.configure('cityworksonline')
+      const result = tu.maintain.configure('https://maintain.example.com/CLIENT_INSTANCENAME')
       expect(result).to.equal(true)
     })
 
-    it('authenticate always uses the Unity Maintain SaaS auth endpoint', async function () {
+    it('rejects a public-scoped URL as a configured base', function () {
       const instance = new tu.maintain.TrimbleUnityMaintain()
-      instance.configure('cityworks.yourorg.com', { path: 'cityworks', version: 23 })
+      expect(() => instance.configure('https://cityworks.yourorg.com/api/public'))
+        .to.throw('Provide a site/gateway root or a ProtectedServicesBaseUrl')
+    })
+
+    it('authenticates through the public scope', async function () {
+      const instance = new tu.maintain.TrimbleUnityMaintain()
+      instance.configure('https://cityworks.yourorg.com/api/protected')
 
       let servicePathUsed
-      instance.runRequest = function (servicePath) {
+      instance.runPublicRequest = function (servicePath) {
         servicePathUsed = servicePath
         return Promise.resolve({ Value: { Token: 'test-token' } })
       }
 
       const result = await instance.authenticate('user', 'pass')
       expect(result).to.equal(true)
-      expect(servicePathUsed).to.equal('General/Authentication/CityworksOnlineAuthenticate')
+      expect(servicePathUsed).to.equal('General/Authentication/Authenticate')
       expect(instance.getToken()).to.equal('test-token')
     })
   })
@@ -299,12 +338,76 @@ describe('trimble-unity package', function () {
     it('has getServiceRequestLabor method', function () { expect(tu.maintain.cost.getServiceRequestLabor).to.be.a('function') })
   })
 
+  describe('Maintain service module routing', function () {
+    it('sends work order lookups and searches to the corresponding API endpoints', async function () {
+      const instance = new tu.maintain.TrimbleUnityMaintain()
+      const requests = []
+      instance.runRequest = (path, data) => {
+        requests.push({ path, data })
+        return Promise.resolve({ Status: 0 })
+      }
+
+      await instance.workorder.getById([1234])
+      await instance.workorder.search({ Status: 'Open' })
+
+      expect(requests).to.deep.equal([
+        { path: 'Ams/WorkOrder/BySids', data: { WorkOrderSids: [1234] } },
+        { path: 'Ams/WorkOrder/Search', data: { Status: 'Open' } }
+      ])
+    })
+
+    it('creates a related link from a service request to an existing work order', async function () {
+      const instance = new tu.maintain.TrimbleUnityMaintain()
+      let request
+      instance.runRequest = (path, data) => {
+        request = { path, data }
+        return Promise.resolve({ Status: 0 })
+      }
+
+      await instance.service_request.linkWorkOrder(12, 34)
+
+      expect(request).to.deep.equal({
+        path: 'General/ActivityLink/Add',
+        data: { DestSid: 34, DestType: 4, LinkType: 2, SourceSid: 12, SourceType: 3 }
+      })
+    })
+
+    it('uses the comment activity types required by the generated API', async function () {
+      const instance = new tu.maintain.TrimbleUnityMaintain()
+      const requests = []
+      instance.runRequest = (path, data) => {
+        requests.push({ path, data })
+        return Promise.resolve({ Status: 0 })
+      }
+
+      await instance.workorder.getComments(1234)
+      await instance.inspection.getComments(56)
+
+      expect(requests).to.deep.equal([
+        { path: 'Ams/Comment/ByActivitySids', data: { ActivitySids: [1234], ActivityType: 2 } },
+        { path: 'Ams/Comment/ByActivitySids', data: { ActivitySids: [56], ActivityType: 8 } }
+      ])
+    })
+
+    it('requires authentication before resolving the current employee', async function () {
+      const instance = new tu.maintain.TrimbleUnityMaintain()
+      let error
+      try {
+        await instance.employee.current()
+      } catch (requestError) {
+        error = requestError
+      }
+      expect(error).to.be.instanceOf(Error)
+      expect(error.message).to.equal('Authenticate with Maintain before requesting the current employee.')
+    })
+  })
+
   // ─── Live Construct tests (skipped without env vars) ───────────────────────
 
   describe('TrimbleUnity Construct live API', function () {
-    const host = process.env.TUHOST
-    const login = process.env.TULOGIN
-    const password = process.env.TUPASSWORD
+    const host = process.env.CONSTRUCT_HOST
+    const login = process.env.CONSTRUCT_LOGIN
+    const password = process.env.CONSTRUCT_PASSWORD
 
     before(function () {
       if (!host || !login || !password) {
@@ -324,21 +427,22 @@ describe('trimble-unity package', function () {
   // ─── Live Maintain tests (skipped without env vars) ────────────────────────
 
   describe('TrimbleUnityMaintain live API', function () {
-    const host = process.env.MAINTAIN_HOST
+    const baseUrl = process.env.MAINTAIN_HOST
+    const gatewayEnabled = process.env.MAINTAIN_GATEWAY_ENABLED === 'true'
     const login = process.env.MAINTAIN_LOGIN
     const password = process.env.MAINTAIN_PASSWORD
 
     before(function () {
-      if (!host || !login || !password) {
+      if (!baseUrl || !login || !password) {
         this.skip()
       }
     })
 
     it('authenticates and receives a token', function () {
-      tu.maintain.tu_maintain.configure(host, { path: 'cityworks', version: 23 })
-      return tu.maintain.tu_maintain.authenticate(login, password).then((result) => {
+      tu.maintain.configure(baseUrl, { gatewayEnabled })
+      return tu.maintain.authenticate(login, password).then((result) => {
         expect(result).to.equal(true)
-        expect(tu.maintain.tu_maintain.getToken()).to.be.a('string').and.not.empty
+        expect(tu.maintain.getToken()).to.be.a('string').and.not.empty
       })
     })
   })
