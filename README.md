@@ -260,6 +260,23 @@ tu.maintain.cost.addInspectionLabor({ InspectionId: inspId, Hours: 2 })
 tu.maintain.cost.getServiceRequestLabor(reqId)
 ```
 
+#### Code types and descriptions
+
+List the code types with `Designer.CodeTypes`, passing the format `"STD"`. Its
+`Format` input is required but undocumented by Trimble; `"STD"` returns the
+standard code types behind code descriptions, each with its `CodeType`,
+`Description` and `Module`. The other values tried so far return an empty list.
+
+```js
+const { Value: codeTypes } = await tu.maintain.API.Ams.Designer.CodeTypes('STD')
+// [{ Module: 'A', CodeType: 'WOSTATUS', Description: 'Work Order Status', CodeFormat: 'STD' }, …]
+
+const { Value: codes } = await tu.maintain.API.Ams.Designer.CodeDescriptions('WOSTATUS')
+```
+
+A code type can be defined with no codes yet. `tu.maintain.API.Ams.Codes.All()`
+returns every code description with its `CodeType`.
+
 ---
 
 ## Error handling

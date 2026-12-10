@@ -2187,10 +2187,10 @@ export const API = {
 			"CodeDescScores": function(){return Endpoints.getEndpointObject("CodeDescScores", "Designer", service.Ams, {}).run([]) as Promise<Responses.CodeDescScoresResponse>;},
 			/**
 			 * Code types
-			 * 
-			 * @param {string} Format
+			 *
+			 * @param {string} Format - Code format to list. Pass "STD" for the standard code types behind code descriptions; Trimble does not document other values.
 			 */
-			"CodeTypes": function(Format: string){return Endpoints.getEndpointObject("CodeTypes", "Designer", service.Ams, {"Format": {name: "Format", type: "string", required: true, description: ""}}).run([Format]) as Promise<Responses.CodeTypesResponse>;},
+			"CodeTypes": function(Format: string){return Endpoints.getEndpointObject("CodeTypes", "Designer", service.Ams, {"Format": {name: "Format", type: "string", required: true, description: "Code format to list. Pass \"STD\" for the standard code types behind code descriptions; Trimble does not document other values."}}).run([Format]) as Promise<Responses.CodeTypesResponse>;},
 			/**
 			 * Create user
 			 * 
