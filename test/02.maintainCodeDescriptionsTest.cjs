@@ -184,12 +184,19 @@ describe('Maintain: Ams/Designer Code Descriptions', function () {
         }
 
         if (optional.length > 0) {
-          it(`sends omitted optional inputs (${optional.join(', ')}) as null`, async function () {
+          it(`leaves omitted optional inputs (${optional.join(', ')}) out of the request`, async function () {
             const values = { ...ep.sample }
             for (const f of optional) delete values[f]
             await designer()[name](...argsFor(name, values))
-            for (const f of optional) expect(calls[0].postData[f], f).to.equal(null)
+            for (const f of optional) expect(calls[0].postData, f).to.not.have.property(f)
             expect(validate(dataSchema, calls[0].postData, contract)).to.deep.equal([])
+          })
+
+          it(`sends optional inputs passed as null (${optional.join(', ')}) as null`, async function () {
+            const values = { ...ep.sample }
+            for (const f of optional) values[f] = null
+            await designer()[name](...argsFor(name, values))
+            for (const f of optional) expect(calls[0].postData[f], f).to.equal(null)
           })
         }
       })
@@ -200,8 +207,13 @@ describe('Maintain: Ams/Designer Code Descriptions', function () {
       expect(calls[0].postData.CategoryCode).to.equal('')
     })
 
-    it('UpdateCodeDescription sends a null CategoryCode when omitted (keeps the existing category)', async function () {
+    it('UpdateCodeDescription leaves CategoryCode out when omitted (keeps the existing category)', async function () {
       await designer().UpdateCodeDescription('OPEN', 'WOSTATUS', 'Open')
+      expect(calls[0].postData).to.not.have.property('CategoryCode')
+    })
+
+    it('UpdateCodeDescription sends an explicit null CategoryCode as null', async function () {
+      await designer().UpdateCodeDescription('OPEN', 'WOSTATUS', 'Open', null)
       expect(calls[0].postData.CategoryCode).to.equal(null)
     })
   })
