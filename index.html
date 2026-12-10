@@ -148,7 +148,7 @@ tests load <code>.env</code> with <code>dotenv</code>.</p>
 <pre><code><span class="hl-1"># </span><span class="hl-7">Trimble</span><span class="hl-1"> </span><span class="hl-7">Unity</span><span class="hl-1"> </span><span class="hl-0">Construct</span><span class="hl-1"> (</span><span class="hl-7">e</span><span class="hl-1">-</span><span class="hl-7">Builder</span><span class="hl-1">)</span><br/><span class="hl-4">CONSTRUCT_HOST</span><span class="hl-1">=</span><span class="hl-7">api2</span><span class="hl-1">.</span><span class="hl-7">e</span><span class="hl-1">-</span><span class="hl-7">builder</span><span class="hl-1">.</span><span class="hl-7">net</span><br/><span class="hl-4">CONSTRUCT_LOGIN</span><span class="hl-1">=</span><span class="hl-7">your</span><span class="hl-1">@</span><span class="hl-7">email</span><span class="hl-1">.</span><span class="hl-7">com</span><br/><span class="hl-4">CONSTRUCT_PASSWORD</span><span class="hl-1">=</span><span class="hl-7">yourpassword</span><br/><br/><span class="hl-1"># </span><span class="hl-7">Trimble</span><span class="hl-1"> </span><span class="hl-7">Unity</span><span class="hl-1"> </span><span class="hl-0">Maintain</span><span class="hl-1"> (</span><span class="hl-7">Cityworks</span><span class="hl-1">)</span><br/><span class="hl-4">MAINTAIN_HOST</span><span class="hl-1">=</span><span class="hl-4">PASTE_SITE_ROOT_OR_PROTECTED_SERVICES_BASE_URL</span><br/><span class="hl-4">MAINTAIN_GATEWAY_ENABLED</span><span class="hl-1">=</span><span class="hl-3">false</span><br/><span class="hl-4">MAINTAIN_LOGIN</span><span class="hl-1">=</span><span class="hl-7">your</span><span class="hl-1">.</span><span class="hl-7">login</span><br/><span class="hl-4">MAINTAIN_PASSWORD</span><span class="hl-1">=</span><span class="hl-7">yourpassword</span><br/><br/><span class="hl-1"># </span><span class="hl-7">Opt</span><span class="hl-1">-</span><span class="hl-3">in</span><span class="hl-1"> </span><span class="hl-7">live</span><span class="hl-1"> </span><span class="hl-7">contract</span><span class="hl-1"> </span><span class="hl-7">tests</span><span class="hl-1"> </span><span class="hl-7">that</span><span class="hl-1"> </span><span class="hl-7">create</span><span class="hl-1">, </span><span class="hl-7">update</span><span class="hl-1"> </span><span class="hl-7">and</span><span class="hl-1"> </span><span class="hl-3">delete</span><span class="hl-1"> </span><span class="hl-7">records</span><span class="hl-1">.</span><br/><span class="hl-1"># </span><span class="hl-7">Uncomment</span><span class="hl-1"> </span><span class="hl-7">only</span><span class="hl-1"> </span><span class="hl-7">when</span><span class="hl-1"> </span><span class="hl-3">using</span><span class="hl-1"> </span><span class="hl-4">a</span><span class="hl-1"> test tenant and disposable code type.</span><br/><span class="hl-1"># </span><span class="hl-4">MAINTAIN_ALLOW_WRITES</span><span class="hl-1">=</span><span class="hl-3">true</span><br/><span class="hl-1"># </span><span class="hl-4">MAINTAIN_CODE_DESC_CODE_TYPE</span><span class="hl-1">=</span><span class="hl-4">YOUR_TEST_CODE_TYPE</span>
 </code><button>Copy</button></pre>
 
-<p>For a site root such as <code>https://sandbox.maintain.unity.trimble.com/SANDBOX_StLouisMO</code>,
+<p>For a site root such as <code>https://maintain.unity.trimble.com/CLIENT_InstanceName</code>,
 the SDK adds <code>/api/protected</code>. With gateway enabled, a root ending in <code>/v1/{tenant}</code>
 is normalized to <code>/v1/api/protected/{tenant}</code>. Do not use the API documentation
 URL. Authentication uses <code>/api/public</code>, while attachment downloads use
@@ -185,19 +185,6 @@ records, tagged <code>TU-CONTRACT-…</code>, and delete them afterwards. The AP
 everything it creates, so some tagged records stay behind: each run with writes leaves
 one Ams project (<code>Projects/Create</code>) and one Permit work-in-progress row
 (<code>CasePeople/WIPInsert</code>). Run them only against a non-production tenant.</p>
-<hr>
-<h2 id="building" class="tsd-anchor-link">Building<a href="#building" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<pre><code class="sh"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">build</span>
-</code><button type="button">Copy</button></pre>
-
-<h2 id="testing" class="tsd-anchor-link">Testing<a href="#testing" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<pre><code class="sh"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">test</span>
-</code><button type="button">Copy</button></pre>
-
-<h2 id="api-documentation" class="tsd-anchor-link">API documentation<a href="#api-documentation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<pre><code class="sh"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">docs</span>
-</code><button type="button">Copy</button></pre>
-
 </div></div>
 <div class="col-sidebar">
 <div class="page-menu">
@@ -251,10 +238,7 @@ one Ams project (<code>Projects/Create</code>) and one Permit work-in-progress r
 <li><a href="#environment-variables"><span>Environment variables</span></a></li>
 <li>
 <ul>
-<li><a href="#contract-tests"><span>Contract tests</span></a></li></ul></li>
-<li><a href="#building"><span>Building</span></a></li>
-<li><a href="#testing"><span>Testing</span></a></li>
-<li><a href="#api-documentation"><span>API documentation</span></a></li></ul></div></details></div>
+<li><a href="#contract-tests"><span>Contract tests</span></a></li></ul></li></ul></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="modules.html">trimble-unity</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
