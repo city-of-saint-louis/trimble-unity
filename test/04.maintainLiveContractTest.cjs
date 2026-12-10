@@ -61,6 +61,15 @@ describe('Maintain & Permit: OpenAPI contracts (live)', function () {
         expect(scenario.kind, path).to.be.oneOf(['read', 'write'])
         expect(scenario.expect, path).to.be.oneOf(['ok', 'error'])
         expect(scenario.note, path).to.be.a('string').and.not.be.empty
+        if ('known' in scenario) {
+          expect(scenario.known, path).to.be.a('string').and.not.be.empty
+        }
+        if ('deviations' in scenario) {
+          expect(scenario.deviations, path).to.be.an('array').that.is.not.empty
+          for (const pattern of scenario.deviations) {
+            expect(pattern, path).to.be.instanceOf(RegExp)
+          }
+        }
         expect(scenario.run, path).to.be.a('function')
       }
     })
@@ -72,7 +81,11 @@ describe('Maintain & Permit: OpenAPI contracts (live)', function () {
     const password = process.env.MAINTAIN_PASSWORD
     const gatewayEnabled = process.env.MAINTAIN_GATEWAY_ENABLED === 'true'
     const allowWrites = process.env.MAINTAIN_ALLOW_WRITES === 'true'
-    const context = { tag: `TU-CONTRACT-${crypto.randomBytes(3).toString('hex').toUpperCase()}` }
+    const context = {
+      tag: `TU-CONTRACT-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+      credentials: { LoginName: login, Password: password },
+      reauthenticate: () => maintain.authenticate(login, password)
+    }
 
     this.timeout(LIVE_TIMEOUT)
 
@@ -82,11 +95,18 @@ describe('Maintain & Permit: OpenAPI contracts (live)', function () {
       }
       maintain.configure(baseUrl, { gatewayEnabled })
       await maintain.authenticate(login, password)
+      const sessionContext = await maintain.API.General.Authentication.SessionContext()
+      context.session = sessionContext.Value
     })
 
     for (const operation of operations) {
       const scenario = scenarios[operation.path]
       if (!scenario) {
+        continue
+      }
+
+      if (scenario.known) {
+        it(`${operation.path}: known service defect: ${scenario.known}`)
         continue
       }
 
@@ -102,7 +122,13 @@ describe('Maintain & Permit: OpenAPI contracts (live)', function () {
         } else {
           expect(response.Status).to.not.equal(0)
         }
-        expect(validate(operation.responseSchema, response, operation.document)).to.deep.equal([])
+        const deviations = scenario.deviations ?? []
+        const schemaErrors = validate(operation.responseSchema, response, operation.document)
+        const unexpectedErrors = schemaErrors.filter(error => !deviations.some(pattern => pattern.test(error)))
+        expect(unexpectedErrors, 'response does not match the contract').to.deep.equal([])
+        for (const pattern of deviations) {
+          expect(schemaErrors.some(error => pattern.test(error)), `documented deviation ${pattern} no longer occurs`).to.equal(true)
+        }
       })
     }
   })

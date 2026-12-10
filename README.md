@@ -321,6 +321,10 @@ those snapshots is covered automatically:
 - `test/04.maintainLiveContractTest.cjs` (live) runs each operation's scenario from
   `test/contracts/maintainLiveScenarios.cjs` and validates the real response against the
   contract. Every snapshotted operation must have a scenario, or the suite fails.
+  Scenarios live in `test/contracts/liveScenarios/`, one file per area. A scenario
+  can mark a `known` service defect (reported as pending) or list `deviations`: the
+  contract mismatches the live service is known to produce. Any other mismatch fails,
+  and so does a listed deviation that stops occurring.
 
 Fetch or refresh snapshots by area (`ams`, `general`, `gis`, `pll`) or by controller slug:
 
