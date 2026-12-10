@@ -1,0 +1,3215 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Ams/CustomerCall",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/ams-customer-call/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "CustomerCall"
+    }
+  ],
+  "paths": {
+    "/Ams/CustomerCall/AddToRequest": {
+      "post": {
+        "tags": [
+          "CustomerCall"
+        ],
+        "summary": "Add a caller to a service request",
+        "operationId": "Post_Ams_CustomerCall_AddToRequest",
+        "requestBody": {
+          "description": "Request parameters for AddToRequest",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "RequestId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "AcctNum": {
+                        "type": "string"
+                      },
+                      "Answers": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "description": "Type: ServiceRequestAnswer",
+                          "properties": {
+                            "AnswerId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "AnswerValue": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "AptNum": {
+                        "type": "string"
+                      },
+                      "CallerType": {
+                        "type": "string"
+                      },
+                      "Ccx": {
+                        "type": "number"
+                      },
+                      "Ccy": {
+                        "type": "number"
+                      },
+                      "Ccz": {
+                        "type": "number"
+                      },
+                      "CellPhone": {
+                        "type": "string"
+                      },
+                      "Comments": {
+                        "type": "string"
+                      },
+                      "CustAddress": {
+                        "type": "string"
+                      },
+                      "CustAddType": {
+                        "type": "string"
+                      },
+                      "CustCallback": {
+                        "type": "boolean"
+                      },
+                      "CustCity": {
+                        "type": "string"
+                      },
+                      "CustContact": {
+                        "type": "boolean"
+                      },
+                      "CustDistrict": {
+                        "type": "string"
+                      },
+                      "CustState": {
+                        "type": "string"
+                      },
+                      "CustZip": {
+                        "type": "string"
+                      },
+                      "DateAnswers": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "description": "Type: ServiceRequestDateAnswer",
+                          "properties": {
+                            "AnswerId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "DateAnswerValue": {
+                              "type": "string",
+                              "format": "date-time"
+                            }
+                          }
+                        },
+                        "description": "Used to update question answer date values.  Takes precedence over Answers entry"
+                      },
+                      "DateTimeCall": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "DateTimeCallback": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "DateTimeContact": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "Email": {
+                        "type": "string"
+                      },
+                      "EmployeeSid": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "Fax": {
+                        "type": "string"
+                      },
+                      "FirstName": {
+                        "type": "string"
+                      },
+                      "HomePhone": {
+                        "type": "string"
+                      },
+                      "IsFollowUpCall": {
+                        "type": "boolean"
+                      },
+                      "IsResident": {
+                        "type": "boolean"
+                      },
+                      "LastName": {
+                        "type": "string"
+                      },
+                      "MiddleInitial": {
+                        "type": "string"
+                      },
+                      "OtherPhone": {
+                        "type": "string"
+                      },
+                      "ProbDetails": {
+                        "type": "string"
+                      },
+                      "Text1": {
+                        "type": "string"
+                      },
+                      "Text2": {
+                        "type": "string"
+                      },
+                      "Text3": {
+                        "type": "string"
+                      },
+                      "Text4": {
+                        "type": "string"
+                      },
+                      "Text5": {
+                        "type": "string"
+                      },
+                      "Title": {
+                        "type": "string"
+                      },
+                      "WorkPhone": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "RequestId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddToRequestResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: CustomerCallBase",
+                          "properties": {
+                            "AcctNum": {
+                              "type": "string"
+                            },
+                            "AptNum": {
+                              "type": "string"
+                            },
+                            "CallerType": {
+                              "type": "string"
+                            },
+                            "CCX": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "CCY": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "CCZ": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "CellPhone": {
+                              "type": "string"
+                            },
+                            "Comments": {
+                              "type": "string"
+                            },
+                            "CustAddress": {
+                              "type": "string"
+                            },
+                            "CustAddType": {
+                              "type": "string"
+                            },
+                            "CustCallback": {
+                              "type": "boolean"
+                            },
+                            "CustCity": {
+                              "type": "string"
+                            },
+                            "CustContact": {
+                              "type": "boolean"
+                            },
+                            "CustDistrict": {
+                              "type": "string"
+                            },
+                            "CustState": {
+                              "type": "string"
+                            },
+                            "CustZip": {
+                              "type": "string"
+                            },
+                            "DateTimeCall": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateTimeCallback": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateTimeContact": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "Email": {
+                              "type": "string"
+                            },
+                            "Employee": {
+                              "type": "string"
+                            },
+                            "EmployeeSid": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "Fax": {
+                              "type": "string"
+                            },
+                            "FirstName": {
+                              "type": "string"
+                            },
+                            "HomePhone": {
+                              "type": "string"
+                            },
+                            "IncidentNum": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "IsFollowUpCall": {
+                              "type": "boolean"
+                            },
+                            "IsResident": {
+                              "type": "boolean"
+                            },
+                            "LastName": {
+                              "type": "string"
+                            },
+                            "MiddleInitial": {
+                              "type": "string"
+                            },
+                            "OtherPhone": {
+                              "type": "string"
+                            },
+                            "ProbDetails": {
+                              "type": "string"
+                            },
+                            "RequestId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "Text1": {
+                              "type": "string"
+                            },
+                            "Text2": {
+                              "type": "string"
+                            },
+                            "Text3": {
+                              "type": "string"
+                            },
+                            "Text4": {
+                              "type": "string"
+                            },
+                            "Text5": {
+                              "type": "string"
+                            },
+                            "Title": {
+                              "type": "string"
+                            },
+                            "WorkPhone": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/CustomerCall/ByIncidentNum": {
+      "post": {
+        "tags": [
+          "CustomerCall"
+        ],
+        "summary": "Get customer call with the given incident number",
+        "operationId": "Post_Ams_CustomerCall_ByIncidentNum",
+        "requestBody": {
+          "description": "Request parameters for ByIncidentNum",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "IncidentNum": {
+                        "type": "integer",
+                        "format": "int32"
+                      }
+                    },
+                    "required": [
+                      "IncidentNum"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: ByIncidentNumResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: CustomerCallBase",
+                          "properties": {
+                            "AcctNum": {
+                              "type": "string"
+                            },
+                            "AptNum": {
+                              "type": "string"
+                            },
+                            "CallerType": {
+                              "type": "string"
+                            },
+                            "CCX": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "CCY": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "CCZ": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "CellPhone": {
+                              "type": "string"
+                            },
+                            "Comments": {
+                              "type": "string"
+                            },
+                            "CustAddress": {
+                              "type": "string"
+                            },
+                            "CustAddType": {
+                              "type": "string"
+                            },
+                            "CustCallback": {
+                              "type": "boolean"
+                            },
+                            "CustCity": {
+                              "type": "string"
+                            },
+                            "CustContact": {
+                              "type": "boolean"
+                            },
+                            "CustDistrict": {
+                              "type": "string"
+                            },
+                            "CustState": {
+                              "type": "string"
+                            },
+                            "CustZip": {
+                              "type": "string"
+                            },
+                            "DateTimeCall": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateTimeCallback": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateTimeContact": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "Email": {
+                              "type": "string"
+                            },
+                            "Employee": {
+                              "type": "string"
+                            },
+                            "EmployeeSid": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "Fax": {
+                              "type": "string"
+                            },
+                            "FirstName": {
+                              "type": "string"
+                            },
+                            "HomePhone": {
+                              "type": "string"
+                            },
+                            "IncidentNum": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "IsFollowUpCall": {
+                              "type": "boolean"
+                            },
+                            "IsResident": {
+                              "type": "boolean"
+                            },
+                            "LastName": {
+                              "type": "string"
+                            },
+                            "MiddleInitial": {
+                              "type": "string"
+                            },
+                            "OtherPhone": {
+                              "type": "string"
+                            },
+                            "ProbDetails": {
+                              "type": "string"
+                            },
+                            "RequestId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "Text1": {
+                              "type": "string"
+                            },
+                            "Text2": {
+                              "type": "string"
+                            },
+                            "Text3": {
+                              "type": "string"
+                            },
+                            "Text4": {
+                              "type": "string"
+                            },
+                            "Text5": {
+                              "type": "string"
+                            },
+                            "Title": {
+                              "type": "string"
+                            },
+                            "WorkPhone": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/CustomerCall/ByRequestId": {
+      "post": {
+        "tags": [
+          "CustomerCall"
+        ],
+        "summary": "Get customer calls for the service request with the given Id",
+        "operationId": "Post_Ams_CustomerCall_ByRequestId",
+        "requestBody": {
+          "description": "Request parameters for ByRequestId",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "RequestId": {
+                        "type": "integer",
+                        "format": "int32"
+                      }
+                    },
+                    "required": [
+                      "RequestId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: ByRequestIdResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CustomerCallBase",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "AptNum": {
+                                "type": "string"
+                              },
+                              "CallerType": {
+                                "type": "string"
+                              },
+                              "CCX": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "CCY": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "CCZ": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "CellPhone": {
+                                "type": "string"
+                              },
+                              "Comments": {
+                                "type": "string"
+                              },
+                              "CustAddress": {
+                                "type": "string"
+                              },
+                              "CustAddType": {
+                                "type": "string"
+                              },
+                              "CustCallback": {
+                                "type": "boolean"
+                              },
+                              "CustCity": {
+                                "type": "string"
+                              },
+                              "CustContact": {
+                                "type": "boolean"
+                              },
+                              "CustDistrict": {
+                                "type": "string"
+                              },
+                              "CustState": {
+                                "type": "string"
+                              },
+                              "CustZip": {
+                                "type": "string"
+                              },
+                              "DateTimeCall": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateTimeCallback": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateTimeContact": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Email": {
+                                "type": "string"
+                              },
+                              "Employee": {
+                                "type": "string"
+                              },
+                              "EmployeeSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Fax": {
+                                "type": "string"
+                              },
+                              "FirstName": {
+                                "type": "string"
+                              },
+                              "HomePhone": {
+                                "type": "string"
+                              },
+                              "IncidentNum": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "IsFollowUpCall": {
+                                "type": "boolean"
+                              },
+                              "IsResident": {
+                                "type": "boolean"
+                              },
+                              "LastName": {
+                                "type": "string"
+                              },
+                              "MiddleInitial": {
+                                "type": "string"
+                              },
+                              "OtherPhone": {
+                                "type": "string"
+                              },
+                              "ProbDetails": {
+                                "type": "string"
+                              },
+                              "RequestId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Text1": {
+                                "type": "string"
+                              },
+                              "Text2": {
+                                "type": "string"
+                              },
+                              "Text3": {
+                                "type": "string"
+                              },
+                              "Text4": {
+                                "type": "string"
+                              },
+                              "Text5": {
+                                "type": "string"
+                              },
+                              "Title": {
+                                "type": "string"
+                              },
+                              "WorkPhone": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/CustomerCall/ByRequestIds": {
+      "post": {
+        "tags": [
+          "CustomerCall"
+        ],
+        "summary": "Get customer calls for the service requests with the given Ids",
+        "operationId": "Post_Ams_CustomerCall_ByRequestIds",
+        "requestBody": {
+          "description": "Request parameters for ByRequestIds",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "RequestIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    },
+                    "required": [
+                      "RequestIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: ByRequestIdsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CustomerCallBase",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "AptNum": {
+                                "type": "string"
+                              },
+                              "CallerType": {
+                                "type": "string"
+                              },
+                              "CCX": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "CCY": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "CCZ": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "CellPhone": {
+                                "type": "string"
+                              },
+                              "Comments": {
+                                "type": "string"
+                              },
+                              "CustAddress": {
+                                "type": "string"
+                              },
+                              "CustAddType": {
+                                "type": "string"
+                              },
+                              "CustCallback": {
+                                "type": "boolean"
+                              },
+                              "CustCity": {
+                                "type": "string"
+                              },
+                              "CustContact": {
+                                "type": "boolean"
+                              },
+                              "CustDistrict": {
+                                "type": "string"
+                              },
+                              "CustState": {
+                                "type": "string"
+                              },
+                              "CustZip": {
+                                "type": "string"
+                              },
+                              "DateTimeCall": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateTimeCallback": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateTimeContact": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Email": {
+                                "type": "string"
+                              },
+                              "Employee": {
+                                "type": "string"
+                              },
+                              "EmployeeSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Fax": {
+                                "type": "string"
+                              },
+                              "FirstName": {
+                                "type": "string"
+                              },
+                              "HomePhone": {
+                                "type": "string"
+                              },
+                              "IncidentNum": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "IsFollowUpCall": {
+                                "type": "boolean"
+                              },
+                              "IsResident": {
+                                "type": "boolean"
+                              },
+                              "LastName": {
+                                "type": "string"
+                              },
+                              "MiddleInitial": {
+                                "type": "string"
+                              },
+                              "OtherPhone": {
+                                "type": "string"
+                              },
+                              "ProbDetails": {
+                                "type": "string"
+                              },
+                              "RequestId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Text1": {
+                                "type": "string"
+                              },
+                              "Text2": {
+                                "type": "string"
+                              },
+                              "Text3": {
+                                "type": "string"
+                              },
+                              "Text4": {
+                                "type": "string"
+                              },
+                              "Text5": {
+                                "type": "string"
+                              },
+                              "Title": {
+                                "type": "string"
+                              },
+                              "WorkPhone": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/CustomerCall/CallerQuestions": {
+      "post": {
+        "tags": [
+          "CustomerCall"
+        ],
+        "summary": "Get caller questions",
+        "operationId": "Post_Ams_CustomerCall_CallerQuestions",
+        "requestBody": {
+          "description": "Request parameters for CallerQuestions",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "IncidentNums": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    },
+                    "required": [
+                      "IncidentNums"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: CallerQuestionsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CustCallQuestionBase",
+                            "properties": {
+                              "Answer": {
+                                "type": "string"
+                              },
+                              "AnswerId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "CallQuestionId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "DateAnswer": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DispatchToField": {
+                                "type": "string"
+                              },
+                              "IncidentNum": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Question": {
+                                "type": "string"
+                              },
+                              "QuestionSequence": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "SubmitToField": {
+                                "type": "string"
+                              },
+                              "SubmitToLayer": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/CustomerCall/CallerQuestionsByRequestIds": {
+      "post": {
+        "tags": [
+          "CustomerCall"
+        ],
+        "summary": "Get caller questions by RequestIds",
+        "operationId": "Post_Ams_CustomerCall_CallerQuestionsByRequestIds",
+        "requestBody": {
+          "description": "Request parameters for CallerQuestionsByRequestIds",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "RequestIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    },
+                    "required": [
+                      "RequestIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: CallerQuestionsByRequestIdsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                              "type": "object"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/CustomerCall/Delete": {
+      "post": {
+        "tags": [
+          "CustomerCall"
+        ],
+        "summary": "Delete the customer call with the given incident number",
+        "operationId": "Post_Ams_CustomerCall_Delete",
+        "requestBody": {
+          "description": "Request parameters for Delete",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "IncidentNum": {
+                        "type": "integer",
+                        "format": "int32"
+                      }
+                    },
+                    "required": [
+                      "IncidentNum"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/CustomerCall/Move": {
+      "post": {
+        "tags": [
+          "CustomerCall"
+        ],
+        "summary": "Move caller by IncidentNum.",
+        "description": "Must provide well known id (WKID) or well known text (WKT)",
+        "operationId": "Post_Ams_CustomerCall_Move",
+        "requestBody": {
+          "description": "Request parameters for Move",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "IncidentNum": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "X": {
+                        "type": "number",
+                        "format": "double"
+                      },
+                      "Y": {
+                        "type": "number",
+                        "format": "double"
+                      },
+                      "VcsWKID": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "WKID": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "WKT": {
+                        "type": "string"
+                      },
+                      "Z": {
+                        "type": "number",
+                        "format": "double"
+                      }
+                    },
+                    "required": [
+                      "IncidentNum",
+                      "X",
+                      "Y"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: MoveResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: GISPoint",
+                          "properties": {
+                            "Tag": {
+                              "type": "object"
+                            },
+                            "X": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "Y": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "Z": {
+                              "type": "number",
+                              "format": "double"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/CustomerCall/MoveToRequest": {
+      "post": {
+        "tags": [
+          "CustomerCall"
+        ],
+        "summary": "Move callers to another request.",
+        "operationId": "Post_Ams_CustomerCall_MoveToRequest",
+        "requestBody": {
+          "description": "Request parameters for MoveToRequest",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "FromRequestId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "IncidentNums": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "ToRequestId": {
+                        "type": "integer",
+                        "format": "int32"
+                      }
+                    },
+                    "required": [
+                      "FromRequestId",
+                      "IncidentNums",
+                      "ToRequestId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: MoveToRequestResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/CustomerCall/Update": {
+      "post": {
+        "tags": [
+          "CustomerCall"
+        ],
+        "summary": "Update customer call with the given IncidentNum.",
+        "operationId": "Post_Ams_CustomerCall_Update",
+        "requestBody": {
+          "description": "Request parameters for Update",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "IncidentNum": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "AcctNum": {
+                        "type": "string"
+                      },
+                      "Answers": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "description": "Type: ServiceRequestAnswer",
+                          "properties": {
+                            "AnswerId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "AnswerValue": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "AptNum": {
+                        "type": "string"
+                      },
+                      "CallerType": {
+                        "type": "string"
+                      },
+                      "Ccx": {
+                        "type": "number"
+                      },
+                      "Ccy": {
+                        "type": "number"
+                      },
+                      "Ccz": {
+                        "type": "number"
+                      },
+                      "CellPhone": {
+                        "type": "string"
+                      },
+                      "Comments": {
+                        "type": "string"
+                      },
+                      "CustAddress": {
+                        "type": "string"
+                      },
+                      "CustAddType": {
+                        "type": "string"
+                      },
+                      "CustCallback": {
+                        "type": "boolean"
+                      },
+                      "CustCity": {
+                        "type": "string"
+                      },
+                      "CustContact": {
+                        "type": "boolean"
+                      },
+                      "CustDistrict": {
+                        "type": "string"
+                      },
+                      "CustState": {
+                        "type": "string"
+                      },
+                      "CustZip": {
+                        "type": "string"
+                      },
+                      "DateAnswers": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "description": "Type: ServiceRequestDateAnswer",
+                          "properties": {
+                            "AnswerId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "DateAnswerValue": {
+                              "type": "string",
+                              "format": "date-time"
+                            }
+                          }
+                        },
+                        "description": "Used to update question answer date values.  Takes precedence over Answers entry"
+                      },
+                      "DateTimeCall": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "DateTimeCallback": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "DateTimeContact": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "Email": {
+                        "type": "string"
+                      },
+                      "EmployeeSid": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "Fax": {
+                        "type": "string"
+                      },
+                      "FirstName": {
+                        "type": "string"
+                      },
+                      "HomePhone": {
+                        "type": "string"
+                      },
+                      "IsFollowUpCall": {
+                        "type": "boolean"
+                      },
+                      "IsResident": {
+                        "type": "boolean"
+                      },
+                      "LastName": {
+                        "type": "string"
+                      },
+                      "MiddleInitial": {
+                        "type": "string"
+                      },
+                      "OtherPhone": {
+                        "type": "string"
+                      },
+                      "ProbDetails": {
+                        "type": "string"
+                      },
+                      "RequestId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "Text1": {
+                        "type": "string"
+                      },
+                      "Text2": {
+                        "type": "string"
+                      },
+                      "Text3": {
+                        "type": "string"
+                      },
+                      "Text4": {
+                        "type": "string"
+                      },
+                      "Text5": {
+                        "type": "string"
+                      },
+                      "Title": {
+                        "type": "string"
+                      },
+                      "WorkPhone": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "IncidentNum"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: UpdateResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: CustomerCallBase",
+                          "properties": {
+                            "AcctNum": {
+                              "type": "string"
+                            },
+                            "AptNum": {
+                              "type": "string"
+                            },
+                            "CallerType": {
+                              "type": "string"
+                            },
+                            "CCX": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "CCY": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "CCZ": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "CellPhone": {
+                              "type": "string"
+                            },
+                            "Comments": {
+                              "type": "string"
+                            },
+                            "CustAddress": {
+                              "type": "string"
+                            },
+                            "CustAddType": {
+                              "type": "string"
+                            },
+                            "CustCallback": {
+                              "type": "boolean"
+                            },
+                            "CustCity": {
+                              "type": "string"
+                            },
+                            "CustContact": {
+                              "type": "boolean"
+                            },
+                            "CustDistrict": {
+                              "type": "string"
+                            },
+                            "CustState": {
+                              "type": "string"
+                            },
+                            "CustZip": {
+                              "type": "string"
+                            },
+                            "DateTimeCall": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateTimeCallback": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateTimeContact": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "Email": {
+                              "type": "string"
+                            },
+                            "Employee": {
+                              "type": "string"
+                            },
+                            "EmployeeSid": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "Fax": {
+                              "type": "string"
+                            },
+                            "FirstName": {
+                              "type": "string"
+                            },
+                            "HomePhone": {
+                              "type": "string"
+                            },
+                            "IncidentNum": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "IsFollowUpCall": {
+                              "type": "boolean"
+                            },
+                            "IsResident": {
+                              "type": "boolean"
+                            },
+                            "LastName": {
+                              "type": "string"
+                            },
+                            "MiddleInitial": {
+                              "type": "string"
+                            },
+                            "OtherPhone": {
+                              "type": "string"
+                            },
+                            "ProbDetails": {
+                              "type": "string"
+                            },
+                            "RequestId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "Text1": {
+                              "type": "string"
+                            },
+                            "Text2": {
+                              "type": "string"
+                            },
+                            "Text3": {
+                              "type": "string"
+                            },
+                            "Text4": {
+                              "type": "string"
+                            },
+                            "Text5": {
+                              "type": "string"
+                            },
+                            "Title": {
+                              "type": "string"
+                            },
+                            "WorkPhone": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}

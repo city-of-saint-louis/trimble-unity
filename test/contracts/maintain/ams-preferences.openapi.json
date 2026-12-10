@@ -1,0 +1,1724 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Ams/Preferences",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/ams-preferences/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "Preferences"
+    }
+  ],
+  "paths": {
+    "/Ams/Preferences/Global": {
+      "post": {
+        "tags": [
+          "Preferences"
+        ],
+        "summary": "Get a list of the global preferences, some preferences are restricted to Trimble Unity Admins",
+        "operationId": "Post_Ams_Preferences_Global",
+        "requestBody": {
+          "description": "Request parameters for Global",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "Categories": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "PreferenceNames": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: GlobalResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: GlobalPreference",
+                            "properties": {
+                              "Category": {
+                                "type": "string"
+                              },
+                              "DefaultValue": {
+                                "type": "string"
+                              },
+                              "Element": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/Preferences/HideDefaultLogin": {
+      "post": {
+        "tags": [
+          "Preferences"
+        ],
+        "summary": "Get hide default login global preference value, defaults to false",
+        "operationId": "Post_Ams_Preferences_HideDefaultLogin",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: HideDefaultLoginResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/Preferences/Mobile": {
+      "post": {
+        "tags": [
+          "Preferences"
+        ],
+        "summary": "Get user's mobile preferences",
+        "operationId": "Post_Ams_Preferences_Mobile",
+        "requestBody": {
+          "description": "Request parameters for Mobile",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "DomainId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Defaults to current user's domainId"
+                      },
+                      "EmployeeSid": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Defaults to current user's employeeSid"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: MobileResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: MobilePreferences",
+                          "properties": {
+                            "IdleTimeoutMinutes": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "IdleTimeoutWarningMinutes": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "Inspection": {
+                              "type": "object",
+                              "description": "Type: MobilePreferenceSection",
+                              "properties": {
+                                "CompleteStatus": {
+                                  "type": "string"
+                                },
+                                "QueryIds": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                },
+                                "Searches": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "description": "Type: SearchDefinitionName",
+                                    "properties": {
+                                      "AlternateCsvUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateMapUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateServiceUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateShapeFileUrl": {
+                                        "type": "string"
+                                      },
+                                      "ApplyToEntity": {
+                                        "type": "string"
+                                      },
+                                      "ApplyToEventLayer": {
+                                        "type": "boolean"
+                                      },
+                                      "ApplyToInbox": {
+                                        "type": "boolean"
+                                      },
+                                      "CalculationId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "CsvUrl": {
+                                        "type": "string"
+                                      },
+                                      "DateTimeModified": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                      },
+                                      "Description": {
+                                        "type": "string"
+                                      },
+                                      "DomainId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "EmployeeName": {
+                                        "type": "string"
+                                      },
+                                      "EmployeeSid": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "EnableEurl": {
+                                        "type": "boolean",
+                                        "description": "Enable/disable eURL"
+                                      },
+                                      "Keywords": {
+                                        "type": "string"
+                                      },
+                                      "LastActivityDate": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                      },
+                                      "MapUrl": {
+                                        "type": "string"
+                                      },
+                                      "QueryId": {
+                                        "type": "integer",
+                                        "format": "int32",
+                                        "description": "Saved Query ID after migration"
+                                      },
+                                      "SearchFor": {
+                                        "type": "integer",
+                                        "description": "Enum: SearchType"
+                                      },
+                                      "SearchId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "SearchName": {
+                                        "type": "string"
+                                      },
+                                      "ServiceUrl": {
+                                        "type": "string"
+                                      },
+                                      "ShapeFileUrl": {
+                                        "type": "string"
+                                      },
+                                      "SharedWithin": {
+                                        "type": "integer",
+                                        "description": "Enum: ApplyLevel"
+                                      },
+                                      "StartDayOfWeek": {
+                                        "type": "integer",
+                                        "description": "Enum: DayOfWeek"
+                                      },
+                                      "TableName": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "PLL": {
+                              "type": "object",
+                              "description": "Type: MobilePreferenceSection",
+                              "properties": {
+                                "CompleteStatus": {
+                                  "type": "string"
+                                },
+                                "QueryIds": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                },
+                                "Searches": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "description": "Type: SearchDefinitionName",
+                                    "properties": {
+                                      "AlternateCsvUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateMapUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateServiceUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateShapeFileUrl": {
+                                        "type": "string"
+                                      },
+                                      "ApplyToEntity": {
+                                        "type": "string"
+                                      },
+                                      "ApplyToEventLayer": {
+                                        "type": "boolean"
+                                      },
+                                      "ApplyToInbox": {
+                                        "type": "boolean"
+                                      },
+                                      "CalculationId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "CsvUrl": {
+                                        "type": "string"
+                                      },
+                                      "DateTimeModified": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                      },
+                                      "Description": {
+                                        "type": "string"
+                                      },
+                                      "DomainId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "EmployeeName": {
+                                        "type": "string"
+                                      },
+                                      "EmployeeSid": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "EnableEurl": {
+                                        "type": "boolean",
+                                        "description": "Enable/disable eURL"
+                                      },
+                                      "Keywords": {
+                                        "type": "string"
+                                      },
+                                      "LastActivityDate": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                      },
+                                      "MapUrl": {
+                                        "type": "string"
+                                      },
+                                      "QueryId": {
+                                        "type": "integer",
+                                        "format": "int32",
+                                        "description": "Saved Query ID after migration"
+                                      },
+                                      "SearchFor": {
+                                        "type": "integer",
+                                        "description": "Enum: SearchType"
+                                      },
+                                      "SearchId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "SearchName": {
+                                        "type": "string"
+                                      },
+                                      "ServiceUrl": {
+                                        "type": "string"
+                                      },
+                                      "ShapeFileUrl": {
+                                        "type": "string"
+                                      },
+                                      "SharedWithin": {
+                                        "type": "integer",
+                                        "description": "Enum: ApplyLevel"
+                                      },
+                                      "StartDayOfWeek": {
+                                        "type": "integer",
+                                        "description": "Enum: DayOfWeek"
+                                      },
+                                      "TableName": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "Profile": {
+                              "type": "string"
+                            },
+                            "ServiceRequest": {
+                              "type": "object",
+                              "description": "Type: MobilePreferenceSection",
+                              "properties": {
+                                "CompleteStatus": {
+                                  "type": "string"
+                                },
+                                "QueryIds": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                },
+                                "Searches": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "description": "Type: SearchDefinitionName",
+                                    "properties": {
+                                      "AlternateCsvUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateMapUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateServiceUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateShapeFileUrl": {
+                                        "type": "string"
+                                      },
+                                      "ApplyToEntity": {
+                                        "type": "string"
+                                      },
+                                      "ApplyToEventLayer": {
+                                        "type": "boolean"
+                                      },
+                                      "ApplyToInbox": {
+                                        "type": "boolean"
+                                      },
+                                      "CalculationId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "CsvUrl": {
+                                        "type": "string"
+                                      },
+                                      "DateTimeModified": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                      },
+                                      "Description": {
+                                        "type": "string"
+                                      },
+                                      "DomainId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "EmployeeName": {
+                                        "type": "string"
+                                      },
+                                      "EmployeeSid": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "EnableEurl": {
+                                        "type": "boolean",
+                                        "description": "Enable/disable eURL"
+                                      },
+                                      "Keywords": {
+                                        "type": "string"
+                                      },
+                                      "LastActivityDate": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                      },
+                                      "MapUrl": {
+                                        "type": "string"
+                                      },
+                                      "QueryId": {
+                                        "type": "integer",
+                                        "format": "int32",
+                                        "description": "Saved Query ID after migration"
+                                      },
+                                      "SearchFor": {
+                                        "type": "integer",
+                                        "description": "Enum: SearchType"
+                                      },
+                                      "SearchId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "SearchName": {
+                                        "type": "string"
+                                      },
+                                      "ServiceUrl": {
+                                        "type": "string"
+                                      },
+                                      "ShapeFileUrl": {
+                                        "type": "string"
+                                      },
+                                      "SharedWithin": {
+                                        "type": "integer",
+                                        "description": "Enum: ApplyLevel"
+                                      },
+                                      "StartDayOfWeek": {
+                                        "type": "integer",
+                                        "description": "Enum: DayOfWeek"
+                                      },
+                                      "TableName": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "WorkOrder": {
+                              "type": "object",
+                              "description": "Type: MobilePreferenceSection",
+                              "properties": {
+                                "CompleteStatus": {
+                                  "type": "string"
+                                },
+                                "QueryIds": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                },
+                                "Searches": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "description": "Type: SearchDefinitionName",
+                                    "properties": {
+                                      "AlternateCsvUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateMapUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateServiceUrl": {
+                                        "type": "string"
+                                      },
+                                      "AlternateShapeFileUrl": {
+                                        "type": "string"
+                                      },
+                                      "ApplyToEntity": {
+                                        "type": "string"
+                                      },
+                                      "ApplyToEventLayer": {
+                                        "type": "boolean"
+                                      },
+                                      "ApplyToInbox": {
+                                        "type": "boolean"
+                                      },
+                                      "CalculationId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "CsvUrl": {
+                                        "type": "string"
+                                      },
+                                      "DateTimeModified": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                      },
+                                      "Description": {
+                                        "type": "string"
+                                      },
+                                      "DomainId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "EmployeeName": {
+                                        "type": "string"
+                                      },
+                                      "EmployeeSid": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "EnableEurl": {
+                                        "type": "boolean",
+                                        "description": "Enable/disable eURL"
+                                      },
+                                      "Keywords": {
+                                        "type": "string"
+                                      },
+                                      "LastActivityDate": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                      },
+                                      "MapUrl": {
+                                        "type": "string"
+                                      },
+                                      "QueryId": {
+                                        "type": "integer",
+                                        "format": "int32",
+                                        "description": "Saved Query ID after migration"
+                                      },
+                                      "SearchFor": {
+                                        "type": "integer",
+                                        "description": "Enum: SearchType"
+                                      },
+                                      "SearchId": {
+                                        "type": "integer",
+                                        "format": "int32"
+                                      },
+                                      "SearchName": {
+                                        "type": "string"
+                                      },
+                                      "ServiceUrl": {
+                                        "type": "string"
+                                      },
+                                      "ShapeFileUrl": {
+                                        "type": "string"
+                                      },
+                                      "SharedWithin": {
+                                        "type": "integer",
+                                        "description": "Enum: ApplyLevel"
+                                      },
+                                      "StartDayOfWeek": {
+                                        "type": "integer",
+                                        "description": "Enum: DayOfWeek"
+                                      },
+                                      "TableName": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/Preferences/User": {
+      "post": {
+        "tags": [
+          "Preferences"
+        ],
+        "summary": "Get a list of the user's preferences",
+        "operationId": "Post_Ams_Preferences_User",
+        "requestBody": {
+          "description": "Request parameters for User",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "Categories": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "DomainId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "EmployeeSid": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "PreferenceNames": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: UserResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: UserPreferences",
+                          "properties": {
+                            "AppMapFavorites": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "ClusterEventLayers": {
+                              "type": "boolean"
+                            },
+                            "Data": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: UserPreference",
+                                "properties": {
+                                  "Category": {
+                                    "type": "string"
+                                  },
+                                  "DefaultValue": {
+                                    "type": "string"
+                                  },
+                                  "Element": {
+                                    "type": "string"
+                                  },
+                                  "EmployeeSid": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                }
+                              }
+                            },
+                            "DistrictFieldName": {
+                              "type": "string"
+                            },
+                            "DistrictLayerName": {
+                              "type": "string"
+                            },
+                            "EquipmentTreeDisplayText": {
+                              "type": "string"
+                            },
+                            "MapFavorites": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "MapPageFieldName": {
+                              "type": "string"
+                            },
+                            "MapPageLayerName": {
+                              "type": "string"
+                            },
+                            "MapSelectionBaseColor": {
+                              "type": "string"
+                            },
+                            "MapSelectionBaseFill": {
+                              "type": "string"
+                            },
+                            "MapSelectionBaseStroke": {
+                              "type": "string"
+                            },
+                            "MapSelectionSelectedColor": {
+                              "type": "string"
+                            },
+                            "MapSelectionSelectedFill": {
+                              "type": "string"
+                            },
+                            "MapSelectionSelectedStroke": {
+                              "type": "string"
+                            },
+                            "MaterialTreeDisplayText": {
+                              "type": "string"
+                            },
+                            "MobileProfile": {
+                              "type": "string"
+                            },
+                            "ShopFieldName": {
+                              "type": "string"
+                            },
+                            "ShopLayerName": {
+                              "type": "string"
+                            },
+                            "SpatialReference": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "TileNoFieldName": {
+                              "type": "string"
+                            },
+                            "TileNoLayerName": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/Preferences/UserSave": {
+      "post": {
+        "tags": [
+          "Preferences"
+        ],
+        "summary": "Save user preference",
+        "operationId": "Post_Ams_Preferences_UserSave",
+        "requestBody": {
+          "description": "Request parameters for UserSave",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "Category": {
+                        "type": "string"
+                      },
+                      "DefaultValue": {
+                        "type": "string"
+                      },
+                      "Element": {
+                        "type": "string"
+                      },
+                      "EmployeeSid": {
+                        "type": "integer",
+                        "format": "int32"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: UserSaveResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: UserPreference",
+                          "properties": {
+                            "Category": {
+                              "type": "string"
+                            },
+                            "DefaultValue": {
+                              "type": "string"
+                            },
+                            "Element": {
+                              "type": "string"
+                            },
+                            "EmployeeSid": {
+                              "type": "integer",
+                              "format": "int32"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}

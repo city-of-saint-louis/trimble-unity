@@ -337,8 +337,10 @@ npm run contracts:fetch -- pll-case-object
 
 Live read scenarios run when `MAINTAIN_HOST`, `MAINTAIN_LOGIN`, and `MAINTAIN_PASSWORD`
 are set. Write scenarios also need `MAINTAIN_ALLOW_WRITES=true`. They create their own
-records, tagged `TU-CONTRACT-…`, and delete them afterwards. Run them only against a
-non-production tenant.
+records, tagged `TU-CONTRACT-…`, and delete them afterwards. The API cannot delete
+everything it creates, so some tagged records stay behind: each run with writes leaves
+one Ams project (`Projects/Create`) and one Permit work-in-progress row
+(`CasePeople/WIPInsert`). Run them only against a non-production tenant.
 
 ---
 

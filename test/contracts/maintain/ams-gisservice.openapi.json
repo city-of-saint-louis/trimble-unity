@@ -1,0 +1,2255 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Ams/GISService",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/ams-gisservice/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "GISService"
+    }
+  ],
+  "paths": {
+    "/Ams/GISService/AddGISServiceDefinition": {
+      "post": {
+        "tags": [
+          "GISService"
+        ],
+        "summary": "Add a new GISServiceDefinition",
+        "operationId": "Post_Ams_GISService_AddGISServiceDefinition",
+        "requestBody": {
+          "description": "Request parameters for AddGISServiceDefinition",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "Name": {
+                        "type": "string",
+                        "description": "Definition Name"
+                      },
+                      "DashboardUse": {
+                        "type": "boolean",
+                        "description": "Filter for service definitions that can be used in Dashboard"
+                      },
+                      "DomainId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "ServiceEndPointIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        },
+                        "description": "GISServiceEndPoint ids to add to this definition"
+                      }
+                    },
+                    "required": [
+                      "Name"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddGISServiceDefinitionResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: GISServiceDefinitionBase",
+                          "properties": {
+                            "DashboardUse": {
+                              "type": "boolean"
+                            },
+                            "DefinitionId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "DomainId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "Name": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/GISService/AddGISServiceEndPointSecurity": {
+      "post": {
+        "tags": [
+          "GISService"
+        ],
+        "summary": "Add a new GISServiceEndPoint with optional Security settings",
+        "operationId": "Post_Ams_GISService_AddGISServiceEndPointSecurity",
+        "requestBody": {
+          "description": "Request parameters for AddGISServiceEndPointSecurity",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "Service": {
+                        "type": "string",
+                        "description": "Service url or webmap id"
+                      },
+                      "ServiceName": {
+                        "type": "string",
+                        "description": "Endpoint display name"
+                      },
+                      "AuthorizationUrl": {
+                        "type": "string",
+                        "description": "Oauth2 authorization url, used with SecurityType = 2 or 3 (OAuthUser, OAuthApp)"
+                      },
+                      "ClientId": {
+                        "type": "string",
+                        "description": "Oauth2 client id, used with SecurityType = 2 or 3 (OAuthUser, OAuthApp)"
+                      },
+                      "ClientSecret": {
+                        "type": "string",
+                        "description": "Oauth2 client secret, used with SecurityType = 2 or 3 (OAuthUser, OAuthApp)"
+                      },
+                      "CreateServiceDefinition": {
+                        "type": "boolean",
+                        "description": "Create a service defintion from this endpoint, must provide ServiceDefintionName"
+                      },
+                      "DomainId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Defaults to current user's domain id"
+                      },
+                      "ExpandWebMap": {
+                        "type": "boolean",
+                        "description": "Create endpoints for webmap content, only applied if ServiceType = 6 (WebMap)"
+                      },
+                      "FileName": {
+                        "type": "string",
+                        "description": "Mobile map cache file name, used with ServiceType = 14 and 18 (TilePackage, MobileMapPackage)"
+                      },
+                      "FileSize": {
+                        "type": "number",
+                        "description": "Mobile map cache file size, used with ServiceType = 14 and 18 (TilePackage, MobileMapPackage)"
+                      },
+                      "Password": {
+                        "type": "string",
+                        "description": "Password, used with SecurityType = 1 (GenerateToken)"
+                      },
+                      "SecurityType": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "GISServiceSecurityType enum value, default 0 = None"
+                      },
+                      "ServiceDefinitionName": {
+                        "type": "string",
+                        "description": "Service definition name, only applied if CreateServiceDefinition = true"
+                      },
+                      "ServiceType": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "GISServiceType enum value, default 0 = DynamicMap"
+                      },
+                      "SharingUrl": {
+                        "type": "string",
+                        "description": "GIS sharing url"
+                      },
+                      "Timeout": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Number of minutes that the token will last, default is 60"
+                      },
+                      "TokenUrl": {
+                        "type": "string",
+                        "description": "Generate token url, used with SecurityType = 1 (GenerateToken)"
+                      },
+                      "UserId": {
+                        "type": "string",
+                        "description": "Username, used with SecurityType = 1 (GenerateToken)"
+                      }
+                    },
+                    "required": [
+                      "Service",
+                      "ServiceName"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddGISServiceEndPointSecurityResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: GISServiceEndPointSecurity",
+                          "properties": {
+                            "MapCache": {
+                              "type": "object",
+                              "description": "Type: MobileMapCache",
+                              "properties": {
+                                "DateModified": {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                "Description": {
+                                  "type": "string"
+                                },
+                                "FileName": {
+                                  "type": "string"
+                                },
+                                "FileSize": {
+                                  "type": "number"
+                                },
+                                "MobileMapCacheId": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              }
+                            },
+                            "ServiceEndPoint": {
+                              "type": "object",
+                              "description": "Type: GISServiceEndPoint",
+                              "properties": {
+                                "AuthorizationUrl": {
+                                  "type": "string"
+                                },
+                                "ClientId": {
+                                  "type": "string"
+                                },
+                                "ClientSecret": {
+                                  "type": "string"
+                                },
+                                "DomainId": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "IsActive": {
+                                  "type": "boolean"
+                                },
+                                "Service": {
+                                  "type": "string"
+                                },
+                                "ServiceId": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "ServiceName": {
+                                  "type": "string"
+                                },
+                                "ServiceType": {
+                                  "type": "integer",
+                                  "description": "Enum: GISServiceType"
+                                },
+                                "SharingUrl": {
+                                  "type": "string"
+                                },
+                                "Timeout": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "TokenUrl": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "ServiceSecurity": {
+                              "type": "object",
+                              "description": "Type: GISServiceSecurity",
+                              "properties": {
+                                "AccessToken": {
+                                  "type": "string"
+                                },
+                                "Expiration": {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                "IdToken": {
+                                  "type": "string"
+                                },
+                                "Password": {
+                                  "type": "string"
+                                },
+                                "RefreshExpires": {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                "RefreshToken": {
+                                  "type": "string"
+                                },
+                                "SecurityId": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "SecurityName": {
+                                  "type": "string"
+                                },
+                                "SecurityType": {
+                                  "type": "integer",
+                                  "description": "Enum: GISServiceSecurityType"
+                                },
+                                "ServiceId": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "UserId": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/GISService/CloneGISServiceDefinition": {
+      "post": {
+        "tags": [
+          "GISService"
+        ],
+        "summary": "Clone a GISServiceDefinition",
+        "operationId": "Post_Ams_GISService_CloneGISServiceDefinition",
+        "requestBody": {
+          "description": "Request parameters for CloneGISServiceDefinition",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "DefinitionId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "Name": {
+                        "type": "string",
+                        "description": "Cloned Definition Name, default is origninal definition name + ' Cloned'"
+                      }
+                    },
+                    "required": [
+                      "DefinitionId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: CloneGISServiceDefinitionResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: GISServiceDefinitionBase",
+                          "properties": {
+                            "DashboardUse": {
+                              "type": "boolean"
+                            },
+                            "DefinitionId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "DomainId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "Name": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/GISService/DeleteGISServiceDefinitions": {
+      "post": {
+        "tags": [
+          "GISService"
+        ],
+        "summary": "Delete GISServiceDefinitions",
+        "operationId": "Post_Ams_GISService_DeleteGISServiceDefinitions",
+        "requestBody": {
+          "description": "Request parameters for DeleteGISServiceDefinitions",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "DefinitionIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    },
+                    "required": [
+                      "DefinitionIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteGISServiceDefinitionsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/GISService/DeleteGISServiceEndPointSecurities": {
+      "post": {
+        "tags": [
+          "GISService"
+        ],
+        "summary": "Delete ServiceEndPoints",
+        "operationId": "Post_Ams_GISService_DeleteGISServiceEndPointSecurities",
+        "requestBody": {
+          "description": "Request parameters for DeleteGISServiceEndPointSecurities",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "ServiceIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    },
+                    "required": [
+                      "ServiceIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteGISServiceEndPointSecuritiesResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/GISService/GISServiceDefinitions": {
+      "post": {
+        "tags": [
+          "GISService"
+        ],
+        "summary": "Get list of GISServiceDefinitions, by Id, Name, or combination of DomainId, EmployeeSid, and GroupId, defaults to current user values if nothing is provided.",
+        "operationId": "Post_Ams_GISService_GISServiceDefinitions",
+        "requestBody": {
+          "description": "Request parameters for GISServiceDefinitions",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "DashboardUse": {
+                        "type": "boolean",
+                        "description": "Filter for service definitions that can be used in Dashboard"
+                      },
+                      "DefinitionId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Search by definition id"
+                      },
+                      "DefinitionIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        },
+                        "description": "Search by definition ids"
+                      },
+                      "DomainId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "EmployeeSid": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "GroupIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Names": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Search by definition names, case insensitive"
+                      },
+                      "ServiceIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        },
+                        "description": "Search by service ids"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: GISServiceDefinitionsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: GISServiceDefinitionBase",
+                            "properties": {
+                              "DashboardUse": {
+                                "type": "boolean"
+                              },
+                              "DefinitionId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Name": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/GISService/UpdateGISServiceEndPointSecurity": {
+      "post": {
+        "tags": [
+          "GISService"
+        ],
+        "summary": "Update a GISServiceEndPointSecurity",
+        "operationId": "Post_Ams_GISService_UpdateGISServiceEndPointSecurity",
+        "requestBody": {
+          "description": "Request parameters for UpdateGISServiceEndPointSecurity",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "ServiceId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "AuthorizationUrl": {
+                        "type": "string",
+                        "description": "Oauth2 authorization url, used with SecurityType = 2 or 3 (OAuthUser, OAuthApp)"
+                      },
+                      "ClientId": {
+                        "type": "string",
+                        "description": "Oauth2 client id, used with SecurityType = 2 or 3 (OAuthUser, OAuthApp)"
+                      },
+                      "ClientSecret": {
+                        "type": "string",
+                        "description": "Oauth2 client secret, used with SecurityType = 2 or 3 (OAuthUser, OAuthApp)"
+                      },
+                      "DomainId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Defaults to current user's domain id"
+                      },
+                      "ExpandWebMap": {
+                        "type": "boolean",
+                        "description": "Create endpoints for webmap content, only applied if ServiceType = 6 (WebMap)"
+                      },
+                      "FileName": {
+                        "type": "string",
+                        "description": "Mobile map cache file name, used with ServiceType = 14 and 18 (TilePackage, MobileMapPackage)"
+                      },
+                      "FileSize": {
+                        "type": "number",
+                        "description": "Mobile map cache file size, used with ServiceType = 14 and 18 (TilePackage, MobileMapPackage)"
+                      },
+                      "IsActive": {
+                        "type": "boolean",
+                        "description": "Set endpoint to active or inactive, default is true"
+                      },
+                      "Password": {
+                        "type": "string",
+                        "description": "Password, used with SecurityType = 1 (GenerateToken)"
+                      },
+                      "SecurityType": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "GISServiceSecurityType enum value, default 0 = None"
+                      },
+                      "Service": {
+                        "type": "string",
+                        "description": "Service url or webmap id"
+                      },
+                      "ServiceName": {
+                        "type": "string",
+                        "description": "Endpoint display name"
+                      },
+                      "ServiceType": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "GISServiceType enum value, default 0 = DynamicMap"
+                      },
+                      "SharingUrl": {
+                        "type": "string",
+                        "description": "GIS sharing url"
+                      },
+                      "Timeout": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Number of minutes that the token will last, default is 60"
+                      },
+                      "TokenUrl": {
+                        "type": "string",
+                        "description": "Generate token url, used with SecurityType = 1 (GenerateToken)"
+                      },
+                      "UserId": {
+                        "type": "string",
+                        "description": "Username, used with SecurityType = 1 (GenerateToken)"
+                      }
+                    },
+                    "required": [
+                      "ServiceId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: UpdateGISServiceEndPointSecurityResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: GISServiceEndPointSecurity",
+                          "properties": {
+                            "MapCache": {
+                              "type": "object",
+                              "description": "Type: MobileMapCache",
+                              "properties": {
+                                "DateModified": {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                "Description": {
+                                  "type": "string"
+                                },
+                                "FileName": {
+                                  "type": "string"
+                                },
+                                "FileSize": {
+                                  "type": "number"
+                                },
+                                "MobileMapCacheId": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              }
+                            },
+                            "ServiceEndPoint": {
+                              "type": "object",
+                              "description": "Type: GISServiceEndPoint",
+                              "properties": {
+                                "AuthorizationUrl": {
+                                  "type": "string"
+                                },
+                                "ClientId": {
+                                  "type": "string"
+                                },
+                                "ClientSecret": {
+                                  "type": "string"
+                                },
+                                "DomainId": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "IsActive": {
+                                  "type": "boolean"
+                                },
+                                "Service": {
+                                  "type": "string"
+                                },
+                                "ServiceId": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "ServiceName": {
+                                  "type": "string"
+                                },
+                                "ServiceType": {
+                                  "type": "integer",
+                                  "description": "Enum: GISServiceType"
+                                },
+                                "SharingUrl": {
+                                  "type": "string"
+                                },
+                                "Timeout": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "TokenUrl": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "ServiceSecurity": {
+                              "type": "object",
+                              "description": "Type: GISServiceSecurity",
+                              "properties": {
+                                "AccessToken": {
+                                  "type": "string"
+                                },
+                                "Expiration": {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                "IdToken": {
+                                  "type": "string"
+                                },
+                                "Password": {
+                                  "type": "string"
+                                },
+                                "RefreshExpires": {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                "RefreshToken": {
+                                  "type": "string"
+                                },
+                                "SecurityId": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "SecurityName": {
+                                  "type": "string"
+                                },
+                                "SecurityType": {
+                                  "type": "integer",
+                                  "description": "Enum: GISServiceSecurityType"
+                                },
+                                "ServiceId": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "UserId": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/GISService/ValidateServiceSecurity": {
+      "post": {
+        "tags": [
+          "GISService"
+        ],
+        "summary": "Validate service url and security for GISServiceSecurities",
+        "description": "Provide SecurityIds or ServiceIds.  ServiceIds is ignored if SecurityIds is provided",
+        "operationId": "Post_Ams_GISService_ValidateServiceSecurity",
+        "requestBody": {
+          "description": "Request parameters for ValidateServiceSecurity",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "SecurityIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        },
+                        "description": "SecurityIds to validate"
+                      },
+                      "ServiceIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        },
+                        "description": "ServiceIds to validate, ignored if SecurityIds is also provided"
+                      }
+                    },
+                    "required": [
+                      "SecurityIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: ValidateServiceSecurityResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}
