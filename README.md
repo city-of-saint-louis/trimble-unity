@@ -312,6 +312,28 @@ a local stub server, so they run without credentials. When Trimble publishes a n
 version, refresh the snapshot from the docs page named in its `info.x-source` field and
 re-run `npm test` to see what changed.
 
+`test/contracts/maintain/` holds one snapshot per Trimble controller. Every operation in
+those snapshots is covered automatically:
+
+- `test/03.maintainContractHarnessTest.cjs` (offline) checks that the operation is exposed
+  on `tu.maintain.API`, that its parameters match the contract, that its request body
+  conforms, and that responses resolve or reject correctly.
+- `test/04.maintainLiveContractTest.cjs` (live) runs each operation's scenario from
+  `test/contracts/maintainLiveScenarios.cjs` and validates the real response against the
+  contract. Every snapshotted operation must have a scenario, or the suite fails.
+
+Fetch or refresh snapshots by area (`ams`, `general`, `gis`, `pll`) or by controller slug:
+
+```sh
+npm run contracts:fetch -- gis
+npm run contracts:fetch -- pll-case-object
+```
+
+Live read scenarios run when `MAINTAIN_HOST`, `MAINTAIN_LOGIN`, and `MAINTAIN_PASSWORD`
+are set. Write scenarios also need `MAINTAIN_ALLOW_WRITES=true`. They create their own
+records, tagged `TU-CONTRACT-…`, and delete them afterwards. Run them only against a
+non-production tenant.
+
 ---
 
 ## Building
