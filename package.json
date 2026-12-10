@@ -23,7 +23,8 @@
     "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
     "test": "mocha -R spec --recursive ./test/",
     "fulltest": "mocha -R spec --recursive ./test/",
-    "docs": "typedoc --tsconfig ./tsconfig.json"
+    "docs": "typedoc --tsconfig ./tsconfig.json",
+    "contracts:fetch": "node scripts/fetchMaintainContracts.cjs"
   },
   "repository": {
     "type": "git",
