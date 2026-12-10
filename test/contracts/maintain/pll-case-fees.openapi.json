@@ -1,0 +1,3093 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Pll/CaseFees",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/pll-case-fees/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "CaseFees"
+    }
+  ],
+  "paths": {
+    "/Pll/CaseFees/Add": {
+      "post": {
+        "tags": [
+          "CaseFees"
+        ],
+        "summary": "Add Case Fees",
+        "description": "Adds a fee to the case specified by the CaObectId. Note: The fee setup id is defined in PLL Admin and accessible by the FeeSetup API, or by lookuping up a fee id in the admin forms",
+        "operationId": "Post_Pll_CaseFees_Add",
+        "requestBody": {
+          "description": "Request parameters for Add",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "FeeSetupId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "Amount": {
+                        "type": "number"
+                      },
+                      "AutoRecalculate": {
+                        "type": "string"
+                      },
+                      "CommentText": {
+                        "type": "string"
+                      },
+                      "Factor": {
+                        "type": "number"
+                      },
+                      "FeeTypeId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "Invoiced": {
+                        "type": "string"
+                      },
+                      "Quantity": {
+                        "type": "number"
+                      },
+                      "Rate": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "CaObjectId",
+                      "FeeSetupId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: CaFeesItemBase",
+                          "properties": {
+                            "AccountCode": {
+                              "type": "string"
+                            },
+                            "Amount": {
+                              "type": "number"
+                            },
+                            "AutoRecalculate": {
+                              "type": "string"
+                            },
+                            "CaDataDetailId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaDataGroupId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaFeeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaObjectId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CommentText": {
+                              "type": "string"
+                            },
+                            "CreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CustFeeSeq": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "Factor": {
+                              "type": "number"
+                            },
+                            "FeeCode": {
+                              "type": "string"
+                            },
+                            "FeeDesc": {
+                              "type": "string"
+                            },
+                            "FeeSetupId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "FeeTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "Invoiced": {
+                              "type": "string"
+                            },
+                            "LockOnPayment": {
+                              "type": "string"
+                            },
+                            "ModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "PAPublishFlag": {
+                              "type": "string"
+                            },
+                            "PaymentAmount": {
+                              "type": "number"
+                            },
+                            "Quantity": {
+                              "type": "number"
+                            },
+                            "Rate": {
+                              "type": "number"
+                            },
+                            "RecalcCreateDate": {
+                              "type": "string"
+                            },
+                            "WaiveFee": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseFees/AddDefault": {
+      "post": {
+        "tags": [
+          "CaseFees"
+        ],
+        "summary": "Add Default Case Fees",
+        "description": "Adds a fee to the case specified by the CaObectId. Note: The fee setup id is defined in PLL Admin and accessible by the FeeSetup API, or by lookuping up a fee id in the admin forms",
+        "operationId": "Post_Pll_CaseFees_AddDefault",
+        "requestBody": {
+          "description": "Request parameters for AddDefault",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "BusCaseId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "BusCaseId",
+                      "CaObjectId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddDefaultResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CaFeesItemBase",
+                            "properties": {
+                              "AccountCode": {
+                                "type": "string"
+                              },
+                              "Amount": {
+                                "type": "number"
+                              },
+                              "AutoRecalculate": {
+                                "type": "string"
+                              },
+                              "CaDataDetailId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaDataGroupId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaFeeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaObjectId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CommentText": {
+                                "type": "string"
+                              },
+                              "CreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CustFeeSeq": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "DateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Factor": {
+                                "type": "number"
+                              },
+                              "FeeCode": {
+                                "type": "string"
+                              },
+                              "FeeDesc": {
+                                "type": "string"
+                              },
+                              "FeeSetupId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "FeeTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "Invoiced": {
+                                "type": "string"
+                              },
+                              "LockOnPayment": {
+                                "type": "string"
+                              },
+                              "ModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "PAPublishFlag": {
+                                "type": "string"
+                              },
+                              "PaymentAmount": {
+                                "type": "number"
+                              },
+                              "Quantity": {
+                                "type": "number"
+                              },
+                              "Rate": {
+                                "type": "number"
+                              },
+                              "RecalcCreateDate": {
+                                "type": "string"
+                              },
+                              "WaiveFee": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseFees/ByCaObjectId": {
+      "post": {
+        "tags": [
+          "CaseFees"
+        ],
+        "summary": "Get Case Fees by Case ObjectId",
+        "operationId": "Post_Pll_CaseFees_ByCaObjectId",
+        "requestBody": {
+          "description": "Request parameters for ByCaObjectId",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "CaObjectId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: ByCaObjectIdResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CaFeesItemBase",
+                            "properties": {
+                              "AccountCode": {
+                                "type": "string"
+                              },
+                              "Amount": {
+                                "type": "number"
+                              },
+                              "AutoRecalculate": {
+                                "type": "string"
+                              },
+                              "CaDataDetailId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaDataGroupId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaFeeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaObjectId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CommentText": {
+                                "type": "string"
+                              },
+                              "CreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CustFeeSeq": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "DateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Factor": {
+                                "type": "number"
+                              },
+                              "FeeCode": {
+                                "type": "string"
+                              },
+                              "FeeDesc": {
+                                "type": "string"
+                              },
+                              "FeeSetupId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "FeeTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "Invoiced": {
+                                "type": "string"
+                              },
+                              "LockOnPayment": {
+                                "type": "string"
+                              },
+                              "ModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "PAPublishFlag": {
+                                "type": "string"
+                              },
+                              "PaymentAmount": {
+                                "type": "number"
+                              },
+                              "Quantity": {
+                                "type": "number"
+                              },
+                              "Rate": {
+                                "type": "number"
+                              },
+                              "RecalcCreateDate": {
+                                "type": "string"
+                              },
+                              "WaiveFee": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseFees/Delete": {
+      "post": {
+        "tags": [
+          "CaseFees"
+        ],
+        "summary": "Delete a Case Fee by Id",
+        "description": "Delete a specific case Fee by Id (CaFeeId)",
+        "operationId": "Post_Pll_CaseFees_Delete",
+        "requestBody": {
+          "description": "Request parameters for Delete",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaFeeId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "CaFeeId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: CaFeesItemBase",
+                          "properties": {
+                            "AccountCode": {
+                              "type": "string"
+                            },
+                            "Amount": {
+                              "type": "number"
+                            },
+                            "AutoRecalculate": {
+                              "type": "string"
+                            },
+                            "CaDataDetailId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaDataGroupId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaFeeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CaObjectId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CommentText": {
+                              "type": "string"
+                            },
+                            "CreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CustFeeSeq": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "DateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "Factor": {
+                              "type": "number"
+                            },
+                            "FeeCode": {
+                              "type": "string"
+                            },
+                            "FeeDesc": {
+                              "type": "string"
+                            },
+                            "FeeSetupId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "FeeTypeId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "Invoiced": {
+                              "type": "string"
+                            },
+                            "LockOnPayment": {
+                              "type": "string"
+                            },
+                            "ModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "PAPublishFlag": {
+                              "type": "string"
+                            },
+                            "PaymentAmount": {
+                              "type": "number"
+                            },
+                            "Quantity": {
+                              "type": "number"
+                            },
+                            "Rate": {
+                              "type": "number"
+                            },
+                            "RecalcCreateDate": {
+                              "type": "string"
+                            },
+                            "WaiveFee": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseFees/DeleteByCaObjectId": {
+      "post": {
+        "tags": [
+          "CaseFees"
+        ],
+        "summary": "Delete Case Fees by Case ObjectId",
+        "description": "Delete from the system all Fees linked to a specific Case as specified by the Case Id parameter (CaObjectId)",
+        "operationId": "Post_Pll_CaseFees_DeleteByCaObjectId",
+        "requestBody": {
+          "description": "Request parameters for DeleteByCaObjectId",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "CaObjectId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteByCaObjectIdResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseFees/Search": {
+      "post": {
+        "tags": [
+          "CaseFees"
+        ],
+        "summary": "Search for CaFeeIds",
+        "description": "Include one or more of the listed search fields. A logical 'and' operation is applied for muliple search fields",
+        "operationId": "Post_Pll_CaseFees_Search",
+        "requestBody": {
+          "description": "Request parameters for Search",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaFeeId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "FeeCode": {
+                        "type": "string"
+                      },
+                      "FeeDesc": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: SearchResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "format": "int64"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseFees/SearchObject": {
+      "post": {
+        "tags": [
+          "CaseFees"
+        ],
+        "summary": "Search for Case Fees",
+        "description": "Include one or more of the listed search fields. A logical 'and' operation is applied for muliple search fields",
+        "operationId": "Post_Pll_CaseFees_SearchObject",
+        "requestBody": {
+          "description": "Request parameters for SearchObject",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaFeeId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Including the CaObjectId field will cause the fees to be recalculated as needed."
+                      },
+                      "FeeCode": {
+                        "type": "string"
+                      },
+                      "FeeDesc": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: SearchObjectResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CaFeesItemBase",
+                            "properties": {
+                              "AccountCode": {
+                                "type": "string"
+                              },
+                              "Amount": {
+                                "type": "number"
+                              },
+                              "AutoRecalculate": {
+                                "type": "string"
+                              },
+                              "CaDataDetailId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaDataGroupId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaFeeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaObjectId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CommentText": {
+                                "type": "string"
+                              },
+                              "CreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CustFeeSeq": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "DateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "Factor": {
+                                "type": "number"
+                              },
+                              "FeeCode": {
+                                "type": "string"
+                              },
+                              "FeeDesc": {
+                                "type": "string"
+                              },
+                              "FeeSetupId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "FeeTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "Invoiced": {
+                                "type": "string"
+                              },
+                              "LockOnPayment": {
+                                "type": "string"
+                              },
+                              "ModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "PAPublishFlag": {
+                                "type": "string"
+                              },
+                              "PaymentAmount": {
+                                "type": "number"
+                              },
+                              "Quantity": {
+                                "type": "number"
+                              },
+                              "Rate": {
+                                "type": "number"
+                              },
+                              "RecalcCreateDate": {
+                                "type": "string"
+                              },
+                              "WaiveFee": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseFees/WIPFeesAmount": {
+      "post": {
+        "tags": [
+          "CaseFees"
+        ],
+        "summary": "Get total amount due for fees on a WIP case",
+        "operationId": "Post_Pll_CaseFees_WIPFeesAmount",
+        "requestBody": {
+          "description": "Request parameters for WIPFeesAmount",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "CaObjectId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: WIPFeesAmountResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Pll/CaseFees/WIPInsert": {
+      "post": {
+        "tags": [
+          "CaseFees"
+        ],
+        "summary": "Add default fees to a WIP case",
+        "description": "This method will replace any previously added fees on the WIP case",
+        "operationId": "Post_Pll_CaseFees_WIPInsert",
+        "requestBody": {
+          "description": "Request parameters for WIPInsert",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "BusCaseId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "CaObjectId": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    },
+                    "required": [
+                      "BusCaseId",
+                      "CaObjectId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: WIPInsertResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CaFeesItem",
+                            "properties": {
+                              "AccountCode": {
+                                "type": "string"
+                              },
+                              "Amount": {
+                                "type": "number"
+                              },
+                              "AmountDue": {
+                                "type": "number"
+                              },
+                              "AutoRecalculate": {
+                                "type": "string"
+                              },
+                              "CaDataDetailArry": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "description": "Type: CaDataDetailItem",
+                                  "properties": {
+                                    "CaDataDetailId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CaDataGroupId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CalcRateFlag": {
+                                      "type": "string"
+                                    },
+                                    "CaListValues": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "CaObjectId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CaseDataDetailCode": {
+                                      "type": "string"
+                                    },
+                                    "CaseDataDetailId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CaseDataGroupId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CaseName": {
+                                      "type": "string"
+                                    },
+                                    "CaseNumber": {
+                                      "type": "string"
+                                    },
+                                    "CaseStatus": {
+                                      "type": "string"
+                                    },
+                                    "CaseStatusID": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CaseType": {
+                                      "type": "string"
+                                    },
+                                    "CaseTypeDesc": {
+                                      "type": "string"
+                                    },
+                                    "CaseTypeId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CheckboxFlag": {
+                                      "type": "string"
+                                    },
+                                    "CollapseFlag": {
+                                      "type": "string"
+                                    },
+                                    "ColumnSequence": {
+                                      "type": "string"
+                                    },
+                                    "CommentFlag": {
+                                      "type": "string"
+                                    },
+                                    "CommentValue": {
+                                      "type": "string"
+                                    },
+                                    "CreatedBy": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CreatedByLoginId": {
+                                      "type": "string"
+                                    },
+                                    "CurrencyFlag": {
+                                      "type": "string"
+                                    },
+                                    "CurrencyValue": {
+                                      "type": "number"
+                                    },
+                                    "DateCountFlag": {
+                                      "type": "string"
+                                    },
+                                    "DateCountValue": {
+                                      "type": "string"
+                                    },
+                                    "DateCreated": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "DateFlag": {
+                                      "type": "string"
+                                    },
+                                    "DateModified": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "DateValue": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "DefaultQuantity": {
+                                      "type": "number"
+                                    },
+                                    "DefaultRate": {
+                                      "type": "number"
+                                    },
+                                    "DefaultValue": {
+                                      "type": "number"
+                                    },
+                                    "DetailCode": {
+                                      "type": "string"
+                                    },
+                                    "DetailDesc": {
+                                      "type": "string"
+                                    },
+                                    "DetailSequence": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "EncryptFlag": {
+                                      "type": "string"
+                                    },
+                                    "GISUpdateFlag": {
+                                      "type": "string"
+                                    },
+                                    "GroupCode": {
+                                      "type": "string"
+                                    },
+                                    "GroupDesc": {
+                                      "type": "string"
+                                    },
+                                    "GroupDetailFlag": {
+                                      "type": "string"
+                                    },
+                                    "GroupSum": {
+                                      "type": "number"
+                                    },
+                                    "ImageName": {
+                                      "type": "string"
+                                    },
+                                    "ImageUrl": {
+                                      "type": "string"
+                                    },
+                                    "IntakeFlag": {
+                                      "type": "string"
+                                    },
+                                    "IsSingleEntry": {
+                                      "type": "boolean"
+                                    },
+                                    "ItemValue": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "ListValue": {
+                                      "type": "string"
+                                    },
+                                    "ListValues": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "ListValuesFlag": {
+                                      "type": "string"
+                                    },
+                                    "LockFlag": {
+                                      "type": "string"
+                                    },
+                                    "ModifiedBy": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "ModifiedByLoginId": {
+                                      "type": "string"
+                                    },
+                                    "MultiListValue": {
+                                      "type": "string"
+                                    },
+                                    "MultiListValues": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "MultiListValuesFlag": {
+                                      "type": "string"
+                                    },
+                                    "NumberFlag": {
+                                      "type": "string"
+                                    },
+                                    "NumberValue": {
+                                      "type": "number"
+                                    },
+                                    "OrgId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "PAHelpQuestion": {
+                                      "type": "string"
+                                    },
+                                    "ProjectCode": {
+                                      "type": "string"
+                                    },
+                                    "ProjectDesc": {
+                                      "type": "string"
+                                    },
+                                    "ProjectId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "Q1LabelText": {
+                                      "type": "string"
+                                    },
+                                    "Q1Q2Q3Flag": {
+                                      "type": "string"
+                                    },
+                                    "Q2LabelText": {
+                                      "type": "string"
+                                    },
+                                    "Q2Value": {
+                                      "type": "number"
+                                    },
+                                    "Q3LabelText": {
+                                      "type": "string"
+                                    },
+                                    "Q3Value": {
+                                      "type": "number"
+                                    },
+                                    "Quantity": {
+                                      "type": "number"
+                                    },
+                                    "Rate": {
+                                      "type": "number"
+                                    },
+                                    "StatusCode": {
+                                      "type": "string"
+                                    },
+                                    "SubType": {
+                                      "type": "string"
+                                    },
+                                    "SubTypeDesc": {
+                                      "type": "string"
+                                    },
+                                    "SubTypeId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "SumFlag": {
+                                      "type": "string"
+                                    },
+                                    "TempTableName": {
+                                      "type": "string"
+                                    },
+                                    "TextFlag": {
+                                      "type": "string"
+                                    },
+                                    "TextValue": {
+                                      "type": "string"
+                                    },
+                                    "UniqueKeyForAdvQry": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "Value": {
+                                      "type": "number"
+                                    },
+                                    "ValueFlag": {
+                                      "type": "string"
+                                    },
+                                    "YesNoFlag": {
+                                      "type": "string"
+                                    },
+                                    "YesNoValue": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "CaDataDetailId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaDataDetailIdArry": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              },
+                              "CaDataGroupArry": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "description": "Type: CaDataGroupItem",
+                                  "properties": {
+                                    "CaDataGroupId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CaObjectId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CaseDataGroupCode": {
+                                      "type": "string"
+                                    },
+                                    "CaseDataGroupId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CaseName": {
+                                      "type": "string"
+                                    },
+                                    "CaseNumber": {
+                                      "type": "string"
+                                    },
+                                    "CaseStatus": {
+                                      "type": "string"
+                                    },
+                                    "CaseType": {
+                                      "type": "string"
+                                    },
+                                    "CaseTypeDesc": {
+                                      "type": "string"
+                                    },
+                                    "CaseTypeId": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CollapseFlag": {
+                                      "type": "string"
+                                    },
+                                    "CreatedBy": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "CreatedByLoginId": {
+                                      "type": "string"
+                                    },
+                                    "DateCreated": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "DateModified": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "GroupCode": {
+                                      "type": "string"
+                                    },
+                                    "GroupDesc": {
+                                      "type": "string"
+                                    },
+                                    "GroupSum": {
+                                      "type": "number"
+                                    },
+                                    "IsSingleEntry": {
+                                      "type": "boolean"
+                                    },
+                                    "ModifiedBy": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "ModifiedByLoginId": {
+                                      "type": "string"
+                                    },
+                                    "SubType": {
+                                      "type": "string"
+                                    },
+                                    "SubTypeDesc": {
+                                      "type": "string"
+                                    },
+                                    "SumFlag": {
+                                      "type": "string"
+                                    },
+                                    "TempTableName": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "CaDataGroupId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaDataGroupIdArry": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              },
+                              "CaFeeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaObjectId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaseDataDetailId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaseDataDetailIdArry": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              },
+                              "CaseDataGroupId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaseDataGroupIdArry": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              },
+                              "CaseDateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "CaseName": {
+                                "type": "string"
+                              },
+                              "CaseNumber": {
+                                "type": "string"
+                              },
+                              "CaseStatus": {
+                                "type": "string"
+                              },
+                              "CaseStatusID": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CaseType": {
+                                "type": "string"
+                              },
+                              "CaseTypeDesc": {
+                                "type": "string"
+                              },
+                              "CaseTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CommentText": {
+                                "type": "string"
+                              },
+                              "CreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CreatedByLoginId": {
+                                "type": "string"
+                              },
+                              "CreditAmount": {
+                                "type": "number"
+                              },
+                              "CustFeeSeq": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "DateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DetailCode": {
+                                "type": "string"
+                              },
+                              "Factor": {
+                                "type": "number"
+                              },
+                              "FeeCode": {
+                                "type": "string"
+                              },
+                              "FeeDesc": {
+                                "type": "string"
+                              },
+                              "FeeSetupId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "FeeTypeCode": {
+                                "type": "string"
+                              },
+                              "FeeTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "GrandSumFlag": {
+                                "type": "string"
+                              },
+                              "GroupCode": {
+                                "type": "string"
+                              },
+                              "Invoiced": {
+                                "type": "string"
+                              },
+                              "Location": {
+                                "type": "string"
+                              },
+                              "LockOnPayment": {
+                                "type": "string"
+                              },
+                              "ModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ModifiedByLoginId": {
+                                "type": "string"
+                              },
+                              "PAPublishFlag": {
+                                "type": "string"
+                              },
+                              "PaymentAmount": {
+                                "type": "number"
+                              },
+                              "ProjectCode": {
+                                "type": "string"
+                              },
+                              "ProjectDesc": {
+                                "type": "string"
+                              },
+                              "ProjectId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "Quantity": {
+                                "type": "number"
+                              },
+                              "Rate": {
+                                "type": "number"
+                              },
+                              "RecalcCreateDate": {
+                                "type": "string"
+                              },
+                              "StatusCode": {
+                                "type": "string"
+                              },
+                              "SubType": {
+                                "type": "string"
+                              },
+                              "SubTypeDesc": {
+                                "type": "string"
+                              },
+                              "SubTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "Sum": {
+                                "type": "number"
+                              },
+                              "TableName": {
+                                "type": "string"
+                              },
+                              "TempTableName": {
+                                "type": "string"
+                              },
+                              "TotalCreditAmount": {
+                                "type": "number"
+                              },
+                              "TotalDueAmount": {
+                                "type": "number"
+                              },
+                              "TotalFeeAmount": {
+                                "type": "number"
+                              },
+                              "TotalPaymentAmount": {
+                                "type": "number"
+                              },
+                              "Value": {
+                                "type": "number"
+                              },
+                              "WaiveFee": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}

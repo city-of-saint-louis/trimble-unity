@@ -324,7 +324,9 @@ those snapshots is covered automatically:
   Scenarios live in `test/contracts/liveScenarios/`, one file per area. A scenario
   can mark a `known` service defect (reported as pending) or list `deviations`: the
   contract mismatches the live service is known to produce. Any other mismatch fails,
-  and so does a listed deviation that stops occurring.
+  and so does a listed deviation that stops occurring. `contractInputs()` builds a
+  scenario's inputs from the contract: IDs point at a record that does not exist and
+  text carries the run tag, so updates and deletes cannot touch existing tenant data.
 
 Fetch or refresh snapshots by area (`ams`, `general`, `gis`, `pll`) or by controller slug:
 
@@ -335,8 +337,10 @@ npm run contracts:fetch -- pll-case-object
 
 Live read scenarios run when `MAINTAIN_HOST`, `MAINTAIN_LOGIN`, and `MAINTAIN_PASSWORD`
 are set. Write scenarios also need `MAINTAIN_ALLOW_WRITES=true`. They create their own
-records, tagged `TU-CONTRACT-…`, and delete them afterwards. Run them only against a
-non-production tenant.
+records, tagged `TU-CONTRACT-…`, and delete them afterwards. The API cannot delete
+everything it creates, so some tagged records stay behind: each run with writes leaves
+one Ams project (`Projects/Create`) and one Permit work-in-progress row
+(`CasePeople/WIPInsert`). Run them only against a non-production tenant.
 
 ---
 

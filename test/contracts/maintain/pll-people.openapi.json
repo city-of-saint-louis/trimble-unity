@@ -1,0 +1,510 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Pll/People",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/pll-people/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "People"
+    }
+  ],
+  "paths": {
+    "/Pll/People/Add": {
+      "post": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Add People",
+        "operationId": "Post_Pll_People_Add",
+        "requestBody": {
+          "description": "Request parameters for Add",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "Name": {
+                        "type": "string"
+                      },
+                      "AddressLine1": {
+                        "type": "string"
+                      },
+                      "AddressLine2": {
+                        "type": "string"
+                      },
+                      "AddressLine3": {
+                        "type": "string"
+                      },
+                      "CityName": {
+                        "type": "string"
+                      },
+                      "CommentText": {
+                        "type": "string"
+                      },
+                      "CompanyName": {
+                        "type": "string"
+                      },
+                      "CountryCode": {
+                        "type": "string"
+                      },
+                      "Email": {
+                        "type": "string"
+                      },
+                      "ExpiredFlag": {
+                        "type": "string"
+                      },
+                      "FaxNumber": {
+                        "type": "string"
+                      },
+                      "PhoneHome": {
+                        "type": "string"
+                      },
+                      "PhoneMobile": {
+                        "type": "string"
+                      },
+                      "PhoneNumber": {
+                        "type": "string"
+                      },
+                      "PhoneWork": {
+                        "type": "string"
+                      },
+                      "PhoneWorkExt": {
+                        "type": "string"
+                      },
+                      "RoleIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int64"
+                        }
+                      },
+                      "StateCode": {
+                        "type": "string"
+                      },
+                      "TableName": {
+                        "type": "string"
+                      },
+                      "UserId": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "WebSiteUrl": {
+                        "type": "string"
+                      },
+                      "ZipCode": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Name"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: PeopleItem",
+                          "properties": {
+                            "AddressLine1": {
+                              "type": "string"
+                            },
+                            "AddressLine2": {
+                              "type": "string"
+                            },
+                            "AddressLine3": {
+                              "type": "string"
+                            },
+                            "CityName": {
+                              "type": "string"
+                            },
+                            "CommentText": {
+                              "type": "string"
+                            },
+                            "CompanyName": {
+                              "type": "string"
+                            },
+                            "CountryCode": {
+                              "type": "string"
+                            },
+                            "CountryName": {
+                              "type": "string"
+                            },
+                            "CreatedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "CreatedByLoginId": {
+                              "type": "string"
+                            },
+                            "DateCreated": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateExpired": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "DateModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "Email": {
+                              "type": "string"
+                            },
+                            "ExpiredFlag": {
+                              "type": "string"
+                            },
+                            "FaxNumber": {
+                              "type": "string"
+                            },
+                            "LoginId": {
+                              "type": "string"
+                            },
+                            "ModifiedBy": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "ModifiedByLoginId": {
+                              "type": "string"
+                            },
+                            "Name": {
+                              "type": "string"
+                            },
+                            "OrgId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "PeopleId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "PhoneHome": {
+                              "type": "string"
+                            },
+                            "PhoneMobile": {
+                              "type": "string"
+                            },
+                            "PhoneWork": {
+                              "type": "string"
+                            },
+                            "PhoneWorkExt": {
+                              "type": "string"
+                            },
+                            "Roles": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: PeopleRoleItemItem",
+                                "properties": {
+                                  "CreatedBy": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "CreatedByLoginId": {
+                                    "type": "string"
+                                  },
+                                  "DateCreated": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "DateModified": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "ModifiedBy": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "ModifiedByLoginId": {
+                                    "type": "string"
+                                  },
+                                  "PeopleId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "PeopleRoleItemId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "RoleCode": {
+                                    "type": "string"
+                                  },
+                                  "RoleDesc": {
+                                    "type": "string"
+                                  },
+                                  "RoleId": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  }
+                                }
+                              }
+                            },
+                            "StateCode": {
+                              "type": "string"
+                            },
+                            "StateName": {
+                              "type": "string"
+                            },
+                            "TableName": {
+                              "type": "string"
+                            },
+                            "UserId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "WebSiteUrl": {
+                              "type": "string"
+                            },
+                            "ZipCode": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}

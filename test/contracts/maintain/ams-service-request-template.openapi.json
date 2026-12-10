@@ -1,0 +1,3599 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Ams/ServiceRequestTemplate",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/ams-service-request-template/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "ServiceRequestTemplate"
+    }
+  ],
+  "paths": {
+    "/Ams/ServiceRequestTemplate/ByIds": {
+      "post": {
+        "tags": [
+          "ServiceRequestTemplate"
+        ],
+        "summary": "Get a list of templates",
+        "operationId": "Post_Ams_ServiceRequestTemplate_ByIds",
+        "requestBody": {
+          "description": "Request parameters for ByIds",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "ProblemSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "MaximumDateModified": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "MinimumDateModified": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "ProblemSids"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: ByIdsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: ProblemLeafBase",
+                            "properties": {
+                              "ApplyToEntity": {
+                                "type": "string"
+                              },
+                              "AutoClose": {
+                                "type": "boolean"
+                              },
+                              "Cancel": {
+                                "type": "boolean"
+                              },
+                              "Comments": {
+                                "type": "string"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DefaultCrewId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "DefaultProject": {
+                                "type": "string"
+                              },
+                              "DefaultProjectSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DispatchTo": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Duration": {
+                                "type": "number"
+                              },
+                              "DurationUnit": {
+                                "type": "integer",
+                                "description": "Enum: WorkDurationUnit"
+                              },
+                              "Effort": {
+                                "type": "number"
+                              },
+                              "ForFleet": {
+                                "type": "boolean"
+                              },
+                              "ForPublicSite": {
+                                "type": "boolean"
+                              },
+                              "MobileCardLayoutId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OtherSysCode": {
+                                "type": "string"
+                              },
+                              "OtherSysCodeCWId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OtherSysDesc1": {
+                                "type": "string"
+                              },
+                              "OtherSysDesc2": {
+                                "type": "string"
+                              },
+                              "Printer": {
+                                "type": "string"
+                              },
+                              "Priority": {
+                                "type": "string"
+                              },
+                              "PriorityGroupId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "ProbCategory": {
+                                "type": "string"
+                              },
+                              "ProblemCode": {
+                                "type": "string"
+                              },
+                              "ProblemSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "QAModel": {
+                                "type": "integer",
+                                "description": "Enum: QASequenceModel"
+                              },
+                              "ReqCustFieldCatId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "SRPrintTmpt": {
+                                "type": "string"
+                              },
+                              "SubmitTo": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "SubmitToCrew": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/ServiceRequestTemplate/CreateSearchDefinition": {
+      "post": {
+        "tags": [
+          "ServiceRequestTemplate"
+        ],
+        "summary": "Create a search definition.  Save the definition by setting SaveDefinition = true and supplying a SearchName.",
+        "operationId": "Post_Ams_ServiceRequestTemplate_CreateSearchDefinition",
+        "requestBody": {
+          "description": "Request parameters for CreateSearchDefinition",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "ApplyToEntity": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Filter by ApplyToEntity"
+                      },
+                      "AutoClose": {
+                        "type": "boolean"
+                      },
+                      "Cancel": {
+                        "type": "boolean"
+                      },
+                      "DateModifiedBegin": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "DateModifiedEnd": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "DateModifiedIsNull": {
+                        "type": "boolean"
+                      },
+                      "DateModifiedNotInRange": {
+                        "type": "boolean"
+                      },
+                      "DateModifiedRangeIncludeCurrent": {
+                        "type": "boolean"
+                      },
+                      "DateModifiedRangeLast": {
+                        "type": "number",
+                        "format": "double"
+                      },
+                      "DateModifiedRangeNext": {
+                        "type": "number",
+                        "format": "double"
+                      },
+                      "DateModifiedRangeUnits": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "DefaultProject": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "DefaultProjectSid": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "DefaultProjectSidIsInList": {
+                        "type": "boolean"
+                      },
+                      "Description": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "DispatchTo": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "DispatchToIsInList": {
+                        "type": "boolean"
+                      },
+                      "DomainId": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "DomainIdIsInList": {
+                        "type": "boolean"
+                      },
+                      "DurationIncludeNulls": {
+                        "type": "boolean"
+                      },
+                      "DurationIsMaxValueExclusive": {
+                        "type": "boolean"
+                      },
+                      "DurationIsMinValueExclusive": {
+                        "type": "boolean"
+                      },
+                      "DurationMaxValue": {
+                        "type": "number"
+                      },
+                      "DurationMinValue": {
+                        "type": "number"
+                      },
+                      "DurationRangeType": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Values: 1 - 9 (1 - Between, 2 - NotBetween, 3 - EqualTo, 4 - NotEqualTo, 5 - GreaterThan, 6 - LessThan, 7 - GreaterThanEqual, 8 - LessThanEqual, 9 - Nulls"
+                      },
+                      "DurationUnit": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        },
+                        "description": "WorkDurationUnit enum values"
+                      },
+                      "DurationValue": {
+                        "type": "number"
+                      },
+                      "DurationValues": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "EffortIncludeNulls": {
+                        "type": "boolean"
+                      },
+                      "EffortIsMaxValueExclusive": {
+                        "type": "boolean"
+                      },
+                      "EffortIsMinValueExclusive": {
+                        "type": "boolean"
+                      },
+                      "EffortMaxValue": {
+                        "type": "number"
+                      },
+                      "EffortMinValue": {
+                        "type": "number"
+                      },
+                      "EffortRangeType": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Values: 1 - 9 (1 - Between, 2 - NotBetween, 3 - EqualTo, 4 - NotEqualTo, 5 - GreaterThan, 6 - LessThan, 7 - GreaterThanEqual, 8 - LessThanEqual, 9 - Nulls"
+                      },
+                      "EffortValue": {
+                        "type": "number"
+                      },
+                      "EffortValues": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "ForFleet": {
+                        "type": "boolean"
+                      },
+                      "ForPublicSite": {
+                        "type": "boolean"
+                      },
+                      "MaxResults": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "MobileCardLayoutId": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "OtherSysCodeCWId": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "OtherSysCodeCWIdIsInList": {
+                        "type": "boolean"
+                      },
+                      "Printer": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "Priority": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "ProbCategory": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "ProblemCode": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "ProblemSid": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "ProblemSidIsInList": {
+                        "type": "boolean"
+                      },
+                      "QAModel": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        },
+                        "description": "QASequenceModel enum values"
+                      },
+                      "ReqCustFieldCatId": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "ReqCustFieldCatIdIsInList": {
+                        "type": "boolean"
+                      },
+                      "SaveDefinition": {
+                        "type": "boolean",
+                        "description": "Save the definition at the time it is created, SearchName must be populated."
+                      },
+                      "SearchName": {
+                        "type": "string",
+                        "description": "Search name, required if SaveDefinition is true"
+                      },
+                      "SharedWithin": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Make the search available to the user's group or domain"
+                      },
+                      "SRPrintTmpt": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "SubmitTo": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "SubmitToIsInList": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: CreateSearchDefinitionResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "description": "Type: SearchDefinition",
+                          "properties": {
+                            "AlternateCsvUrl": {
+                              "type": "string"
+                            },
+                            "AlternateMapUrl": {
+                              "type": "string"
+                            },
+                            "AlternateServiceUrl": {
+                              "type": "string"
+                            },
+                            "AlternateShapeFileUrl": {
+                              "type": "string"
+                            },
+                            "ApplyToEntity": {
+                              "type": "string"
+                            },
+                            "ApplyToEventLayer": {
+                              "type": "boolean"
+                            },
+                            "ApplyToInbox": {
+                              "type": "boolean"
+                            },
+                            "CalculationId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "CsvUrl": {
+                              "type": "string"
+                            },
+                            "DateTimeModified": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "Description": {
+                              "type": "string"
+                            },
+                            "DomainId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "EmployeeName": {
+                              "type": "string"
+                            },
+                            "EmployeeSid": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "EnableEurl": {
+                              "type": "boolean",
+                              "description": "Enable/disable eURL"
+                            },
+                            "Keywords": {
+                              "type": "string"
+                            },
+                            "LastActivityDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "MapUrl": {
+                              "type": "string"
+                            },
+                            "QueryId": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Saved Query ID after migration"
+                            },
+                            "SearchCustomFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: SearchCustomField",
+                                "properties": {
+                                  "AnswerList": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "Answers": {
+                                    "type": "string"
+                                  },
+                                  "CustFieldId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "SearchId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "TableName": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "SearchDateFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: SearchDateField",
+                                "properties": {
+                                  "DateEnd": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "DateIncrement": {
+                                    "type": "number",
+                                    "format": "double"
+                                  },
+                                  "DateSelectMode": {
+                                    "type": "integer",
+                                    "description": "Enum: DateSelection"
+                                  },
+                                  "DateStart": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "DateUnit": {
+                                    "type": "integer",
+                                    "description": "Enum: RelativeDateUnit"
+                                  },
+                                  "FieldName": {
+                                    "type": "string"
+                                  },
+                                  "IncludeCurrent": {
+                                    "type": "boolean"
+                                  },
+                                  "LastNext": {
+                                    "type": "integer",
+                                    "description": "Enum: RelativeDate"
+                                  },
+                                  "NextDateIncrement": {
+                                    "type": "number",
+                                    "format": "double"
+                                  },
+                                  "NotInDateRange": {
+                                    "type": "boolean"
+                                  },
+                                  "SearchId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "TableName": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "SearchFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: SearchField",
+                                "properties": {
+                                  "FieldName": {
+                                    "type": "string"
+                                  },
+                                  "FieldValueList": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "FieldValues": {
+                                    "type": "string"
+                                  },
+                                  "SearchId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "TableName": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "SearchFor": {
+                              "type": "integer",
+                              "description": "Enum: SearchType"
+                            },
+                            "SearchGroupByFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: SearchResultField",
+                                "properties": {
+                                  "DescendingOrder": {
+                                    "type": "boolean"
+                                  },
+                                  "FieldCaption": {
+                                    "type": "string"
+                                  },
+                                  "FieldName": {
+                                    "type": "string"
+                                  },
+                                  "GroupBy": {
+                                    "type": "boolean"
+                                  },
+                                  "GroupBySequence": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "IsOrderByField": {
+                                    "type": "boolean"
+                                  },
+                                  "OrderBySequence": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "SearchId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "SequenceId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "TableName": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "SearchId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "SearchMapLayerFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: SearchMapLayerField",
+                                "properties": {
+                                  "FieldValueList": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "FieldValues": {
+                                    "type": "string"
+                                  },
+                                  "MapLayer": {
+                                    "type": "string"
+                                  },
+                                  "MapLayerField": {
+                                    "type": "string"
+                                  },
+                                  "SearchId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "TemplateId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                }
+                              }
+                            },
+                            "SearchName": {
+                              "type": "string"
+                            },
+                            "SearchNumericFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: SearchNumericField",
+                                "properties": {
+                                  "FieldName": {
+                                    "type": "string"
+                                  },
+                                  "FieldValueList": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "FieldValues": {
+                                    "type": "string"
+                                  },
+                                  "FormattedString": {
+                                    "type": "string"
+                                  },
+                                  "IncludeNulls": {
+                                    "type": "boolean"
+                                  },
+                                  "IsMaxValueExclusive": {
+                                    "type": "boolean"
+                                  },
+                                  "IsMinValueExclusive": {
+                                    "type": "boolean"
+                                  },
+                                  "MaxTableFieldMultiplier": {
+                                    "type": "number"
+                                  },
+                                  "MaxTableFieldName": {
+                                    "type": "string"
+                                  },
+                                  "MaxValue": {
+                                    "type": "number"
+                                  },
+                                  "MinTableFieldMultiplier": {
+                                    "type": "number"
+                                  },
+                                  "MinTableFieldName": {
+                                    "type": "string"
+                                  },
+                                  "MinValue": {
+                                    "type": "number"
+                                  },
+                                  "SearchId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "TableName": {
+                                    "type": "string"
+                                  },
+                                  "UseTableFieldForMax": {
+                                    "type": "boolean"
+                                  },
+                                  "UseTableFieldForMin": {
+                                    "type": "boolean"
+                                  },
+                                  "ValueMode": {
+                                    "type": "integer",
+                                    "description": "Enum: NumericValueMode"
+                                  }
+                                }
+                              }
+                            },
+                            "SearchPolygonFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: SearchPolygonField",
+                                "properties": {
+                                  "FieldName": {
+                                    "type": "string"
+                                  },
+                                  "SearchId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "TableName": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "SearchQAFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: SearchQAField",
+                                "properties": {
+                                  "AnswerList": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "Answers": {
+                                    "type": "string"
+                                  },
+                                  "FieldName": {
+                                    "type": "string"
+                                  },
+                                  "QuestionId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "SearchId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "TableName": {
+                                    "type": "string"
+                                  },
+                                  "TemplateId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                }
+                              }
+                            },
+                            "SearchQANumericFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: SearchQANumericField",
+                                "properties": {
+                                  "FieldName": {
+                                    "type": "string"
+                                  },
+                                  "FieldValueList": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "FieldValues": {
+                                    "type": "string"
+                                  },
+                                  "IncludeNulls": {
+                                    "type": "boolean"
+                                  },
+                                  "IsMaxValueExclusive": {
+                                    "type": "boolean"
+                                  },
+                                  "IsMinValueExclusive": {
+                                    "type": "boolean"
+                                  },
+                                  "MaxTableFieldMultiplier": {
+                                    "type": "number"
+                                  },
+                                  "MaxTableFieldName": {
+                                    "type": "string"
+                                  },
+                                  "MaxValue": {
+                                    "type": "number"
+                                  },
+                                  "MinTableFieldMultiplier": {
+                                    "type": "number"
+                                  },
+                                  "MinTableFieldName": {
+                                    "type": "string"
+                                  },
+                                  "MinValue": {
+                                    "type": "number"
+                                  },
+                                  "QuestionId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "SearchId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "TableName": {
+                                    "type": "string"
+                                  },
+                                  "TemplateId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "UseTableFieldForMax": {
+                                    "type": "boolean"
+                                  },
+                                  "UseTableFieldForMin": {
+                                    "type": "boolean"
+                                  },
+                                  "ValueMode": {
+                                    "type": "integer",
+                                    "description": "Enum: NumericValueMode"
+                                  }
+                                }
+                              }
+                            },
+                            "SearchResultFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Type: SearchResultField",
+                                "properties": {
+                                  "DescendingOrder": {
+                                    "type": "boolean"
+                                  },
+                                  "FieldCaption": {
+                                    "type": "string"
+                                  },
+                                  "FieldName": {
+                                    "type": "string"
+                                  },
+                                  "GroupBy": {
+                                    "type": "boolean"
+                                  },
+                                  "GroupBySequence": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "IsOrderByField": {
+                                    "type": "boolean"
+                                  },
+                                  "OrderBySequence": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "SearchId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "SequenceId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "TableName": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "ServiceUrl": {
+                              "type": "string"
+                            },
+                            "ShapeFileUrl": {
+                              "type": "string"
+                            },
+                            "SharedWithin": {
+                              "type": "integer",
+                              "description": "Enum: ApplyLevel"
+                            },
+                            "StartDayOfWeek": {
+                              "type": "integer",
+                              "description": "Enum: DayOfWeek"
+                            },
+                            "TableName": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/ServiceRequestTemplate/QA": {
+      "post": {
+        "tags": [
+          "ServiceRequestTemplate"
+        ],
+        "summary": "Get the questions and answers for an service request template",
+        "operationId": "Post_Ams_ServiceRequestTemplate_QA",
+        "requestBody": {
+          "description": "Request parameters for QA",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "ProblemSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    },
+                    "required": [
+                      "ProblemSids"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: QAResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: ProblemQA",
+                            "properties": {
+                              "Answers": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "description": "Type: QuestionAnswerBase",
+                                  "properties": {
+                                    "Answer": {
+                                      "type": "string"
+                                    },
+                                    "AnswerFormat": {
+                                      "type": "string"
+                                    },
+                                    "AnswerId": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "AnswerSequence": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "DispatchTo": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "DispatchToFieldName": {
+                                      "type": "string"
+                                    },
+                                    "NextQuestionId": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "Priority": {
+                                      "type": "string"
+                                    },
+                                    "QuestionId": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "SubmitTo": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "SubmitToCrewId": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "SubmitToFieldName": {
+                                      "type": "string"
+                                    },
+                                    "SubmitToLayerName": {
+                                      "type": "string"
+                                    },
+                                    "TellCaller": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "BranchingModel": {
+                                "type": "boolean"
+                              },
+                              "ProblemSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Questions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "description": "Type: ProblemQuestionBase",
+                                  "properties": {
+                                    "ProblemSid": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "Question": {
+                                      "type": "string"
+                                    },
+                                    "QuestionId": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "QuestionSequence": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/ServiceRequestTemplate/Search": {
+      "post": {
+        "tags": [
+          "ServiceRequestTemplate"
+        ],
+        "summary": "Get a list of template ids",
+        "operationId": "Post_Ams_ServiceRequestTemplate_Search",
+        "requestBody": {
+          "description": "Request parameters for Search",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "ApplyToEntity": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Filter by ApplyToEntity"
+                      },
+                      "AutoClose": {
+                        "type": "boolean"
+                      },
+                      "Cancel": {
+                        "type": "boolean"
+                      },
+                      "DateModifiedBegin": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "DateModifiedEnd": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "DateModifiedIsNull": {
+                        "type": "boolean"
+                      },
+                      "DateModifiedNotInRange": {
+                        "type": "boolean"
+                      },
+                      "DateModifiedRangeIncludeCurrent": {
+                        "type": "boolean"
+                      },
+                      "DateModifiedRangeLast": {
+                        "type": "number",
+                        "format": "double"
+                      },
+                      "DateModifiedRangeNext": {
+                        "type": "number",
+                        "format": "double"
+                      },
+                      "DateModifiedRangeUnits": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "DefaultProject": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "DefaultProjectSid": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "DefaultProjectSidIsInList": {
+                        "type": "boolean"
+                      },
+                      "Description": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "DispatchTo": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "DispatchToIsInList": {
+                        "type": "boolean"
+                      },
+                      "DomainId": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "DomainIdIsInList": {
+                        "type": "boolean"
+                      },
+                      "DurationIncludeNulls": {
+                        "type": "boolean"
+                      },
+                      "DurationIsMaxValueExclusive": {
+                        "type": "boolean"
+                      },
+                      "DurationIsMinValueExclusive": {
+                        "type": "boolean"
+                      },
+                      "DurationMaxValue": {
+                        "type": "number"
+                      },
+                      "DurationMinValue": {
+                        "type": "number"
+                      },
+                      "DurationRangeType": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Values: 1 - 9 (1 - Between, 2 - NotBetween, 3 - EqualTo, 4 - NotEqualTo, 5 - GreaterThan, 6 - LessThan, 7 - GreaterThanEqual, 8 - LessThanEqual, 9 - Nulls"
+                      },
+                      "DurationUnit": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        },
+                        "description": "WorkDurationUnit enum values"
+                      },
+                      "DurationValue": {
+                        "type": "number"
+                      },
+                      "DurationValues": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "EffortIncludeNulls": {
+                        "type": "boolean"
+                      },
+                      "EffortIsMaxValueExclusive": {
+                        "type": "boolean"
+                      },
+                      "EffortIsMinValueExclusive": {
+                        "type": "boolean"
+                      },
+                      "EffortMaxValue": {
+                        "type": "number"
+                      },
+                      "EffortMinValue": {
+                        "type": "number"
+                      },
+                      "EffortRangeType": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Values: 1 - 9 (1 - Between, 2 - NotBetween, 3 - EqualTo, 4 - NotEqualTo, 5 - GreaterThan, 6 - LessThan, 7 - GreaterThanEqual, 8 - LessThanEqual, 9 - Nulls"
+                      },
+                      "EffortValue": {
+                        "type": "number"
+                      },
+                      "EffortValues": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "ForFleet": {
+                        "type": "boolean"
+                      },
+                      "ForPublicSite": {
+                        "type": "boolean"
+                      },
+                      "MaxResults": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "MobileCardLayoutId": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "OtherSysCodeCWId": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "OtherSysCodeCWIdIsInList": {
+                        "type": "boolean"
+                      },
+                      "Printer": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "Priority": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "ProbCategory": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "ProblemCode": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "ProblemSid": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "ProblemSidIsInList": {
+                        "type": "boolean"
+                      },
+                      "QAModel": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        },
+                        "description": "QASequenceModel enum values"
+                      },
+                      "ReqCustFieldCatId": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "ReqCustFieldCatIdIsInList": {
+                        "type": "boolean"
+                      },
+                      "SRPrintTmpt": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "SubmitTo": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "SubmitToIsInList": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: SearchResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "format": "int32"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/ServiceRequestTemplate/Templates": {
+      "post": {
+        "tags": [
+          "ServiceRequestTemplate"
+        ],
+        "summary": "Get service request templates",
+        "operationId": "Post_Ams_ServiceRequestTemplate_Templates",
+        "requestBody": {
+          "description": "Request parameters for Templates",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "ApplyToEntity": {
+                        "type": "string",
+                        "description": "Filter by ApplyToEntity"
+                      },
+                      "CanCreate": {
+                        "type": "boolean",
+                        "description": "If true, only return templates the user can create, ignored if false or null, default is false"
+                      },
+                      "DomainId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Get templates from specific domain.  Defaults to current user domain."
+                      },
+                      "IncludeInactive": {
+                        "type": "boolean",
+                        "description": "If true, returns inactive templates, default is false"
+                      },
+                      "MaximumDateModified": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "MinimumDateModified": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "TemplateIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: TemplatesResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: ProblemLeafBase",
+                            "properties": {
+                              "ApplyToEntity": {
+                                "type": "string"
+                              },
+                              "AutoClose": {
+                                "type": "boolean"
+                              },
+                              "Cancel": {
+                                "type": "boolean"
+                              },
+                              "Comments": {
+                                "type": "string"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DefaultCrewId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "DefaultProject": {
+                                "type": "string"
+                              },
+                              "DefaultProjectSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DispatchTo": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Duration": {
+                                "type": "number"
+                              },
+                              "DurationUnit": {
+                                "type": "integer",
+                                "description": "Enum: WorkDurationUnit"
+                              },
+                              "Effort": {
+                                "type": "number"
+                              },
+                              "ForFleet": {
+                                "type": "boolean"
+                              },
+                              "ForPublicSite": {
+                                "type": "boolean"
+                              },
+                              "MobileCardLayoutId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OtherSysCode": {
+                                "type": "string"
+                              },
+                              "OtherSysCodeCWId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OtherSysDesc1": {
+                                "type": "string"
+                              },
+                              "OtherSysDesc2": {
+                                "type": "string"
+                              },
+                              "Printer": {
+                                "type": "string"
+                              },
+                              "Priority": {
+                                "type": "string"
+                              },
+                              "PriorityGroupId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "ProbCategory": {
+                                "type": "string"
+                              },
+                              "ProblemCode": {
+                                "type": "string"
+                              },
+                              "ProblemSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "QAModel": {
+                                "type": "integer",
+                                "description": "Enum: QASequenceModel"
+                              },
+                              "ReqCustFieldCatId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "SRPrintTmpt": {
+                                "type": "string"
+                              },
+                              "SubmitTo": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "SubmitToCrew": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/ServiceRequestTemplate/WorkOrderTemplates": {
+      "post": {
+        "tags": [
+          "ServiceRequestTemplate"
+        ],
+        "summary": "Get work order templates that are associated to this request type",
+        "operationId": "Post_Ams_ServiceRequestTemplate_WorkOrderTemplates",
+        "requestBody": {
+          "description": "Request parameters for WorkOrderTemplates",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "ProblemSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "IncludeInactive": {
+                        "type": "boolean",
+                        "description": "Include inactive work order templates, default only returns active work order templates"
+                      }
+                    },
+                    "required": [
+                      "ProblemSids"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: WorkOrderTemplatesResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: ProblemWOTemplate",
+                            "properties": {
+                              "ApplyToEntity": {
+                                "type": "string"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "ProblemLeaf": {
+                                "type": "object",
+                                "description": "Type: ProblemLeaf",
+                                "properties": {
+                                  "ApplyToEntity": {
+                                    "type": "string"
+                                  },
+                                  "AutoClose": {
+                                    "type": "boolean"
+                                  },
+                                  "Cancel": {
+                                    "type": "boolean"
+                                  },
+                                  "Comments": {
+                                    "type": "string"
+                                  },
+                                  "DateModified": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "DefaultCrewId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "DefaultProject": {
+                                    "type": "string"
+                                  },
+                                  "DefaultProjectSid": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Description": {
+                                    "type": "string"
+                                  },
+                                  "DispatchTo": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "DomainId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Duration": {
+                                    "type": "number"
+                                  },
+                                  "DurationUnit": {
+                                    "type": "integer",
+                                    "description": "Enum: WorkDurationUnit"
+                                  },
+                                  "Effort": {
+                                    "type": "number"
+                                  },
+                                  "ForFleet": {
+                                    "type": "boolean"
+                                  },
+                                  "ForPublicSite": {
+                                    "type": "boolean"
+                                  },
+                                  "MobileCardLayoutId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "OtherSysCode": {
+                                    "type": "string"
+                                  },
+                                  "OtherSysCodeCWId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "OtherSysDesc1": {
+                                    "type": "string"
+                                  },
+                                  "OtherSysDesc2": {
+                                    "type": "string"
+                                  },
+                                  "Printer": {
+                                    "type": "string"
+                                  },
+                                  "Priority": {
+                                    "type": "string"
+                                  },
+                                  "PriorityGroupId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "ProbCategory": {
+                                    "type": "string"
+                                  },
+                                  "ProbGroupRights": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "Type: ProbGroupRight",
+                                      "properties": {
+                                        "CanAdd": {
+                                          "type": "boolean"
+                                        },
+                                        "CanDelete": {
+                                          "type": "boolean"
+                                        },
+                                        "CanUpdate": {
+                                          "type": "boolean"
+                                        },
+                                        "CanView": {
+                                          "type": "boolean"
+                                        },
+                                        "CanViewCost": {
+                                          "type": "boolean"
+                                        },
+                                        "DomainName": {
+                                          "type": "string"
+                                        },
+                                        "GroupId": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "GroupName": {
+                                          "type": "string"
+                                        },
+                                        "ProblemLeaf": {
+                                          "$ref": "#/components/schemas/ProblemLeaf"
+                                        },
+                                        "ProblemSid": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "TableName": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ProblemAttachments": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "Type: ProblemAttachment",
+                                      "properties": {
+                                        "AttachedBy": {
+                                          "type": "string"
+                                        },
+                                        "AttachedBySid": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "Attachment": {
+                                          "type": "string"
+                                        },
+                                        "DateTimeAttached": {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        },
+                                        "ProblemLeaf": {
+                                          "$ref": "#/components/schemas/ProblemLeaf"
+                                        },
+                                        "ProblemSid": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ProblemCode": {
+                                    "type": "string"
+                                  },
+                                  "ProblemComments": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "Type: ProblemComment",
+                                      "properties": {
+                                        "Comments": {
+                                          "type": "string"
+                                        },
+                                        "ObjectId": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "ProblemSid": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ProblemMapLayers": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "Type: TemplateMapLayer",
+                                      "properties": {
+                                        "Id": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "MapLayer": {
+                                          "type": "string"
+                                        },
+                                        "MapLayerField": {
+                                          "type": "string"
+                                        },
+                                        "SourceType": {
+                                          "type": "integer",
+                                          "description": "Enum: TemplateMapLayerSourceType"
+                                        },
+                                        "TemplateId": {
+                                          "type": "integer",
+                                          "format": "int64"
+                                        },
+                                        "TemplateUid": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ProblemPriorities": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "Type: ProblemPriority",
+                                      "properties": {
+                                        "Description": {
+                                          "type": "string"
+                                        },
+                                        "Duration": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "DurationUnit": {
+                                          "type": "integer",
+                                          "description": "Enum: WorkDurationUnit"
+                                        },
+                                        "Priority": {
+                                          "type": "string"
+                                        },
+                                        "PriorityId": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "PriorityOrder": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "ProblemLeaf": {
+                                          "$ref": "#/components/schemas/ProblemLeaf"
+                                        },
+                                        "ProblemSid": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ProblemQuestions": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "Type: ProblemQuestion",
+                                      "properties": {
+                                        "ProblemSid": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "Question": {
+                                          "type": "string"
+                                        },
+                                        "QuestionAnswers": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "description": "Type: QuestionAnswerBase",
+                                            "properties": {
+                                              "Answer": {
+                                                "type": "string"
+                                              },
+                                              "AnswerFormat": {
+                                                "type": "string"
+                                              },
+                                              "AnswerId": {
+                                                "type": "integer",
+                                                "format": "int32"
+                                              },
+                                              "AnswerSequence": {
+                                                "type": "integer",
+                                                "format": "int32"
+                                              },
+                                              "DispatchTo": {
+                                                "type": "integer",
+                                                "format": "int32"
+                                              },
+                                              "DispatchToFieldName": {
+                                                "type": "string"
+                                              },
+                                              "NextQuestionId": {
+                                                "type": "integer",
+                                                "format": "int32"
+                                              },
+                                              "Priority": {
+                                                "type": "string"
+                                              },
+                                              "QuestionId": {
+                                                "type": "integer",
+                                                "format": "int32"
+                                              },
+                                              "SubmitTo": {
+                                                "type": "integer",
+                                                "format": "int32"
+                                              },
+                                              "SubmitToCrewId": {
+                                                "type": "integer",
+                                                "format": "int32"
+                                              },
+                                              "SubmitToFieldName": {
+                                                "type": "string"
+                                              },
+                                              "SubmitToLayerName": {
+                                                "type": "string"
+                                              },
+                                              "TellCaller": {
+                                                "type": "string"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "QuestionId": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "QuestionSequence": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ProblemSid": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "ProblemUpdateFields": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "Type: ProblemUpdateField",
+                                      "properties": {
+                                        "AllowEmptyValue": {
+                                          "type": "boolean"
+                                        },
+                                        "AssetField": {
+                                          "type": "string"
+                                        },
+                                        "AssetType": {
+                                          "type": "string"
+                                        },
+                                        "CustomFieldId": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "CustomValue": {
+                                          "type": "string"
+                                        },
+                                        "EventName": {
+                                          "type": "integer",
+                                          "description": "Enum: SREvent"
+                                        },
+                                        "ProblemSid": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "QuestionId": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        },
+                                        "SRField": {
+                                          "type": "string"
+                                        },
+                                        "Tag": {
+                                          "type": "object"
+                                        },
+                                        "UpdateId": {
+                                          "type": "integer",
+                                          "format": "int32"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ProblemWOTemplates": {
+                                    "type": "array",
+                                    "items": {
+                                      "$ref": "#/components/schemas/ProblemWOTemplate"
+                                    }
+                                  },
+                                  "QAModel": {
+                                    "type": "integer",
+                                    "description": "Enum: QASequenceModel"
+                                  },
+                                  "ReqCustFieldCatId": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "SRPrintTmpt": {
+                                    "type": "string"
+                                  },
+                                  "SubmitTo": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "SubmitToCrew": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                }
+                              },
+                              "ProblemSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "WOTemplateId": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      },
+      "ProblemLeaf": {
+        "type": "object",
+        "description": "Type: ProblemLeaf",
+        "properties": {
+          "ApplyToEntity": {
+            "type": "string"
+          },
+          "AutoClose": {
+            "type": "boolean"
+          },
+          "Cancel": {
+            "type": "boolean"
+          },
+          "Comments": {
+            "type": "string"
+          },
+          "DateModified": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "DefaultCrewId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "DefaultProject": {
+            "type": "string"
+          },
+          "DefaultProjectSid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Description": {
+            "type": "string"
+          },
+          "DispatchTo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "DomainId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Duration": {
+            "type": "number"
+          },
+          "DurationUnit": {
+            "type": "integer",
+            "description": "Enum: WorkDurationUnit"
+          },
+          "Effort": {
+            "type": "number"
+          },
+          "ForFleet": {
+            "type": "boolean"
+          },
+          "ForPublicSite": {
+            "type": "boolean"
+          },
+          "MobileCardLayoutId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "OtherSysCode": {
+            "type": "string"
+          },
+          "OtherSysCodeCWId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "OtherSysDesc1": {
+            "type": "string"
+          },
+          "OtherSysDesc2": {
+            "type": "string"
+          },
+          "Printer": {
+            "type": "string"
+          },
+          "Priority": {
+            "type": "string"
+          },
+          "PriorityGroupId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ProbCategory": {
+            "type": "string"
+          },
+          "ProbGroupRights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProbGroupRight"
+            }
+          },
+          "ProblemAttachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProblemAttachment"
+            }
+          },
+          "ProblemCode": {
+            "type": "string"
+          },
+          "ProblemComments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProblemComment"
+            }
+          },
+          "ProblemMapLayers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TemplateMapLayer"
+            }
+          },
+          "ProblemPriorities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProblemPriority"
+            }
+          },
+          "ProblemQuestions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProblemQuestion"
+            }
+          },
+          "ProblemSid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ProblemUpdateFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProblemUpdateField"
+            }
+          },
+          "ProblemWOTemplates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProblemWOTemplate"
+            }
+          },
+          "QAModel": {
+            "type": "integer",
+            "description": "Enum: QASequenceModel"
+          },
+          "ReqCustFieldCatId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SRPrintTmpt": {
+            "type": "string"
+          },
+          "SubmitTo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SubmitToCrew": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ProblemWOTemplate": {
+        "type": "object",
+        "description": "Type: ProblemWOTemplate",
+        "properties": {
+          "ApplyToEntity": {
+            "type": "string"
+          },
+          "Description": {
+            "type": "string"
+          },
+          "ProblemLeaf": {
+            "$ref": "#/components/schemas/ProblemLeaf"
+          },
+          "ProblemSid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "WOTemplateId": {
+            "type": "string"
+          }
+        }
+      },
+      "ProbGroupRight": {
+        "type": "object",
+        "description": "Type: ProbGroupRight",
+        "properties": {
+          "CanAdd": {
+            "type": "boolean"
+          },
+          "CanDelete": {
+            "type": "boolean"
+          },
+          "CanUpdate": {
+            "type": "boolean"
+          },
+          "CanView": {
+            "type": "boolean"
+          },
+          "CanViewCost": {
+            "type": "boolean"
+          },
+          "DomainName": {
+            "type": "string"
+          },
+          "GroupId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "GroupName": {
+            "type": "string"
+          },
+          "ProblemLeaf": {
+            "$ref": "#/components/schemas/ProblemLeaf"
+          },
+          "ProblemSid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "TableName": {
+            "type": "string"
+          }
+        }
+      },
+      "ProblemAttachment": {
+        "type": "object",
+        "description": "Type: ProblemAttachment",
+        "properties": {
+          "AttachedBy": {
+            "type": "string"
+          },
+          "AttachedBySid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Attachment": {
+            "type": "string"
+          },
+          "DateTimeAttached": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ProblemLeaf": {
+            "$ref": "#/components/schemas/ProblemLeaf"
+          },
+          "ProblemSid": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ProblemComment": {
+        "type": "object",
+        "description": "Type: ProblemComment",
+        "properties": {
+          "Comments": {
+            "type": "string"
+          },
+          "ObjectId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ProblemSid": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "TemplateMapLayer": {
+        "type": "object",
+        "description": "Type: TemplateMapLayer",
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "MapLayer": {
+            "type": "string"
+          },
+          "MapLayerField": {
+            "type": "string"
+          },
+          "SourceType": {
+            "type": "integer",
+            "description": "Enum: TemplateMapLayerSourceType"
+          },
+          "TemplateId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "TemplateUid": {
+            "type": "string"
+          }
+        }
+      },
+      "ProblemPriority": {
+        "type": "object",
+        "description": "Type: ProblemPriority",
+        "properties": {
+          "Description": {
+            "type": "string"
+          },
+          "Duration": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "DurationUnit": {
+            "type": "integer",
+            "description": "Enum: WorkDurationUnit"
+          },
+          "Priority": {
+            "type": "string"
+          },
+          "PriorityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "PriorityOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ProblemLeaf": {
+            "$ref": "#/components/schemas/ProblemLeaf"
+          },
+          "ProblemSid": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ProblemQuestion": {
+        "type": "object",
+        "description": "Type: ProblemQuestion",
+        "properties": {
+          "ProblemSid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Question": {
+            "type": "string"
+          },
+          "QuestionAnswers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuestionAnswerBase"
+            }
+          },
+          "QuestionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "QuestionSequence": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ProblemUpdateField": {
+        "type": "object",
+        "description": "Type: ProblemUpdateField",
+        "properties": {
+          "AllowEmptyValue": {
+            "type": "boolean"
+          },
+          "AssetField": {
+            "type": "string"
+          },
+          "AssetType": {
+            "type": "string"
+          },
+          "CustomFieldId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "CustomValue": {
+            "type": "string"
+          },
+          "EventName": {
+            "type": "integer",
+            "description": "Enum: SREvent"
+          },
+          "ProblemSid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "QuestionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SRField": {
+            "type": "string"
+          },
+          "Tag": {
+            "type": "object"
+          },
+          "UpdateId": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "QuestionAnswerBase": {
+        "type": "object",
+        "description": "Type: QuestionAnswerBase",
+        "properties": {
+          "Answer": {
+            "type": "string"
+          },
+          "AnswerFormat": {
+            "type": "string"
+          },
+          "AnswerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "AnswerSequence": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "DispatchTo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "DispatchToFieldName": {
+            "type": "string"
+          },
+          "NextQuestionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Priority": {
+            "type": "string"
+          },
+          "QuestionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SubmitTo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SubmitToCrewId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SubmitToFieldName": {
+            "type": "string"
+          },
+          "SubmitToLayerName": {
+            "type": "string"
+          },
+          "TellCaller": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Pll/NotificationCase",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/pll-notification-case/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "NotificationCase"
+    }
+  ],
+  "paths": {
+    "/Pll/NotificationCase/GetNotificationCaseList": {
+      "post": {
+        "tags": [
+          "NotificationCase"
+        ],
+        "summary": "Get all NotificationCase",
+        "operationId": "Post_Pll_NotificationCase_GetNotificationCaseList",
+        "requestBody": {
+          "description": "Request parameters for GetNotificationCaseList",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "Limit": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum number of records to return"
+                      },
+                      "Offset": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Number of items to bypass before returning the remaining items."
+                      },
+                      "SortDir": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "ASC = 0, DESC = 1"
+                      },
+                      "SortField": {
+                        "type": "string",
+                        "description": "Use comma delimited string for multiple sort fields."
+                      },
+                      "WhereClause": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "description": "Type: FilterCondition",
+                          "properties": {
+                            "CloseParenthesis": {
+                              "type": "boolean"
+                            },
+                            "ConjunctiveOperator": {
+                              "type": "string"
+                            },
+                            "FilterColumn": {
+                              "type": "string"
+                            },
+                            "FilterOperator": {
+                              "type": "string"
+                            },
+                            "FilterValue": {
+                              "type": "object"
+                            },
+                            "OpenParenthesis": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: GetNotificationCaseListResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: NotificationCaseItem",
+                            "properties": {
+                              "CaseCreatedInternalEmail": {
+                                "type": "string"
+                              },
+                              "CaseDesc": {
+                                "type": "string"
+                              },
+                              "CaseStatusInternalEmail": {
+                                "type": "string"
+                              },
+                              "CaseType": {
+                                "type": "string"
+                              },
+                              "CaseTypeId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ContrNotificationCategory": {
+                                "type": "string"
+                              },
+                              "ContrNotificationTypeCode": {
+                                "type": "string"
+                              },
+                              "ContrNotificationTypeDesc": {
+                                "type": "string"
+                              },
+                              "CreatedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "CreatedByLoginId": {
+                                "type": "string"
+                              },
+                              "DateCreated": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateExpired": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "DateModified": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "EventFlag": {
+                                "type": "string"
+                              },
+                              "EventFlagValue": {
+                                "type": "string"
+                              },
+                              "ExpiredFlag": {
+                                "type": "string"
+                              },
+                              "ModifiedBy": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "ModifiedByLoginId": {
+                                "type": "string"
+                              },
+                              "NotificationCaseId": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "NotificationTypeIdContractr": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "NotificationTypeIdPeople": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "NotifyContractorFlag": {
+                                "type": "string"
+                              },
+                              "NotifyPeopleRoleFlag": {
+                                "type": "string"
+                              },
+                              "RoleNotificationCategory": {
+                                "type": "string"
+                              },
+                              "RoleNotificationTypeCode": {
+                                "type": "string"
+                              },
+                              "RoleNotificationTypeDesc": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}

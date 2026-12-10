@@ -1,0 +1,2845 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Ams/EquipmentCost",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/ams-equipment-cost/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "EquipmentCost"
+    }
+  ],
+  "paths": {
+    "/Ams/EquipmentCost/AddInspectionCosts": {
+      "post": {
+        "tags": [
+          "EquipmentCost"
+        ],
+        "summary": "Add equipment costs to a inspection",
+        "operationId": "Post_Ams_EquipmentCost_AddInspectionCosts",
+        "requestBody": {
+          "description": "Request parameters for AddInspectionCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "InspectionId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "AcctNum": {
+                        "type": "string"
+                      },
+                      "ContractorEquipmentCost": {
+                        "type": "number"
+                      },
+                      "ContractorEquipmentDescription": {
+                        "type": "string"
+                      },
+                      "ContractorEquipmentId": {
+                        "type": "string"
+                      },
+                      "ContractorSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "EquipmentSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      },
+                      "FinishDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "Hours": {
+                        "type": "number"
+                      },
+                      "OperatorId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Only applies to actual equipment cost"
+                      },
+                      "StartDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "Units": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "InspectionId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddInspectionCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: InspectionEquipmentCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EntityType": {
+                                "type": "string"
+                              },
+                              "EntityUid": {
+                                "type": "string"
+                              },
+                              "EquipmentCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentUid": {
+                                "type": "string"
+                              },
+                              "FinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "HoursRequired": {
+                                "type": "number"
+                              },
+                              "InspectionId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OperatorId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: EquipmentRateType"
+                              },
+                              "ReserveTransId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Source": {
+                                "type": "string"
+                              },
+                              "StartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "UnitsRequired": {
+                                "type": "number"
+                              },
+                              "UsageType": {
+                                "type": "integer",
+                                "description": "Enum: CostUsage"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/EquipmentCost/AddRequestCosts": {
+      "post": {
+        "tags": [
+          "EquipmentCost"
+        ],
+        "summary": "Add equipment costs to a service request",
+        "operationId": "Post_Ams_EquipmentCost_AddRequestCosts",
+        "requestBody": {
+          "description": "Request parameters for AddRequestCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "RequestId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "AcctNum": {
+                        "type": "string"
+                      },
+                      "ContractorEquipmentCost": {
+                        "type": "number"
+                      },
+                      "ContractorEquipmentDescription": {
+                        "type": "string"
+                      },
+                      "ContractorEquipmentId": {
+                        "type": "string"
+                      },
+                      "ContractorSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "EquipmentSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      },
+                      "FinishDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "Hours": {
+                        "type": "number"
+                      },
+                      "OperatorId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Only applies to actual equipment cost"
+                      },
+                      "StartDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "Units": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "RequestId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddRequestCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: RequestEquipmentCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentUid": {
+                                "type": "string"
+                              },
+                              "FinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "HoursRequired": {
+                                "type": "number"
+                              },
+                              "OperatorId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: EquipmentRateType"
+                              },
+                              "RequestId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "ReserveTransId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Source": {
+                                "type": "string"
+                              },
+                              "StartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "UnitsRequired": {
+                                "type": "number"
+                              },
+                              "UsageType": {
+                                "type": "integer",
+                                "description": "Enum: CostUsage"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/EquipmentCost/AddWorkOrderCosts": {
+      "post": {
+        "tags": [
+          "EquipmentCost"
+        ],
+        "summary": "Add equipment costs to a work order",
+        "operationId": "Post_Ams_EquipmentCost_AddWorkOrderCosts",
+        "requestBody": {
+          "description": "Request parameters for AddWorkOrderCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "WorkOrderId": {
+                        "type": "string"
+                      },
+                      "WorkOrderSid": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "AcctNum": {
+                        "type": "string"
+                      },
+                      "ContractorEquipmentCost": {
+                        "type": "number"
+                      },
+                      "ContractorEquipmentDescription": {
+                        "type": "string"
+                      },
+                      "ContractorEquipmentId": {
+                        "type": "string"
+                      },
+                      "ContractorSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Entities": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "description": "Type: WorkOrderEntity",
+                          "properties": {
+                            "Address": {
+                              "type": "string"
+                            },
+                            "AttributeOIDFieldName": {
+                              "type": "string"
+                            },
+                            "Attributes": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "object"
+                              }
+                            },
+                            "AttributeUIDFieldName": {
+                              "type": "string"
+                            },
+                            "EntitySid": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "EntityType": {
+                              "type": "string"
+                            },
+                            "EntityUid": {
+                              "type": "string"
+                            },
+                            "Facility_Id": {
+                              "type": "string"
+                            },
+                            "FeatureId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "FeatureType": {
+                              "type": "string"
+                            },
+                            "FeatureUid": {
+                              "type": "string"
+                            },
+                            "IsBlank": {
+                              "type": "boolean"
+                            },
+                            "LegacyId": {
+                              "type": "string"
+                            },
+                            "Level_Id": {
+                              "type": "string"
+                            },
+                            "Location": {
+                              "type": "string"
+                            },
+                            "ObjectId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "RelatedFeature": {
+                              "$ref": "#/components/schemas/WorkOrderEntity"
+                            },
+                            "RequestId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "Tag": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "object"
+                              }
+                            },
+                            "TileNo": {
+                              "type": "string"
+                            },
+                            "WarrantyDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "WorkCompleted": {
+                              "type": "boolean"
+                            },
+                            "WorkOrderId": {
+                              "type": "string"
+                            },
+                            "WorkOrderSid": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "X": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "Y": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "Z": {
+                              "type": "number",
+                              "format": "double"
+                            }
+                          }
+                        }
+                      },
+                      "EquipmentSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      },
+                      "FinalRead": {
+                        "type": "number"
+                      },
+                      "FinishDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "Hours": {
+                        "type": "number"
+                      },
+                      "InitialRead": {
+                        "type": "number"
+                      },
+                      "OperatorId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Only applies to actual equipment cost"
+                      },
+                      "StartDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "TaskIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Units": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "WorkOrderId",
+                      "WorkOrderSid"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddWorkOrderCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: EquipmentCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EntityType": {
+                                "type": "string"
+                              },
+                              "EntityUid": {
+                                "type": "string"
+                              },
+                              "EquipmentCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentUid": {
+                                "type": "string"
+                              },
+                              "FinalRead": {
+                                "type": "number"
+                              },
+                              "FinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "HoursRequired": {
+                                "type": "number"
+                              },
+                              "InitialRead": {
+                                "type": "number"
+                              },
+                              "OperatorId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: EquipmentRateType"
+                              },
+                              "ReserveTransId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Source": {
+                                "type": "string"
+                              },
+                              "StartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TaskName": {
+                                "type": "string"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "UnitsRequired": {
+                                "type": "number"
+                              },
+                              "UsageType": {
+                                "type": "integer",
+                                "description": "Enum: CostUsage"
+                              },
+                              "WorkOrderId": {
+                                "type": "string"
+                              },
+                              "WorkOrderSid": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "WOTaskId": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/EquipmentCost/DeleteInspectionCosts": {
+      "post": {
+        "tags": [
+          "EquipmentCost"
+        ],
+        "summary": "Delete equipment costs from a inspection",
+        "operationId": "Post_Ams_EquipmentCost_DeleteInspectionCosts",
+        "requestBody": {
+          "description": "Request parameters for DeleteInspectionCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "EquipmentCostIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "EquipmentCostIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteInspectionCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/EquipmentCost/DeleteRequestCosts": {
+      "post": {
+        "tags": [
+          "EquipmentCost"
+        ],
+        "summary": "Delete equipment costs from a service request",
+        "operationId": "Post_Ams_EquipmentCost_DeleteRequestCosts",
+        "requestBody": {
+          "description": "Request parameters for DeleteRequestCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "EquipmentCostIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "EquipmentCostIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteRequestCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/EquipmentCost/DeleteWorkOrderCosts": {
+      "post": {
+        "tags": [
+          "EquipmentCost"
+        ],
+        "summary": "Delete equipment costs from a work order",
+        "operationId": "Post_Ams_EquipmentCost_DeleteWorkOrderCosts",
+        "requestBody": {
+          "description": "Request parameters for DeleteWorkOrderCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "EquipmentCostIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "EquipmentCostIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteWorkOrderCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/EquipmentCost/InspectionCostsByInspection": {
+      "post": {
+        "tags": [
+          "EquipmentCost"
+        ],
+        "summary": "Search for inspection equipment costs",
+        "operationId": "Post_Ams_EquipmentCost_InspectionCostsByInspection",
+        "requestBody": {
+          "description": "Request parameters for InspectionCostsByInspection",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "InspectionIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "InspectionIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: InspectionCostsByInspectionResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: InspectionEquipmentCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EntityType": {
+                                "type": "string"
+                              },
+                              "EntityUid": {
+                                "type": "string"
+                              },
+                              "EquipmentCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentUid": {
+                                "type": "string"
+                              },
+                              "FinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "HoursRequired": {
+                                "type": "number"
+                              },
+                              "InspectionId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OperatorId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: EquipmentRateType"
+                              },
+                              "ReserveTransId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Source": {
+                                "type": "string"
+                              },
+                              "StartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "UnitsRequired": {
+                                "type": "number"
+                              },
+                              "UsageType": {
+                                "type": "integer",
+                                "description": "Enum: CostUsage"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/EquipmentCost/RequestCostsByRequest": {
+      "post": {
+        "tags": [
+          "EquipmentCost"
+        ],
+        "summary": "Search for service request equipment costs",
+        "operationId": "Post_Ams_EquipmentCost_RequestCostsByRequest",
+        "requestBody": {
+          "description": "Request parameters for RequestCostsByRequest",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "RequestIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "RequestIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: RequestCostsByRequestResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: RequestEquipmentCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentUid": {
+                                "type": "string"
+                              },
+                              "FinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "HoursRequired": {
+                                "type": "number"
+                              },
+                              "OperatorId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: EquipmentRateType"
+                              },
+                              "RequestId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "ReserveTransId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Source": {
+                                "type": "string"
+                              },
+                              "StartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "UnitsRequired": {
+                                "type": "number"
+                              },
+                              "UsageType": {
+                                "type": "integer",
+                                "description": "Enum: CostUsage"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/EquipmentCost/WorkOrderCostsByWorkOrder": {
+      "post": {
+        "tags": [
+          "EquipmentCost"
+        ],
+        "summary": "Search for work order equipment costs",
+        "operationId": "Post_Ams_EquipmentCost_WorkOrderCostsByWorkOrder",
+        "requestBody": {
+          "description": "Request parameters for WorkOrderCostsByWorkOrder",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "WorkOrderIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "WorkOrderSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int64"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "WorkOrderIds",
+                      "WorkOrderSids"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: WorkOrderCostsByWorkOrderResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: EquipmentCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EntityType": {
+                                "type": "string"
+                              },
+                              "EntityUid": {
+                                "type": "string"
+                              },
+                              "EquipmentCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EquipmentUid": {
+                                "type": "string"
+                              },
+                              "FinalRead": {
+                                "type": "number"
+                              },
+                              "FinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "HoursRequired": {
+                                "type": "number"
+                              },
+                              "InitialRead": {
+                                "type": "number"
+                              },
+                              "OperatorId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: EquipmentRateType"
+                              },
+                              "ReserveTransId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "Source": {
+                                "type": "string"
+                              },
+                              "StartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TaskName": {
+                                "type": "string"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "UnitsRequired": {
+                                "type": "number"
+                              },
+                              "UsageType": {
+                                "type": "integer",
+                                "description": "Enum: CostUsage"
+                              },
+                              "WorkOrderId": {
+                                "type": "string"
+                              },
+                              "WorkOrderSid": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "WOTaskId": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      },
+      "WorkOrderEntity": {
+        "type": "object",
+        "description": "Type: WorkOrderEntity",
+        "properties": {
+          "Address": {
+            "type": "string"
+          },
+          "AttributeOIDFieldName": {
+            "type": "string"
+          },
+          "Attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "AttributeUIDFieldName": {
+            "type": "string"
+          },
+          "EntitySid": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "EntityType": {
+            "type": "string"
+          },
+          "EntityUid": {
+            "type": "string"
+          },
+          "Facility_Id": {
+            "type": "string"
+          },
+          "FeatureId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "FeatureType": {
+            "type": "string"
+          },
+          "FeatureUid": {
+            "type": "string"
+          },
+          "IsBlank": {
+            "type": "boolean"
+          },
+          "LegacyId": {
+            "type": "string"
+          },
+          "Level_Id": {
+            "type": "string"
+          },
+          "Location": {
+            "type": "string"
+          },
+          "ObjectId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "RelatedFeature": {
+            "$ref": "#/components/schemas/WorkOrderEntity"
+          },
+          "RequestId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Tag": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "TileNo": {
+            "type": "string"
+          },
+          "WarrantyDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "WorkCompleted": {
+            "type": "boolean"
+          },
+          "WorkOrderId": {
+            "type": "string"
+          },
+          "WorkOrderSid": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "X": {
+            "type": "number",
+            "format": "double"
+          },
+          "Y": {
+            "type": "number",
+            "format": "double"
+          },
+          "Z": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}

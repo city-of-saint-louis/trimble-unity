@@ -1,0 +1,3685 @@
+{
+  "openapi": "3.0.3",
+  "x-generator": "Trimble_UnityMP.ApiJsonGenerator",
+  "info": {
+    "title": "Trimble Unity 3.7 API — Ams/LaborCost",
+    "version": "22.106.3",
+    "x-source": "https://developer.trimble.com/docs/unity-maintain-permit/reference/openapi/controllers/ams-labor-cost/",
+    "x-captured": "2026-12-10"
+  },
+  "servers": [
+    {
+      "url": "https://{unityMpHost}/services",
+      "description": "Trimble Unity Maintain Permit JSON services base URL.",
+      "variables": {
+        "unityMpHost": {
+          "default": "your-tenant.maintain.unity.trimble.com",
+          "description": "Hostname only (no scheme or path), for example `acme.maintain.unity.trimble.com`."
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "LaborCost"
+    }
+  ],
+  "paths": {
+    "/Ams/LaborCost/AddInspectionCosts": {
+      "post": {
+        "tags": [
+          "LaborCost"
+        ],
+        "summary": "Add labor costs to a inspection",
+        "description": "Either EmployeeSids OR ContractorSids is required. Must also specify either EmployeeCostCodes OR one or more of the following must be true: EmployeeBenefit, EmployeeHoliday, EmployeeOther, EmployeeOverhead, EmployeeOvertime, EmployeeRegular, EmployeeShiftDiff, EmployeeStandby",
+        "operationId": "Post_Ams_LaborCost_AddInspectionCosts",
+        "requestBody": {
+          "description": "Request parameters for AddInspectionCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "Hours": {
+                        "type": "number"
+                      },
+                      "InspectionId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "AcctNum": {
+                        "type": "string"
+                      },
+                      "ContractorFixed": {
+                        "type": "boolean"
+                      },
+                      "ContractorFixedCost": {
+                        "type": "number"
+                      },
+                      "ContractorHoliday": {
+                        "type": "boolean"
+                      },
+                      "ContractorHourly": {
+                        "type": "boolean"
+                      },
+                      "ContractorOvertime": {
+                        "type": "boolean"
+                      },
+                      "ContractorPerUnit": {
+                        "type": "boolean"
+                      },
+                      "ContractorSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Description": {
+                        "type": "string"
+                      },
+                      "EmployeeBenefit": {
+                        "type": "boolean"
+                      },
+                      "EmployeeCostCodes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "EmployeeGroupId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "EmployeeHoliday": {
+                        "type": "boolean"
+                      },
+                      "EmployeeJobCode": {
+                        "type": "string"
+                      },
+                      "EmployeeOther": {
+                        "type": "boolean"
+                      },
+                      "EmployeeOverhead": {
+                        "type": "boolean"
+                      },
+                      "EmployeeOvertime": {
+                        "type": "boolean"
+                      },
+                      "EmployeeRegular": {
+                        "type": "boolean"
+                      },
+                      "EmployeeShiftDiff": {
+                        "type": "boolean"
+                      },
+                      "EmployeeSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "EmployeeStandby": {
+                        "type": "boolean"
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      },
+                      "FinishDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "StartDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "Hours",
+                      "InspectionId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddInspectionCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: InspectionLaborCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "BenefitCost": {
+                                "type": "number"
+                              },
+                              "ContractorNumber": {
+                                "type": "string"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EntityType": {
+                                "type": "string"
+                              },
+                              "EntityUid": {
+                                "type": "string"
+                              },
+                              "FinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "GroupName": {
+                                "type": "string"
+                              },
+                              "HolidayCost": {
+                                "type": "number"
+                              },
+                              "Hours": {
+                                "type": "number"
+                              },
+                              "InspectionId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborCostDetails": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "description": "Type: LaborCostDetail",
+                                  "properties": {
+                                    "Cost": {
+                                      "type": "number"
+                                    },
+                                    "CostCode": {
+                                      "type": "string"
+                                    },
+                                    "Description": {
+                                      "type": "string"
+                                    },
+                                    "LaborCostId": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    }
+                                  }
+                                }
+                              },
+                              "LaborCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborName": {
+                                "type": "string"
+                              },
+                              "LaborSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborType": {
+                                "type": "integer",
+                                "description": "Enum: LaborCategory"
+                              },
+                              "OccupationCode": {
+                                "type": "string"
+                              },
+                              "OccupationId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OtherCost": {
+                                "type": "number"
+                              },
+                              "OverheadCost": {
+                                "type": "number"
+                              },
+                              "OvertimeCost": {
+                                "type": "number"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: LaborRateType"
+                              },
+                              "RegularCost": {
+                                "type": "number"
+                              },
+                              "ShiftDiffCost": {
+                                "type": "number"
+                              },
+                              "StandbyCost": {
+                                "type": "number"
+                              },
+                              "StartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TimesheetId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "UsageType": {
+                                "type": "integer",
+                                "description": "Enum: CostUsage"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/LaborCost/AddRequestCosts": {
+      "post": {
+        "tags": [
+          "LaborCost"
+        ],
+        "summary": "Add labor costs to a service request",
+        "description": "Must specify either EmployeeCostCodes OR one or more of the following must be true: EmployeeBenefit, EmployeeHoliday, EmployeeOther, EmployeeOverhead, EmployeeOvertime, EmployeeRegular, EmployeeShiftDiff, EmployeeStandby",
+        "operationId": "Post_Ams_LaborCost_AddRequestCosts",
+        "requestBody": {
+          "description": "Request parameters for AddRequestCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "Hours": {
+                        "type": "number"
+                      },
+                      "RequestId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "AcctNum": {
+                        "type": "string"
+                      },
+                      "Description": {
+                        "type": "string"
+                      },
+                      "EmployeeBenefit": {
+                        "type": "boolean"
+                      },
+                      "EmployeeCostCodes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "EmployeeGroupId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "EmployeeHoliday": {
+                        "type": "boolean"
+                      },
+                      "EmployeeJobCode": {
+                        "type": "string"
+                      },
+                      "EmployeeOther": {
+                        "type": "boolean"
+                      },
+                      "EmployeeOverhead": {
+                        "type": "boolean"
+                      },
+                      "EmployeeOvertime": {
+                        "type": "boolean"
+                      },
+                      "EmployeeRegular": {
+                        "type": "boolean"
+                      },
+                      "EmployeeShiftDiff": {
+                        "type": "boolean"
+                      },
+                      "EmployeeSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "EmployeeStandby": {
+                        "type": "boolean"
+                      },
+                      "FinishDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "StartDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "Hours",
+                      "RequestId"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddRequestCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: RequestLaborCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "BenefitCost": {
+                                "type": "number"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "FinishTime": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "GroupName": {
+                                "type": "string"
+                              },
+                              "HolidayCost": {
+                                "type": "number"
+                              },
+                              "Hours": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "LaborCostDetails": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "description": "Type: LaborCostDetail",
+                                  "properties": {
+                                    "Cost": {
+                                      "type": "number"
+                                    },
+                                    "CostCode": {
+                                      "type": "string"
+                                    },
+                                    "Description": {
+                                      "type": "string"
+                                    },
+                                    "LaborCostId": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    }
+                                  }
+                                }
+                              },
+                              "LaborCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborName": {
+                                "type": "string"
+                              },
+                              "LaborSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OccupationCode": {
+                                "type": "string"
+                              },
+                              "OccupationId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OtherCost": {
+                                "type": "number"
+                              },
+                              "OverheadCost": {
+                                "type": "number"
+                              },
+                              "OvertimeCost": {
+                                "type": "number"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: LaborRateType"
+                              },
+                              "RegularCost": {
+                                "type": "number"
+                              },
+                              "RequestId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "ShiftDiffCost": {
+                                "type": "number"
+                              },
+                              "StandbyCost": {
+                                "type": "number"
+                              },
+                              "StartTime": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TimesheetId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/LaborCost/AddWorkOrderCosts": {
+      "post": {
+        "tags": [
+          "LaborCost"
+        ],
+        "summary": "Add labor costs to a work order",
+        "description": "Either EmployeeSids OR ContractorSids is required. Must also specify either EmployeeCostCodes OR one or more of the following must be true: EmployeeBenefit, EmployeeHoliday, EmployeeOther, EmployeeOverhead, EmployeeOvertime, EmployeeRegular, EmployeeShiftDiff, EmployeeStandby",
+        "operationId": "Post_Ams_LaborCost_AddWorkOrderCosts",
+        "requestBody": {
+          "description": "Request parameters for AddWorkOrderCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "Hours": {
+                        "type": "number"
+                      },
+                      "WorkOrderId": {
+                        "type": "string"
+                      },
+                      "WorkOrderSid": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "AcctNum": {
+                        "type": "string"
+                      },
+                      "ContractorFixed": {
+                        "type": "boolean"
+                      },
+                      "ContractorFixedCost": {
+                        "type": "number"
+                      },
+                      "ContractorHoliday": {
+                        "type": "boolean"
+                      },
+                      "ContractorHourly": {
+                        "type": "boolean"
+                      },
+                      "ContractorOvertime": {
+                        "type": "boolean"
+                      },
+                      "ContractorPerUnit": {
+                        "type": "boolean"
+                      },
+                      "ContractorSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Description": {
+                        "type": "string"
+                      },
+                      "EmployeeBenefit": {
+                        "type": "boolean"
+                      },
+                      "EmployeeCostCodes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "EmployeeGroupId": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "EmployeeHoliday": {
+                        "type": "boolean"
+                      },
+                      "EmployeeJobCode": {
+                        "type": "string"
+                      },
+                      "EmployeeOther": {
+                        "type": "boolean"
+                      },
+                      "EmployeeOverhead": {
+                        "type": "boolean"
+                      },
+                      "EmployeeOvertime": {
+                        "type": "boolean"
+                      },
+                      "EmployeeRegular": {
+                        "type": "boolean"
+                      },
+                      "EmployeeShiftDiff": {
+                        "type": "boolean"
+                      },
+                      "EmployeeSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "EmployeeStandby": {
+                        "type": "boolean"
+                      },
+                      "Entities": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "description": "Type: WorkOrderEntity",
+                          "properties": {
+                            "Address": {
+                              "type": "string"
+                            },
+                            "AttributeOIDFieldName": {
+                              "type": "string"
+                            },
+                            "Attributes": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "object"
+                              }
+                            },
+                            "AttributeUIDFieldName": {
+                              "type": "string"
+                            },
+                            "EntitySid": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "EntityType": {
+                              "type": "string"
+                            },
+                            "EntityUid": {
+                              "type": "string"
+                            },
+                            "Facility_Id": {
+                              "type": "string"
+                            },
+                            "FeatureId": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "FeatureType": {
+                              "type": "string"
+                            },
+                            "FeatureUid": {
+                              "type": "string"
+                            },
+                            "IsBlank": {
+                              "type": "boolean"
+                            },
+                            "LegacyId": {
+                              "type": "string"
+                            },
+                            "Level_Id": {
+                              "type": "string"
+                            },
+                            "Location": {
+                              "type": "string"
+                            },
+                            "ObjectId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "RelatedFeature": {
+                              "$ref": "#/components/schemas/WorkOrderEntity"
+                            },
+                            "RequestId": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "Tag": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "object"
+                              }
+                            },
+                            "TileNo": {
+                              "type": "string"
+                            },
+                            "WarrantyDate": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "WorkCompleted": {
+                              "type": "boolean"
+                            },
+                            "WorkOrderId": {
+                              "type": "string"
+                            },
+                            "WorkOrderSid": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "X": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "Y": {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            "Z": {
+                              "type": "number",
+                              "format": "double"
+                            }
+                          }
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      },
+                      "FinishDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "StartDate": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "TaskIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    },
+                    "required": [
+                      "Hours",
+                      "WorkOrderId",
+                      "WorkOrderSid"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: AddWorkOrderCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: WorkOrderLaborCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "BenefitCost": {
+                                "type": "number"
+                              },
+                              "ContractorNumber": {
+                                "type": "string"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EntityType": {
+                                "type": "string"
+                              },
+                              "EntityUid": {
+                                "type": "string"
+                              },
+                              "FinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "GroupName": {
+                                "type": "string"
+                              },
+                              "HolidayCost": {
+                                "type": "number"
+                              },
+                              "Hours": {
+                                "type": "number"
+                              },
+                              "LaborCostDetails": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "description": "Type: LaborCostDetail",
+                                  "properties": {
+                                    "Cost": {
+                                      "type": "number"
+                                    },
+                                    "CostCode": {
+                                      "type": "string"
+                                    },
+                                    "Description": {
+                                      "type": "string"
+                                    },
+                                    "LaborCostId": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    }
+                                  }
+                                }
+                              },
+                              "LaborCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborName": {
+                                "type": "string"
+                              },
+                              "LaborSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborType": {
+                                "type": "integer",
+                                "description": "Enum: LaborCategory"
+                              },
+                              "OccupationCode": {
+                                "type": "string"
+                              },
+                              "OccupationId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OtherCost": {
+                                "type": "number"
+                              },
+                              "OverheadCost": {
+                                "type": "number"
+                              },
+                              "OvertimeCost": {
+                                "type": "number"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: LaborRateType"
+                              },
+                              "RegularCost": {
+                                "type": "number"
+                              },
+                              "ShiftDiffCost": {
+                                "type": "number"
+                              },
+                              "StandbyCost": {
+                                "type": "number"
+                              },
+                              "StartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TaskName": {
+                                "type": "string"
+                              },
+                              "TimesheetId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "UsageType": {
+                                "type": "integer",
+                                "description": "Enum: CostUsage"
+                              },
+                              "WorkOrderId": {
+                                "type": "string"
+                              },
+                              "WorkOrderSid": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "WOTaskId": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/LaborCost/CostCodes": {
+      "post": {
+        "tags": [
+          "LaborCost"
+        ],
+        "summary": "Get a list of cost codes",
+        "operationId": "Post_Ams_LaborCost_CostCodes",
+        "requestBody": {
+          "description": "Request parameters for CostCodes",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "EmployeeSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "CommonCodesOnly": {
+                        "type": "boolean",
+                        "description": "Set to true to return only the codes that are common to ALL employees in the list, otherwise the union of all codes will be returned."
+                      }
+                    },
+                    "required": [
+                      "EmployeeSids"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: CostCodesResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: CostCode",
+                            "properties": {
+                              "Code": {
+                                "type": "string"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "SequenceId": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/LaborCost/DeleteInspectionCosts": {
+      "post": {
+        "tags": [
+          "LaborCost"
+        ],
+        "summary": "Delete labor costs from a inspection",
+        "operationId": "Post_Ams_LaborCost_DeleteInspectionCosts",
+        "requestBody": {
+          "description": "Request parameters for DeleteInspectionCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "LaborCostIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "LaborCostIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteInspectionCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/LaborCost/DeleteRequestCosts": {
+      "post": {
+        "tags": [
+          "LaborCost"
+        ],
+        "summary": "Delete labor costs from a service request",
+        "operationId": "Post_Ams_LaborCost_DeleteRequestCosts",
+        "requestBody": {
+          "description": "Request parameters for DeleteRequestCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "LaborCostIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    },
+                    "required": [
+                      "LaborCostIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteRequestCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/LaborCost/DeleteWorkOrderCosts": {
+      "post": {
+        "tags": [
+          "LaborCost"
+        ],
+        "summary": "Delete labor costs from a work order",
+        "operationId": "Post_Ams_LaborCost_DeleteWorkOrderCosts",
+        "requestBody": {
+          "description": "Request parameters for DeleteWorkOrderCosts",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "LaborCostIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "LaborCostIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: DeleteWorkOrderCostsResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/LaborCost/InspectionCostsByInspection": {
+      "post": {
+        "tags": [
+          "LaborCost"
+        ],
+        "summary": "Search for inspection labor costs",
+        "operationId": "Post_Ams_LaborCost_InspectionCostsByInspection",
+        "requestBody": {
+          "description": "Request parameters for InspectionCostsByInspection",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "InspectionIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "InspectionIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: InspectionCostsByInspectionResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: InspectionLaborCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "BenefitCost": {
+                                "type": "number"
+                              },
+                              "ContractorNumber": {
+                                "type": "string"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EntityType": {
+                                "type": "string"
+                              },
+                              "EntityUid": {
+                                "type": "string"
+                              },
+                              "FinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "GroupName": {
+                                "type": "string"
+                              },
+                              "HolidayCost": {
+                                "type": "number"
+                              },
+                              "Hours": {
+                                "type": "number"
+                              },
+                              "InspectionId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborCostDetails": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "description": "Type: LaborCostDetail",
+                                  "properties": {
+                                    "Cost": {
+                                      "type": "number"
+                                    },
+                                    "CostCode": {
+                                      "type": "string"
+                                    },
+                                    "Description": {
+                                      "type": "string"
+                                    },
+                                    "LaborCostId": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    }
+                                  }
+                                }
+                              },
+                              "LaborCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborName": {
+                                "type": "string"
+                              },
+                              "LaborSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborType": {
+                                "type": "integer",
+                                "description": "Enum: LaborCategory"
+                              },
+                              "OccupationCode": {
+                                "type": "string"
+                              },
+                              "OccupationId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OtherCost": {
+                                "type": "number"
+                              },
+                              "OverheadCost": {
+                                "type": "number"
+                              },
+                              "OvertimeCost": {
+                                "type": "number"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: LaborRateType"
+                              },
+                              "RegularCost": {
+                                "type": "number"
+                              },
+                              "ShiftDiffCost": {
+                                "type": "number"
+                              },
+                              "StandbyCost": {
+                                "type": "number"
+                              },
+                              "StartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TimesheetId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "UsageType": {
+                                "type": "integer",
+                                "description": "Enum: CostUsage"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/LaborCost/JobCodes": {
+      "post": {
+        "tags": [
+          "LaborCost"
+        ],
+        "summary": "Get a list of job codes",
+        "operationId": "Post_Ams_LaborCost_JobCodes",
+        "requestBody": {
+          "description": "Request parameters for JobCodes",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "OnlyInEffectiveRange": {
+                        "type": "boolean",
+                        "description": "return only job codes where today's date is in the effective range"
+                      }
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: JobCodesResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: JobCode",
+                            "properties": {
+                              "Code": {
+                                "type": "string"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EffectiveEnd": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "EffectiveStart": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "HourlyRate": {
+                                "type": "number"
+                              },
+                              "Id": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/LaborCost/RequestCostsByRequest": {
+      "post": {
+        "tags": [
+          "LaborCost"
+        ],
+        "summary": "Search for service request labor costs",
+        "operationId": "Post_Ams_LaborCost_RequestCostsByRequest",
+        "requestBody": {
+          "description": "Request parameters for RequestCostsByRequest",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "RequestIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    },
+                    "required": [
+                      "RequestIds"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: RequestCostsByRequestResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: RequestLaborCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "BenefitCost": {
+                                "type": "number"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "FinishTime": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "GroupName": {
+                                "type": "string"
+                              },
+                              "HolidayCost": {
+                                "type": "number"
+                              },
+                              "Hours": {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              "LaborCostDetails": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "description": "Type: LaborCostDetail",
+                                  "properties": {
+                                    "Cost": {
+                                      "type": "number"
+                                    },
+                                    "CostCode": {
+                                      "type": "string"
+                                    },
+                                    "Description": {
+                                      "type": "string"
+                                    },
+                                    "LaborCostId": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    }
+                                  }
+                                }
+                              },
+                              "LaborCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborName": {
+                                "type": "string"
+                              },
+                              "LaborSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OccupationCode": {
+                                "type": "string"
+                              },
+                              "OccupationId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OtherCost": {
+                                "type": "number"
+                              },
+                              "OverheadCost": {
+                                "type": "number"
+                              },
+                              "OvertimeCost": {
+                                "type": "number"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: LaborRateType"
+                              },
+                              "RegularCost": {
+                                "type": "number"
+                              },
+                              "RequestId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "ShiftDiffCost": {
+                                "type": "number"
+                              },
+                              "StandbyCost": {
+                                "type": "number"
+                              },
+                              "StartTime": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TimesheetId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Ams/LaborCost/WorkOrderCostsByWorkOrder": {
+      "post": {
+        "tags": [
+          "LaborCost"
+        ],
+        "summary": "Search for work order labor costs",
+        "operationId": "Post_Ams_LaborCost_WorkOrderCostsByWorkOrder",
+        "requestBody": {
+          "description": "Request parameters for WorkOrderCostsByWorkOrder",
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "WorkOrderIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "WorkOrderSids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int64"
+                        }
+                      },
+                      "Estimated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "WorkOrderIds",
+                      "WorkOrderSids"
+                    ]
+                  }
+                }
+              },
+              "encoding": {
+                "data": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Response type: WorkOrderCostsByWorkOrderResponse",
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "description": "Base response schema with common properties",
+                      "properties": {
+                        "Status": {
+                          "type": "integer",
+                          "enum": [
+                            -1,
+                            0,
+                            1,
+                            2,
+                            3
+                          ],
+                          "description": "Response status: ConnectionError (-1), Ok (0), Error (1), Unauthorized (2), InvalidCredentials (3)"
+                        },
+                        "Message": {
+                          "type": "string"
+                        },
+                        "ErrorMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Error message type"
+                          }
+                        },
+                        "WarningMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Warning message type"
+                          }
+                        },
+                        "SuccessMessages": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "description": "Base message type",
+                                "properties": {
+                                  "MessageType": {
+                                    "type": "integer",
+                                    "description": "Enum: CoreResponseMessageType",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2
+                                    ]
+                                  },
+                                  "Code": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "Service": {
+                                    "type": "string"
+                                  },
+                                  "Name": {
+                                    "type": "string"
+                                  },
+                                  "DebugDetails": {
+                                    "type": "string"
+                                  },
+                                  "DisplayText": {
+                                    "type": "string"
+                                  },
+                                  "InnerMessage": {
+                                    "$ref": "#/components/schemas/CoreResponseMessage"
+                                  }
+                                }
+                              }
+                            ],
+                            "description": "Success message type"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Value": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "Type: WorkOrderLaborCost",
+                            "properties": {
+                              "AcctNum": {
+                                "type": "string"
+                              },
+                              "BenefitCost": {
+                                "type": "number"
+                              },
+                              "ContractorNumber": {
+                                "type": "string"
+                              },
+                              "Cost": {
+                                "type": "number"
+                              },
+                              "Description": {
+                                "type": "string"
+                              },
+                              "DomainId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "EntityType": {
+                                "type": "string"
+                              },
+                              "EntityUid": {
+                                "type": "string"
+                              },
+                              "FinishDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "GroupName": {
+                                "type": "string"
+                              },
+                              "HolidayCost": {
+                                "type": "number"
+                              },
+                              "Hours": {
+                                "type": "number"
+                              },
+                              "LaborCostDetails": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "description": "Type: LaborCostDetail",
+                                  "properties": {
+                                    "Cost": {
+                                      "type": "number"
+                                    },
+                                    "CostCode": {
+                                      "type": "string"
+                                    },
+                                    "Description": {
+                                      "type": "string"
+                                    },
+                                    "LaborCostId": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    }
+                                  }
+                                }
+                              },
+                              "LaborCostId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborName": {
+                                "type": "string"
+                              },
+                              "LaborSid": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "LaborType": {
+                                "type": "integer",
+                                "description": "Enum: LaborCategory"
+                              },
+                              "OccupationCode": {
+                                "type": "string"
+                              },
+                              "OccupationId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "OtherCost": {
+                                "type": "number"
+                              },
+                              "OverheadCost": {
+                                "type": "number"
+                              },
+                              "OvertimeCost": {
+                                "type": "number"
+                              },
+                              "RateType": {
+                                "type": "integer",
+                                "description": "Enum: LaborRateType"
+                              },
+                              "RegularCost": {
+                                "type": "number"
+                              },
+                              "ShiftDiffCost": {
+                                "type": "number"
+                              },
+                              "StandbyCost": {
+                                "type": "number"
+                              },
+                              "StartDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "TaskName": {
+                                "type": "string"
+                              },
+                              "TimesheetId": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "TransDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "UsageType": {
+                                "type": "integer",
+                                "description": "Enum: CostUsage"
+                              },
+                              "WorkOrderId": {
+                                "type": "string"
+                              },
+                              "WorkOrderSid": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "WOTaskId": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreResponseMessage": {
+        "type": "object",
+        "description": "Base message type",
+        "properties": {
+          "MessageType": {
+            "type": "integer",
+            "description": "Enum: CoreResponseMessageType",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "Code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Service": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "DebugDetails": {
+            "type": "string"
+          },
+          "DisplayText": {
+            "type": "string"
+          },
+          "InnerMessage": {
+            "$ref": "#/components/schemas/CoreResponseMessage"
+          }
+        }
+      },
+      "WorkOrderEntity": {
+        "type": "object",
+        "description": "Type: WorkOrderEntity",
+        "properties": {
+          "Address": {
+            "type": "string"
+          },
+          "AttributeOIDFieldName": {
+            "type": "string"
+          },
+          "Attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "AttributeUIDFieldName": {
+            "type": "string"
+          },
+          "EntitySid": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "EntityType": {
+            "type": "string"
+          },
+          "EntityUid": {
+            "type": "string"
+          },
+          "Facility_Id": {
+            "type": "string"
+          },
+          "FeatureId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "FeatureType": {
+            "type": "string"
+          },
+          "FeatureUid": {
+            "type": "string"
+          },
+          "IsBlank": {
+            "type": "boolean"
+          },
+          "LegacyId": {
+            "type": "string"
+          },
+          "Level_Id": {
+            "type": "string"
+          },
+          "Location": {
+            "type": "string"
+          },
+          "ObjectId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "RelatedFeature": {
+            "$ref": "#/components/schemas/WorkOrderEntity"
+          },
+          "RequestId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Tag": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "TileNo": {
+            "type": "string"
+          },
+          "WarrantyDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "WorkCompleted": {
+            "type": "boolean"
+          },
+          "WorkOrderId": {
+            "type": "string"
+          },
+          "WorkOrderSid": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "X": {
+            "type": "number",
+            "format": "double"
+          },
+          "Y": {
+            "type": "number",
+            "format": "double"
+          },
+          "Z": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a Unity or Trimble Identity JWT in the `Authorization` header as `Bearer <token>`."
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 'use strict'
 
 const { callNamed } = require('./callNamed.cjs')
+const { MISSING_ID } = require('./contractInputs.cjs')
 
 /**
  * Live scenarios for General operations. See maintainLiveScenarios.cjs for the shape.
@@ -14,8 +15,6 @@ const { callNamed } = require('./callNamed.cjs')
  * create/read/update/delete lifecycles and clean up after themselves.
  */
 
-// An ID no tenant record uses; still a valid int32.
-const MISSING_ID = 2147483000
 // A small square in downtown St. Louis. Boundaries must use Web Mercator: the
 // tenant rejects WGS 84 (4326) and state plane references as invalid.
 const BOUNDARY_JSON = JSON.stringify({
