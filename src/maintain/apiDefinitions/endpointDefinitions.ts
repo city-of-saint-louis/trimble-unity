@@ -15309,8 +15309,9 @@ export const API = {
 			 * @param {string} FileName
 			 * @param {string} PermitId
 			 * @param {string} ReportType - ReportType values are TASK or PERMIT
+			 * @param {object} ReportParameters - Support multiple report parameters
 			 */
-			"DownloadReport": function(FileName: string, PermitId?: string, ReportType?: string){return Endpoints.getEndpointObject("DownloadReport", "BusinessCaseReports", service.Pll, {"FileName": {name: "FileName", type: "string", required: true, description: ""}, "PermitId": {name: "PermitId", type: "string", required: false, description: ""}, "ReportType": {name: "ReportType", type: "string", required: false, description: "ReportType values are TASK or PERMIT"}}).run([FileName, PermitId, ReportType]) as Promise<Responses.DownloadReportResponse>;},
+			"DownloadReport": function(FileName: string, PermitId?: string, ReportType?: string, ReportParameters?: object){return Endpoints.getEndpointObject("DownloadReport", "BusinessCaseReports", service.Pll, {"FileName": {name: "FileName", type: "string", required: true, description: ""}, "PermitId": {name: "PermitId", type: "string", required: false, description: ""}, "ReportType": {name: "ReportType", type: "string", required: false, description: "ReportType values are TASK or PERMIT"}, "ReportParameters": {name: "ReportParameters", type: "object", required: false, description: "Support multiple report parameters"}}).run([FileName, PermitId, ReportType, ReportParameters]) as Promise<Responses.DownloadReportResponse>;},
 			/**
 			 * Get Reports defined on a Case Template for Public Access
 			 * 
