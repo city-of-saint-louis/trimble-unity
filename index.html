@@ -91,6 +91,14 @@ no default base URL, so configure it before authenticating or calling API method
 <pre><code class="js"><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-4">token</span><span class="hl-1"> = </span><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-0">getToken</span><span class="hl-1">()</span><br/><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-0">setToken</span><span class="hl-1">(</span><span class="hl-7">token</span><span class="hl-1">)</span>
 </code><button type="button">Copy</button></pre>
 
+<h3 id="optional-inputs" class="tsd-anchor-link">Optional inputs<a href="#optional-inputs" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>The generated <code>tu.maintain.API</code> methods leave an omitted (<code>undefined</code>) optional
+input out of the request, so the service applies its own default. Pass <code>null</code>
+only when you mean to send <code>null</code>. Unity Maintain returns HTTP 500 when a
+non-nullable field, such as a boolean, is sent as <code>null</code>.</p>
+<pre><code class="js"><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-4">API</span><span class="hl-1">.</span><span class="hl-7">Gis</span><span class="hl-1">.</span><span class="hl-7">MapService</span><span class="hl-1">.</span><span class="hl-0">User</span><span class="hl-1">()               </span><span class="hl-5">// sends {}</span><br/><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-4">API</span><span class="hl-1">.</span><span class="hl-7">Ams</span><span class="hl-1">.</span><span class="hl-7">Designer</span><span class="hl-1">.</span><span class="hl-0">UpdateCodeDescription</span><span class="hl-1">(</span><br/><span class="hl-1">  </span><span class="hl-2">&#39;OPEN&#39;</span><span class="hl-1">, </span><span class="hl-2">&#39;WOSTATUS&#39;</span><span class="hl-1">, </span><span class="hl-2">&#39;Open&#39;</span><span class="hl-1">, </span><span class="hl-3">null</span><span class="hl-1">                   </span><span class="hl-5">// sends CategoryCode: null</span><br/><span class="hl-1">)</span>
+</code><button type="button">Copy</button></pre>
+
 <h3 id="maintain-modules" class="tsd-anchor-link">Maintain modules<a href="#maintain-modules" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <h4 id="work-orders-ams" class="tsd-anchor-link">Work Orders (AMS)<a href="#work-orders-ams" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
 <pre><code class="js"><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-7">workorder</span><span class="hl-1">.</span><span class="hl-0">search</span><span class="hl-1">({ </span><span class="hl-7">Status:</span><span class="hl-1"> </span><span class="hl-2">&#39;Open&#39;</span><span class="hl-1">, </span><span class="hl-7">EntityType:</span><span class="hl-1"> </span><span class="hl-2">&#39;WATER_MAIN&#39;</span><span class="hl-1"> })</span><br/><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-7">workorder</span><span class="hl-1">.</span><span class="hl-0">getById</span><span class="hl-1">([</span><span class="hl-7">woid1</span><span class="hl-1">, </span><span class="hl-7">woid2</span><span class="hl-1">])</span><br/><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-7">workorder</span><span class="hl-1">.</span><span class="hl-0">create</span><span class="hl-1">({ </span><span class="hl-7">EntityType:</span><span class="hl-1"> </span><span class="hl-2">&#39;WATER_MAIN&#39;</span><span class="hl-1">, </span><span class="hl-7">Description:</span><span class="hl-1"> </span><span class="hl-2">&#39;Fix leak&#39;</span><span class="hl-1"> })</span><br/><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-7">workorder</span><span class="hl-1">.</span><span class="hl-0">update</span><span class="hl-1">({ </span><span class="hl-7">WorkOrderSid:</span><span class="hl-1"> </span><span class="hl-8">1234</span><span class="hl-1">, </span><span class="hl-7">Status:</span><span class="hl-1"> </span><span class="hl-2">&#39;Closed&#39;</span><span class="hl-1"> })</span><br/><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-7">workorder</span><span class="hl-1">.</span><span class="hl-0">close</span><span class="hl-1">([</span><span class="hl-8">1234</span><span class="hl-1">])</span><br/><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-7">workorder</span><span class="hl-1">.</span><span class="hl-0">getComments</span><span class="hl-1">(</span><span class="hl-8">1234</span><span class="hl-1">)</span><br/><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-7">workorder</span><span class="hl-1">.</span><span class="hl-0">addComment</span><span class="hl-1">(</span><span class="hl-8">1234</span><span class="hl-1">, </span><span class="hl-2">&#39;Work completed.&#39;</span><span class="hl-1">)</span><br/><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-7">workorder</span><span class="hl-1">.</span><span class="hl-0">getTasks</span><span class="hl-1">(</span><span class="hl-8">1234</span><span class="hl-1">)</span><br/><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-7">workorder</span><span class="hl-1">.</span><span class="hl-0">getEntities</span><span class="hl-1">(</span><span class="hl-8">1234</span><span class="hl-1">)</span><br/><span class="hl-7">tu</span><span class="hl-1">.</span><span class="hl-7">maintain</span><span class="hl-1">.</span><span class="hl-7">workorder</span><span class="hl-1">.</span><span class="hl-0">getEntityTypes</span><span class="hl-1">()</span>
@@ -141,6 +149,32 @@ tests check that the wrapper's requests and the service's responses match them, 
 a local stub server, so they run without credentials. When Trimble publishes a new API
 version, refresh the snapshot from the docs page named in its <code>info.x-source</code> field and
 re-run <code>npm test</code> to see what changed.</p>
+<p><code>test/contracts/maintain/</code> holds one snapshot per Trimble controller. Every operation in
+those snapshots is covered automatically:</p>
+<ul>
+<li><code>test/03.maintainContractHarnessTest.cjs</code> (offline) checks that the operation is exposed
+on <code>tu.maintain.API</code>, that its parameters match the contract, that its request body
+conforms, and that responses resolve or reject correctly.</li>
+<li><code>test/04.maintainLiveContractTest.cjs</code> (live) runs each operation's scenario from
+<code>test/contracts/maintainLiveScenarios.cjs</code> and validates the real response against the
+contract. Every snapshotted operation must have a scenario, or the suite fails.
+Scenarios live in <code>test/contracts/liveScenarios/</code>, one file per area. A scenario
+can mark a <code>known</code> service defect (reported as pending) or list <code>deviations</code>: the
+contract mismatches the live service is known to produce. Any other mismatch fails,
+and so does a listed deviation that stops occurring. <code>contractInputs()</code> builds a
+scenario's inputs from the contract: IDs point at a record that does not exist and
+text carries the run tag, so updates and deletes cannot touch existing tenant data.</li>
+</ul>
+<p>Fetch or refresh snapshots by area (<code>ams</code>, <code>general</code>, <code>gis</code>, <code>pll</code>) or by controller slug:</p>
+<pre><code class="sh"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">contracts:fetch</span><span class="hl-1"> </span><span class="hl-3">--</span><span class="hl-1"> </span><span class="hl-2">gis</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">contracts:fetch</span><span class="hl-1"> </span><span class="hl-3">--</span><span class="hl-1"> </span><span class="hl-2">pll-case-object</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Live read scenarios run when <code>MAINTAIN_HOST</code>, <code>MAINTAIN_LOGIN</code>, and <code>MAINTAIN_PASSWORD</code>
+are set. Write scenarios also need <code>MAINTAIN_ALLOW_WRITES=true</code>. They create their own
+records, tagged <code>TU-CONTRACT-…</code>, and delete them afterwards. The API cannot delete
+everything it creates, so some tagged records stay behind: each run with writes leaves
+one Ams project (<code>Projects/Create</code>) and one Permit work-in-progress row
+(<code>CasePeople/WIPInsert</code>). Run them only against a non-production tenant.</p>
 <hr>
 <h2 id="building" class="tsd-anchor-link">Building<a href="#building" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <pre><code class="sh"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">build</span>
@@ -192,6 +226,7 @@ re-run <code>npm test</code> to see what changed.</p>
 <li>
 <ul>
 <li><a href="#configure-and-authenticate-1"><span>Configure and authenticate</span></a></li>
+<li><a href="#optional-inputs"><span>Optional inputs</span></a></li>
 <li><a href="#maintain-modules"><span>Maintain modules</span></a></li>
 <li>
 <ul>
