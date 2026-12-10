@@ -14583,3 +14583,75 @@ export type GetPAControlsByBusCaseIdResponse =
 {
 	Value: [Types.ScreenFlowItem] | null
 }
+export type DownloadEmployeeImageResponse =
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+|
+{
+	Value: object | null
+}
+export type DownloadEquipmentImageResponse =
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+|
+{
+	Value: object | null
+}
+export type DownloadMaterialImageResponse =
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+|
+{
+	Value: object | null
+}
+export type DeleteLoginByEmployeeSidResponse =
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+|
+{
+	Value: boolean | null
+}
+export type AuditLogSearchResponse =
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+|
+{
+	Value: [Types.CWMetaData] | null
+}
+export type TemplatePrioritiesResponse =
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+|
+{
+	Value: Types.TemplatePriorityGroupsById | null
+}
