@@ -324,7 +324,9 @@ those snapshots is covered automatically:
   Scenarios live in `test/contracts/liveScenarios/`, one file per area. A scenario
   can mark a `known` service defect (reported as pending) or list `deviations`: the
   contract mismatches the live service is known to produce. Any other mismatch fails,
-  and so does a listed deviation that stops occurring.
+  and so does a listed deviation that stops occurring. `contractInputs()` builds a
+  scenario's inputs from the contract: IDs point at a record that does not exist and
+  text carries the run tag, so updates and deletes cannot touch existing tenant data.
 
 Fetch or refresh snapshots by area (`ams`, `general`, `gis`, `pll`) or by controller slug:
 
