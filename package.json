@@ -56,7 +56,7 @@
   "bugs": {
     "url": "https://github.com/city-of-saint-louis/trimble-unity/issues"
   },
-  "homepage": "https://github.com/city-of-saint-louis/trimble-unity",
+  "homepage": "https://city-of-saint-louis.github.io/trimble-unity/",
   "devDependencies": {
     "@types/node": "^25.5.2",
     "chai": "^6.2.2",
