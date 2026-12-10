@@ -91,15 +91,15 @@ class endpoint
                 throw "Required input is missing for API call: " + this.getPath();
             }
 
-            //Build the data object that will get fed into the api call
-            if(currentValue == undefined)
+            //Build the data object that will get fed into the api call.
+            //Omitted inputs are left out: the service returns HTTP 500 when a
+            //non-nullable field (e.g. a boolean) is sent as null. An explicit
+            //null from the caller is still sent as null.
+            if(currentValue === undefined)
             {
-                post_data[currentParam.name] = null;
+                continue;
             }
-            else
-            {
-                post_data[currentParam.name] = currentValue;
-            }
+            post_data[currentParam.name] = currentValue;
         }
 
         //run the api request through our Trimble unity object

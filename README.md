@@ -169,6 +169,20 @@ const token = tu.maintain.getToken()
 tu.maintain.setToken(token)
 ```
 
+### Optional inputs
+
+The generated `tu.maintain.API` methods leave an omitted (`undefined`) optional
+input out of the request, so the service applies its own default. Pass `null`
+only when you mean to send `null`. Unity Maintain returns HTTP 500 when a
+non-nullable field, such as a boolean, is sent as `null`.
+
+```js
+tu.maintain.API.Gis.MapService.User()               // sends {}
+tu.maintain.API.Ams.Designer.UpdateCodeDescription(
+  'OPEN', 'WOSTATUS', 'Open', null                   // sends CategoryCode: null
+)
+```
+
 ### Maintain modules
 
 #### Work Orders (AMS)
