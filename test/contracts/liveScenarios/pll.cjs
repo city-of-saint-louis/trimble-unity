@@ -178,7 +178,7 @@ const OUTCOMES = {
   'CaseFlags/Search': accepted(),
 
   // CaseInspectionRequest
-  'CaseInspectionRequest/Add': refused('String or binary data would be truncated in table \'SANDBOX_StLouisMO.AZTECA.CA_INSPECTION'),
+  'CaseInspectionRequest/Add': refused('String or binary data would be truncated in table \'CLIENT_InstanceName.AZTECA.CA_INSPECTION'),
   'CaseInspectionRequest/ByCaObjectId': accepted(),
   'CaseInspectionRequest/ByCaObjectIds': accepted(),
   'CaseInspectionRequest/Delete': serverError(),

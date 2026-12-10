@@ -216,20 +216,20 @@ describe('trimble-unity package', function () {
 
     it('adds the protected scope to a tenant site root', function () {
       const instance = new tu.maintain.TrimbleUnityMaintain()
-      instance.configure('https://sandbox.maintain.unity.trimble.com/SANDBOX_StLouisMO', { gatewayEnabled: false })
-      expect(instance.getBaseUrl()).to.equal('https://sandbox.maintain.unity.trimble.com/SANDBOX_StLouisMO/api/protected')
+      instance.configure('https://sandbox.maintain.unity.trimble.com/CLIENT_InstanceName', { gatewayEnabled: false })
+      expect(instance.getBaseUrl()).to.equal('https://sandbox.maintain.unity.trimble.com/CLIENT_InstanceName/api/protected')
     })
 
     it('inserts the protected scope before a gateway tenant', function () {
       const instance = new tu.maintain.TrimbleUnityMaintain()
-      instance.configure('https://gateway.example.com/v1/SANDBOX_StLouisMO', { gatewayEnabled: true })
-      expect(instance.getBaseUrl()).to.equal('https://gateway.example.com/v1/api/protected/SANDBOX_StLouisMO')
+      instance.configure('https://gateway.example.com/v1/CLIENT_InstanceName', { gatewayEnabled: true })
+      expect(instance.getBaseUrl()).to.equal('https://gateway.example.com/v1/api/protected/CLIENT_InstanceName')
     })
 
     it('keeps the scope after the root when the gateway is disabled', function () {
       const instance = new tu.maintain.TrimbleUnityMaintain()
-      instance.configure('https://gateway.example.com/v1/SANDBOX_StLouisMO', { gatewayEnabled: false })
-      expect(instance.getBaseUrl()).to.equal('https://gateway.example.com/v1/SANDBOX_StLouisMO/api/protected')
+      instance.configure('https://gateway.example.com/v1/CLIENT_InstanceName', { gatewayEnabled: false })
+      expect(instance.getBaseUrl()).to.equal('https://gateway.example.com/v1/CLIENT_InstanceName/api/protected')
     })
 
     it('setToken stores and retrieves a token', function () {

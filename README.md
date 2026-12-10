@@ -315,7 +315,7 @@ MAINTAIN_PASSWORD=yourpassword
 # MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE
 ```
 
-For a site root such as `https://sandbox.maintain.unity.trimble.com/SANDBOX_StLouisMO`,
+For a site root such as `https://maintain.unity.trimble.com/CLIENT_InstanceName`,
 the SDK adds `/api/protected`. With gateway enabled, a root ending in `/v1/{tenant}`
 is normalized to `/v1/api/protected/{tenant}`. Do not use the API documentation
 URL. Authentication uses `/api/public`, while attachment downloads use
