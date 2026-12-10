@@ -7,13 +7,19 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js"
-    }
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
-    "dist/*"
+    "dist"
   ],
   "directories": {
     "test": "test"
@@ -24,7 +30,8 @@
     "test": "mocha -R spec --recursive ./test/",
     "fulltest": "mocha -R spec --recursive ./test/",
     "docs": "typedoc --tsconfig ./tsconfig.json",
-    "contracts:fetch": "node scripts/fetchMaintainContracts.cjs"
+    "contracts:fetch": "node scripts/fetchMaintainContracts.cjs",
+    "prepublishOnly": "npm run build"
   },
   "repository": {
     "type": "git",
@@ -43,6 +50,9 @@
   ],
   "author": "City of Saint Louis",
   "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
   "bugs": {
     "url": "https://github.com/city-of-saint-louis/trimble-unity/issues"
   },
