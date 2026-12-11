@@ -441,6 +441,17 @@ function processOpenAPIFiles()
                         throw "Multiple responses defined"
                     }
 
+                    //Endpoints that share a response name become alternatives (|) of one type,
+                    //while the allOf parts of one endpoint's response are all present at once (&)
+                    if(responseOutput[responseName] == null)
+                    {
+                        responseOutput[responseName] = 'export type ' + responseName + ' =';
+                    }
+                    else
+                    {
+                        responseOutput[responseName] += '\n|';
+                    }
+
                     for(let m = 0; m < responseList.length; m++)
                     {
                         /*if(responseName == "AddCodeDescriptionResponse")
@@ -449,21 +460,15 @@ function processOpenAPIFiles()
                             console.log(responseList[m]);
                         }*/
                         const currentResponse = responseList[m];
-                        
+                        if(m > 0)
+                        {
+                            responseOutput[responseName] += '\n&';
+                        }
+
                         if(currentResponse.description !== "Base response schema with common properties"
                         && currentResponse.properties != null
                         && currentResponse.properties.Value != null)
                         {
-                            //console.log(responseName);
-                            if(responseOutput[responseName] == null)
-                            {
-                                responseOutput[responseName] = 'export type ' + responseName + ' =';
-                            }
-                            else
-                            {
-                                responseOutput[responseName] += '\n|';
-                            }
-
                             responseOutput[responseName] += '\n{';
 
                             //console.log(currentResponse);
@@ -474,15 +479,6 @@ function processOpenAPIFiles()
                         }
                         else if(currentResponse.properties != null)
                         {
-                            if(responseOutput[responseName] == null)
-                            {
-                                responseOutput[responseName] = 'export type ' + responseName + ' =';
-                            }
-                            else
-                            {
-                                responseOutput[responseName] += '\n|';
-                            }
-
                             responseOutput[responseName] += '\n{';
 
                             //console.log(currentResponse.properties);
