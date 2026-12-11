@@ -29,7 +29,7 @@ export interface MaintainCommentInput {
   /** The comment text. Leading and trailing whitespace is trimmed. */
   comment: string
   /**
-   * The commenter's email address. When given, the comment starts with `Comment by @{email}`
+   * The commenter's email address. When given, the comment starts with `@{email} :`
    * and is public unless `isPublic` is `false`.
    */
   email?: string
@@ -101,7 +101,7 @@ function formatComment(commentText: string, assigneeLogin?: string, email?: stri
     headerLines.push(`@${assigneeLogin}`)
   }
   if (email) {
-    headerLines.push(`Comment by @${email}`)
+    headerLines.push(`@${email} :`)
   }
   if (headerLines.length === 0) {
     return commentText
@@ -133,12 +133,12 @@ export class MaintainComments {
    * 1. An `@mention` of the record's responsible user, so Maintain notifies them:
    *    the work order's **SubmitTo** user, the service request's **DispatchTo** user, or the case's
    *    **AssignedTo** user. Left out when the record has nobody assigned.
-   * 2. `Comment by @{email}` when the commenter's email is given.
+   * 2. `@{email} :` (the email, a space, and a colon) when the commenter's email is given.
    * 3. The comment text.
    *
    * ```text
    * @crewlead
-   * Comment by @commenter@example.com
+   * @commenter@example.com :
    *
    * The streetlight is still out.
    * ```

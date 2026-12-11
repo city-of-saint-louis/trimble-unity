@@ -67,7 +67,7 @@ describe('Maintain comment.add', function () {
           data: {
             ActivityType: 2,
             ActivityId: 'WO-100',
-            Comments: `@crewlead\nComment by @${COMMENTER_EMAIL}\n\nThe streetlight is still out.`,
+            Comments: `@crewlead\n@${COMMENTER_EMAIL} :\n\nThe streetlight is still out.`,
             IsPublic: true
           }
         }
@@ -115,7 +115,7 @@ describe('Maintain comment.add', function () {
       await client.comment.add({ recordType: 'WorkOrder', recordId: 'WO-100', comment: 'Unassigned.', email: COMMENTER_EMAIL })
 
       expect(requests.map(request => request.path)).to.deep.equal(['Ams/WorkOrder/ById', 'Ams/Comment/Add'])
-      expect(requests[1].data.Comments).to.equal(`Comment by @${COMMENTER_EMAIL}\n\nUnassigned.`)
+      expect(requests[1].data.Comments).to.equal(`@${COMMENTER_EMAIL} :\n\nUnassigned.`)
     })
   })
 
@@ -143,7 +143,7 @@ describe('Maintain comment.add', function () {
           data: {
             ActivityType: 1,
             ActivitySid: 5001,
-            Comments: `@dispatcher\nComment by @${COMMENTER_EMAIL}\n\nStill flooding.`,
+            Comments: `@dispatcher\n@${COMMENTER_EMAIL} :\n\nStill flooding.`,
             IsPublic: true
           }
         }
@@ -175,7 +175,7 @@ describe('Maintain comment.add', function () {
           path: 'Pll/CaseObjectComments/Add',
           data: {
             CaObjectId: 42,
-            CommentText: `@inspector\nComment by @${COMMENTER_EMAIL}\n\nPlans attached.`,
+            CommentText: `@inspector\n@${COMMENTER_EMAIL} :\n\nPlans attached.`,
             PAVisibleFlag: 'Y'
           }
         }

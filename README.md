@@ -271,7 +271,7 @@ service request's DispatchTo user, or the case's AssignedTo user.
 
 ```js
 // Public by default because an email is given; saved as
-// "@{assignee}\nComment by @commenter@example.com\n\nThe streetlight is still out."
+// "@{assignee}\n@commenter@example.com :\n\nThe streetlight is still out."
 await tu.maintain.comment.add({
   recordType: 'WorkOrder',      // 'WorkOrder' | 'ServiceRequest' | 'Case'
   recordId: 'WO-100',           // see the table below
@@ -289,7 +289,7 @@ await tu.maintain.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', c
 | `ServiceRequest` | `RequestId`        | not accepted      |
 | `Case`           | `CaObjectId`       | `CaseNumber`      |
 
-- With `email`, the comment starts with `Comment by @{email}` and is public unless `isPublic: false`.
+- With `email`, the comment starts with `@{email} :` and is public unless `isPublic: false`.
   Without `email`, it is always private.
 - Resolves `true` when the comment is saved and `false` when the record isn't found or Maintain
   refuses a request, with no further details. Invalid input rejects with an `Error` before any request is sent.
