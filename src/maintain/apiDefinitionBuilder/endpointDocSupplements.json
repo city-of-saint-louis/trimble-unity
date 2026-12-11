@@ -38,8 +38,8 @@
       "a later field has to pass undefined for every field before it. maintain.service_request.create accepts the same",
       "fields as a single object and posts them to this endpoint, which is easier to read for most requests.",
       "",
-      "The generated response types are unions, and CreateResponse is shared by every Create endpoint, so TypeScript callers",
-      "need to narrow a generated response before reading Value (see the examples)."
+      "Some generated response types are shared by endpoints in several services (CreateResponse is used by every Create endpoint),",
+      "so their Value is a union. Check which shape you have before reading fields specific to service requests (see the examples)."
     ],
     "examples": [
       {
@@ -65,12 +65,20 @@
         "title": "Look up the problem and its questions first",
         "code": [
           "const problems = await maintain.API.Ams.ServiceRequest.ProblemsByKeywords(['pothole'])",
-          "const [problem] = (problems as { Value: maintain.tuTypes.ProblemName[] }).Value",
+          "const [problem] = problems.Value ?? []",
+          "if (!problem) {",
+          "  throw new Error('No problem matches that keyword.')",
+          "}",
           "",
           "const qa = await maintain.API.Ams.ServiceRequest.QA(problem.ProblemSid)",
+          "// QAResponse is shared with the inspection Q&A endpoints, so confirm this is a problem's Q&A.",
+          "const problemQA = qa.Value",
+          "if (!problemQA || !('ProblemSid' in problemQA)) {",
+          "  throw new Error('No Q&A returned for this problem.')",
+          "}",
           "// Questions lists each QuestionId and Question.",
           "// Answers lists the possible answers, each with its QuestionId and AnswerId.",
-          "const { Answers } = (qa as { Value: maintain.tuTypes.ProblemQA }).Value",
+          "const { Answers } = problemQA",
           "",
           "const response = await maintain.service_request.create({",
           "  ProblemSid: problem.ProblemSid,",
@@ -83,7 +91,10 @@
         "title": "Positional call with only the required ProblemSid",
         "code": [
           "const response = await maintain.API.Ams.ServiceRequest.Create(77)",
-          "const { RequestId } = (response as { Value: maintain.tuTypes.RequestBase }).Value"
+          "const created = response.Value",
+          "if (created && 'RequestId' in created) {",
+          "  console.log(created.RequestId)",
+          "}"
         ]
       }
     ]
