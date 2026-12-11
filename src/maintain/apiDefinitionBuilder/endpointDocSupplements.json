@@ -1,0 +1,91 @@
+{
+  "/Ams/ServiceRequest/Create": {
+    "description": [
+      "One call can record the request details, the answers to the problem's Q&A questions, and the caller.",
+      "Caller information goes in the Caller-prefixed fields (CallerFirstName, CallerHomePhone, ...) and answers go in Answers and DateAnswers,",
+      "so there is no need to follow up with CustomerCall/AddToRequest for the first caller.",
+      "",
+      "Typical flow:",
+      "1. Find the problem's ProblemSid with ServiceRequest/Problems or ServiceRequest/ProblemsByKeywords.",
+      "2. Get the problem's questions and their AnswerIds with ServiceRequest/QA.",
+      "3. Call Create with the ProblemSid, location, answers, and caller fields."
+    ],
+    "params": {
+      "ProblemSid": "Required. Service request template (problem) to create the request from. Look it up with ServiceRequest/Problems or ServiceRequest/ProblemsByKeywords.",
+      "Address": "Street address of the problem location.",
+      "Answers": "Answers to the problem's Q&A questions. Each AnswerId comes from the Answers list returned by ServiceRequest/QA for this ProblemSid.",
+      "Comments": "Comments about the request.",
+      "Details": "Details about the request.",
+      "Priority": "Priority code. ServiceRequest/Priorities lists the values available for a ProblemSid.",
+      "Status": "Status code. ServiceRequest/Statuses lists the available values.",
+      "SubmitToSid": "Employee SID to submit the request to. ServiceRequest/SubmitTo lists the choices.",
+      "DispatchToSid": "Employee SID to dispatch the request to. ServiceRequest/DispatchTo lists the choices.",
+      "CallerFirstName": "Caller's first name. All Caller-prefixed fields describe the person reporting the request.",
+      "CallerLastName": "Caller's last name.",
+      "CallerEmail": "Caller's email address.",
+      "CallerHomePhone": "Caller's home phone number.",
+      "CallerCellPhone": "Caller's cell phone number.",
+      "CallerWorkPhone": "Caller's work phone number.",
+      "CallerAddress": "Caller's street address, which can differ from the problem Address.",
+      "CallerCallback": "True if the caller asked to be called back.",
+      "CallerComments": "Comments from the caller.",
+      "X": "X coordinate of the problem location. Provide WKID or WKT if it needs to be projected.",
+      "Y": "Y coordinate of the problem location. Provide WKID or WKT if it needs to be projected."
+    },
+    "returns": "A CreateResponse. Value is the new service request (RequestBase) and Value.RequestId is its new ID. When Status is not 0 the request promise rejects with the API response instead of resolving.",
+    "remarks": [
+      "These generated API functions take arguments by position in the order shown in the signature, so a call that sets",
+      "a later field has to pass undefined for every field before it. maintain.service_request.create accepts the same",
+      "fields as a single object and posts them to this endpoint, which is easier to read for most requests.",
+      "",
+      "The generated response types are unions, and CreateResponse is shared by every Create endpoint, so TypeScript callers",
+      "need to narrow a generated response before reading Value (see the examples)."
+    ],
+    "examples": [
+      {
+        "title": "Create a request with Q&A answers and a caller",
+        "code": [
+          "import { maintain } from 'trimble-unity'",
+          "",
+          "const response = await maintain.service_request.create({",
+          "  ProblemSid: 77,",
+          "  Address: '100 Main St',",
+          "  Comments: 'Large pothole in the eastbound lane',",
+          "  Answers: [{ AnswerId: 10, AnswerValue: 'Yes' }],",
+          "  CallerFirstName: 'Pat',",
+          "  CallerLastName: 'Example',",
+          "  CallerHomePhone: '555-0100',",
+          "  CallerEmail: 'pat@example.com',",
+          "  CallerCallback: true",
+          "})",
+          "const requestId = response.Value.RequestId"
+        ]
+      },
+      {
+        "title": "Look up the problem and its questions first",
+        "code": [
+          "const problems = await maintain.API.Ams.ServiceRequest.ProblemsByKeywords(['pothole'])",
+          "const [problem] = (problems as { Value: maintain.tuTypes.ProblemName[] }).Value",
+          "",
+          "const qa = await maintain.API.Ams.ServiceRequest.QA(problem.ProblemSid)",
+          "// Questions lists each QuestionId and Question.",
+          "// Answers lists the possible answers, each with its QuestionId and AnswerId.",
+          "const { Answers } = (qa as { Value: maintain.tuTypes.ProblemQA }).Value",
+          "",
+          "const response = await maintain.service_request.create({",
+          "  ProblemSid: problem.ProblemSid,",
+          "  Address: '100 Main St',",
+          "  Answers: [{ AnswerId: Answers[0].AnswerId, AnswerValue: Answers[0].Answer }]",
+          "})"
+        ]
+      },
+      {
+        "title": "Positional call with only the required ProblemSid",
+        "code": [
+          "const response = await maintain.API.Ams.ServiceRequest.Create(77)",
+          "const { RequestId } = (response as { Value: maintain.tuTypes.RequestBase }).Value"
+        ]
+      }
+    ]
+  }
+}
