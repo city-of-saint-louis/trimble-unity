@@ -263,6 +263,38 @@ tu.maintain.cost.addInspectionLabor({ InspectionId: inspId, Hours: 2 })
 tu.maintain.cost.getServiceRequestLabor(reqId)
 ```
 
+#### Comments (Work Orders, Service Requests, Cases)
+
+One method adds a comment to any of the three record types and @mentions the person
+responsible for it, so Maintain notifies them: the work order's SubmitTo user, the
+service request's DispatchTo user, or the case's AssignedTo user.
+
+```js
+// Public by default because an email is given; saved as
+// "@{assignee}\nComment by @commenter@example.com\n\nThe streetlight is still out."
+await tu.maintain.comment.add({
+  recordType: 'WorkOrder',      // 'WorkOrder' | 'ServiceRequest' | 'Case'
+  recordId: 'WO-100',           // see the table below
+  comment: 'The streetlight is still out.',
+  email: 'commenter@example.com'
+})
+
+// Private: no email given (isPublic: true without an email is rejected)
+await tu.maintain.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', comment: 'Revised plans received.' })
+```
+
+| recordType       | numeric `recordId` | string `recordId` |
+| ---------------- | ------------------ | ----------------- |
+| `WorkOrder`      | `WorkOrderSid`     | `WorkOrderId`     |
+| `ServiceRequest` | `RequestId`        | not accepted      |
+| `Case`           | `CaObjectId`       | `CaseNumber`      |
+
+- With `email`, the comment starts with `Comment by @{email}` and is public unless `isPublic: false`.
+  Without `email`, it is always private.
+- Resolves `true` when the comment is saved and `false` when the record isn't found or Maintain
+  refuses a request, with no further details. Invalid input rejects with an `Error` before any request is sent.
+- The commenter's email is part of the comment text, so public comments show it.
+
 #### Code types and descriptions
 
 List the code types with `Designer.CodeTypes`, passing the format `"STD"`. Its
