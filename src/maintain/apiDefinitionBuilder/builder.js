@@ -39,6 +39,67 @@ var errorOutput = {};
 var errorsByGroup = {};
 var warningsByGroup = {};
 
+//Hand-written documentation merged into the generated jsDoc, keyed by endpoint path (e.g. /Ams/ServiceRequest/Create).
+//Trimble's openAPI files only carry a one-line summary for most endpoints, so this is where usage notes and examples live.
+const docSupplements = JSON.parse(fs.readFileSync(directory + 'endpointDocSupplements.json'));
+
+//Keep supplement text from closing the generated jsDoc comment early
+function escapeDocText(text)
+{
+    return text.replaceAll('*/', '*\\/');
+}
+
+//Format lines as jsDoc comment lines, keeping blank lines as a bare ' *'
+function docLines(lines)
+{
+    let output = '';
+    for(const line of lines)
+    {
+        output += line === '' ? '\n *' : '\n * ' + escapeDocText(line);
+    }
+    return output;
+}
+
+//Build the body sections for an endpoint's supplement. Typedoc does not render @param or @returns text for
+//the generated API object's functions, so key fields and the return value are also written into the body.
+function supplementBody(supplement)
+{
+    const lines = [...(supplement.description ?? [])];
+    const params = Object.entries(supplement.params ?? {});
+    if(params.length > 0)
+    {
+        lines.push('', '**Key fields**', '');
+        for(const [paramName, paramDoc] of params)
+        {
+            lines.push('- `' + paramName + '`: ' + paramDoc);
+        }
+    }
+    if(supplement.returns != null)
+    {
+        lines.push('', '**Returns** ' + supplement.returns);
+    }
+    return lines.length > 0 ? docLines(lines) + '\n * ' : '';
+}
+
+//Build the @returns, @remarks and @example tags for an endpoint's supplement
+function supplementTags(supplement)
+{
+    let output = '';
+    if(supplement.returns != null)
+    {
+        output += '\n * @returns ' + escapeDocText(supplement.returns);
+    }
+    if(supplement.remarks != null)
+    {
+        output += '\n * @remarks' + docLines(supplement.remarks);
+    }
+    for(const example of supplement.examples ?? [])
+    {
+        output += '\n * @example ' + escapeDocText(example.title) + '\n * ```ts' + docLines(example.code) + '\n * ```';
+    }
+    return output;
+}
+
 function replaceReferences(param)
 {
     if(param.type == 'array'
@@ -336,8 +397,14 @@ function processOpenAPIFiles()
                 endpointsOutput[service][group] = "";
             }
 
+            const supplement = docSupplements[path];
+
             //Start writing the jsDoc comment and add the summary
             endpointsOutput[service][group] += '\n/**\n * ' + summary + '\n * ';
+            if(supplement != null)
+            {
+                endpointsOutput[service][group] += supplementBody(supplement);
+            }
 
             
             //Both of these variables will be used when generating the function definition.
@@ -359,11 +426,20 @@ function processOpenAPIFiles()
                     const param = parameters[paramName];
                     var paramType = checkType(service, group, name, paramName, param);
 
-                    //Add params and descriptions to jsDoc
+                    //Add params and descriptions to jsDoc, followed by any hand-written supplement for the param
                     endpointsOutput[service][group] += '\n * @param {' + paramType + '} ' + paramName
+                    const paramDocs = [];
                     if(param.description != null)
                     {
-                        endpointsOutput[service][group] += ' - ' + param.description.replaceAll(`"`, `'`);
+                        paramDocs.push(param.description.replaceAll(`"`, `'`));
+                    }
+                    if(supplement?.params?.[paramName] != null)
+                    {
+                        paramDocs.push(escapeDocText(supplement.params[paramName]));
+                    }
+                    if(paramDocs.length > 0)
+                    {
+                        endpointsOutput[service][group] += ' - ' + paramDocs.join(' ');
                     }
 
                     //Update strings for use when building function definition
@@ -404,6 +480,10 @@ function processOpenAPIFiles()
             }
 
             //Done generating the jsDoc comment
+            if(supplement != null)
+            {
+                endpointsOutput[service][group] += supplementTags(supplement);
+            }
             endpointsOutput[service][group] += "\n */\n"
 
             parametersObj += "}"

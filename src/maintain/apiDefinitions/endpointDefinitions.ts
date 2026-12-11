@@ -8416,30 +8416,64 @@ export const API = {
 			/**
 			 * Create a service request
 			 * 
-			 * @param {number} ProblemSid
-			 * @param {string} Address
-			 * @param {[Types.ServiceRequestAnswer]} Answers
+			 * One call can record the request details, the answers to the problem's Q&A questions, and the caller.
+			 * Caller information goes in the Caller-prefixed fields (CallerFirstName, CallerHomePhone, ...) and answers go in Answers and DateAnswers,
+			 * so there is no need to follow up with CustomerCall/AddToRequest for the first caller.
+			 *
+			 * Typical flow:
+			 * 1. Find the problem's ProblemSid with ServiceRequest/Problems or ServiceRequest/ProblemsByKeywords.
+			 * 2. Get the problem's questions and their AnswerIds with ServiceRequest/QA.
+			 * 3. Call Create with the ProblemSid, location, answers, and caller fields.
+			 *
+			 * **Key fields**
+			 *
+			 * - `ProblemSid`: Required. Service request template (problem) to create the request from. Look it up with ServiceRequest/Problems or ServiceRequest/ProblemsByKeywords.
+			 * - `Address`: Street address of the problem location.
+			 * - `Answers`: Answers to the problem's Q&A questions. Each AnswerId comes from the Answers list returned by ServiceRequest/QA for this ProblemSid.
+			 * - `Comments`: Comments about the request.
+			 * - `Details`: Details about the request.
+			 * - `Priority`: Priority code. ServiceRequest/Priorities lists the values available for a ProblemSid.
+			 * - `Status`: Status code. ServiceRequest/Statuses lists the available values.
+			 * - `SubmitToSid`: Employee SID to submit the request to. ServiceRequest/SubmitTo lists the choices.
+			 * - `DispatchToSid`: Employee SID to dispatch the request to. ServiceRequest/DispatchTo lists the choices.
+			 * - `CallerFirstName`: Caller's first name. All Caller-prefixed fields describe the person reporting the request.
+			 * - `CallerLastName`: Caller's last name.
+			 * - `CallerEmail`: Caller's email address.
+			 * - `CallerHomePhone`: Caller's home phone number.
+			 * - `CallerCellPhone`: Caller's cell phone number.
+			 * - `CallerWorkPhone`: Caller's work phone number.
+			 * - `CallerAddress`: Caller's street address, which can differ from the problem Address.
+			 * - `CallerCallback`: True if the caller asked to be called back.
+			 * - `CallerComments`: Comments from the caller.
+			 * - `X`: X coordinate of the problem location. Provide WKID or WKT if it needs to be projected.
+			 * - `Y`: Y coordinate of the problem location. Provide WKID or WKT if it needs to be projected.
+			 *
+			 * **Returns** A CreateResponse. Value is the new service request (RequestBase) and Value.RequestId is its new ID. When Status is not 0 the request promise rejects with the API response instead of resolving.
+			 * 
+			 * @param {number} ProblemSid - Required. Service request template (problem) to create the request from. Look it up with ServiceRequest/Problems or ServiceRequest/ProblemsByKeywords.
+			 * @param {string} Address - Street address of the problem location.
+			 * @param {[Types.ServiceRequestAnswer]} Answers - Answers to the problem's Q&A questions. Each AnswerId comes from the Answers list returned by ServiceRequest/QA for this ProblemSid.
 			 * @param {string} AptNum
 			 * @param {string} CallerAcctNum
-			 * @param {string} CallerAddress
+			 * @param {string} CallerAddress - Caller's street address, which can differ from the problem Address.
 			 * @param {string} CallerAddressType
 			 * @param {string} CallerAptNum
-			 * @param {boolean} CallerCallback
+			 * @param {boolean} CallerCallback - True if the caller asked to be called back.
 			 * @param {string} CallerCallbackTime
 			 * @param {string} CallerCallTime
-			 * @param {string} CallerCellPhone
+			 * @param {string} CallerCellPhone - Caller's cell phone number.
 			 * @param {string} CallerCity
-			 * @param {string} CallerComments
+			 * @param {string} CallerComments - Comments from the caller.
 			 * @param {boolean} CallerContact
 			 * @param {string} CallerContactTime
 			 * @param {string} CallerDistrict
-			 * @param {string} CallerEmail
+			 * @param {string} CallerEmail - Caller's email address.
 			 * @param {string} CallerFax
-			 * @param {string} CallerFirstName
-			 * @param {string} CallerHomePhone
+			 * @param {string} CallerFirstName - Caller's first name. All Caller-prefixed fields describe the person reporting the request.
+			 * @param {string} CallerHomePhone - Caller's home phone number.
 			 * @param {boolean} CallerIsFollowUpCall
 			 * @param {boolean} CallerIsOwner
-			 * @param {string} CallerLastName
+			 * @param {string} CallerLastName - Caller's last name.
 			 * @param {string} CallerMiddleInitial
 			 * @param {string} CallerOtherPhone
 			 * @param {string} CallerState
@@ -8450,11 +8484,11 @@ export const API = {
 			 * @param {string} CallerText5
 			 * @param {string} CallerTitle
 			 * @param {string} CallerType
-			 * @param {string} CallerWorkPhone
+			 * @param {string} CallerWorkPhone - Caller's work phone number.
 			 * @param {string} CallerZip
 			 * @param {[number]} CaseIds - Link request to cases
 			 * @param {string} City
-			 * @param {string} Comments
+			 * @param {string} Comments - Comments about the request.
 			 * @param {object} CustomFieldDateValues - Used to update custom field date values.  Takes precedence over CustomFieldValues entry
 			 * @param {object} CustomFieldValues - Custom field values where key is the custom field id.
 			 * @param {string} Date1
@@ -8465,8 +8499,8 @@ export const API = {
 			 * @param {[Types.ServiceRequestDateAnswer]} DateAnswers - Used to update question answer date values.  Takes precedence over Answers entry
 			 * @param {string} DateInvtDone
 			 * @param {string} DateTimeInit
-			 * @param {string} Details
-			 * @param {number} DispatchToSid
+			 * @param {string} Details - Details about the request.
+			 * @param {number} DispatchToSid - Employee SID to dispatch the request to. ServiceRequest/DispatchTo lists the choices.
 			 * @param {string} District
 			 * @param {boolean} Emergency
 			 * @param {[Types.WorkOrderEntity]} Entities - Entities to attach to the service request
@@ -8491,16 +8525,16 @@ export const API = {
 			 * @param {string} OtherSystemDesc2
 			 * @param {string} OtherSystemId
 			 * @param {string} OtherSystemStatus
-			 * @param {string} Priority
+			 * @param {string} Priority - Priority code. ServiceRequest/Priorities lists the values available for a ProblemSid.
 			 * @param {string} PrjStartDate
 			 * @param {number} ProjectSid
 			 * @param {number} ReqCustFieldCatId - Custom field category.  Required if custom field values input is for a category that differs from custom field category defined on the template.
 			 * @param {string} Shop
 			 * @param {string} State
-			 * @param {string} Status
+			 * @param {string} Status - Status code. ServiceRequest/Statuses lists the available values.
 			 * @param {string} StreetName
 			 * @param {number} SubmitToCrewId
-			 * @param {number} SubmitToSid
+			 * @param {number} SubmitToSid - Employee SID to submit the request to. ServiceRequest/SubmitTo lists the choices.
 			 * @param {string} Text1
 			 * @param {string} Text10
 			 * @param {string} Text11
@@ -8527,12 +8561,58 @@ export const API = {
 			 * @param {string} WKT - Must provide well known id (WKID) or well known text (WKT) if XY needs to be projected
 			 * @param {boolean} WONeeded
 			 * @param {[string]} WorkOrderIds - Link request to work orders
-			 * @param {number} X
-			 * @param {number} Y
+			 * @param {number} X - X coordinate of the problem location. Provide WKID or WKT if it needs to be projected.
+			 * @param {number} Y - Y coordinate of the problem location. Provide WKID or WKT if it needs to be projected.
 			 * @param {number} Z
 			 * @param {string} Zip
 			 * @param {number} LinkType - Type of link to create between the source activity and the new service request. Defaults to Related.
 			 * @param {boolean} ReverseLink - When true the link is created with the new service request as the source and the linked activity as the destination. Used to express a 'Required By' relationship. Defaults to false.
+			 * @returns A CreateResponse. Value is the new service request (RequestBase) and Value.RequestId is its new ID. When Status is not 0 the request promise rejects with the API response instead of resolving.
+			 * @remarks
+			 * These generated API functions take arguments by position in the order shown in the signature, so a call that sets
+			 * a later field has to pass undefined for every field before it. maintain.service_request.create accepts the same
+			 * fields as a single object and posts them to this endpoint, which is easier to read for most requests.
+			 *
+			 * The generated response types are unions, and CreateResponse is shared by every Create endpoint, so TypeScript callers
+			 * need to narrow a generated response before reading Value (see the examples).
+			 * @example Create a request with Q&A answers and a caller
+			 * ```ts
+			 * import { maintain } from 'trimble-unity'
+			 *
+			 * const response = await maintain.service_request.create({
+			 *   ProblemSid: 77,
+			 *   Address: '100 Main St',
+			 *   Comments: 'Large pothole in the eastbound lane',
+			 *   Answers: [{ AnswerId: 10, AnswerValue: 'Yes' }],
+			 *   CallerFirstName: 'Pat',
+			 *   CallerLastName: 'Example',
+			 *   CallerHomePhone: '555-0100',
+			 *   CallerEmail: 'pat@example.com',
+			 *   CallerCallback: true
+			 * })
+			 * const requestId = response.Value.RequestId
+			 * ```
+			 * @example Look up the problem and its questions first
+			 * ```ts
+			 * const problems = await maintain.API.Ams.ServiceRequest.ProblemsByKeywords(['pothole'])
+			 * const [problem] = (problems as { Value: maintain.tuTypes.ProblemName[] }).Value
+			 *
+			 * const qa = await maintain.API.Ams.ServiceRequest.QA(problem.ProblemSid)
+			 * // Questions lists each QuestionId and Question.
+			 * // Answers lists the possible answers, each with its QuestionId and AnswerId.
+			 * const { Answers } = (qa as { Value: maintain.tuTypes.ProblemQA }).Value
+			 *
+			 * const response = await maintain.service_request.create({
+			 *   ProblemSid: problem.ProblemSid,
+			 *   Address: '100 Main St',
+			 *   Answers: [{ AnswerId: Answers[0].AnswerId, AnswerValue: Answers[0].Answer }]
+			 * })
+			 * ```
+			 * @example Positional call with only the required ProblemSid
+			 * ```ts
+			 * const response = await maintain.API.Ams.ServiceRequest.Create(77)
+			 * const { RequestId } = (response as { Value: maintain.tuTypes.RequestBase }).Value
+			 * ```
 			 */
 			"Create": function(ProblemSid: number, Address?: string, Answers?: [Types.ServiceRequestAnswer], AptNum?: string, CallerAcctNum?: string, CallerAddress?: string, CallerAddressType?: string, CallerAptNum?: string, CallerCallback?: boolean, CallerCallbackTime?: string, CallerCallTime?: string, CallerCellPhone?: string, CallerCity?: string, CallerComments?: string, CallerContact?: boolean, CallerContactTime?: string, CallerDistrict?: string, CallerEmail?: string, CallerFax?: string, CallerFirstName?: string, CallerHomePhone?: string, CallerIsFollowUpCall?: boolean, CallerIsOwner?: boolean, CallerLastName?: string, CallerMiddleInitial?: string, CallerOtherPhone?: string, CallerState?: string, CallerText1?: string, CallerText2?: string, CallerText3?: string, CallerText4?: string, CallerText5?: string, CallerTitle?: string, CallerType?: string, CallerWorkPhone?: string, CallerZip?: string, CaseIds?: [number], City?: string, Comments?: string, CustomFieldDateValues?: object, CustomFieldValues?: object, Date1?: string, Date2?: string, Date3?: string, Date4?: string, Date5?: string, DateAnswers?: [Types.ServiceRequestDateAnswer], DateInvtDone?: string, DateTimeInit?: string, Details?: string, DispatchToSid?: number, District?: string, Emergency?: boolean, Entities?: [Types.WorkOrderEntity], Facility_Id?: string, FieldInvtDone?: boolean, GeocodeAddress?: boolean, GetGisData?: boolean, InitiatedByApp?: string, InitiatedBySid?: number, InspectionIds?: [number], Landmark?: string, Level_Id?: string, Location?: string, MapPage?: string, Num1?: number, Num2?: number, Num3?: number, Num4?: number, Num5?: number, OtherSystemCode?: string, OtherSystemDesc?: string, OtherSystemDesc2?: string, OtherSystemId?: string, OtherSystemStatus?: string, Priority?: string, PrjStartDate?: string, ProjectSid?: number, ReqCustFieldCatId?: number, Shop?: string, State?: string, Status?: string, StreetName?: string, SubmitToCrewId?: number, SubmitToSid?: number, Text1?: string, Text10?: string, Text11?: string, Text12?: string, Text13?: string, Text14?: string, Text15?: string, Text16?: string, Text17?: string, Text18?: string, Text19?: string, Text2?: string, Text20?: string, Text3?: string, Text4?: string, Text5?: string, Text6?: string, Text7?: string, Text8?: string, Text9?: string, TileNo?: string, VcsWKID?: number, WKID?: number, WKT?: string, WONeeded?: boolean, WorkOrderIds?: [string], X?: number, Y?: number, Z?: number, Zip?: string, LinkType?: number, ReverseLink?: boolean){return Endpoints.getEndpointObject("Create", "ServiceRequest", service.Ams, {"ProblemSid": {name: "ProblemSid", type: "number", required: true, description: ""}, "Address": {name: "Address", type: "string", required: false, description: ""}, "Answers": {name: "Answers", type: "[Types.ServiceRequestAnswer]", required: false, description: ""}, "AptNum": {name: "AptNum", type: "string", required: false, description: ""}, "CallerAcctNum": {name: "CallerAcctNum", type: "string", required: false, description: ""}, "CallerAddress": {name: "CallerAddress", type: "string", required: false, description: ""}, "CallerAddressType": {name: "CallerAddressType", type: "string", required: false, description: ""}, "CallerAptNum": {name: "CallerAptNum", type: "string", required: false, description: ""}, "CallerCallback": {name: "CallerCallback", type: "boolean", required: false, description: ""}, "CallerCallbackTime": {name: "CallerCallbackTime", type: "string", required: false, description: ""}, "CallerCallTime": {name: "CallerCallTime", type: "string", required: false, description: ""}, "CallerCellPhone": {name: "CallerCellPhone", type: "string", required: false, description: ""}, "CallerCity": {name: "CallerCity", type: "string", required: false, description: ""}, "CallerComments": {name: "CallerComments", type: "string", required: false, description: ""}, "CallerContact": {name: "CallerContact", type: "boolean", required: false, description: ""}, "CallerContactTime": {name: "CallerContactTime", type: "string", required: false, description: ""}, "CallerDistrict": {name: "CallerDistrict", type: "string", required: false, description: ""}, "CallerEmail": {name: "CallerEmail", type: "string", required: false, description: ""}, "CallerFax": {name: "CallerFax", type: "string", required: false, description: ""}, "CallerFirstName": {name: "CallerFirstName", type: "string", required: false, description: ""}, "CallerHomePhone": {name: "CallerHomePhone", type: "string", required: false, description: ""}, "CallerIsFollowUpCall": {name: "CallerIsFollowUpCall", type: "boolean", required: false, description: ""}, "CallerIsOwner": {name: "CallerIsOwner", type: "boolean", required: false, description: ""}, "CallerLastName": {name: "CallerLastName", type: "string", required: false, description: ""}, "CallerMiddleInitial": {name: "CallerMiddleInitial", type: "string", required: false, description: ""}, "CallerOtherPhone": {name: "CallerOtherPhone", type: "string", required: false, description: ""}, "CallerState": {name: "CallerState", type: "string", required: false, description: ""}, "CallerText1": {name: "CallerText1", type: "string", required: false, description: ""}, "CallerText2": {name: "CallerText2", type: "string", required: false, description: ""}, "CallerText3": {name: "CallerText3", type: "string", required: false, description: ""}, "CallerText4": {name: "CallerText4", type: "string", required: false, description: ""}, "CallerText5": {name: "CallerText5", type: "string", required: false, description: ""}, "CallerTitle": {name: "CallerTitle", type: "string", required: false, description: ""}, "CallerType": {name: "CallerType", type: "string", required: false, description: ""}, "CallerWorkPhone": {name: "CallerWorkPhone", type: "string", required: false, description: ""}, "CallerZip": {name: "CallerZip", type: "string", required: false, description: ""}, "CaseIds": {name: "CaseIds", type: "[number]", required: false, description: "Link request to cases"}, "City": {name: "City", type: "string", required: false, description: ""}, "Comments": {name: "Comments", type: "string", required: false, description: ""}, "CustomFieldDateValues": {name: "CustomFieldDateValues", type: "object", required: false, description: "Used to update custom field date values.  Takes precedence over CustomFieldValues entry"}, "CustomFieldValues": {name: "CustomFieldValues", type: "object", required: false, description: "Custom field values where key is the custom field id."}, "Date1": {name: "Date1", type: "string", required: false, description: ""}, "Date2": {name: "Date2", type: "string", required: false, description: ""}, "Date3": {name: "Date3", type: "string", required: false, description: ""}, "Date4": {name: "Date4", type: "string", required: false, description: ""}, "Date5": {name: "Date5", type: "string", required: false, description: ""}, "DateAnswers": {name: "DateAnswers", type: "[Types.ServiceRequestDateAnswer]", required: false, description: "Used to update question answer date values.  Takes precedence over Answers entry"}, "DateInvtDone": {name: "DateInvtDone", type: "string", required: false, description: ""}, "DateTimeInit": {name: "DateTimeInit", type: "string", required: false, description: ""}, "Details": {name: "Details", type: "string", required: false, description: ""}, "DispatchToSid": {name: "DispatchToSid", type: "number", required: false, description: ""}, "District": {name: "District", type: "string", required: false, description: ""}, "Emergency": {name: "Emergency", type: "boolean", required: false, description: ""}, "Entities": {name: "Entities", type: "[Types.WorkOrderEntity]", required: false, description: "Entities to attach to the service request"}, "Facility_Id": {name: "Facility_Id", type: "string", required: false, description: "Facility Identifier"}, "FieldInvtDone": {name: "FieldInvtDone", type: "boolean", required: false, description: ""}, "GeocodeAddress": {name: "GeocodeAddress", type: "boolean", required: false, description: "Use the first result from the geocode service with the HIGHEST SCORE to update Address, City, State, Zip, MapPage, TileNo, Shop, District and XY values.  Ignored if a valid XY is provided."}, "GetGisData": {name: "GetGisData", type: "boolean", required: false, description: "Query gis to update supplied Entities using EntityType and either EntitySid or EntityUid"}, "InitiatedByApp": {name: "InitiatedByApp", type: "string", required: false, description: ""}, "InitiatedBySid": {name: "InitiatedBySid", type: "number", required: false, description: ""}, "InspectionIds": {name: "InspectionIds", type: "[number]", required: false, description: "Link request to inspections"}, "Landmark": {name: "Landmark", type: "string", required: false, description: ""}, "Level_Id": {name: "Level_Id", type: "string", required: false, description: "Facility Level Identifier"}, "Location": {name: "Location", type: "string", required: false, description: ""}, "MapPage": {name: "MapPage", type: "string", required: false, description: ""}, "Num1": {name: "Num1", type: "number", required: false, description: ""}, "Num2": {name: "Num2", type: "number", required: false, description: ""}, "Num3": {name: "Num3", type: "number", required: false, description: ""}, "Num4": {name: "Num4", type: "number", required: false, description: ""}, "Num5": {name: "Num5", type: "number", required: false, description: ""}, "OtherSystemCode": {name: "OtherSystemCode", type: "string", required: false, description: ""}, "OtherSystemDesc": {name: "OtherSystemDesc", type: "string", required: false, description: ""}, "OtherSystemDesc2": {name: "OtherSystemDesc2", type: "string", required: false, description: ""}, "OtherSystemId": {name: "OtherSystemId", type: "string", required: false, description: ""}, "OtherSystemStatus": {name: "OtherSystemStatus", type: "string", required: false, description: ""}, "Priority": {name: "Priority", type: "string", required: false, description: ""}, "PrjStartDate": {name: "PrjStartDate", type: "string", required: false, description: ""}, "ProjectSid": {name: "ProjectSid", type: "number", required: false, description: ""}, "ReqCustFieldCatId": {name: "ReqCustFieldCatId", type: "number", required: false, description: "Custom field category.  Required if custom field values input is for a category that differs from custom field category defined on the template."}, "Shop": {name: "Shop", type: "string", required: false, description: ""}, "State": {name: "State", type: "string", required: false, description: ""}, "Status": {name: "Status", type: "string", required: false, description: ""}, "StreetName": {name: "StreetName", type: "string", required: false, description: ""}, "SubmitToCrewId": {name: "SubmitToCrewId", type: "number", required: false, description: ""}, "SubmitToSid": {name: "SubmitToSid", type: "number", required: false, description: ""}, "Text1": {name: "Text1", type: "string", required: false, description: ""}, "Text10": {name: "Text10", type: "string", required: false, description: ""}, "Text11": {name: "Text11", type: "string", required: false, description: ""}, "Text12": {name: "Text12", type: "string", required: false, description: ""}, "Text13": {name: "Text13", type: "string", required: false, description: ""}, "Text14": {name: "Text14", type: "string", required: false, description: ""}, "Text15": {name: "Text15", type: "string", required: false, description: ""}, "Text16": {name: "Text16", type: "string", required: false, description: ""}, "Text17": {name: "Text17", type: "string", required: false, description: ""}, "Text18": {name: "Text18", type: "string", required: false, description: ""}, "Text19": {name: "Text19", type: "string", required: false, description: ""}, "Text2": {name: "Text2", type: "string", required: false, description: ""}, "Text20": {name: "Text20", type: "string", required: false, description: ""}, "Text3": {name: "Text3", type: "string", required: false, description: ""}, "Text4": {name: "Text4", type: "string", required: false, description: ""}, "Text5": {name: "Text5", type: "string", required: false, description: ""}, "Text6": {name: "Text6", type: "string", required: false, description: ""}, "Text7": {name: "Text7", type: "string", required: false, description: ""}, "Text8": {name: "Text8", type: "string", required: false, description: ""}, "Text9": {name: "Text9", type: "string", required: false, description: ""}, "TileNo": {name: "TileNo", type: "string", required: false, description: ""}, "VcsWKID": {name: "VcsWKID", type: "number", required: false, description: ""}, "WKID": {name: "WKID", type: "number", required: false, description: "Must provide well known id (WKID) or well known text (WKT) if XY needs to be projected"}, "WKT": {name: "WKT", type: "string", required: false, description: "Must provide well known id (WKID) or well known text (WKT) if XY needs to be projected"}, "WONeeded": {name: "WONeeded", type: "boolean", required: false, description: ""}, "WorkOrderIds": {name: "WorkOrderIds", type: "[string]", required: false, description: "Link request to work orders"}, "X": {name: "X", type: "number", required: false, description: ""}, "Y": {name: "Y", type: "number", required: false, description: ""}, "Z": {name: "Z", type: "number", required: false, description: ""}, "Zip": {name: "Zip", type: "string", required: false, description: ""}, "LinkType": {name: "LinkType", type: "number", required: false, description: "Type of link to create between the source activity and the new service request. Defaults to Related."}, "ReverseLink": {name: "ReverseLink", type: "boolean", required: false, description: "When true the link is created with the new service request as the source and the linked activity as the destination. Used to express a 'Required By' relationship. Defaults to false."}}).run([ProblemSid, Address, Answers, AptNum, CallerAcctNum, CallerAddress, CallerAddressType, CallerAptNum, CallerCallback, CallerCallbackTime, CallerCallTime, CallerCellPhone, CallerCity, CallerComments, CallerContact, CallerContactTime, CallerDistrict, CallerEmail, CallerFax, CallerFirstName, CallerHomePhone, CallerIsFollowUpCall, CallerIsOwner, CallerLastName, CallerMiddleInitial, CallerOtherPhone, CallerState, CallerText1, CallerText2, CallerText3, CallerText4, CallerText5, CallerTitle, CallerType, CallerWorkPhone, CallerZip, CaseIds, City, Comments, CustomFieldDateValues, CustomFieldValues, Date1, Date2, Date3, Date4, Date5, DateAnswers, DateInvtDone, DateTimeInit, Details, DispatchToSid, District, Emergency, Entities, Facility_Id, FieldInvtDone, GeocodeAddress, GetGisData, InitiatedByApp, InitiatedBySid, InspectionIds, Landmark, Level_Id, Location, MapPage, Num1, Num2, Num3, Num4, Num5, OtherSystemCode, OtherSystemDesc, OtherSystemDesc2, OtherSystemId, OtherSystemStatus, Priority, PrjStartDate, ProjectSid, ReqCustFieldCatId, Shop, State, Status, StreetName, SubmitToCrewId, SubmitToSid, Text1, Text10, Text11, Text12, Text13, Text14, Text15, Text16, Text17, Text18, Text19, Text2, Text20, Text3, Text4, Text5, Text6, Text7, Text8, Text9, TileNo, VcsWKID, WKID, WKT, WONeeded, WorkOrderIds, X, Y, Z, Zip, LinkType, ReverseLink]) as Promise<Responses.CreateResponse>;},
 			/**
