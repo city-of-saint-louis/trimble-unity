@@ -1,0 +1,293 @@
+'use strict'
+
+const { expect } = require('chai')
+const tu = require('../dist/index.js')
+
+const COMMENTER_EMAIL = 'commenter@example.test'
+
+/**
+ * Builds a Maintain client whose API calls are answered by `handlers`, keyed by service path.
+ * A handler returns the response body, or throws to simulate a rejected request.
+ */
+function clientWithResponses(handlers) {
+  const client = new tu.maintain.TrimbleUnityMaintain()
+  const requests = []
+  client.runRequest = async (path, data) => {
+    requests.push({ path, data })
+    const handler = handlers[path]
+    if (!handler) {
+      throw new Error(`Unexpected request to ${path}`)
+    }
+    return handler(data)
+  }
+  return { client, requests }
+}
+
+async function captureRejection(promise) {
+  try {
+    await promise
+  } catch (error) {
+    return error
+  }
+  throw new Error('Expected the promise to reject.')
+}
+
+const ok = value => () => ({ Status: 0, Value: value })
+
+const workOrderHandlers = {
+  'Ams/WorkOrder/ById': ok({ WorkOrderId: 'WO-100', WorkOrderSid: 100, SubmitToSid: 7 }),
+  'Ams/WorkOrder/BySids': ok([{ WorkOrderId: 'WO-100', WorkOrderSid: 100, SubmitToSid: 7 }]),
+  'Ams/Employee/ByIds': ok([{ EmployeeSid: 7, LoginName: 'crewlead' }]),
+  'Ams/Comment/Add': ok({ CommentId: 1 })
+}
+
+describe('Maintain comment.add', function () {
+  it('is available on the default client and new clients', function () {
+    expect(tu.maintain.comment.add).to.be.a('function')
+    expect(new tu.maintain.TrimbleUnityMaintain().comment.add).to.be.a('function')
+  })
+
+  describe('work orders', function () {
+    it('mentions the SubmitTo user, credits the commenter, and saves a public comment by WorkOrderId', async function () {
+      const { client, requests } = clientWithResponses(workOrderHandlers)
+
+      const result = await client.comment.add({
+        recordType: 'WorkOrder',
+        recordId: 'WO-100',
+        comment: 'The streetlight is still out.',
+        email: COMMENTER_EMAIL
+      })
+
+      expect(result).to.equal(true)
+      expect(requests).to.deep.equal([
+        { path: 'Ams/WorkOrder/ById', data: { WorkOrderId: 'WO-100' } },
+        { path: 'Ams/Employee/ByIds', data: { EmployeeSids: [7] } },
+        {
+          path: 'Ams/Comment/Add',
+          data: {
+            ActivityType: 2,
+            ActivityId: 'WO-100',
+            Comments: `@crewlead\n@${COMMENTER_EMAIL} :\n\nThe streetlight is still out.`,
+            IsPublic: true
+          }
+        }
+      ])
+    })
+
+    it('looks the work order up by SID when recordId is a number', async function () {
+      const { client, requests } = clientWithResponses(workOrderHandlers)
+
+      await client.comment.add({ recordType: 'WorkOrder', recordId: 100, comment: 'Done.', email: COMMENTER_EMAIL })
+
+      expect(requests[0]).to.deep.equal({ path: 'Ams/WorkOrder/BySids', data: { WorkOrderSids: [100] } })
+      expect(requests[2].data).to.include({ ActivitySid: 100 })
+      expect(requests[2].data).to.not.have.property('ActivityId')
+    })
+
+    it('saves a private comment when isPublic is false even with an email', async function () {
+      const { client, requests } = clientWithResponses(workOrderHandlers)
+
+      await client.comment.add({
+        recordType: 'WorkOrder',
+        recordId: 'WO-100',
+        comment: 'Internal note.',
+        email: COMMENTER_EMAIL,
+        isPublic: false
+      })
+
+      expect(requests[2].data.IsPublic).to.equal(false)
+    })
+
+    it('saves a private comment without the commenter line when no email is given', async function () {
+      const { client, requests } = clientWithResponses(workOrderHandlers)
+
+      await client.comment.add({ recordType: 'WorkOrder', recordId: 'WO-100', comment: 'Parts ordered.' })
+
+      expect(requests[2].data).to.include({ Comments: '@crewlead\n\nParts ordered.', IsPublic: false })
+    })
+
+    it('skips the mention when the work order has no SubmitTo user', async function () {
+      const { client, requests } = clientWithResponses({
+        ...workOrderHandlers,
+        'Ams/WorkOrder/ById': ok({ WorkOrderId: 'WO-100', WorkOrderSid: 100, SubmitToSid: 0 })
+      })
+
+      await client.comment.add({ recordType: 'WorkOrder', recordId: 'WO-100', comment: 'Unassigned.', email: COMMENTER_EMAIL })
+
+      expect(requests.map(request => request.path)).to.deep.equal(['Ams/WorkOrder/ById', 'Ams/Comment/Add'])
+      expect(requests[1].data.Comments).to.equal(`@${COMMENTER_EMAIL} :\n\nUnassigned.`)
+    })
+  })
+
+  describe('service requests', function () {
+    it('mentions the DispatchTo user and saves a request comment', async function () {
+      const { client, requests } = clientWithResponses({
+        'Ams/ServiceRequest/ById': ok({ RequestId: 5001, DispatchToSid: 9, SubmitToSid: 7 }),
+        'Ams/Employee/ByIds': ok([{ EmployeeSid: 9, LoginName: 'dispatcher' }]),
+        'Ams/Comment/Add': ok({ CommentId: 2 })
+      })
+
+      const result = await client.comment.add({
+        recordType: 'ServiceRequest',
+        recordId: 5001,
+        comment: 'Still flooding.',
+        email: COMMENTER_EMAIL
+      })
+
+      expect(result).to.equal(true)
+      expect(requests).to.deep.equal([
+        { path: 'Ams/ServiceRequest/ById', data: { RequestId: 5001 } },
+        { path: 'Ams/Employee/ByIds', data: { EmployeeSids: [9] } },
+        {
+          path: 'Ams/Comment/Add',
+          data: {
+            ActivityType: 1,
+            ActivitySid: 5001,
+            Comments: `@dispatcher\n@${COMMENTER_EMAIL} :\n\nStill flooding.`,
+            IsPublic: true
+          }
+        }
+      ])
+    })
+  })
+
+  describe('cases', function () {
+    const caseHandlers = {
+      'Pll/CaseObject/Search': ok([42]),
+      'Pll/CaseObject/ByIds': ok([{ CaObjectId: 42, CaseNumber: 'BLD-2026-0001', AssignedToLoginId: 'inspector' }]),
+      'Pll/CaseObjectComments/Add': ok({ CaObjectCommentId: 3 })
+    }
+
+    it('mentions the AssignedTo user and saves a public case comment by CaObjectId', async function () {
+      const { client, requests } = clientWithResponses(caseHandlers)
+
+      const result = await client.comment.add({
+        recordType: 'Case',
+        recordId: 42,
+        comment: 'Plans attached.',
+        email: COMMENTER_EMAIL
+      })
+
+      expect(result).to.equal(true)
+      expect(requests).to.deep.equal([
+        { path: 'Pll/CaseObject/ByIds', data: { CaObjectIds: [42] } },
+        {
+          path: 'Pll/CaseObjectComments/Add',
+          data: {
+            CaObjectId: 42,
+            CommentText: `@inspector\n@${COMMENTER_EMAIL} :\n\nPlans attached.`,
+            PAVisibleFlag: 'Y'
+          }
+        }
+      ])
+    })
+
+    it('finds the case by CaseNumber and saves a private comment without an email', async function () {
+      const { client, requests } = clientWithResponses(caseHandlers)
+
+      await client.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', comment: 'Fee waived.' })
+
+      expect(requests).to.deep.equal([
+        { path: 'Pll/CaseObject/Search', data: { CaseNumber: 'BLD-2026-0001' } },
+        { path: 'Pll/CaseObject/ByIds', data: { CaObjectIds: [42] } },
+        {
+          path: 'Pll/CaseObjectComments/Add',
+          data: { CaObjectId: 42, CommentText: '@inspector\n\nFee waived.', PAVisibleFlag: 'N' }
+        }
+      ])
+    })
+
+    it('fails without saving when the CaseNumber matches no case', async function () {
+      const { client, requests } = clientWithResponses({ ...caseHandlers, 'Pll/CaseObject/Search': ok([]) })
+
+      const result = await client.comment.add({ recordType: 'Case', recordId: 'BLD-0000', comment: 'Hello.' })
+
+      expect(result).to.equal(false)
+      expect(requests.map(request => request.path)).to.deep.equal(['Pll/CaseObject/Search'])
+    })
+
+    it('fails without saving when the CaseNumber matches more than one case', async function () {
+      const { client, requests } = clientWithResponses({ ...caseHandlers, 'Pll/CaseObject/Search': ok([42, 43]) })
+
+      const result = await client.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', comment: 'Hello.' })
+
+      expect(result).to.equal(false)
+      expect(requests.map(request => request.path)).to.deep.equal(['Pll/CaseObject/Search'])
+    })
+  })
+
+  describe('failures', function () {
+    it('resolves false without details when saving the comment fails', async function () {
+      const { client } = clientWithResponses({
+        ...workOrderHandlers,
+        'Ams/Comment/Add': () => { throw { Status: 1, Message: 'Not authorized' } }
+      })
+
+      const result = await client.comment.add({ recordType: 'WorkOrder', recordId: 'WO-100', comment: 'Hi.' })
+
+      expect(result).to.equal(false)
+    })
+
+    it('resolves false without saving when the record lookup fails', async function () {
+      const { client, requests } = clientWithResponses({
+        ...workOrderHandlers,
+        'Ams/WorkOrder/ById': () => { throw { Status: 1, Message: 'Not found' } }
+      })
+
+      const result = await client.comment.add({ recordType: 'WorkOrder', recordId: 'WO-404', comment: 'Hi.' })
+
+      expect(result).to.equal(false)
+      expect(requests.map(request => request.path)).to.deep.equal(['Ams/WorkOrder/ById'])
+    })
+
+    it('resolves false when the record lookup returns no record', async function () {
+      const { client } = clientWithResponses({ ...workOrderHandlers, 'Ams/WorkOrder/BySids': ok([]) })
+
+      const result = await client.comment.add({ recordType: 'WorkOrder', recordId: 404, comment: 'Hi.' })
+
+      expect(result).to.equal(false)
+    })
+  })
+
+  describe('invalid input', function () {
+    const invalidInputs = [
+      {
+        title: 'a public comment without an email',
+        input: { recordType: 'WorkOrder', recordId: 'WO-100', comment: 'Hi.', isPublic: true },
+        message: 'A comment can only be public when the commenter email is provided.'
+      },
+      {
+        title: 'an empty comment',
+        input: { recordType: 'WorkOrder', recordId: 'WO-100', comment: '   ' },
+        message: 'comment must be a non-empty string.'
+      },
+      {
+        title: 'a malformed email',
+        input: { recordType: 'WorkOrder', recordId: 'WO-100', comment: 'Hi.', email: 'not-an-email' },
+        message: 'email must be a valid email address.'
+      },
+      {
+        title: 'an unknown record type',
+        input: { recordType: 'Inspection', recordId: 1, comment: 'Hi.' },
+        message: 'recordType must be WorkOrder, ServiceRequest, or Case.'
+      },
+      {
+        title: 'a service request identified by a string',
+        input: { recordType: 'ServiceRequest', recordId: '5001', comment: 'Hi.' },
+        message: 'A ServiceRequest recordId must be its numeric RequestId.'
+      }
+    ]
+
+    for (const { title, input, message } of invalidInputs) {
+      it(`rejects ${title} without calling the API`, async function () {
+        const { client, requests } = clientWithResponses(workOrderHandlers)
+
+        const error = await captureRejection(client.comment.add(input))
+
+        expect(error).to.be.instanceOf(Error)
+        expect(error.message).to.equal(message)
+        expect(requests).to.have.length(0)
+      })
+    }
+  })
+})
