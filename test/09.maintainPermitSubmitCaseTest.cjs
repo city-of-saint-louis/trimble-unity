@@ -259,6 +259,22 @@ describe('09 maintain permit submitCase', function () {
         expect(requests).to.have.length(0)
       })
 
+      it('rejects an unreadable document path before writing anything to the cache', async function () {
+        const missing = path.join(cacheDir, 'no-such-file.pdf')
+        const directory = path.join(cacheDir, 'a-directory')
+        await fs.mkdir(directory)
+        const before = (await fs.readdir(cacheDir)).sort()
+
+        for (const badPath of [missing, directory]) {
+          const documents = [{ label: 'Site Plan', fileName: 'plan.pdf', path: badPath }]
+          const rejection = await rejectionOf(submit({ documents }, { submissionId: 'bad-path' }))
+          expect(rejection, badPath).to.be.instanceOf(TypeError)
+        }
+
+        expect((await fs.readdir(cacheDir)).sort()).to.deep.equal(before)
+        expect(requests).to.have.length(0)
+      })
+
       it('writes submission.json, files and status.json under YYYY-MM/DD/<id>', async function () {
         const result = await submit({}, { submissionId: 'form-1' })
 

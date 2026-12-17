@@ -44,8 +44,26 @@ type RuleLoadResult =
 const isPlainObject = (value: unknown): boolean =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
+/** A document path must be absolute and name an existing regular file; checked before any cache write. */
+async function assertReadableFile(filePath: unknown, index: number): Promise<void> {
+  if (typeof filePath !== 'string' || !path.isAbsolute(filePath)) {
+    throw new TypeError(`documents[${index}].path must be an absolute path.`)
+  }
+  let isFile = false
+  try {
+    isFile = (await stat(filePath)).isFile()
+  } catch (error: any) {
+    if (error?.code !== 'ENOENT' && error?.code !== 'ENOTDIR') {
+      throw error
+    }
+  }
+  if (!isFile) {
+    throw new TypeError(`documents[${index}].path must be an existing file.`)
+  }
+}
+
 /** Rejects with a TypeError for anything that is a programming error, before disk or network is touched. */
-function checkSubmitArguments(submission: PermitSubmission, options: SubmitOptions): SubmitArguments {
+async function checkSubmitArguments(submission: PermitSubmission, options: SubmitOptions): Promise<SubmitArguments> {
   const cacheDir = options?.cacheDir
   if (typeof cacheDir !== 'string' || !path.isAbsolute(cacheDir)) {
     throw new TypeError('options.cacheDir is required and must be an absolute path.')
@@ -69,7 +87,7 @@ function checkSubmitArguments(submission: PermitSubmission, options: SubmitOptio
     }
   }
 
-  (submission.documents ?? []).forEach((document, index) => {
+  for (const [index, document] of (submission.documents ?? []).entries()) {
     if (typeof document?.label !== 'string' || typeof document.fileName !== 'string') {
       throw new TypeError(`documents[${index}] needs a label and a fileName.`)
     }
@@ -79,10 +97,10 @@ function checkSubmitArguments(submission: PermitSubmission, options: SubmitOptio
     if (document.content !== undefined && !(document.content instanceof Uint8Array)) {
       throw new TypeError(`documents[${index}].content must be a Buffer or Uint8Array.`)
     }
-    if (document.content === undefined && (typeof document.path !== 'string' || !path.isAbsolute(document.path))) {
-      throw new TypeError(`documents[${index}].path must be an absolute path.`)
+    if (document.content === undefined) {
+      await assertReadableFile(document.path, index)
     }
-  })
+  }
 
   return { cacheDir, submissionId }
 }
@@ -261,7 +279,7 @@ export function createSubmissionService(transport: SubmissionTransport) {
    * Resolves with a result for every outcome except bad arguments or an unwritable cache.
    */
   async function submitCase(submission: PermitSubmission, options: SubmitOptions): Promise<SubmissionResult> {
-    const { cacheDir, submissionId } = checkSubmitArguments(submission, options)
+    const { cacheDir, submissionId } = await checkSubmitArguments(submission, options)
     const createdAt = new Date()
     const folder = submissionFolder(cacheDir, submissionId, createdAt)
 
