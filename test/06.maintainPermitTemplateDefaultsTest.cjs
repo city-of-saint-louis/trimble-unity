@@ -221,4 +221,93 @@ describe('Maintain: permit.getTemplateDefaults (offline)', function () {
       expect(requests).to.have.lengthOf(0)
     })
   })
+
+  describe('dataGroups', function () {
+    const groupByCode = (result, code) => result.dataGroups.find(group => group.code === code)
+    const detailByCode = (result, code) => result.dataGroups
+      .flatMap(group => group.details)
+      .find(detail => detail.code === code)
+
+    it('orders groups as DataGroup lists them and details by DetailSequence', async function () {
+      const result = await getDefaults()
+      expect(result.dataGroups.map(group => group.code)).to.deep.equal(['PROJ', 'SITE'])
+      expect(groupByCode(result, 'PROJ').details.map(detail => detail.code))
+        .to.deep.equal(['DESC', 'START', 'OCC', 'WORK', 'VAL'])
+      expect(groupByCode(result, 'PROJ')).to.include({ caseDataGroupId: 10, description: 'Project' })
+      expect(detailByCode(result, 'DESC')).to.include({ caseDataDetailId: 101, description: 'Description', sequence: 1 })
+    })
+
+    it('maps ItemValue tokens to inputs in order', async function () {
+      const result = await getDefaults()
+      expect(detailByCode(result, 'OCC').inputs).to.deep.equal(['yesNo', 'comment'])
+      expect(detailByCode(result, 'SEPT').inputs).to.deep.equal(['dateCount'])
+      expect(detailByCode(result, 'DESC').inputs).to.deep.equal(['text'])
+      expect(detailByCode(result, 'WORK').inputs).to.deep.equal(['list'])
+      expect(detailByCode(result, 'VAL').inputs).to.deep.equal(['currency'])
+      expect(detailByCode(result, 'START').inputs).to.deep.equal(['date'])
+    })
+
+    it('passes unknown ItemValue tokens through in lower camel case', async function () {
+      fixture.dataDetails[0].ItemValue = ['MULTI_LIST_VALUE_FLAG', 'Q1_Q2_Q3_FLAG']
+      const result = await getDefaults()
+      expect(detailByCode(result, 'OCC').inputs).to.deep.equal(['multiListValue', 'q1Q2Q3'])
+    })
+
+    it('drops empty list values', async function () {
+      const result = await getDefaults()
+      expect(detailByCode(result, 'WORK').listValues).to.deep.equal(['A', 'B'])
+      expect(detailByCode(result, 'DESC').listValues).to.deep.equal([])
+    })
+
+    it('marks required from a leading asterisk or IntakeFlag', async function () {
+      const result = await getDefaults()
+      expect(detailByCode(result, 'DESC').required).to.equal(true)
+      expect(detailByCode(result, 'VAL').required).to.equal(true)
+      expect(detailByCode(result, 'START').required).to.equal(true)
+      expect(detailByCode(result, 'OCC').required).to.equal(false)
+      expect(detailByCode(result, 'WORK').required).to.equal(false)
+    })
+
+    it('strips the required marker from helpText', async function () {
+      fixture.dataDetails[2].PAHelpQuestion = '*'
+      fixture.dataDetails[5].PAHelpQuestion = '  *  '
+      const result = await getDefaults()
+      expect(detailByCode(result, 'VAL').helpText).to.equal('Total cost')
+      expect(detailByCode(result, 'DESC').helpText).to.equal('Describe the work')
+      expect(detailByCode(result, 'OCC').helpText).to.equal('Explain if yes')
+      expect(detailByCode(result, 'WORK')).to.include({ helpText: null, required: true })
+      expect(detailByCode(result, 'SEPT')).to.include({ helpText: null, required: true })
+      expect(detailByCode(result, 'START').helpText).to.equal(null)
+    })
+
+    it('lower-cases GroupDetailFlag into selection', async function () {
+      fixture.defaultItems.DataGroup.push({ CaseDataGroupId: 30, GroupCode: 'EMPTY', GroupDesc: 'No details' })
+      const result = await getDefaults()
+      expect(groupByCode(result, 'SITE').selection).to.equal('radio')
+      expect(groupByCode(result, 'PROJ').selection).to.equal('none')
+      expect(groupByCode(result, 'EMPTY')).to.deep.include({ selection: 'none', details: [] })
+    })
+
+    it('reads defaults from Default* then the plain column', async function () {
+      const result = await getDefaults()
+      expect(detailByCode(result, 'VAL')).to.include({ defaultRate: 2.5, defaultQuantity: 1, defaultValue: null })
+      expect(detailByCode(result, 'DESC')).to.include({ defaultRate: null, defaultQuantity: null, defaultValue: null })
+    })
+
+    it('keeps a detail whose group is missing from DataGroup', async function () {
+      fixture.dataDetails.push(detailRow({
+        CaseDataDetailId: 901, DetailSequence: 1, DetailCode: 'LOST', DetailDesc: 'Orphaned detail',
+        CaseDataGroupId: 99, GroupCode: 'ORPH', GroupDesc: 'Orphan'
+      }))
+      const result = await getDefaults()
+      const orphanGroup = result.dataGroups[result.dataGroups.length - 1]
+      expect(orphanGroup).to.include({ caseDataGroupId: 99, code: 'ORPH', description: 'Orphan' })
+      expect(orphanGroup.details.map(detail => detail.code)).to.deep.equal(['LOST'])
+    })
+
+    it('keeps the source row on raw', async function () {
+      const result = await getDefaults()
+      expect(detailByCode(result, 'OCC').raw).to.deep.equal(fixture.dataDetails[0])
+    })
+  })
 })
