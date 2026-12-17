@@ -9,7 +9,6 @@ import {
   createSubmissionFolder,
   findSubmissionFolder,
   hasFreshLock,
-  isLockStale,
   LOCK_STALE_MS,
   NOT_RESUBMITTABLE_CODE,
   SUBMISSION_LOCKED_CODE,
@@ -135,8 +134,18 @@ async function checkSubmitArguments(submission: PermitSubmission, options: Submi
     throw new TypeError('dataDetails must be an object keyed by detail code.')
   }
   for (const listName of ['addresses', 'people', 'documents'] as const) {
-    if (submission[listName] !== undefined && !Array.isArray(submission[listName])) {
+    const list: unknown = submission[listName]
+    if (list === undefined) {
+      continue
+    }
+    if (!Array.isArray(list)) {
       throw new TypeError(`${listName} must be an array.`)
+    }
+    // Validation reads fields from each element, so a null or a string would throw after the cache is written.
+    for (const [index, element] of list.entries()) {
+      if (!isPlainObject(element)) {
+        throw new TypeError(`${listName}[${index}] must be an object.`)
+      }
     }
   }
 
@@ -962,7 +971,10 @@ function assertCacheDir(cacheDir: unknown): string {
   return cacheDir
 }
 
-/** A lock that outlived its call means the run crashed: pending never reached Permit, sending might have. */
+/**
+ * Every writer holds the lock while status.json says pending or sending, so a missing or stale lock
+ * means the run ended without finishing: pending never reached Permit, sending might have.
+ */
 async function effectiveStatus(
   folder: string,
   stored: SubmissionStatusFile['status']
@@ -970,7 +982,7 @@ async function effectiveStatus(
   if (stored !== 'pending' && stored !== 'sending') {
     return stored
   }
-  if (!(await isLockStale(folder))) {
+  if (await hasFreshLock(folder)) {
     return stored
   }
   if (stored === 'pending') {

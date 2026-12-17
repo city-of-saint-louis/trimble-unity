@@ -314,6 +314,23 @@ describe('09 maintain permit submitCase', function () {
         }
       })
 
+      it('rejects list elements that are not objects before writing anything', async function () {
+        const badLists = [
+          { people: [null] },
+          { people: ['Pat Example'] },
+          { addresses: [null] },
+          { addresses: [[]] },
+          { documents: [null] },
+          { documents: [[]] }
+        ]
+        for (const changes of badLists) {
+          const rejection = await rejectionOf(submit(changes, { submissionId: 'bad-element' }))
+          expect(rejection, JSON.stringify(changes)).to.be.instanceOf(TypeError)
+        }
+        expect(requests).to.have.length(0)
+        expect(await fs.readdir(cacheDir)).to.deep.equal([])
+      })
+
       it('rejects a document with neither content nor path', async function () {
         const rejection = await rejectionOf(submit({ documents: [{ label: 'Site Plan', fileName: 'plan.pdf' }] }))
         expect(rejection).to.be.instanceOf(TypeError)
@@ -1176,14 +1193,17 @@ describe('09 maintain permit submitCase', function () {
         await fs.utimes(lockFile, past, past)
       }
 
-      it('shows a stale-locked sending submission as unknown', async function () {
+      it('shows a stale-locked or unlocked sending submission as unknown and pending as failed', async function () {
         const sending = await seedSubmission('sending-stale', new Date('2026-12-05T10:00:00Z'), { status: 'sending' })
         const pending = await seedSubmission('pending-stale', new Date('2026-12-05T11:00:00Z'), { status: 'pending' })
         const fresh = await seedSubmission('sending-fresh', new Date('2026-12-05T12:00:00Z'), { status: 'sending' })
-        const unlocked = await seedSubmission('sending-unlocked', new Date('2026-12-05T13:00:00Z'), { status: 'sending' })
+        const freshPending = await seedSubmission('pending-fresh', new Date('2026-12-05T12:30:00Z'), { status: 'pending' })
+        await seedSubmission('sending-unlocked', new Date('2026-12-05T13:00:00Z'), { status: 'sending' })
+        await seedSubmission('pending-unlocked', new Date('2026-12-05T14:00:00Z'), { status: 'pending' })
         await ageLock(sending, 20)
         await ageLock(pending, 20)
         await ageLock(fresh, 1)
+        await ageLock(freshPending, 1)
 
         const list = await maintain.permit.listSubmissions({ cacheDir })
         const statusOf = submissionId => list.find(item => item.submissionId === submissionId).status
@@ -1191,11 +1211,13 @@ describe('09 maintain permit submitCase', function () {
         expect(statusOf('sending-stale')).to.equal('unknown')
         expect(statusOf('pending-stale')).to.equal('failed')
         expect(statusOf('sending-fresh')).to.equal('sending')
-        expect(statusOf('sending-unlocked')).to.equal('sending')
-        expect(unlocked).to.be.a('string')
+        expect(statusOf('pending-fresh')).to.equal('pending')
+        // Every writer holds the lock while status.json says pending or sending, so no lock means a crashed call.
+        expect(statusOf('sending-unlocked')).to.equal('unknown')
+        expect(statusOf('pending-unlocked')).to.equal('failed')
 
         const unknownOnly = await maintain.permit.listSubmissions({ cacheDir, status: 'unknown' })
-        expect(idsOf(unknownOnly)).to.deep.equal(['sending-stale'])
+        expect(idsOf(unknownOnly)).to.deep.equal(['sending-unlocked', 'sending-stale'])
       })
 
       it('lists a submission made by submitCase', async function () {

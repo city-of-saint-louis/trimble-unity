@@ -142,18 +142,6 @@ export async function findSubmissionFolder(cacheDir: string, submissionId: strin
   return null
 }
 
-/** True when the folder's lock file is older than `staleAfterMs`. A missing lock is not stale. */
-export async function isLockStale(folder: string, staleAfterMs: number = LOCK_STALE_MS): Promise<boolean> {
-  try {
-    return Date.now() - (await stat(path.join(folder, 'lock'))).mtimeMs > staleAfterMs
-  } catch (error: any) {
-    if (error?.code === 'ENOENT') {
-      return false
-    }
-    throw error
-  }
-}
-
 /** Creates the submission folder and its `files` folder; rejects with SUBMISSION_EXISTS if the ID is already cached. */
 export async function createSubmissionFolder(folder: string): Promise<void> {
   const submissionId = path.basename(folder)
