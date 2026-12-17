@@ -291,3 +291,64 @@ describe('Maintain comment.add', function () {
     }
   })
 })
+
+describe('Maintain workorder.getComments', function () {
+  const savedComments = {
+    100: [
+      { CommentId: 1, Comments: `@crewlead\n@${COMMENTER_EMAIL} :\n\nThe streetlight is still out.` },
+      { CommentId: 2, Comments: '@crewlead\n\nCrew dispatched.' },
+      { CommentId: 3, Comments: `@${COMMENTER_EMAIL} :\n\nThanks for the update.` },
+      { CommentId: 4, Comments: '@crewlead thanks, on it.' },
+      { CommentId: 5, Comments: 'Plain comment.\n\nSecond paragraph.' },
+      { CommentId: 6, Comments: '@crewlead\n' }
+    ]
+  }
+
+  it('returns every comment unchanged by default', async function () {
+    const { client, requests } = clientWithResponses({ 'Ams/Comment/ByActivitySids': ok(savedComments) })
+
+    const response = await client.workorder.getComments(100)
+
+    expect(requests).to.deep.equal([
+      { path: 'Ams/Comment/ByActivitySids', data: { ActivitySids: [100], ActivityType: 2 } }
+    ])
+    expect(response.Value).to.deep.equal(savedComments)
+  })
+
+  it('requests only public comments and strips the mention and commenter lines when publicOnly is set', async function () {
+    const { client, requests } = clientWithResponses({ 'Ams/Comment/ByActivitySids': ok(savedComments) })
+
+    const response = await client.workorder.getComments(100, { publicOnly: true })
+
+    expect(requests).to.deep.equal([
+      { path: 'Ams/Comment/ByActivitySids', data: { ActivitySids: [100], ActivityType: 2, IsPublic: true } }
+    ])
+    expect(response.Value[100].map(comment => comment.Comments)).to.deep.equal([
+      'The streetlight is still out.',
+      'Crew dispatched.',
+      'Thanks for the update.',
+      '@crewlead thanks, on it.',
+      'Plain comment.\n\nSecond paragraph.',
+      '@crewlead\n'
+    ])
+  })
+
+  it('strips public comments requested by WorkOrderId', async function () {
+    const { client, requests } = clientWithResponses({
+      'Ams/Comment/ByActivityIds': ok({ 'WO-100': [{ CommentId: 1, Comments: '@crewlead\r\n\r\nCrew dispatched.' }] })
+    })
+
+    const response = await client.workorder.getComments('WO-100', { publicOnly: true })
+
+    expect(requests[0].data).to.deep.equal({ ActivityIds: ['WO-100'], ActivityType: 2, IsPublic: true })
+    expect(response.Value['WO-100'][0].Comments).to.equal('Crew dispatched.')
+  })
+
+  it('returns the response unchanged when Maintain sends no comments', async function () {
+    const { client } = clientWithResponses({ 'Ams/Comment/ByActivitySids': () => ({ Status: 1, Value: null }) })
+
+    const response = await client.workorder.getComments(100, { publicOnly: true })
+
+    expect(response).to.deep.equal({ Status: 1, Value: null })
+  })
+})

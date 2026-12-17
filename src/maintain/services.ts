@@ -1,4 +1,5 @@
 import { ActivityLinkActivityType, ActivityLinkType, CommentActivityType } from './apiDefinitions/enumDefinitions'
+import { stripCommentHeaders } from './comments'
 
 type MaintainId = string | number
 type MaintainIdOrIds = MaintainId | readonly MaintainId[]
@@ -30,6 +31,33 @@ const activityCommentsPath = (id: MaintainId, activityType: CommentActivityType)
     : { ActivityIds: [id], ActivityType: activityType }
 })
 
+/**
+ * Options for `workorder.getComments`.
+ */
+export interface MaintainGetCommentsOptions {
+  /**
+   * When `true`, only public comments are returned, and the assignee mention and `@{email} :` commenter
+   * line that `comment.add` writes are removed from each. Defaults to `false`: every comment, as saved.
+   */
+  publicOnly?: boolean
+}
+
+const stripCommentRecord = (record: any) =>
+  typeof record?.Comments === 'string' ? { ...record, Comments: stripCommentHeaders(record.Comments) } : record
+
+// Comment/ByActivitySids and Comment/ByActivityIds return comments grouped by activity: { [activity]: comment[] }.
+const stripPublicComments = (response: any) => {
+  const groupedComments = response?.Value
+  if (!groupedComments || typeof groupedComments !== 'object') {
+    return response
+  }
+  const strippedGroups: Record<string, unknown> = {}
+  for (const [activity, comments] of Object.entries(groupedComments)) {
+    strippedGroups[activity] = Array.isArray(comments) ? comments.map(stripCommentRecord) : comments
+  }
+  return { ...response, Value: strippedGroups }
+}
+
 export function createMaintainServiceModules(request: MaintainRequest, getLogin: () => string | undefined) {
   const workorder = {
     getById: (ids: MaintainIdOrIds) => {
@@ -46,9 +74,12 @@ export function createMaintainServiceModules(request: MaintainRequest, getLogin:
     close: (ids: MaintainIdOrIds) => request('Ams/WorkOrder/Close', workOrderReference(ids).data),
     cancel: (ids: MaintainIdOrIds) => request('Ams/WorkOrder/Cancel', workOrderReference(ids).data),
     delete: (ids: NumericIdOrIds) => request('Ams/WorkOrder/Delete', { WorkOrderSids: asNumericArray(ids) }),
-    getComments: (id: MaintainId) => {
+    getComments: async (id: MaintainId, options: MaintainGetCommentsOptions = {}) => {
       const { path, data } = activityCommentsPath(id, CommentActivityType.WorkOrder)
-      return request(path, data)
+      if (!options.publicOnly) {
+        return request(path, data)
+      }
+      return stripPublicComments(await request(path, { ...data, IsPublic: true }))
     },
     addComment: (id: MaintainId, comment: string) => request('Ams/Comment/Add', {
       ActivityType: CommentActivityType.WorkOrder,

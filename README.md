@@ -295,6 +295,15 @@ await tu.maintain.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', c
   refuses a request, with no further details. Invalid input rejects with an `Error` before any request is sent.
 - The commenter's email is part of the comment text, so public comments show it.
 
+To read work order comments back without those header lines, pass `publicOnly: true`. It returns only
+public comments, with the assignee mention and `@{email} :` line removed from each. Without it,
+`getComments` returns every comment, public and private, exactly as saved.
+
+```js
+tu.maintain.workorder.getComments(1234)                        // all comments, as saved
+tu.maintain.workorder.getComments(1234, { publicOnly: true })  // public comments, header lines removed
+```
+
 #### Code types and descriptions
 
 List the code types with `Designer.CodeTypes`, passing the format `"STD"`. Its

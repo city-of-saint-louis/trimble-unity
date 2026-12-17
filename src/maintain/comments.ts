@@ -109,6 +109,34 @@ function formatComment(commentText: string, assigneeLogin?: string, email?: stri
   return `${headerLines.join('\n')}\n\n${commentText}`
 }
 
+const ASSIGNEE_LINE_PATTERN = /^@\S+$/
+const COMMENTER_LINE_PATTERN = /^@[^\s@]+@[^\s@]+\.[^\s@]+ :$/
+
+/**
+ * Removes the header lines {@link MaintainComments.add} writes before the comment text (the assignee mention
+ * and the `@{email} :` commenter line, then a blank line). Text without that header is returned unchanged.
+ */
+export function stripCommentHeaders(savedText: string): string {
+  const lines = savedText.split(/\r?\n/)
+  let headerLineCount = 0
+  if (ASSIGNEE_LINE_PATTERN.test(lines[headerLineCount] ?? '')) {
+    headerLineCount += 1
+  }
+  if (COMMENTER_LINE_PATTERN.test(lines[headerLineCount] ?? '')) {
+    headerLineCount += 1
+  }
+  // The header always ends with a blank line; without one, the @ text belongs to the comment itself.
+  const hasBody = lines.length > headerLineCount + 1
+  if (headerLineCount === 0 || lines[headerLineCount] !== '' || !hasBody) {
+    return savedText
+  }
+  let bodyStart = 0
+  for (let lineIndex = 0; lineIndex <= headerLineCount; lineIndex += 1) {
+    bodyStart = savedText.indexOf('\n', bodyStart) + 1
+  }
+  return savedText.slice(bodyStart)
+}
+
 /**
  * Adds comments to work orders, service requests, and cases through one method.
  *

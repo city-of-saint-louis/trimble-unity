@@ -5,6 +5,7 @@ import { API as MaintainAPI } from './apiDefinitions/endpointDefinitions'
 import { createMaintainServiceModules } from './services'
 import { MaintainComments } from './comments'
 export type { MaintainCommentInput, MaintainCommentRecordType } from './comments'
+export type { MaintainGetCommentsOptions } from './services'
 
 import axios from 'axios'
 
