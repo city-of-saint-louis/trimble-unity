@@ -258,8 +258,10 @@ configured with, so an intake form knows what to render:
 - `roles`: default people roles with their required and visible public-access
   fields. `required` is true for roles on the template's "Required People Roles"
   list.
-- `screens`: the public-access screens. `showAddress` and `showAsset` say whether
-  an address or asset step is among them.
+- `screens`: the public-access screens. `showAddress` is true when the template
+  includes the `Case Address` screen. `showAsset` checks for a `Case Asset`
+  screen, but the admin site offers no asset screen for public access, so it is
+  currently always false.
 - `raw`: the five service responses, for anything the summary leaves out.
 
 It runs five Pll requests in parallel and rejects if any of them fails. The

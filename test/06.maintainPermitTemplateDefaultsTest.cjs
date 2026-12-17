@@ -400,6 +400,19 @@ describe('Maintain: permit.getTemplateDefaults (offline)', function () {
       expect(withAsset.showAsset).to.equal(true)
     })
 
+    it('shows the address step only for the Case Address screen', async function () {
+      fixture.screens = [
+        { Sequence: 1, FunctionName: 'Mailing Address Notes', TabPageName: 'Notes', FileName: 'Other.aspx' },
+        { Sequence: 2, FunctionName: 'Case Fees', TabPageName: 'Fees', FileName: 'CUFfees.aspx' }
+      ]
+      const withoutAddressStep = await getDefaults()
+      expect(withoutAddressStep.showAddress).to.equal(false)
+
+      fixture.screens.push({ Sequence: 3, FunctionName: ' case address ', TabPageName: 'Address', FileName: 'CUFAddress.aspx' })
+      const withAddressStep = await getDefaults()
+      expect(withAddressStep.showAddress).to.equal(true)
+    })
+
     it('resolves an empty template', async function () {
       fixture.defaultItems = { BusCaseId: 7, Object: fixture.defaultItems.Object, DataGroup: null, Fee: null }
       fixture.dataDetails = null

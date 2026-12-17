@@ -129,9 +129,13 @@ Result:
 - **Roles.** `RequiredFields` and `PAFields` are pipe-separated
   (`'name|address'`) and are split into arrays.
 - **Address and asset steps.** `showAddress` is true when a screen's
-  `FunctionName` contains "address", case-insensitive (the sandbox gave
-  `'Case Address'`). `showAsset` uses the same test with "asset". `TabPageName` is
-  trimmed because it came back as `' Address'`.
+  `FunctionName` is exactly `Case Address`, ignoring case and surrounding spaces
+  (confirmed by the user). `showAsset` uses the same test with `Case Asset`.
+  However, admin's Public Access Controls list has no asset screen, so it is
+  always false today. The full list is: Case Address, Condition, Contractor,
+  Data Group, Deposit, Fees, Flags, Inspection Request, Instrument, Licenses,
+  Notes, Object, Payment, People, Task, Violations, GIS Alerts and Related
+  Documents. `TabPageName` is trimmed because it came back as `' Address'`.
 - **Validation.** An invalid `busCaseId` (not a positive integer) rejects before
   any request.
 
@@ -164,7 +168,8 @@ returns only role IDs (`[{ RoleId: 1, ... }]`).
 
 - The `ItemValue` tokens for multi-list, checkbox and Q1/Q2/Q3 details. The
   sandbox template has none of these.
-- The asset screen's `FunctionName`. The sandbox template has no asset step.
+- Whether public access can include an asset step at all. Admin offers no asset
+  control, so `showAsset` stays false until one appears.
 
 ## Left to the builder
 

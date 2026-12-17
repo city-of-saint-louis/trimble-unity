@@ -241,8 +241,12 @@ function buildScreen (row: any): TemplateScreen {
   }
 }
 
-const hasScreenFor = (screens: TemplateScreen[], keyword: string): boolean =>
-  screens.some(screen => typeof screen.functionName === 'string' && screen.functionName.toLowerCase().includes(keyword))
+/** Public-access screen names (FunctionName) that mark a step, compared case-insensitively. */
+const ADDRESS_SCREEN = 'case address'
+const ASSET_SCREEN = 'case asset'
+
+const hasScreenNamed = (screens: TemplateScreen[], screenName: string): boolean =>
+  screens.some(screen => typeof screen.functionName === 'string' && screen.functionName.trim().toLowerCase() === screenName)
 
 export function buildTemplateDefaults(busCaseId: number, responses: TemplateDefaultsResponses): TemplateDefaults {
   const raw = {
@@ -283,8 +287,8 @@ export function buildTemplateDefaults(busCaseId: number, responses: TemplateDefa
     })),
     roles: buildRoles(roleRows, asList(raw.requiredRoles)),
     screens,
-    showAddress: hasScreenFor(screens, 'address'),
-    showAsset: hasScreenFor(screens, 'asset'),
+    showAddress: hasScreenNamed(screens, ADDRESS_SCREEN),
+    showAsset: hasScreenNamed(screens, ASSET_SCREEN),
     raw
   }
 }
