@@ -365,6 +365,9 @@ MAINTAIN_PASSWORD=yourpassword
 # MAINTAIN_ALLOW_WRITES=true
 # MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE
 
+# Optional: a permit template's BusCaseId, for live reads that need a real template.
+# MAINTAIN_TEMPLATE_BUS_CASE_ID=1
+
 # Opt-in live case comment tests (test/09.maintainCommentLiveTest.cjs).
 # CaObjectId of a disposable case; with MAINTAIN_ALLOW_WRITES=true, the tests add
 # comments to it and delete them afterwards.
@@ -419,6 +422,11 @@ records, tagged `TU-CONTRACT-…`, and delete them afterwards. The API cannot de
 everything it creates, so some tagged records stay behind: each run with writes leaves
 one Ams project (`Projects/Create`) and one Permit work-in-progress row
 (`CasePeople/WIPInsert`). Run them only against a non-production tenant.
+
+`Pll/Case/GetDefaultItems` and `Pll/Case/GetDefaultItemsList` answer HTTP 500 for a
+template that does not exist. Set `MAINTAIN_TEMPLATE_BUS_CASE_ID` to a real permit
+template's `BusCaseId` and they read that template and are checked against the
+contract; without it they are reported as known defects (pending).
 
 `test/09.maintainCommentLiveTest.cjs` checks `tu.maintain.comment.add` for cases against
 the tenant. Its lookup and error checks run with the credentials alone and save nothing.

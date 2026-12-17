@@ -1,15 +1,16 @@
 'use strict'
 
+// Load .env before the scenarios: some read configuration when they are built.
+try {
+  require('dotenv').config({ quiet: true })
+} catch (_) {}
+
 const crypto = require('node:crypto')
 const { expect } = require('chai')
 const tu = require('../dist/index.js')
 const { validate } = require('./contracts/openapiValidator.cjs')
 const { loadMaintainOperations } = require('./contracts/maintainContracts.cjs')
 const scenarios = require('./contracts/maintainLiveScenarios.cjs')
-
-try {
-  require('dotenv').config({ quiet: true })
-} catch (_) {}
 
 /**
  * Live contract suites for Unity Maintain & Permit.
