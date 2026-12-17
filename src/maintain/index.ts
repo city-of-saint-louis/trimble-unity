@@ -53,6 +53,7 @@ class TrimbleUnityMaintain {
   public readonly asset: ReturnType<typeof createMaintainServiceModules>['asset']
   public readonly employee: ReturnType<typeof createMaintainServiceModules>['employee']
   public readonly cost: ReturnType<typeof createMaintainServiceModules>['cost']
+  public readonly permit: ReturnType<typeof createMaintainServiceModules>['permit']
 
   /**
    * Constructor for a new TrimbleUnityMaintain instance
@@ -70,6 +71,7 @@ class TrimbleUnityMaintain {
     this.asset = serviceModules.asset
     this.employee = serviceModules.employee
     this.cost = serviceModules.cost
+    this.permit = serviceModules.permit
 
     if (typeof base_url !== 'undefined') {
       this.configure(base_url, config)
@@ -301,7 +303,7 @@ const getToken = maintainClient.getToken.bind(maintainClient)
 const setToken = maintainClient.setToken.bind(maintainClient)
 const getBaseUrl = maintainClient.getBaseUrl.bind(maintainClient)
 const API = maintainClient.API
-const { workorder, inspection, service_request, asset, employee, cost } = maintainClient
+const { workorder, inspection, service_request, asset, employee, cost, permit } = maintainClient
 
 export {
   TrimbleUnityMaintain,
@@ -320,6 +322,7 @@ export {
   asset,
   employee,
   cost,
+  permit,
   Types as tuTypes,
   Enums as tuEnums,
 }
