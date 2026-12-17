@@ -288,6 +288,18 @@ describe('09 maintain permit submitCase', function () {
         expect(await fs.readdir(cacheDir)).to.deep.equal([])
       })
 
+      it('rejects a submissionId ending in "." or naming a Windows reserved device', async function () {
+        for (const submissionId of ['form.', 'form-1..', 'CON', 'con', 'Aux', 'nul.txt', 'PRN.log', 'COM1', 'lpt9.json']) {
+          const rejection = await rejectionOf(submit({}, { submissionId }))
+          expect(rejection, submissionId).to.be.instanceOf(TypeError)
+        }
+        expect(requests).to.have.length(0)
+        expect(await fs.readdir(cacheDir)).to.deep.equal([])
+
+        const allowed = await submit({}, { submissionId: 'com10.console' })
+        expect(allowed.status).to.equal('complete')
+      })
+
       it('rejects a document with neither content nor path', async function () {
         const rejection = await rejectionOf(submit({ documents: [{ label: 'Site Plan', fileName: 'plan.pdf' }] }))
         expect(rejection).to.be.instanceOf(TypeError)

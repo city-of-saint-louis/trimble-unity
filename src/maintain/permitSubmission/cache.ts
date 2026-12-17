@@ -10,6 +10,8 @@ export const SUBMISSION_LOCKED_CODE = 201
 export const NOT_RESUBMITTABLE_CODE = 202
 
 const SUBMISSION_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/
+/** Device names Windows reserves in any case, with or without an extension; a folder cannot use them. */
+const WINDOWS_RESERVED_NAME_PATTERN = /^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\..*)?$/i
 const MONTH_FOLDER_PATTERN = /^\d{4}-\d{2}$/
 const DAY_FOLDER_PATTERN = /^\d{2}$/
 const MAX_FILE_NAME_LENGTH = 100
@@ -17,9 +19,16 @@ const MAX_FILE_NAME_LENGTH = 100
 export const LOCK_STALE_MS = 900000
 
 export function assertSubmissionId(id: string): void {
-  if (typeof id !== 'string' || !SUBMISSION_ID_PATTERN.test(id)) {
+  // Windows drops a trailing "." from a folder name, so such an ID would not be found again.
+  if (
+    typeof id !== 'string' ||
+    !SUBMISSION_ID_PATTERN.test(id) ||
+    id.endsWith('.') ||
+    WINDOWS_RESERVED_NAME_PATTERN.test(id)
+  ) {
     throw new TypeError(
-      'submissionId must be 1 to 100 characters of letters, digits, ".", "_" or "-", starting with a letter or digit.'
+      'submissionId must be 1 to 100 characters of letters, digits, ".", "_" or "-", starting with a letter or digit, ' +
+        'not ending in "." and not a Windows device name such as CON or NUL.'
     )
   }
 }
