@@ -28,7 +28,7 @@ describe('09 maintain permit submitCase', function () {
   let cacheDir
   const openSockets = new Set()
 
-  /** The response for a path: an envelope, or `{ httpStatus }` for a raw HTTP error. */
+  /** The response for a path: an envelope, `{ httpStatus }` for a raw HTTP error, or a function of the captured request returning either. */
   const responseFor = requestPath => {
     const key = Object.keys(responses).find(pathKey => requestPath.endsWith(pathKey))
     if (!key) {
@@ -42,7 +42,7 @@ describe('09 maintain permit submitCase', function () {
     server = http.createServer((req, res) => {
       const chunks = []
       req.on('data', chunk => chunks.push(chunk))
-      req.on('end', () => {
+      req.on('end', async () => {
         const rawBody = Buffer.concat(chunks).toString('latin1')
         const contentType = req.headers['content-type'] ?? ''
         const captured = { path: req.url, headers: req.headers, rawBody }
@@ -54,7 +54,10 @@ describe('09 maintain permit submitCase', function () {
         if (hangPaths.some(hangPath => req.url.endsWith(hangPath))) {
           return
         }
-        const response = responseFor(req.url)
+        let response = responseFor(req.url)
+        if (typeof response === 'function') {
+          response = await response(captured)
+        }
         if (response.httpStatus) {
           res.writeHead(response.httpStatus, { 'Content-Type': 'text/html' })
           res.end('<html>Server Error</html>')
@@ -226,6 +229,7 @@ describe('09 maintain permit submitCase', function () {
 
     beforeEach(function () {
       installTemplate()
+      responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
     })
 
     describe('arguments and cache', function () {
@@ -287,19 +291,19 @@ describe('09 maintain permit submitCase', function () {
         const savedFile = await fs.readFile(path.join(folder, 'files', '0-plan.pdf'))
         expect(savedFile.equals(Buffer.from('%PDF-synthetic'))).to.equal(true)
         const status = JSON.parse(await fs.readFile(path.join(folder, 'status.json'), 'utf8'))
-        expect(status).to.include({ submissionId: 'form-1', attempts: 0, caObjectId: null })
+        expect(status).to.include({ submissionId: 'form-1', attempts: 1, caObjectId: 42 })
         expect(status.documents[0]).to.include({ labelText: 'Site Plan', cachedFile: 'files/0-plan.pdf', uploadState: 'pending' })
         expect(result.submissionId).to.equal('form-1')
         const lockExists = await fs.access(path.join(folder, 'lock')).then(() => true, () => false)
         expect(lockExists).to.equal(false)
       })
 
-      it('ends a submission that passes validation as pending, with no create call yet', async function () {
+      it('ends a submission that passes validation as complete once the case is created', async function () {
         const result = await submit()
 
-        expect(result.status).to.equal('pending')
+        expect(result.status).to.equal('complete')
         expect(result.sections.validation.ok).to.equal(true)
-        expect(createCalls()).to.equal(0)
+        expect(createCalls()).to.equal(1)
       })
 
       it('rejects a second submission with the same submissionId', async function () {
@@ -374,7 +378,7 @@ describe('09 maintain permit submitCase', function () {
         const result = await submit({
           dataDetails: { DESC: 'x', SQFT: 240, OCC: { yesNo: 'N', comment: 'vacant' }, WORK: 'A' }
         })
-        expect(result.status).to.equal('pending')
+        expect(result.status).to.equal('complete')
         expect(result.issues).to.deep.equal([])
       })
 
@@ -424,7 +428,7 @@ describe('09 maintain permit submitCase', function () {
 
       it('accepts a role given by its numeric id', async function () {
         const result = await submit({ people: [{ role: 1, name: 'Pat Example', email: 'pat@example.com' }] })
-        expect(result.status).to.equal('pending')
+        expect(result.status).to.equal('complete')
       })
 
       it('reports REQUIRED_PERSON_FIELD_MISSING when a required person field is blank', async function () {
@@ -443,7 +447,7 @@ describe('09 maintain permit submitCase', function () {
 
       it('accepts an address with a crossStreet instead of a streetNumber', async function () {
         const result = await submit({ addresses: [{ streetName: 'MAIN', crossStreet: 'OAK' }] })
-        expect(result.status).to.equal('pending')
+        expect(result.status).to.equal('complete')
       })
 
       it('reports ADDRESS_REQUIRED when the template shows the address step and none is given', async function () {
@@ -453,7 +457,7 @@ describe('09 maintain permit submitCase', function () {
       it('does not require an address when the template has no address step', async function () {
         installTemplate({ addressScreen: 'Case Fees' })
         const result = await submit({ addresses: [] })
-        expect(result.status).to.equal('pending')
+        expect(result.status).to.equal('complete')
       })
 
       it('reports an unknown required-field token as a warning without blocking', async function () {
@@ -493,6 +497,166 @@ describe('09 maintain permit submitCase', function () {
 
         expect(result.status).to.equal('failed')
         expect(result.issues[0]).to.include({ code: 'TEMPLATE_LOAD_FAILED', call: 'permit.getTemplateDefaults' })
+      })
+    })
+
+    describe('create call', function () {
+      const statusPathOf = submissionId => {
+        const now = new Date().toISOString()
+        return path.join(cacheDir, now.slice(0, 7), now.slice(8, 10), submissionId, 'status.json')
+      }
+      const readStatus = async submissionId => JSON.parse(await fs.readFile(statusPathOf(submissionId), 'utf8'))
+      const createBody = () => requests.find(captured => captured.path.endsWith(CREATE_PATH)).data
+
+      it('sends the template rows with values merged and stamps stripped', async function () {
+        // Stamps on the template rows must not be echoed back.
+        const templateRows = responses['Pll/CaseDataGroup/GetWIPDefaultItemsForXml'].Value
+        templateRows[0].CreatedByLoginId = 'synthetic.login'
+        templateRows[0].DateModified = '2026-01-01T00:00:00'
+
+        const result = await submit({ dataDetails: { DESC: 'Build a deck', OCC: { yesNo: false, comment: 'vacant' } } })
+
+        expect(result.status).to.equal('complete')
+        const details = createBody().CaseDataDetails
+        const projRows = details.filter(row => row.GroupCode === 'PROJ')
+        expect(projRows.map(row => row.DetailCode)).to.deep.equal(['DESC', 'SQFT', 'OCC', 'WORK'])
+        expect(projRows.find(row => row.DetailCode === 'DESC').TextValue).to.equal('Build a deck')
+        const occupied = projRows.find(row => row.DetailCode === 'OCC')
+        expect(occupied.YesNoValue).to.equal('N')
+        expect(occupied.CommentValue).to.equal('vacant')
+        expect(projRows.find(row => row.DetailCode === 'SQFT')).to.not.have.property('NumberValue')
+        expect(projRows.find(row => row.DetailCode === 'DESC')).to.not.have.property('CreatedByLoginId')
+        expect(projRows.find(row => row.DetailCode === 'DESC')).to.not.have.property('DateModified')
+        expect(projRows.find(row => row.DetailCode === 'DESC').CaseDataDetailId).to.equal(101)
+        expect(createBody().CaseObject).to.include({ BusCaseId: 7, CaseTypeId: 3, SubTypeId: 4, CaseStatusId: 1, CaseName: 'TU-SPIKE offline' })
+        expect(createBody().CaseDataGroups.map(group => group.GroupCode)).to.include('PROJ')
+      })
+
+      it('sends only the chosen row of a radio group', async function () {
+        await submit({ dataDetails: { DESC: 'x', S2: 'chosen' } })
+
+        const siteRows = createBody().CaseDataDetails.filter(row => row.GroupCode === 'SITE')
+        expect(siteRows.map(row => row.DetailCode)).to.deep.equal(['S2'])
+        expect(siteRows[0].Value).to.equal(undefined)
+      })
+
+      it('sends nothing for a radio group with no choice, and no group entry for it', async function () {
+        await submit({ dataDetails: { DESC: 'x' } })
+
+        const body = createBody()
+        expect(body.CaseDataDetails.some(row => row.GroupCode === 'SITE')).to.equal(false)
+        expect(body.CaseDataGroups.map(group => group.GroupCode)).to.deep.equal(['PROJ'])
+      })
+
+      it('maps addresses and people', async function () {
+        await submit({
+          addresses: [
+            { streetNumber: '1', streetName: 'MAIN', streetType: 'ST', city: 'SPRINGFIELD', state: 'MO', zip: '65801' },
+            { streetName: 'OAK', crossStreet: 'ELM' }
+          ],
+          people: [{ role: 'APPL', name: 'Pat Example', company: 'Example Co', email: 'pat@example.com', phone: '555-0100', mobile: '555-0101' }]
+        })
+
+        const { CaseAddresses, CasePeoples } = createBody()
+        expect(CaseAddresses[0]).to.include({ StreetNumber: '1', StreetName: 'MAIN', StreetType: 'ST', CityName: 'SPRINGFIELD', StateCode: 'MO', ZipCode: '65801', MasterFlag: 'Y' })
+        expect(CaseAddresses[1]).to.include({ StreetName: 'OAK', CrossStreet: 'ELM' })
+        expect(CaseAddresses[1]).to.not.have.property('MasterFlag')
+        expect(CasePeoples[0]).to.include({ Name: 'Pat Example', CompanyName: 'Example Co', Email: 'pat@example.com', PhoneWork: '555-0100', PhoneMobile: '555-0101' })
+        expect(CasePeoples[0].Roles[0].RoleId).to.equal(1)
+        expect(CasePeoples[0].Roles[0].RoleCode).to.equal('APPL')
+      })
+
+      it('resolves a numeric role id to the template role', async function () {
+        await submit({ people: [{ role: 1, name: 'Pat Example', email: 'pat@example.com' }] })
+
+        expect(createBody().CasePeoples[0].Roles).to.deep.equal([{ RoleId: 1, RoleCode: 'APPL' }])
+      })
+
+      it('writes sending before the call and saves caObjectId and caseNumber after', async function () {
+        let statusDuringCall
+        responses[CREATE_PATH] = async () => {
+          statusDuringCall = await readStatus('sending-1')
+          return envelope({ CaObjectId: 42, CaseNumber: '000042' })
+        }
+
+        const result = await submit({}, { submissionId: 'sending-1' })
+
+        expect(statusDuringCall.status).to.equal('sending')
+        expect(statusDuringCall.attempts).to.equal(1)
+        expect(statusDuringCall.attemptStartedAt).to.be.a('string')
+        expect(result).to.include({ status: 'complete', caObjectId: 42, caseNumber: '000042' })
+        expect(result.sections.case.ok).to.equal(true)
+        const saved = await readStatus('sending-1')
+        expect(saved).to.include({ status: 'complete', caObjectId: 42, caseNumber: '000042', attempts: 1 })
+      })
+
+      it('accepts the create reply Value as a one-item array', async function () {
+        responses[CREATE_PATH] = envelope([{ CaObjectId: 43, CaseNumber: '000043' }])
+
+        const result = await submit()
+
+        expect(result).to.include({ status: 'complete', caObjectId: 43, caseNumber: '000043' })
+      })
+
+      it('returns unknown when a successful reply carries no CaObjectId', async function () {
+        responses[CREATE_PATH] = envelope({})
+
+        const result = await submit()
+
+        expect(result.status).to.equal('unknown')
+        expect(result.issues.map(item => item.code)).to.include('CREATE_UNKNOWN')
+      })
+
+      it("returns failed with CREATE_FAILED and Permit's message when Status is 1", async function () {
+        responses[CREATE_PATH] = { Status: 1, Message: 'Detail Sequence is null.', ErrorMessages: [] }
+
+        const result = await submit({}, { submissionId: 'refused' })
+
+        expect(result.status).to.equal('failed')
+        expect(result.caObjectId).to.equal(null)
+        const found = result.issues.find(item => item.code === 'CREATE_FAILED')
+        expect(found).to.include({ section: 'case', severity: 'error', call: CREATE_PATH, permitMessage: 'Detail Sequence is null.' })
+        expect(result.sections.case.ok).to.equal(false)
+        expect((await readStatus('refused')).status).to.equal('failed')
+      })
+
+      it('returns unknown with CREATE_UNKNOWN for HTTP 500, 502 and 504', async function () {
+        for (const httpStatus of [500, 502, 504]) {
+          responses[CREATE_PATH] = { httpStatus }
+
+          const result = await submit()
+
+          expect(result.status, String(httpStatus)).to.equal('unknown')
+          const found = result.issues.find(item => item.code === 'CREATE_UNKNOWN')
+          expect(found, String(httpStatus)).to.include({ section: 'case', severity: 'error', call: CREATE_PATH })
+          expect(result.caObjectId).to.equal(null)
+        }
+      })
+
+      it('returns unknown when the create call outlives createTimeoutMs', async function () {
+        hangPaths.push(CREATE_PATH)
+
+        const result = await submit({}, { createTimeoutMs: 200, submissionId: 'slow' })
+
+        expect(result.status).to.equal('unknown')
+        expect(result.issues.map(item => item.code)).to.include('CREATE_UNKNOWN')
+        expect((await readStatus('slow')).status).to.equal('unknown')
+      })
+
+      it('stops before the create call when the signal is aborted', async function () {
+        // Aborts once the last rule request has been served, i.e. after validation.
+        const signal = {
+          get aborted () {
+            return requests.some(captured => captured.path.endsWith('Ams/Designer/GlobalPreference'))
+          }
+        }
+
+        const result = await submit({}, { signal, submissionId: 'aborted' })
+
+        expect(result.status).to.equal('pending')
+        expect(result.issues.map(item => item.code)).to.include('ABORTED')
+        expect(createCalls()).to.equal(0)
+        expect((await readStatus('aborted')).status).to.equal('pending')
       })
     })
   })

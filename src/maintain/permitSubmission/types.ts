@@ -96,7 +96,7 @@ export type SubmissionStatusFile = {
 
 export type SubmissionResult = {
   submissionId: string
-  // 'pending' is a cache-only status; it appears here only until the create call exists (Task 3).
+  // 'pending' appears here only when the submission was aborted before the create call.
   status: Exclude<SubmissionStatus, 'sending'>
   caObjectId: number | null
   caseNumber: string | null

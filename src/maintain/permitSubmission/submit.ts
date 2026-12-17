@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { copyFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { TUError } from '../../error'
 import type { TemplateDefaults } from '../permitTemplateDefaults'
 import {
   acquireLock,
@@ -10,6 +11,7 @@ import {
   submissionFolder,
   writeJsonAtomic
 } from './cache'
+import { buildIntakePayload } from './intakePayload'
 import type {
   DocumentState,
   PermitSubmission,
@@ -31,6 +33,7 @@ export type SubmissionTransport = {
 }
 
 const CREATE_CALL = 'Pll/Case/CreateFromIntake'
+const DEFAULT_CREATE_TIMEOUT_MS = 120000
 const DOC_LABEL_CALL = 'Pll/BusCaseDocLabel/GetByBusCaseId'
 const PREFERENCE_CALL = 'Ams/Designer/GlobalPreference'
 const TEMPLATE_DEFAULTS_CALL = 'permit.getTemplateDefaults'
@@ -234,6 +237,21 @@ async function loadRules(transport: SubmissionTransport, busCaseId: number): Pro
   }
 }
 
+/**
+ * A Permit envelope with Status != 0 is a plain object (a refusal): the case was not created.
+ * Anything else, including every TUError, leaves it unknown whether the case exists.
+ */
+export function classifyFailure(error: unknown): 'failed' | 'unknown' {
+  if (error instanceof TUError || !isPlainObject(error)) {
+    return 'unknown'
+  }
+  const status = (error as { Status?: unknown }).Status
+  if (typeof status === 'number' && status !== 0) {
+    return 'failed'
+  }
+  return 'unknown'
+}
+
 const hasBlockingIssue = (issues: SubmissionIssue[]): boolean => issues.some(item => item.severity === 'error')
 
 async function saveStatus(
@@ -272,10 +290,87 @@ function buildResult(statusFile: SubmissionStatusFile): SubmissionResult {
   }
 }
 
+/** Reads CaObjectId and CaseNumber from the create reply, whose Value is an object or a one-item array. */
+function readCreatedCase(response: any): { caObjectId: number; caseNumber: string | null } | null {
+  const value = Array.isArray(response?.Value) ? response.Value[0] : response?.Value
+  const caObjectId = value?.CaObjectId
+  if (typeof caObjectId !== 'number') {
+    return null
+  }
+  return { caObjectId, caseNumber: value.CaseNumber ?? null }
+}
+
+type CreateStepInput = {
+  folder: string
+  statusFile: SubmissionStatusFile
+  submission: PermitSubmission
+  template: TemplateDefaults
+  /** Issues already found (validation warnings); kept alongside any create issue. */
+  issues: SubmissionIssue[]
+  createTimeoutMs?: number
+}
+
+const createIssue = (code: 'CREATE_FAILED' | 'CREATE_UNKNOWN', message: string, permitMessage?: string): SubmissionIssue => ({
+  section: 'case',
+  dataSet: 'case',
+  code,
+  severity: 'error',
+  message,
+  call: CREATE_CALL,
+  permitMessage
+})
+
+/**
+ * Sends CreateFromIntake and records the outcome in status.json.
+ * Writes `sending` first, so a crash during the call is later treated as unknown.
+ * On success the status is left at `complete`; later steps will refine it.
+ */
+async function createCaseStep(request: Request, input: CreateStepInput): Promise<void> {
+  const { folder, statusFile, submission, template, issues, createTimeoutMs } = input
+
+  statusFile.attempts += 1
+  statusFile.attemptStartedAt = new Date().toISOString()
+  await saveStatus(folder, statusFile, 'sending', issues)
+
+  let response: any
+  try {
+    const payload = buildIntakePayload(submission, template)
+    response = await request(CREATE_CALL, payload, { timeoutMs: createTimeoutMs ?? DEFAULT_CREATE_TIMEOUT_MS })
+  } catch (error) {
+    const permitMessage = permitMessageOf(error)
+    if (classifyFailure(error) === 'failed') {
+      await saveStatus(folder, statusFile, 'failed', [
+        ...issues,
+        createIssue('CREATE_FAILED', 'Permit refused to create the case.', permitMessage)
+      ])
+      return
+    }
+    await saveStatus(folder, statusFile, 'unknown', [
+      ...issues,
+      createIssue('CREATE_UNKNOWN', 'The create call ended without an answer, so the case may or may not exist.', permitMessage)
+    ])
+    return
+  }
+
+  const created = readCreatedCase(response)
+  if (created === null) {
+    await saveStatus(folder, statusFile, 'unknown', [
+      ...issues,
+      createIssue('CREATE_UNKNOWN', 'Permit answered the create call without a CaObjectId, so the case may or may not exist.')
+    ])
+    return
+  }
+
+  statusFile.caObjectId = created.caObjectId
+  statusFile.caseNumber = created.caseNumber
+  // Interim: documents and read-back are added in later tasks, which will set the final status.
+  await saveStatus(folder, statusFile, 'complete', issues)
+}
+
 /** Builds the public submission functions from the three transport functions. */
 export function createSubmissionService(transport: SubmissionTransport) {
   /**
-   * Validates a permit case submission against its template and saves it to the cache.
+   * Validates a permit case submission against its template, saves it to the cache and creates the case.
    * Resolves with a result for every outcome except bad arguments or an unwritable cache.
    */
   async function submitCase(submission: PermitSubmission, options: SubmitOptions): Promise<SubmissionResult> {
@@ -300,8 +395,27 @@ export function createSubmissionService(transport: SubmissionTransport) {
         return buildResult(statusFile)
       }
 
-      // The create call is added in a later task; until then a valid submission stays pending.
-      await saveStatus(folder, statusFile, 'pending', issues)
+      if (options.signal?.aborted) {
+        await saveStatus(folder, statusFile, 'pending', [
+          ...issues,
+          {
+            section: 'submission',
+            code: 'ABORTED',
+            severity: 'error',
+            message: 'The submission was aborted before the create call.'
+          }
+        ])
+        return buildResult(statusFile)
+      }
+
+      await createCaseStep(transport.request, {
+        folder,
+        statusFile,
+        submission,
+        template: loaded.rules.template,
+        issues,
+        createTimeoutMs: options.createTimeoutMs
+      })
       return buildResult(statusFile)
     } finally {
       await releaseLock()
