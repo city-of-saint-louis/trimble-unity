@@ -193,9 +193,12 @@ export class MaintainComments {
    *   is saved with `Ams/Comment/Add` (`IsPublic`).
    * - **ServiceRequest**: looked up with `Ams/ServiceRequest/ById`; the DispatchTo employee's `LoginName`
    *   comes from `Ams/Employee/ByIds`; the comment is saved with `Ams/Comment/Add` (`IsPublic`).
-   * - **Case**: a string `recordId` is resolved with `Pll/CaseObject/Search` and must match exactly one case;
-   *   the case is read with `Pll/CaseObject/ByIds` for its `AssignedToLoginId`; the comment is saved with
-   *   `Pll/CaseObjectComments/Add` (`PAVisibleFlag` `Y` for public, `N` for private).
+   * - **Case**: a string `recordId` is looked up with `Pll/CaseObject/Search`, which also returns cases whose
+   *   number only contains it, so the results are read with `Pll/CaseObject/ByIds` and only a case whose
+   *   `CaseNumber` equals `recordId` (ignoring letter case and surrounding spaces) is used; exactly one must
+   *   match. A numeric `recordId` is read with `Pll/CaseObject/ByIds`. The case's `AssignedToLoginId` is the
+   *   mentioned user. The comment is saved with `Pll/CaseObjectComments/Add` (`PAVisibleFlag` `Y` for public,
+   *   `N` for private).
    *
    * @param input - The record, comment, and optional commenter email and visibility.
    * @returns `true` once the comment is saved.
@@ -321,26 +324,18 @@ export class MaintainComments {
   }
 
   private async findCase(recordId: number | string): Promise<CommentTarget> {
-    let caObjectId = recordId
+    let caseObject
     if (typeof recordId === 'string') {
-      const searchResponse = await this.request('Pll/CaseObject/Search', { CaseNumber: recordId })
-      const matchingIds = searchResponse?.Value ?? []
-      if (matchingIds.length === 0) {
-        throw recordNotFoundError('Case', recordId)
-      }
-      // A case number should identify one case; with several, commenting on any of them would be a guess.
-      if (matchingIds.length > 1) {
-        throw new Error(`Case ${recordId} was not found: the case number matches ${matchingIds.length} cases.`)
-      }
-      caObjectId = matchingIds[0]
+      caseObject = await this.findCaseByNumber(recordId)
+    } else {
+      const response = await this.request('Pll/CaseObject/ByIds', { CaObjectIds: [recordId] })
+      caseObject = response?.Value?.[0]
     }
-
-    const response = await this.request('Pll/CaseObject/ByIds', { CaObjectIds: [caObjectId] })
-    const caseObject = response?.Value?.[0]
     if (!caseObject) {
       throw recordNotFoundError('Case', recordId)
     }
 
+    const caObjectId = caseObject.CaObjectId
     return {
       assigneeLogin: caseObject.AssignedToLoginId || undefined,
       save: (commentText, isPublic) => this.request('Pll/CaseObjectComments/Add', {
@@ -349,6 +344,31 @@ export class MaintainComments {
         PAVisibleFlag: isPublic ? CASE_COMMENT_VISIBILITY.public : CASE_COMMENT_VISIBILITY.private
       })
     }
+  }
+
+  /**
+   * Returns the one case whose CaseNumber equals `caseNumber`, ignoring letter case and surrounding spaces,
+   * or undefined when there is none. Throws when several cases share the number.
+   */
+  private async findCaseByNumber(caseNumber: string): Promise<any> {
+    const searchResponse = await this.request('Pll/CaseObject/Search', { CaseNumber: caseNumber })
+    const candidateIds = searchResponse?.Value ?? []
+    if (candidateIds.length === 0) {
+      return undefined
+    }
+
+    // Search matches CaseNumber as a substring (and treats % and _ as wildcards), so "8" also finds
+    // "000008". Keep only the cases whose number is the one asked for.
+    const casesResponse = await this.request('Pll/CaseObject/ByIds', { CaObjectIds: candidateIds })
+    const wantedNumber = caseNumber.trim().toUpperCase()
+    const matchingCases = (casesResponse?.Value ?? []).filter(
+      (caseObject: any) => typeof caseObject?.CaseNumber === 'string' && caseObject.CaseNumber.trim().toUpperCase() === wantedNumber
+    )
+    // A case number should identify one case; with several, commenting on any of them would be a guess.
+    if (matchingCases.length > 1) {
+      throw new Error(`Case ${caseNumber} was not found: the case number matches ${matchingCases.length} cases.`)
+    }
+    return matchingCases[0]
   }
 
   /**

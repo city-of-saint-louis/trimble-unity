@@ -209,8 +209,63 @@ describe('Maintain comment.add', function () {
       expect(requests.map(request => request.path)).to.deep.equal(['Pll/CaseObject/Search'])
     })
 
+    // Pll/CaseObject/Search matches CaseNumber as a substring, so it can return cases whose number only
+    // contains the one asked for. These handlers answer ByIds with the cases named in `casesById`.
+    function caseSearchHandlers(searchIds, casesById) {
+      return {
+        ...caseHandlers,
+        'Pll/CaseObject/Search': ok(searchIds),
+        'Pll/CaseObject/ByIds': data => ({ Status: 0, Value: data.CaObjectIds.map(id => casesById[id]) })
+      }
+    }
+
+    it('saves on the case whose CaseNumber matches exactly when the search also finds longer numbers', async function () {
+      const { client, requests } = clientWithResponses(caseSearchHandlers([41, 42], {
+        41: { CaObjectId: 41, CaseNumber: 'BLD-2026-00010', AssignedToLoginId: 'other' },
+        42: { CaObjectId: 42, CaseNumber: 'BLD-2026-0001', AssignedToLoginId: 'inspector' }
+      }))
+
+      await client.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', comment: 'Fee waived.' })
+
+      expect(requests).to.deep.equal([
+        { path: 'Pll/CaseObject/Search', data: { CaseNumber: 'BLD-2026-0001' } },
+        { path: 'Pll/CaseObject/ByIds', data: { CaObjectIds: [41, 42] } },
+        {
+          path: 'Pll/CaseObjectComments/Add',
+          data: { CaObjectId: 42, CommentText: '@inspector\n\nFee waived.', PAVisibleFlag: 'N' }
+        }
+      ])
+    })
+
+    it('matches the CaseNumber ignoring letter case and surrounding spaces', async function () {
+      const { client, requests } = clientWithResponses(caseSearchHandlers([42], {
+        42: { CaObjectId: 42, CaseNumber: 'BLD-2026-0001', AssignedToLoginId: 'inspector' }
+      }))
+
+      await client.comment.add({ recordType: 'Case', recordId: ' bld-2026-0001 ', comment: 'Fee waived.' })
+
+      expect(requests.map(request => request.path)).to.include('Pll/CaseObjectComments/Add')
+    })
+
+    it('rejects as not found without saving when the search only finds cases whose number contains the CaseNumber', async function () {
+      const { client, requests } = clientWithResponses(caseSearchHandlers([42], {
+        42: { CaObjectId: 42, CaseNumber: 'BLD-2026-0001', AssignedToLoginId: 'inspector' }
+      }))
+
+      const error = await captureRejection(
+        client.comment.add({ recordType: 'Case', recordId: '0001', comment: 'Hello.' })
+      )
+
+      expect(error).to.be.an('error')
+      expect(error.message).to.equal('Case 0001 was not found.')
+      expect(requests.map(request => request.path)).to.deep.equal(['Pll/CaseObject/Search', 'Pll/CaseObject/ByIds'])
+    })
+
     it('rejects without saving when the CaseNumber matches more than one case', async function () {
-      const { client, requests } = clientWithResponses({ ...caseHandlers, 'Pll/CaseObject/Search': ok([42, 43]) })
+      const { client, requests } = clientWithResponses(caseSearchHandlers([42, 43], {
+        42: { CaObjectId: 42, CaseNumber: 'BLD-2026-0001', AssignedToLoginId: 'inspector' },
+        43: { CaObjectId: 43, CaseNumber: 'BLD-2026-0001', AssignedToLoginId: 'inspector' }
+      }))
 
       const error = await captureRejection(
         client.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', comment: 'Hello.' })
@@ -218,7 +273,7 @@ describe('Maintain comment.add', function () {
 
       expect(error).to.be.an('error')
       expect(error.message).to.equal('Case BLD-2026-0001 was not found: the case number matches 2 cases.')
-      expect(requests.map(request => request.path)).to.deep.equal(['Pll/CaseObject/Search'])
+      expect(requests.map(request => request.path)).to.deep.equal(['Pll/CaseObject/Search', 'Pll/CaseObject/ByIds'])
     })
   })
 

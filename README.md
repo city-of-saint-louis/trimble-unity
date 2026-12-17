@@ -294,6 +294,9 @@ await tu.maintain.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', c
 - Resolves `true` when the comment is saved. Invalid input rejects with an `Error` before any request is sent.
 - If the record isn't found, it rejects with an `Error` such as `WorkOrder WO-100 was not found.` and
   nothing is saved. A case number that matches more than one case is rejected the same way.
+- A case number must match the whole `CaseNumber` (letter case and surrounding spaces are ignored).
+  Maintain's case search also returns cases whose number only contains the one given, such as
+  `000008` for `8`; those are not used.
 - If Maintain refuses a lookup or the save, the promise rejects with the Maintain error, the same way
   other `tu.maintain` methods do: the response body when `Status` is not `0`, or a `TUError` for
   authentication, permission, and network failures.
