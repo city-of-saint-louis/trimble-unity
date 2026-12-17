@@ -7,17 +7,19 @@ const { contractInputs } = require('./contractInputs.cjs')
 /**
  * Live scenarios for Pll (Permit) operations. See maintainLiveScenarios.cjs for the shape.
  *
- * The sandbox test user holds a Permit license but its group has no Permit
- * permissions, and the tenant has no case types or cases. Every scenario
- * therefore calls its operation with inputs built from the contract
- * (contractInputs): required properties are filled, IDs point at a record that
- * does not exist, and text carries the run tag. Updates and deletes also fill
- * every optional ID, so they can never touch existing tenant data. Adds fill
- * every text property with the run tag, so anything they create can be found.
+ * The sandbox test user holds a Permit license and its group has most Permit
+ * permissions (not case corrections). The tenant has a little TU-TEST configuration (a case type, a
+ * template, case statuses, a fee setup) but no cases. Every scenario calls its
+ * operation with inputs built from the contract (contractInputs): required
+ * properties are filled, IDs point at a record that does not exist, and text
+ * carries the run tag. Updates and deletes also fill every optional ID, so they
+ * can never touch existing tenant data. Adds fill every text property with the
+ * run tag, so anything they create can be found.
  *
- * The table below records how the tenant answers each call. Most are refused
- * for permissions; the response must still match the contract. When the test
- * user is granted Permit permissions, rerun the suite and update the table.
+ * The table below records how the tenant answers each call; the response must
+ * match the contract either way. Every outcome, reads and writes, was rechecked
+ * after the permissions were granted. When the test user's permissions or the
+ * tenant's configuration change, rerun the suite and update the table.
  */
 
 // Operations that only read. Everything else is a write and needs MAINTAIN_ALLOW_WRITES=true.
@@ -26,7 +28,8 @@ const READ_OPERATION = /^(All|By|Get|Search|SearchObject|SearchTemp|WIPSearch|La
 const CREATE_OPERATION = /^(Add|Create|WIPAdd|WIPInsert|MakePayment|FinalWIPSave)/
 
 const accepted = () => ({ expect: 'ok', note: 'Inputs match no existing record; the service answers Status 0.' })
-const denied = reason => ({ expect: 'error', note: `The test user has no Permit permissions: refused (${reason}).` })
+const listed = () => ({ expect: 'ok', note: 'No input narrows the read, so it lists tenant configuration; the service answers Status 0.' })
+const denied = reason => ({ expect: 'error', note: `Refused for permissions (${reason}).` })
 const refused = (reason, deviations) => ({ expect: 'error', note: `Refused for inputs that match no record (${reason}).`, ...(deviations && { deviations }) })
 const serverError = () => ({
   expect: 'error',
@@ -37,11 +40,11 @@ const knownDefect = known => ({ expect: 'ok', note: 'Called with inputs that mat
 
 const OUTCOMES = {
   // BusCaseDocLabel
-  'BusCaseDocLabel/GetByBusCaseId': denied('NoViewPermission'),
+  'BusCaseDocLabel/GetByBusCaseId': accepted(),
 
   // BusinessCase
-  'BusinessCase/Add': denied('NoAddPermission'),
-  'BusinessCase/Update': denied('NoUpdatePermission'),
+  'BusinessCase/Add': refused('Case Type is null.'),
+  'BusinessCase/Update': serverError(),
 
   // BusinessCaseReports
   'BusinessCaseReports/DownloadReport': refused('GenericResponseErrorMessage'),
@@ -56,15 +59,15 @@ const OUTCOMES = {
   'Case/GetDefaultItemsList': serverError(),
 
   // CaseAddress
-  'CaseAddress/Add': denied('NoAddPermission'),
-  'CaseAddress/ByCaObjectId': denied('No View permissions'),
-  'CaseAddress/ByCaObjectIds': denied('NoViewPermission'),
-  'CaseAddress/Delete': denied('No Delete permissions'),
-  'CaseAddress/DeleteByCaObjectId': denied('No Delete permissions'),
-  'CaseAddress/Search': denied('No View permissions'),
-  'CaseAddress/SearchObject': denied('No View permissions'),
-  'CaseAddress/WIPInsert': denied('NoAddPermission'),
-  'CaseAddress/WIPSearch': denied('NoViewPermission'),
+  'CaseAddress/Add': refused('CaObjectIdIsInvalid'),
+  'CaseAddress/ByCaObjectId': accepted(),
+  'CaseAddress/ByCaObjectIds': accepted(),
+  'CaseAddress/Delete': serverError(),
+  'CaseAddress/DeleteByCaObjectId': refused('(no reason given)'),
+  'CaseAddress/Search': accepted(),
+  'CaseAddress/SearchObject': accepted(),
+  'CaseAddress/WIPInsert': refused('Cannot insert the value NULL into column \'CA_OBJECT_ID\''),
+  'CaseAddress/WIPSearch': accepted(),
 
   // CaseAsset
   'CaseAsset/ByCaObjectId': accepted(),
@@ -80,20 +83,20 @@ const OUTCOMES = {
   'CaseChildObject/SearchObject': accepted(),
 
   // CaseCondition
-  'CaseCondition/Add': denied('No Add permissions'),
-  'CaseCondition/ByCaObjectId': denied('No View permissions'),
-  'CaseCondition/DeleteByCaObjectId': denied('No Delete permissions'),
-  'CaseCondition/Search': denied('No View permissions'),
-  'CaseCondition/SearchObject': denied('No View permissions'),
+  'CaseCondition/Add': refused('Object Id is Invalid. Condition Id is invalid'),
+  'CaseCondition/ByCaObjectId': accepted(),
+  'CaseCondition/DeleteByCaObjectId': accepted(),
+  'CaseCondition/Search': accepted(),
+  'CaseCondition/SearchObject': accepted(),
 
   // CaseContractor
-  'CaseContractor/Add': denied('No Add permissions'),
-  'CaseContractor/ByCaObjectId': denied('No view permissions'),
-  'CaseContractor/DeleteByCaObjectId': denied('No Delete permissions'),
-  'CaseContractor/Search': denied('No view permissions'),
-  'CaseContractor/SearchObject': denied('No view permissions'),
-  'CaseContractor/WIPInsert': denied('NoAddPermission'),
-  'CaseContractor/WIPSearch': denied('NoViewPermission'),
+  'CaseContractor/Add': refused('Object Id is Invalid. Contractor Type Id is Invalid.'),
+  'CaseContractor/ByCaObjectId': refused('Object reference not set to an instance of an object.'),
+  'CaseContractor/DeleteByCaObjectId': accepted(),
+  'CaseContractor/Search': accepted(),
+  'CaseContractor/SearchObject': accepted(),
+  'CaseContractor/WIPInsert': refused('Contractor Type is null.'),
+  'CaseContractor/WIPSearch': accepted(),
 
   // CaseCorrections
   'CaseCorrections/Add': denied('NoAddPermission'),
@@ -107,12 +110,12 @@ const OUTCOMES = {
   'CaseCorrStatus/Search': accepted(),
 
   // CaseDataDetail
-  'CaseDataDetail/Add': denied('NoAddPermission'),
-  'CaseDataDetail/Search': denied('No view permissions'),
-  'CaseDataDetail/SearchObject': denied('No view permissions'),
-  'CaseDataDetail/Update': denied('NoUpdatePermission'),
-  'CaseDataDetail/UpdateLock': denied('NoUpdatePermission'),
-  'CaseDataDetail/WIPAdd': denied('NoAddPermission'),
+  'CaseDataDetail/Add': refused('String or binary data would be truncated in column \'CALC_RATE_FLAG\''),
+  'CaseDataDetail/Search': accepted(),
+  'CaseDataDetail/SearchObject': accepted(),
+  'CaseDataDetail/Update': refused('CaDataDetailIdIsInvalid'),
+  'CaseDataDetail/UpdateLock': refused('CaDataDetailIdIsInvalid'),
+  'CaseDataDetail/WIPAdd': serverError(),
 
   // CaseDataDetailFeeInsert
   'CaseDataDetailFeeInsert/Add': refused('UnknownError'),
@@ -121,17 +124,17 @@ const OUTCOMES = {
   'CaseDataDetailFeeInsert/Update': accepted(),
 
   // CaseDataGroup
-  'CaseDataGroup/Add': denied('NoAddPermission'),
-  'CaseDataGroup/AddDefault': denied('NoAddPermission'),
-  'CaseDataGroup/ByCaObjectId': denied('No view permissions'),
-  'CaseDataGroup/CheckGISChanges': denied('NoViewPermission'),
-  'CaseDataGroup/DeleteByCaObjectId': denied('No Delete permissions'),
-  'CaseDataGroup/GetWIPDefaultItemsForXml': denied('NoViewPermission'),
-  'CaseDataGroup/GetWIPItemsForXml': denied('NoViewPermission'),
-  'CaseDataGroup/Search': denied('No view permissions'),
-  'CaseDataGroup/UpdateFromAsset': denied('NoUpdatePermission'),
-  'CaseDataGroup/WIPInsert': denied('NoAddPermission'),
-  'CaseDataGroup/WIPUpdate': denied('NoUpdatePermission'),
+  'CaseDataGroup/Add': refused('String or binary data would be truncated in column \'GROUP_CODE\''),
+  'CaseDataGroup/AddDefault': refused('BusCaseIdIsInvalid'),
+  'CaseDataGroup/ByCaObjectId': accepted(),
+  'CaseDataGroup/CheckGISChanges': refused('EntityTypeIsInvalid'),
+  'CaseDataGroup/DeleteByCaObjectId': accepted(),
+  'CaseDataGroup/GetWIPDefaultItemsForXml': accepted(),
+  'CaseDataGroup/GetWIPItemsForXml': accepted(),
+  'CaseDataGroup/Search': accepted(),
+  'CaseDataGroup/UpdateFromAsset': refused('EntityTypeIsInvalid'),
+  'CaseDataGroup/WIPInsert': accepted(),
+  'CaseDataGroup/WIPUpdate': accepted(),
 
   // CaseDataListValues
   'CaseDataListValues/Add': refused('(no reason given)', [/^\$\.Value: expected array, got object$/]),
@@ -140,23 +143,23 @@ const OUTCOMES = {
   'CaseDataListValues/SearchObject': accepted(),
 
   // CaseDeposit
-  'CaseDeposit/Add': denied('NoAddPermission'),
-  'CaseDeposit/AddDefault': denied('NoAddPermission'),
-  'CaseDeposit/ByCaObjectId': denied('NoViewPermission'),
-  'CaseDeposit/Delete': denied('NoDeletePermission'),
-  'CaseDeposit/DeleteByCaObjectId': denied('NoDeletePermission'),
-  'CaseDeposit/Search': denied('NoViewPermission'),
-  'CaseDeposit/WIPDepositAmount': denied('NoViewPermission'),
-  'CaseDeposit/WIPInsert': denied('NoAddPermission'),
+  'CaseDeposit/Add': serverError(),
+  'CaseDeposit/AddDefault': refused('BusCaseIdIsInvalid'),
+  'CaseDeposit/ByCaObjectId': accepted(),
+  'CaseDeposit/Delete': accepted(),
+  'CaseDeposit/DeleteByCaObjectId': accepted(),
+  'CaseDeposit/Search': accepted(),
+  'CaseDeposit/WIPDepositAmount': accepted(),
+  'CaseDeposit/WIPInsert': accepted(),
 
   // CaseFees
-  'CaseFees/Add': denied('NoAddPermission'),
-  'CaseFees/AddDefault': denied('NoAddPermission'),
-  'CaseFees/ByCaObjectId': denied('NoAddPermission'),
-  'CaseFees/Delete': denied('Permission Error'),
-  'CaseFees/DeleteByCaObjectId': denied('Permission error'),
-  'CaseFees/Search': denied('No Permission'),
-  'CaseFees/SearchObject': denied('NoViewPermission'),
+  'CaseFees/Add': serverError(),
+  'CaseFees/AddDefault': refused('BusCaseIdIsInvalid'),
+  'CaseFees/ByCaObjectId': accepted(),
+  'CaseFees/Delete': serverError(),
+  'CaseFees/DeleteByCaObjectId': accepted(),
+  'CaseFees/Search': accepted(),
+  'CaseFees/SearchObject': accepted(),
   'CaseFees/WIPFeesAmount': accepted(),
   'CaseFees/WIPInsert': accepted(),
 
@@ -214,11 +217,11 @@ const OUTCOMES = {
 
   // CaseObject
   'CaseObject/ByIds': accepted(),
-  'CaseObject/CreateCaseFromServiceRequest': denied('No permissions'),
+  'CaseObject/CreateCaseFromServiceRequest': refused('Invalid ServiceRequestId'),
   'CaseObject/DeleteCase': accepted(),
   'CaseObject/FinalWIPSave': serverError(),
-  'CaseObject/Move': denied('NoAddPermission'),
-  'CaseObject/Search': denied('No permissions'),
+  'CaseObject/Move': accepted(),
+  'CaseObject/Search': accepted(),
   'CaseObject/SearchTemp': accepted(),
   'CaseObject/WIPAdd': serverError(),
   'CaseObject/WIPUpdate': serverError(),
@@ -231,16 +234,16 @@ const OUTCOMES = {
   'CaseObjectComments/Update': accepted(),
 
   // CasePayment
-  'CasePayment/Add': denied('No permissions'),
-  'CasePayment/AddDeposit': denied('No permissions'),
-  'CasePayment/ByCaObjectId': denied('No permissions'),
-  'CasePayment/Delete': denied('No permissions'),
-  'CasePayment/DeleteByCaObjectId': denied('No permissions'),
-  'CasePayment/DownloadReceipt': denied('No permissions'),
-  'CasePayment/MakePayment': denied('NoAddPermission'),
-  'CasePayment/Search': denied('No permissions'),
-  'CasePayment/SearchObject': denied('No permissions'),
-  'CasePayment/Update': denied('No permissions'),
+  'CasePayment/Add': refused('The INSERT statement conflicted with the FOREIGN KEY constraint on CA_OBJECT_ID'),
+  'CasePayment/AddDeposit': refused('The INSERT statement conflicted with the FOREIGN KEY constraint on CA_OBJECT_ID'),
+  'CasePayment/ByCaObjectId': accepted(),
+  'CasePayment/Delete': serverError(),
+  'CasePayment/DeleteByCaObjectId': accepted(),
+  'CasePayment/DownloadReceipt': accepted(),
+  'CasePayment/MakePayment': serverError(),
+  'CasePayment/Search': accepted(),
+  'CasePayment/SearchObject': accepted(),
+  'CasePayment/Update': serverError(),
 
   // CasePaymentRefund
   'CasePaymentRefund/Add': refused('Ca Payment Id is Invalid'),
@@ -268,39 +271,39 @@ const OUTCOMES = {
 
   // CaseRelDocs
   'CaseRelDocs/Add': refused('File name is required.'),
-  'CaseRelDocs/ByCaObjectId': denied('No permissions'),
+  'CaseRelDocs/ByCaObjectId': accepted(),
   'CaseRelDocs/ByCaObjectIds': accepted(),
   'CaseRelDocs/ByWIPCaObjectId': knownDefect('Answers {"files": []} instead of the documented response envelope (no Status).'),
-  'CaseRelDocs/Delete': denied('No permissions'),
-  'CaseRelDocs/DeleteByCaObjectId': denied('No permissions'),
+  'CaseRelDocs/Delete': accepted(),
+  'CaseRelDocs/DeleteByCaObjectId': accepted(),
   'CaseRelDocs/DownloadCaRelDocs': knownDefect('Answers an empty body for an unknown document instead of an error response.'),
-  'CaseRelDocs/Search': denied('No permissions'),
+  'CaseRelDocs/Search': accepted(),
   'CaseRelDocs/WIPAdd': refused('InvalidAttachmentFileExtension'),
   'CaseRelDocs/WIPDelete': accepted(),
   'CaseRelDocs/WIPUpdate': refused('UnknownError'),
 
   // CaseStatus
-  'CaseStatus/Add': denied('NoAddPermission'),
-  'CaseStatus/Delete': denied('NoDeletePermission'),
-  'CaseStatus/Search': denied('NoViewPermission'),
-  'CaseStatus/SearchObject': denied('NoViewPermission'),
-  'CaseStatus/Update': denied('NoUpdatePermission'),
+  'CaseStatus/Add': refused('Status Code is invalid.'),
+  'CaseStatus/Delete': accepted(),
+  'CaseStatus/Search': listed(),
+  'CaseStatus/SearchObject': listed(),
+  'CaseStatus/Update': serverError(),
 
   // CaseSubContractor
   'CaseSubContractor/WIPSearch': accepted(),
 
   // CaseTask
-  'CaseTask/Add': denied('NoAddPermission'),
+  'CaseTask/Add': serverError(),
   'CaseTask/AvailableInspectionTimes': refused('CaTaskIdIsInvalid'),
-  'CaseTask/ByCaObjectId': denied('NoAddPermission'),
-  'CaseTask/ByIds': denied('NoAddPermission'),
-  'CaseTask/CancelInspection': denied('NoUpdatePermission'),
-  'CaseTask/Delete': denied('NoAddPermission'),
-  'CaseTask/DeleteByCaObjectId': denied('NoAddPermission'),
-  'CaseTask/ScheduleInspection': denied('NoUpdatePermission'),
-  'CaseTask/Search': denied('NoViewPermission'),
-  'CaseTask/SetResult': denied('NoUpdatePermission'),
-  'CaseTask/Update': denied('NoUpdatePermission'),
+  'CaseTask/ByCaObjectId': accepted(),
+  'CaseTask/ByIds': refused('CaTaskIdIsNull'),
+  'CaseTask/CancelInspection': refused('An error occurred while performing db operation.'),
+  'CaseTask/Delete': accepted(),
+  'CaseTask/DeleteByCaObjectId': accepted(),
+  'CaseTask/ScheduleInspection': serverError(),
+  'CaseTask/Search': accepted(),
+  'CaseTask/SetResult': serverError(),
+  'CaseTask/Update': serverError(),
 
   // CaseTaskComments
   'CaseTaskComments/Add': refused('CaTaskIdIsInvalid'),
@@ -315,11 +318,11 @@ const OUTCOMES = {
   'CaseTaskResults/SearchObject': accepted(),
 
   // CaseType
-  'CaseType/Add': denied('NoAddPermission'),
-  'CaseType/GetList': denied('NoViewPermission'),
-  'CaseType/Search': denied('NoViewPermission'),
-  'CaseType/SearchObject': denied('NoViewPermission'),
-  'CaseType/Update': denied('NoUpdatePermission'),
+  'CaseType/Add': refused('Numbering Group Code is null.'),
+  'CaseType/GetList': listed(),
+  'CaseType/Search': listed(),
+  'CaseType/SearchObject': listed(),
+  'CaseType/Update': serverError(),
 
   // CaseViolations
   'CaseViolations/Add': refused('Object Id is Invalid.'),
@@ -349,19 +352,19 @@ const OUTCOMES = {
   'DefaultRole/Search': accepted(),
 
   // Department
-  'Department/Add': denied('NoAddPermission'),
+  'Department/Add': refused('String or binary data would be truncated in column \'DEPARTMENT_CODE\''),
 
   // Deposit
-  'Deposit/All': denied('NoViewPermission'),
-  'Deposit/Search': denied('NoViewPermission'),
+  'Deposit/All': accepted(),
+  'Deposit/Search': accepted(),
 
   // Discipline
-  'Discipline/Add': denied('NoAddPermission'),
+  'Discipline/Add': refused('String or binary data would be truncated in column \'DISCIPLINE_CODE\''),
   'Discipline/All': accepted(),
-  'Discipline/Update': denied('NoUpdatePermission'),
+  'Discipline/Update': serverError(),
 
   // Division
-  'Division/Add': denied('NoAddPermission'),
+  'Division/Add': refused('Department Code is invalid.'),
 
   // EscrowPayment
   'EscrowPayment/Add': serverError(),
@@ -374,25 +377,25 @@ const OUTCOMES = {
   'EscrowPaymentReceipt/Update': accepted(),
 
   // ExpirationType
-  'ExpirationType/Add': denied('NoAddPermission'),
+  'ExpirationType/Add': refused('Eom Flag is invalid.'),
 
   // FeeSetup
   'FeeSetup/All': accepted(),
-  'FeeSetup/Search': denied('NoViewPermission'),
+  'FeeSetup/Search': listed(),
 
   // GeneralComments
-  'GeneralComments/Add': denied('NoAddPermission'),
-  'GeneralComments/Delete': denied('NoDeletePermission'),
+  'GeneralComments/Add': refused('String or binary data would be truncated in column \'COMMENT_CODE\''),
+  'GeneralComments/Delete': accepted(),
 
   // GuidedAccess
   'GuidedAccess/GetList': accepted(),
 
   // Holiday
-  'Holiday/Add': denied('NoAddPermission'),
-  'Holiday/Delete': denied('NoDeletePermission'),
+  'Holiday/Add': refused('HolidayDate is required.'),
+  'Holiday/Delete': serverError(),
 
   // InspectionTimeBlock
-  'InspectionTimeBlock/Add': denied('NoAddPermission'),
+  'InspectionTimeBlock/Add': serverError(),
 
   // MessageBoard
   'MessageBoard/GetListByUntilDate': accepted(),
@@ -404,8 +407,8 @@ const OUTCOMES = {
   'NotificationType/GetNotificationTypeList': accepted(),
 
   // NumberingGroup
-  'NumberingGroup/Add': denied('NoAddPermission'),
-  'NumberingGroup/Update': denied('NoUpdatePermission'),
+  'NumberingGroup/Add': refused('String or binary data would be truncated in column \'NUM_GROUP_CODE\''),
+  'NumberingGroup/Update': serverError(),
 
   // PaBusCaseLabel
   'PaBusCaseLabel/LabelTree': accepted(),
@@ -415,13 +418,13 @@ const OUTCOMES = {
   'PaCaseProgress/UpdateByCaObjectId': refused('UnknownError'),
 
   // People
-  'People/Add': denied('NoAddPermission'),
+  'People/Add': refused('String or binary data would be truncated in column \'STATE_CODE\''),
 
   // PeopleRole
-  'PeopleRole/Add': denied('NoAddPermission'),
+  'PeopleRole/Add': refused('String or binary data would be truncated in column \'ROLE_CODE\''),
 
   // ScreenFlow
-  'ScreenFlow/GetPAControlsByBusCaseId': denied('NoViewPermission'),
+  'ScreenFlow/GetPAControlsByBusCaseId': accepted(),
 
   // State
   'State/Add': refused('GenericResponseErrorMessage'),
@@ -429,8 +432,8 @@ const OUTCOMES = {
   'State/Update': accepted(),
 
   // SubType
-  'SubType/Add': denied('NoAddPermission'),
-  'SubType/Update': denied('NoUpdatePermission'),
+  'SubType/Add': refused('String or binary data would be truncated in column \'SUB_TYPE\''),
+  'SubType/Update': serverError(),
 
   // TaskReports
   'TaskReports/Add': refused('UnknownError'),
@@ -441,9 +444,9 @@ const OUTCOMES = {
   'TaskResultDetail/Update': serverError(),
 
   // TenderType
-  'TenderType/Add': denied('NoAddPermission'),
+  'TenderType/Add': refused('Payment Gateway Flag is invalid.'),
   'TenderType/All': accepted(),
-  'TenderType/Update': denied('NoUpdatePermission'),
+  'TenderType/Update': serverError(),
 
   // Zip
   'Zip/Add': refused('GenericResponseErrorMessage'),
