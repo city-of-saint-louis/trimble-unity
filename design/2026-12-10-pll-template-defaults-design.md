@@ -145,7 +145,7 @@ Result:
 Offline tests use stubbed responses shaped like the sandbox output, with
 synthetic values only. The real responses include the admin user's login in
 `CreatedByLoginId`, so they are never copied into fixtures. A live test in
-`test/06.maintainPermitTemplateDefaultsTest.cjs` runs the method against the
+`test/08.maintainPermitTemplateDefaultsTest.cjs` runs the method against the
 template named by `MAINTAIN_TEMPLATE_BUS_CASE_ID`. The scenarios in
 `test/contracts/liveScenarios/pll.cjs` must map one to one to contract
 operations, so they cannot host it.
