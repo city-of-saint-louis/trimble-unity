@@ -419,7 +419,7 @@ Each submission gets its own folder, dated in UTC:
 ```
 
 File names are reduced to a base name and characters outside
-`[A-Za-z0-9._ -]` become `_`, so nothing is written outside `cacheDir`. The JSONfiles are written atomically. A lock older than 15 minutes is treated as left behind by a
+`[A-Za-z0-9._ -]` become `_`, so nothing is written outside `cacheDir`. The JSON files are written atomically. A lock older than 15 minutes is treated as left behind by a
 crashed call.
 
 The cache holds residents' personal data and their documents, in plain files.
