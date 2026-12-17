@@ -674,6 +674,9 @@ MAINTAIN_PASSWORD=yourpassword
 
 # Opt-in read-only live test of permit.getTemplateDefaults: a template's BusCaseId.
 # MAINTAIN_TEMPLATE_BUS_CASE_ID=1
+
+# The live permit.submitCase test also needs MAINTAIN_ALLOW_WRITES=true and the
+# template above.
 ```
 
 For a site root such as `https://maintain.unity.trimble.com/CLIENT_InstanceName`,
@@ -722,3 +725,10 @@ records, tagged `TU-CONTRACT-…`, and delete them afterwards. The API cannot de
 everything it creates, so some tagged records stay behind: each run with writes leaves
 one Ams project (`Projects/Create`) and one Permit work-in-progress row
 (`CasePeople/WIPInsert`). Run them only against a non-production tenant.
+
+The live test of `permit.submitCase` (`npx mocha test/09*.cjs -g live`) is skipped unless
+`MAINTAIN_HOST`, `MAINTAIN_LOGIN`, `MAINTAIN_PASSWORD`, `MAINTAIN_TEMPLATE_BUS_CASE_ID` and
+`MAINTAIN_ALLOW_WRITES=true` are all set. It submits one made-up case named `TU-SPIKE …`,
+downloads its document to compare the bytes, and deletes the case with
+`Pll/CaseObject/DeleteCase`. Its inputs fit the `TUTBLDGRES` test template (bus case id 1,
+with a `TU Site Plan` label and the `TUTAPPL` role); use a sandbox, never production.

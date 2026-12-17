@@ -7,6 +7,10 @@ const path = require('node:path')
 const { expect } = require('chai')
 const tu = require('../dist/index.js')
 
+try {
+  require('dotenv').config({ quiet: true })
+} catch (_) {}
+
 /**
  * Tests for tu.maintain.permit.submitCase and its transport.
  *
@@ -2408,5 +2412,82 @@ describe('09 maintain permit submitCase', function () {
         expect(await exists(seeded)).to.equal(false)
       })
     })
+  })
+})
+
+/**
+ * Opt-in live test against a sandbox tenant. It creates one made-up case, checks
+ * the uploaded document by downloading it, then deletes the case. The inputs fit
+ * the TUTBLDGRES test template (see README); a template with other required
+ * details needs different values. Runs only when every variable below is set.
+ */
+describe('Maintain: permit.submitCase (live)', function () {
+  const REQUIRED_VARIABLES = [
+    'MAINTAIN_HOST',
+    'MAINTAIN_LOGIN',
+    'MAINTAIN_PASSWORD',
+    'MAINTAIN_TEMPLATE_BUS_CASE_ID'
+  ]
+  const liveEnabled = REQUIRED_VARIABLES.every(name => Boolean(process.env[name]))
+    && process.env.MAINTAIN_ALLOW_WRITES === 'true'
+  const siteSuffix = new Date().toISOString().replace(/[-:.TZ]/g, '')
+  const siteContent = Buffer.from('synthetic site plan\n')
+  let liveCacheDir
+  let createdCaObjectId = null
+
+  this.timeout(180000)
+
+  before(async function () {
+    if (!liveEnabled) {
+      this.skip()
+    }
+    maintain.configure(process.env.MAINTAIN_HOST, {
+      gatewayEnabled: process.env.MAINTAIN_GATEWAY_ENABLED === 'true'
+    })
+    await maintain.authenticate(process.env.MAINTAIN_LOGIN, process.env.MAINTAIN_PASSWORD)
+    liveCacheDir = await fs.mkdtemp(path.join(os.tmpdir(), 'tu-live-submit-'))
+  })
+
+  after(async function () {
+    // Delete only the case this run created, even when an assertion failed.
+    try {
+      if (createdCaObjectId !== null) {
+        await maintain.runRequest('Pll/CaseObject/DeleteCase', { CaObjectId: createdCaObjectId })
+      }
+    } finally {
+      if (liveCacheDir) {
+        await fs.rm(liveCacheDir, { recursive: true, force: true })
+      }
+    }
+  })
+
+  it('creates a complete case and stores the document byte for byte', async function () {
+    const result = await maintain.permit.submitCase({
+      busCaseId: Number(process.env.MAINTAIN_TEMPLATE_BUS_CASE_ID),
+      caseName: `TU-SPIKE ${siteSuffix}`,
+      location: '100 TEST ST',
+      addresses: [{
+        streetNumber: '100', streetName: 'TEST', streetType: 'ST', city: 'ST LOUIS', state: 'MO', zip: '63103'
+      }],
+      people: [{ role: 'TUTAPPL', name: 'TU Test Applicant', address: '100 TEST ST' }],
+      dataDetails: {
+        TUTDESC: 'Synthetic probe', TUTSQFT: 120, TUTSTART: '2026-12-18', TUTWORK: 'Alteration', TUTVAL: 1500
+      },
+      documents: [{ label: 'TU Site Plan', fileName: 'tu-probe.txt', content: siteContent }]
+    }, { cacheDir: liveCacheDir })
+
+    createdCaObjectId = result.caObjectId
+    expect(result.issues, JSON.stringify(result.issues.map(issue => issue.code))).to.deep.equal([])
+    expect(result.status).to.equal('complete')
+    expect(result.caObjectId).to.be.a('number')
+    expect(result.sections.documents).to.have.length(1)
+
+    for (const document of result.sections.documents) {
+      expect(document.upload.ok).to.equal(true)
+      const downloaded = await maintain.runDownloadRequest('Pll/CaseRelDocs/Download', {
+        CaRelDocsId: document.upload.caRelDocId
+      })
+      expect(Buffer.from(downloaded).equals(siteContent)).to.equal(true)
+    }
   })
 })
