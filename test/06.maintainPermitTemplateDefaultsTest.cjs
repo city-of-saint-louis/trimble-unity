@@ -310,4 +310,105 @@ describe('Maintain: permit.getTemplateDefaults (offline)', function () {
       expect(detailByCode(result, 'OCC').raw).to.deep.equal(fixture.dataDetails[0])
     })
   })
+
+  describe('template fields', function () {
+    it('reads case type, subtype and initial status from GetDefaultItems.Object', async function () {
+      const result = await getDefaults()
+      expect(result.caseType).to.deep.equal({ caseTypeId: 3, code: 'BLDG', description: 'Building' })
+      expect(result.subType).to.deep.equal({ subTypeId: 4, code: 'RES', description: 'Residential' })
+      expect(result.initialStatus).to.deep.equal({ caseStatusId: 1, code: 'OPEN' })
+    })
+
+    it('returns a null subType when the template has none', async function () {
+      fixture.defaultItems.Object.SubTypeId = null
+      const result = await getDefaults()
+      expect(result.subType).to.equal(null)
+    })
+
+    it('takes busCaseCode and busCaseDesc from screens, then roles', async function () {
+      const result = await getDefaults()
+      expect(result.busCaseCode).to.equal('TPL')
+      expect(result.busCaseDesc).to.equal('Test template')
+
+      fixture.screens = []
+      const withoutScreens = await getDefaults()
+      expect(withoutScreens.busCaseCode).to.equal('TPL')
+      expect(withoutScreens.busCaseDesc).to.equal(null)
+    })
+
+    it('maps fees', async function () {
+      const result = await getDefaults()
+      expect(result.fees).to.deep.equal([{ feeSetupId: 5, feeTypeId: 1, code: 'PLAN', description: 'Plan review' }])
+    })
+
+    it('splits role field lists and flags required roles', async function () {
+      const result = await getDefaults()
+      expect(result.roles).to.deep.equal([
+        {
+          roleId: 1,
+          code: 'APPL',
+          description: 'Applicant',
+          sequence: 1,
+          required: true,
+          requiredFields: ['name', 'address'],
+          visibleFields: ['name', 'address', 'city']
+        },
+        {
+          roleId: 2,
+          code: null,
+          description: null,
+          sequence: null,
+          required: true,
+          requiredFields: [],
+          visibleFields: []
+        }
+      ])
+    })
+
+    it('marks a default role not on the required list as not required', async function () {
+      fixture.requiredRoles = []
+      const result = await getDefaults()
+      expect(result.roles).to.have.lengthOf(1)
+      expect(result.roles[0]).to.include({ code: 'APPL', required: false })
+    })
+
+    it('orders default roles by Sequence', async function () {
+      fixture.roles.unshift({ RoleId: 3, RoleCode: 'OWNR', RoleDesc: 'Owner', Sequence: 2, RequiredFields: null, PAFields: null })
+      const result = await getDefaults()
+      expect(result.roles.map(role => role.roleId)).to.deep.equal([1, 3, 2])
+      expect(result.roles[1]).to.deep.include({ requiredFields: [], visibleFields: [] })
+    })
+
+    it('trims screen names and detects address and asset steps', async function () {
+      const result = await getDefaults()
+      expect(result.screens[0]).to.deep.equal({
+        functionName: 'Case Address', tabPageName: 'Address', fileName: 'CUFAddress.aspx', sequence: 1
+      })
+      expect(result.showAddress).to.equal(true)
+      expect(result.showAsset).to.equal(false)
+
+      fixture.screens.push({ Sequence: 3, FunctionName: 'Case Asset', TabPageName: 'Asset', FileName: 'CUFAsset.aspx' })
+      const withAsset = await getDefaults()
+      expect(withAsset.showAsset).to.equal(true)
+    })
+
+    it('resolves an empty template', async function () {
+      fixture.defaultItems = { BusCaseId: 7, Object: fixture.defaultItems.Object, DataGroup: null, Fee: null }
+      fixture.dataDetails = null
+      fixture.roles = null
+      fixture.screens = null
+      fixture.requiredRoles = null
+      const result = await getDefaults()
+      expect(result).to.deep.include({
+        busCaseCode: null,
+        busCaseDesc: null,
+        dataGroups: [],
+        fees: [],
+        roles: [],
+        screens: [],
+        showAddress: false,
+        showAsset: false
+      })
+    })
+  })
 })

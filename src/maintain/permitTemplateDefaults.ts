@@ -175,6 +175,63 @@ function buildDataGroups (groups: any[], details: any[]): TemplateDataGroup[] {
   return dataGroups
 }
 
+/** 'name|address' → ['name', 'address']; null → []. */
+function splitPipeList (value: unknown): string[] {
+  if (typeof value !== 'string') {
+    return []
+  }
+  return value.split('|').map(item => item.trim()).filter(Boolean)
+}
+
+/**
+ * Default roles in Sequence order, flagged when on the "Required People Roles"
+ * list, followed by required roles that are not default roles.
+ */
+function buildRoles (defaultRoles: any[], requiredRoles: any[]): TemplateRole[] {
+  const requiredRoleIds = new Set(requiredRoles.map(role => role.RoleId))
+  const sortedDefaults = [...defaultRoles].sort((left, right) => (left.Sequence ?? 0) - (right.Sequence ?? 0))
+
+  const roles: TemplateRole[] = sortedDefaults.map(role => ({
+    roleId: role.RoleId,
+    code: role.RoleCode ?? null,
+    description: role.RoleDesc ?? null,
+    sequence: role.Sequence ?? null,
+    required: requiredRoleIds.has(role.RoleId),
+    requiredFields: splitPipeList(role.RequiredFields),
+    visibleFields: splitPipeList(role.PAFields)
+  }))
+
+  const defaultRoleIds = new Set(roles.map(role => role.roleId))
+  for (const requiredRole of requiredRoles) {
+    if (defaultRoleIds.has(requiredRole.RoleId)) {
+      continue
+    }
+    defaultRoleIds.add(requiredRole.RoleId)
+    roles.push({
+      roleId: requiredRole.RoleId,
+      code: null,
+      description: null,
+      sequence: null,
+      required: true,
+      requiredFields: [],
+      visibleFields: []
+    })
+  }
+  return roles
+}
+
+function buildScreen (row: any): TemplateScreen {
+  return {
+    functionName: row.FunctionName,
+    tabPageName: typeof row.TabPageName === 'string' ? row.TabPageName.trim() : null,
+    fileName: row.FileName ?? null,
+    sequence: row.Sequence ?? null
+  }
+}
+
+const hasScreenFor = (screens: TemplateScreen[], keyword: string): boolean =>
+  screens.some(screen => typeof screen.functionName === 'string' && screen.functionName.toLowerCase().includes(keyword))
+
 export function buildTemplateDefaults(busCaseId: number, responses: TemplateDefaultsResponses): TemplateDefaults {
   const raw = {
     defaultItems: responses.defaultItems?.Value ?? null,
@@ -183,20 +240,39 @@ export function buildTemplateDefaults(busCaseId: number, responses: TemplateDefa
     screens: responses.screens?.Value ?? null,
     requiredRoles: responses.requiredRoles?.Value ?? null
   }
+  const caseObject = raw.defaultItems?.Object ?? {}
+  const screenRows = asList(raw.screens)
+  const roleRows = asList(raw.roles)
+  const screens = screenRows.map(buildScreen)
+
+  let subType: TemplateDefaults['subType'] = null
+  if (caseObject.SubTypeId !== null && caseObject.SubTypeId !== undefined) {
+    subType = { subTypeId: caseObject.SubTypeId, code: caseObject.SubType ?? null, description: caseObject.SubTypeDesc ?? null }
+  }
 
   return {
     busCaseId,
-    busCaseCode: null,
-    busCaseDesc: null,
-    caseType: { caseTypeId: null, code: null, description: null },
-    subType: null,
-    initialStatus: { caseStatusId: null, code: null },
+    // GetDefaultItems leaves BusCaseCode/BusCaseDesc null, so they come from the screen and role rows.
+    busCaseCode: firstDefined(screenRows[0]?.BusCaseCode, roleRows[0]?.BusCaseCode),
+    busCaseDesc: firstDefined(screenRows[0]?.BusCaseDesc),
+    caseType: {
+      caseTypeId: caseObject.CaseTypeId ?? null,
+      code: caseObject.CaseType ?? null,
+      description: caseObject.CaseTypeDesc ?? null
+    },
+    subType,
+    initialStatus: { caseStatusId: caseObject.CaseStatusId ?? null, code: caseObject.StatusCode ?? null },
     dataGroups: buildDataGroups(asList(raw.defaultItems?.DataGroup), asList(raw.dataDetails)),
-    fees: [],
-    roles: [],
-    screens: [],
-    showAddress: false,
-    showAsset: false,
+    fees: asList(raw.defaultItems?.Fee).map(fee => ({
+      feeSetupId: fee.FeeSetupId,
+      feeTypeId: fee.FeeTypeId ?? null,
+      code: fee.FeeCode,
+      description: fee.FeeDesc
+    })),
+    roles: buildRoles(roleRows, asList(raw.requiredRoles)),
+    screens,
+    showAddress: hasScreenFor(screens, 'address'),
+    showAsset: hasScreenFor(screens, 'asset'),
     raw
   }
 }
