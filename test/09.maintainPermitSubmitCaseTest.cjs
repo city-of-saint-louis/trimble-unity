@@ -148,4 +148,336 @@ describe('09 maintain permit submitCase', function () {
       expect(rejection.Code).to.equal(7)
     })
   })
+
+  describe('Maintain: permit.submitCase (offline)', function () {
+    const CREATE_PATH = 'Pll/Case/CreateFromIntake'
+
+    /** A detail row as GetWIPDefaultItemsForXml returns it; only the fields the SDK reads. */
+    const detailRow = fields => ({
+      CaseDataGroupId: 10,
+      GroupCode: 'PROJ',
+      GroupDesc: 'Project',
+      GroupDetailFlag: 'NONE',
+      IntakeFlag: 'N',
+      PAHelpQuestion: null,
+      ItemValue: ['TEXT_FLAG'],
+      ListValues: [''],
+      ...fields
+    })
+
+    /** The synthetic template: PROJ group, radio SITE group, APPL role, address step, one required label. */
+    function installTemplate (overrides = {}) {
+      const roleFields = overrides.requiredFields ?? 'name|email'
+      responses['Pll/Case/GetDefaultItems'] = envelope({
+        BusCaseId: 7,
+        Object: { CaseTypeId: 3, CaseType: 'BLDG', SubTypeId: 4, SubType: 'RES', CaseStatusId: 1, StatusCode: 'OPEN' },
+        DataGroup: [
+          { CaseDataGroupId: 10, GroupCode: 'PROJ', GroupDesc: 'Project' },
+          { CaseDataGroupId: 20, GroupCode: 'SITE', GroupDesc: 'Site' }
+        ],
+        Fee: []
+      })
+      responses['Pll/CaseDataGroup/GetWIPDefaultItemsForXml'] = envelope([
+        detailRow({ CaseDataDetailId: 101, DetailSequence: 1, DetailCode: 'DESC', DetailDesc: 'Description', PAHelpQuestion: '*Describe the work' }),
+        detailRow({ CaseDataDetailId: 102, DetailSequence: 2, DetailCode: 'SQFT', DetailDesc: 'Square feet', ItemValue: ['NUMBER_FLAG'] }),
+        detailRow({ CaseDataDetailId: 103, DetailSequence: 3, DetailCode: 'OCC', DetailDesc: 'Occupied?', ItemValue: ['YES_NO_FLAG', 'COMMENT_FLAG'] }),
+        detailRow({ CaseDataDetailId: 104, DetailSequence: 4, DetailCode: 'WORK', DetailDesc: 'Type of work', ItemValue: ['LIST_VALUE_FLAG'], ListValues: ['A', 'B', ''] }),
+        detailRow({ CaseDataDetailId: 201, DetailSequence: 1, DetailCode: 'S1', DetailDesc: 'Site one', CaseDataGroupId: 20, GroupCode: 'SITE', GroupDesc: 'Site', GroupDetailFlag: 'RADIO' }),
+        detailRow({ CaseDataDetailId: 202, DetailSequence: 2, DetailCode: 'S2', DetailDesc: 'Site two', CaseDataGroupId: 20, GroupCode: 'SITE', GroupDesc: 'Site', GroupDetailFlag: 'RADIO' })
+      ])
+      responses['Pll/DefaultRole/Search'] = envelope([
+        { RoleId: 1, RoleCode: 'APPL', RoleDesc: 'Applicant', Sequence: 1, RequiredFields: roleFields, PAFields: 'name|email' }
+      ])
+      responses['Pll/ScreenFlow/GetPAControlsByBusCaseId'] = envelope([
+        { Sequence: 1, FunctionName: overrides.addressScreen ?? 'Case Address', TabPageName: 'Address', FileName: 'a.aspx' }
+      ])
+      responses['Pll/BusCaseReqRole/GetByBusCaseId'] = envelope([{ RoleId: 1 }])
+      responses['Pll/BusCaseDocLabel/GetByBusCaseId'] = envelope([
+        { LabelId: 1, LabelText: 'Site Plan', RequiredFlag: 'Y' },
+        { LabelId: 2, LabelText: 'Photos', RequiredFlag: 'N' }
+      ])
+      responses['Ams/Designer/GlobalPreference'] = envelope('pdf|txt')
+    }
+
+    /** A submission that passes every rule; tests change one thing at a time. */
+    const validSubmission = (changes = {}) => ({
+      busCaseId: 7,
+      caseName: 'TU-SPIKE offline',
+      addresses: [{ streetNumber: '1', streetName: 'MAIN' }],
+      people: [{ role: 'APPL', name: 'Pat Example', email: 'pat@example.com' }],
+      dataDetails: { DESC: 'Build a deck' },
+      documents: [{ label: 'Site Plan', fileName: 'plan.pdf', content: Buffer.from('%PDF-synthetic') }],
+      ...changes
+    })
+
+    const submit = (changes, options = {}) =>
+      maintain.permit.submitCase(validSubmission(changes), { cacheDir, ...options })
+
+    const createCalls = () => requests.filter(captured => captured.path.endsWith(CREATE_PATH)).length
+
+    const rejectionOf = async promise => {
+      try {
+        await promise
+      } catch (error) {
+        return error
+      }
+      return null
+    }
+
+    beforeEach(function () {
+      installTemplate()
+    })
+
+    describe('arguments and cache', function () {
+      it('rejects without an absolute cacheDir and sends nothing', async function () {
+        for (const badDir of [undefined, 'relative/dir']) {
+          const rejection = await rejectionOf(maintain.permit.submitCase(validSubmission(), { cacheDir: badDir }))
+          expect(rejection).to.be.instanceOf(TypeError)
+        }
+        expect(requests).to.have.length(0)
+        expect(await fs.readdir(cacheDir)).to.deep.equal([])
+      })
+
+      it('rejects a busCaseId that is not a positive integer', async function () {
+        const rejection = await rejectionOf(submit({ busCaseId: 0 }))
+        expect(rejection).to.be.instanceOf(TypeError)
+        expect(requests).to.have.length(0)
+      })
+
+      it('rejects a submissionId that could leave the cache', async function () {
+        for (const submissionId of ['../x', 'a/b', '.hidden', 'x'.repeat(101)]) {
+          const rejection = await rejectionOf(submit({}, { submissionId }))
+          expect(rejection, submissionId).to.be.instanceOf(TypeError)
+        }
+        expect(requests).to.have.length(0)
+        expect(await fs.readdir(cacheDir)).to.deep.equal([])
+      })
+
+      it('rejects a document with neither content nor path', async function () {
+        const rejection = await rejectionOf(submit({ documents: [{ label: 'Site Plan', fileName: 'plan.pdf' }] }))
+        expect(rejection).to.be.instanceOf(TypeError)
+        expect(requests).to.have.length(0)
+      })
+
+      it('writes submission.json, files and status.json under YYYY-MM/DD/<id>', async function () {
+        const result = await submit({}, { submissionId: 'form-1' })
+
+        const now = new Date().toISOString()
+        const folder = path.join(cacheDir, now.slice(0, 7), now.slice(8, 10), 'form-1')
+        const savedSubmission = JSON.parse(await fs.readFile(path.join(folder, 'submission.json'), 'utf8'))
+        expect(savedSubmission.caseName).to.equal('TU-SPIKE offline')
+        expect(savedSubmission.documents[0]).to.not.have.property('content')
+        expect(savedSubmission.documents[0].fileName).to.equal('plan.pdf')
+        const savedFile = await fs.readFile(path.join(folder, 'files', '0-plan.pdf'))
+        expect(savedFile.equals(Buffer.from('%PDF-synthetic'))).to.equal(true)
+        const status = JSON.parse(await fs.readFile(path.join(folder, 'status.json'), 'utf8'))
+        expect(status).to.include({ submissionId: 'form-1', attempts: 0, caObjectId: null })
+        expect(status.documents[0]).to.include({ labelText: 'Site Plan', cachedFile: 'files/0-plan.pdf', uploadState: 'pending' })
+        expect(result.submissionId).to.equal('form-1')
+        const lockExists = await fs.access(path.join(folder, 'lock')).then(() => true, () => false)
+        expect(lockExists).to.equal(false)
+      })
+
+      it('ends a submission that passes validation as pending, with no create call yet', async function () {
+        const result = await submit()
+
+        expect(result.status).to.equal('pending')
+        expect(result.sections.validation.ok).to.equal(true)
+        expect(createCalls()).to.equal(0)
+      })
+
+      it('rejects a second submission with the same submissionId', async function () {
+        await submit({}, { submissionId: 'dup' })
+
+        const rejection = await rejectionOf(submit({}, { submissionId: 'dup' }))
+
+        expect(rejection.Message).to.match(/^SUBMISSION_EXISTS/)
+      })
+
+      it('copies a document given by path into the cache', async function () {
+        const sourceFile = path.join(cacheDir, 'source.txt')
+        await fs.writeFile(sourceFile, 'synthetic notes')
+
+        await submit({ documents: [{ label: 'Site Plan', fileName: 'notes.txt', path: sourceFile }] }, { submissionId: 'by-path' })
+
+        const now = new Date().toISOString()
+        const cached = path.join(cacheDir, now.slice(0, 7), now.slice(8, 10), 'by-path', 'files', '0-notes.txt')
+        expect(await fs.readFile(cached, 'utf8')).to.equal('synthetic notes')
+      })
+
+      it('reduces a document file name to a safe base name', async function () {
+        await submit({ documents: [{ label: 'Site Plan', fileName: '../../evil.pdf', content: Buffer.from('x') }] }, { submissionId: 'evil' })
+
+        const now = new Date().toISOString()
+        const folder = path.join(cacheDir, now.slice(0, 7), now.slice(8, 10), 'evil')
+        expect(await fs.readdir(path.join(folder, 'files'))).to.deep.equal(['0-evil.pdf'])
+        const outside = await fs.readdir(cacheDir)
+        expect(outside).to.have.length(1)
+      })
+    })
+
+    describe('validation', function () {
+      /** Submits and expects an invalid result carrying an issue that matches `expected`. */
+      async function expectInvalid (changes, expected) {
+        const result = await submit(changes)
+        expect(result.status).to.equal('invalid')
+        const found = result.issues.find(item => item.code === expected.code && item.field === expected.field && item.index === expected.index)
+        expect(found, JSON.stringify(result.issues)).to.not.equal(undefined)
+        expect(found).to.include({ section: 'validation', severity: 'error', ...expected })
+        expect(createCalls()).to.equal(0)
+        return result
+      }
+
+      it('reports REQUIRED_DETAIL_MISSING when a required detail has no value', async function () {
+        await expectInvalid({ dataDetails: {} }, { code: 'REQUIRED_DETAIL_MISSING', dataSet: 'dataDetails', field: 'DESC' })
+      })
+
+      it('reports UNKNOWN_DETAIL for a detail code the template lacks', async function () {
+        await expectInvalid({ dataDetails: { DESC: 'x', NOPE: 'y' } }, { code: 'UNKNOWN_DETAIL', dataSet: 'dataDetails', field: 'NOPE' })
+      })
+
+      it('reports INVALID_DETAIL_VALUE for values of the wrong shape', async function () {
+        const cases = [
+          [{ DESC: 'x', SQFT: 'big' }, 'SQFT'],
+          [{ DESC: 'x', OCC: { yesNo: 'yes' } }, 'OCC'],
+          [{ DESC: 'x', WORK: 'C' }, 'WORK'],
+          [{ DESC: 'x', OCC: true }, 'OCC']
+        ]
+        for (const [dataDetails, field] of cases) {
+          requests.length = 0
+          await expectInvalid({ dataDetails }, { code: 'INVALID_DETAIL_VALUE', dataSet: 'dataDetails', field })
+        }
+      })
+
+      it('names the input in an INVALID_DETAIL_VALUE message', async function () {
+        const result = await expectInvalid({ dataDetails: { DESC: 'x', OCC: { yesNo: 'yes' } } }, { code: 'INVALID_DETAIL_VALUE', field: 'OCC' })
+        expect(result.issues.find(item => item.code === 'INVALID_DETAIL_VALUE').message).to.include('"yesNo"')
+      })
+
+      it('accepts well-formed values for every input type', async function () {
+        const result = await submit({
+          dataDetails: { DESC: 'x', SQFT: 240, OCC: { yesNo: 'N', comment: 'vacant' }, WORK: 'A' }
+        })
+        expect(result.status).to.equal('pending')
+        expect(result.issues).to.deep.equal([])
+      })
+
+      it('reports RADIO_GROUP_MULTIPLE when two details of a radio group have values', async function () {
+        await expectInvalid({ dataDetails: { DESC: 'x', S1: 'a', S2: 'b' } }, { code: 'RADIO_GROUP_MULTIPLE', dataSet: 'dataDetails', field: 'SITE' })
+      })
+
+      it('reports REQUIRED_DOCUMENT_MISSING when a required label has no document', async function () {
+        await expectInvalid({ documents: [] }, { code: 'REQUIRED_DOCUMENT_MISSING', dataSet: 'documents', field: 'Site Plan' })
+      })
+
+      it('reports UNKNOWN_DOCUMENT_LABEL for a label the template lacks', async function () {
+        const documents = [
+          { label: 'Site Plan', fileName: 'plan.pdf', content: Buffer.from('x') },
+          { label: 'Elevations', fileName: 'e.pdf', content: Buffer.from('x') }
+        ]
+        await expectInvalid({ documents }, { code: 'UNKNOWN_DOCUMENT_LABEL', dataSet: 'documents', index: 1, field: 'label' })
+      })
+
+      it('reports FILE_TYPE_NOT_ALLOWED for an extension that is not on the allowed list', async function () {
+        await expectInvalid(
+          { documents: [{ label: 'Site Plan', fileName: 'run.exe', content: Buffer.from('x') }] },
+          { code: 'FILE_TYPE_NOT_ALLOWED', dataSet: 'documents', index: 0, field: 'fileName' }
+        )
+      })
+
+      it('reports EMPTY_FILE for a zero-byte document', async function () {
+        await expectInvalid(
+          { documents: [{ label: 'Site Plan', fileName: 'plan.pdf', content: Buffer.alloc(0) }] },
+          { code: 'EMPTY_FILE', dataSet: 'documents', index: 0, field: 'content' }
+        )
+      })
+
+      it('reports REQUIRED_ROLE_MISSING when no person has a required role', async function () {
+        await expectInvalid({ people: [] }, { code: 'REQUIRED_ROLE_MISSING', dataSet: 'people', field: 'APPL' })
+      })
+
+      it('reports UNKNOWN_ROLE for a role code or id the template lacks', async function () {
+        const people = [
+          { role: 'APPL', name: 'Pat Example', email: 'pat@example.com' },
+          { role: 'NOPE', name: 'Sam Example', email: 'sam@example.com' },
+          { role: 99, name: 'Lee Example', email: 'lee@example.com' }
+        ]
+        await expectInvalid({ people }, { code: 'UNKNOWN_ROLE', dataSet: 'people', index: 1, field: 'role' })
+        await expectInvalid({ people }, { code: 'UNKNOWN_ROLE', dataSet: 'people', index: 2, field: 'role' })
+      })
+
+      it('accepts a role given by its numeric id', async function () {
+        const result = await submit({ people: [{ role: 1, name: 'Pat Example', email: 'pat@example.com' }] })
+        expect(result.status).to.equal('pending')
+      })
+
+      it('reports REQUIRED_PERSON_FIELD_MISSING when a required person field is blank', async function () {
+        await expectInvalid(
+          { people: [{ role: 'APPL', name: 'Pat Example' }] },
+          { code: 'REQUIRED_PERSON_FIELD_MISSING', dataSet: 'people', index: 0, field: 'email' }
+        )
+      })
+
+      it('reports ADDRESS_INCOMPLETE when an address has no streetName', async function () {
+        await expectInvalid(
+          { addresses: [{ streetNumber: '1' }] },
+          { code: 'ADDRESS_INCOMPLETE', dataSet: 'addresses', index: 0, field: 'streetName' }
+        )
+      })
+
+      it('accepts an address with a crossStreet instead of a streetNumber', async function () {
+        const result = await submit({ addresses: [{ streetName: 'MAIN', crossStreet: 'OAK' }] })
+        expect(result.status).to.equal('pending')
+      })
+
+      it('reports ADDRESS_REQUIRED when the template shows the address step and none is given', async function () {
+        await expectInvalid({ addresses: [] }, { code: 'ADDRESS_REQUIRED', dataSet: 'addresses' })
+      })
+
+      it('does not require an address when the template has no address step', async function () {
+        installTemplate({ addressScreen: 'Case Fees' })
+        const result = await submit({ addresses: [] })
+        expect(result.status).to.equal('pending')
+      })
+
+      it('reports an unknown required-field token as a warning without blocking', async function () {
+        installTemplate({ requiredFields: 'fax' })
+
+        const result = await submit()
+
+        expect(result.status).to.not.equal('invalid')
+        const warning = result.issues.find(item => item.code === 'UNKNOWN_REQUIRED_FIELD')
+        expect(warning).to.include({ severity: 'warning', section: 'validation', dataSet: 'people', field: 'fax' })
+      })
+
+      it('returns failed with TEMPLATE_LOAD_FAILED when a rule request fails', async function () {
+        responses['Pll/BusCaseDocLabel/GetByBusCaseId'] = { Status: 1, Message: 'Label lookup refused', ErrorMessages: [] }
+
+        const result = await submit({}, { submissionId: 'rules-down' })
+
+        expect(result.status).to.equal('failed')
+        expect(result.issues).to.have.length(1)
+        expect(result.issues[0]).to.include({
+          code: 'TEMPLATE_LOAD_FAILED',
+          section: 'template',
+          severity: 'error',
+          call: 'Pll/BusCaseDocLabel/GetByBusCaseId',
+          permitMessage: 'Label lookup refused'
+        })
+        expect(createCalls()).to.equal(0)
+        const now = new Date().toISOString()
+        const statusPath = path.join(cacheDir, now.slice(0, 7), now.slice(8, 10), 'rules-down', 'status.json')
+        expect(JSON.parse(await fs.readFile(statusPath, 'utf8')).status).to.equal('failed')
+      })
+
+      it('names the template lookup when getTemplateDefaults fails', async function () {
+        responses['Pll/Case/GetDefaultItems'] = { httpStatus: 500 }
+
+        const result = await submit()
+
+        expect(result.status).to.equal('failed')
+        expect(result.issues[0]).to.include({ code: 'TEMPLATE_LOAD_FAILED', call: 'permit.getTemplateDefaults' })
+      })
+    })
+  })
 })

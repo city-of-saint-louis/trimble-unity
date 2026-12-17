@@ -3,6 +3,13 @@ import * as Enums from './apiDefinitions/enumDefinitions'
 import * as Types from "./apiDefinitions/typeDefinitions";
 import { API as MaintainAPI } from './apiDefinitions/endpointDefinitions'
 import { createMaintainServiceModules } from './services'
+export type {
+  PermitSubmission,
+  SubmitOptions,
+  SubmissionResult,
+  SubmissionIssue,
+  SubmissionStatus
+} from './permitSubmission/types'
 
 import axios from 'axios'
 

@@ -1,5 +1,6 @@
 import { ActivityLinkActivityType, ActivityLinkType, CommentActivityType } from './apiDefinitions/enumDefinitions'
 import { buildTemplateDefaults, TemplateDefaults } from './permitTemplateDefaults'
+import { createSubmissionService } from './permitSubmission/submit'
 
 type MaintainId = string | number
 type MaintainIdOrIds = MaintainId | readonly MaintainId[]
@@ -36,7 +37,6 @@ const activityCommentsPath = (id: MaintainId, activityType: CommentActivityType)
 export function createMaintainServiceModules(
   request: MaintainRequest,
   getLogin: () => string | undefined,
-  // Not used until the submission functions are attached to `permit`.
   upload: MaintainUpload
 ) {
   const workorder = {
@@ -172,7 +172,7 @@ export function createMaintainServiceModules(
     })
   }
 
-  const permit = {
+  const permitTemplate = {
     /**
      * Describe everything a Permit case template (business case) is configured with:
      * case type, subtype, initial status, data groups with their render-ready details,
@@ -203,6 +203,14 @@ export function createMaintainServiceModules(
       return buildTemplateDefaults(busCaseId, { defaultItems, dataDetails, roles, screens, requiredRoles })
     }
   }
+
+  const submissionService = createSubmissionService({
+    request,
+    upload,
+    getTemplateDefaults: permitTemplate.getTemplateDefaults
+  })
+
+  const permit = { ...permitTemplate, ...submissionService }
 
   return { workorder, inspection, service_request, asset, employee, cost, permit }
 }
