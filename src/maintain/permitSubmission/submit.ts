@@ -825,8 +825,10 @@ const checkFailed = (message: string, call?: string, permitMessage?: string): Ea
 /**
  * After an unknown create, looks for the case the earlier attempt may have made.
  * Search's CaseName filter matches partially and it has no BusCaseId filter, so it is only a first
- * pass: the ByIds rows must match the name exactly, have the same BusCaseId and be created no
- * earlier than the attempt's start less the clock-skew allowance.
+ * pass: a ByIds row is adopted only when it is the one possible match and matches the name
+ * (trimmed, any case), has the same BusCaseId and was created no earlier than the attempt's start
+ * less the clock-skew allowance. A row whose name contains the caseName, or that lacks a BusCaseId,
+ * is a possible match too, which makes the result ambiguous.
  * If either call fails, or its reply cannot be read, the check could not run: the outcome is
  * `failed` and the case is never sent blind. Only a result that cannot be told apart is ambiguous.
  */
@@ -872,23 +874,51 @@ async function findEarlierCase(
   }
 
   const earliestTime = attemptStartTime - DUPLICATE_CLOCK_SKEW_MS
-  const sameCase = caseRows.filter(row => row?.CaseName === caseName && Number(row?.BusCaseId) === busCaseId)
-  // A row whose DateCreated cannot be read might be the earlier attempt's case, so it counts as a match.
-  const matches = sameCase.filter(row => {
-    const createdTime = zonedTimeOf(row?.DateCreated)
-    return Number.isNaN(createdTime) || createdTime >= earliestTime
-  })
-  if (matches.length === 0) {
+  const possibleMatches = caseRows.filter(row => isPossibleEarlierCase(row, caseName, busCaseId, earliestTime))
+  if (possibleMatches.length === 0) {
     return { outcome: 'none' }
   }
-  const [match] = matches
-  if (matches.length > 1 || typeof match.CaObjectId !== 'number' || Number.isNaN(zonedTimeOf(match.DateCreated))) {
+  const [match] = possibleMatches
+  if (possibleMatches.length > 1 || !isClearMatch(match, caseName)) {
     return ambiguousCase(
-      `${matches.length} case(s) named "${caseName}" may have been made by the earlier attempt, so a person must check.`,
+      `${possibleMatches.length} case(s) named like "${caseName}" may have been made by the earlier attempt, so a person must check.`,
       BY_IDS_CALL
     )
   }
   return { outcome: 'adopt', caObjectId: match.CaObjectId, caseNumber: match.CaseNumber ?? null }
+}
+
+/** Names compare trimmed and case-insensitively, in case Permit trims or recases what it stores. */
+const comparableName = (name: unknown): string | null => (typeof name === 'string' ? name.trim().toLowerCase() : null)
+
+const hasBusCaseId = (row: any): boolean => row?.BusCaseId !== undefined && row?.BusCaseId !== null && row?.BusCaseId !== ''
+
+/**
+ * A row the earlier attempt may have made: its name equals or contains the caseName (or is
+ * missing), its BusCaseId is the same (or is missing), and it was created inside the window
+ * (or its DateCreated cannot be read). Anything in doubt counts, so it is never sent again blind.
+ */
+function isPossibleEarlierCase(row: any, caseName: string, busCaseId: number, earliestTime: number): boolean {
+  const wantedName = comparableName(caseName) ?? ''
+  const rowName = comparableName(row?.CaseName)
+  if (rowName !== null && !rowName.includes(wantedName)) {
+    return false
+  }
+  if (hasBusCaseId(row) && Number(row.BusCaseId) !== busCaseId) {
+    return false
+  }
+  const createdTime = zonedTimeOf(row?.DateCreated)
+  return Number.isNaN(createdTime) || createdTime >= earliestTime
+}
+
+/** Only a row with nothing in doubt is adopted: the same name, a BusCaseId, a CaObjectId and a zoned DateCreated. */
+function isClearMatch(row: any, caseName: string): boolean {
+  return (
+    comparableName(row?.CaseName) === comparableName(caseName) &&
+    hasBusCaseId(row) &&
+    typeof row?.CaObjectId === 'number' &&
+    !Number.isNaN(zonedTimeOf(row?.DateCreated))
+  )
 }
 
 /**

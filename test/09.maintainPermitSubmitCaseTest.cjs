@@ -1445,12 +1445,51 @@ describe('09 maintain permit submitCase', function () {
         expect((await readStatus('no-match')).attempts).to.equal(2)
       })
 
-      it('ignores a partial CaseName match from Search', async function () {
-        const mark = await submitUnknown('partial-name', { caseName: 'X' })
+      it('adopts a case whose name differs only by case or surrounding spaces', async function () {
+        const mark = await submitUnknown('name-variant')
+        responses[SEARCH_PATH] = envelope([42])
+        responses[BY_IDS_PATH] = envelope([caseRow({ CaseName: '  tu-spike OFFLINE ' })])
+
+        const result = await resubmit('name-variant')
+
+        expect(result.status).to.equal('complete')
+        expect(result.caObjectId).to.equal(42)
+        expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
+      })
+
+      it('marks needsReview for an in-window case of the same type whose name contains the caseName', async function () {
+        const mark = await submitUnknown('contains-name', { caseName: 'X' })
         responses[SEARCH_PATH] = envelope([42])
         responses[BY_IDS_PATH] = envelope([caseRow({ CaseName: 'X valid' })])
 
-        const result = await resubmit('partial-name')
+        const result = await resubmit('contains-name')
+
+        expect(result.status).to.equal('needsReview')
+        expect(result.issues.find(item => item.code === 'DUPLICATE_AMBIGUOUS')).to.include({ section: 'case', call: BY_IDS_PATH })
+        expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
+      })
+
+      it('marks needsReview for a case row with no BusCaseId', async function () {
+        const mark = await submitUnknown('no-bus-case')
+        responses[SEARCH_PATH] = envelope([42])
+        responses[BY_IDS_PATH] = envelope([caseRow({ BusCaseId: undefined })])
+
+        const result = await resubmit('no-bus-case')
+
+        expect(result.status).to.equal('needsReview')
+        expect(result.issues.map(item => item.code)).to.include('DUPLICATE_AMBIGUOUS')
+        expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
+      })
+
+      it('ignores a contains-match of another case type and a name that does not contain the caseName', async function () {
+        const mark = await submitUnknown('unrelated-names', { caseName: 'X' })
+        responses[SEARCH_PATH] = envelope([42, 43])
+        responses[BY_IDS_PATH] = envelope([
+          caseRow({ CaseName: 'X valid', BusCaseId: 8 }),
+          caseRow({ CaObjectId: 43, CaseName: 'Y other' })
+        ])
+
+        const result = await resubmit('unrelated-names')
 
         expect(result.status).to.equal('complete')
         expect(callsSince(mark, CREATE_PATH)).to.have.length(1)
