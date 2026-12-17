@@ -416,7 +416,7 @@ export async function uploadDocument(
   contentType?: string
 ): Promise<SubmissionIssue | null> {
   const form = new FormData()
-  form.append('file', new Blob([bytes], { type: contentType ?? 'application/octet-stream' }), document.fileName)
+  form.append('file', new Blob([new Uint8Array(bytes)], { type: contentType ?? 'application/octet-stream' }), document.fileName)
   form.append('data', JSON.stringify({ CaObjectId: caObjectId, DocName: document.fileName, LocationType: '' }))
 
   let response: any
