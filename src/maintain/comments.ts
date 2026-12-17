@@ -194,11 +194,14 @@ export class MaintainComments {
    *   `Pll/CaseObjectComments/Add` (`PAVisibleFlag` `Y` for public, `N` for private).
    *
    * @param input - The record, comment, and optional commenter email and visibility.
-   * @returns `true` if the comment was saved. `false` if the record could not be found or Maintain
-   * refused a lookup or the save; no details about the failure or the saved comment are returned.
+   * @returns `true` if the comment was saved. `false` if the record could not be found (including a
+   * `CaseNumber` that matches no case or more than one), in which case nothing is saved.
    * @throws Error (as a rejected promise) when the input is invalid, before any request is sent: an unknown
    * `recordType`, a `recordId` of the wrong kind, an empty `comment`, a malformed `email`, or
    * `isPublic: true` without an `email`.
+   * @throws The Maintain error (as a rejected promise) when a lookup or the save fails, exactly as
+   * `runRequest` rejects: the Maintain response body when its `Status` is not `0`, or a `TUError` for
+   * authentication, permission, and network failures. If a lookup fails, the comment is not saved.
    *
    * @remarks
    * The commenter's email is part of the comment text, so a public comment shows it to anyone who can
@@ -245,24 +248,19 @@ export class MaintainComments {
    *   comment: 'Revised plans received.'
    * })
    * if (!saved) {
-   *   // The case was not found or Maintain refused the comment.
+   *   // The case was not found. Maintain errors reject instead.
    * }
    * ```
    */
   public async add(input: MaintainCommentInput): Promise<boolean> {
     const { commentText, email, isPublic } = validateCommentInput(input)
 
-    // Lookup and save failures are reported only as false, so no comment or record details leave this method.
-    try {
-      const target = await this.findTarget(input.recordType, input.recordId)
-      if (!target) {
-        return false
-      }
-      await target.save(formatComment(commentText, target.assigneeLogin, email), isPublic)
-      return true
-    } catch {
+    const target = await this.findTarget(input.recordType, input.recordId)
+    if (!target) {
       return false
     }
+    await target.save(formatComment(commentText, target.assigneeLogin, email), isPublic)
+    return true
   }
 
   private findTarget(recordType: MaintainCommentRecordType, recordId: number | string): Promise<CommentTarget | undefined> {

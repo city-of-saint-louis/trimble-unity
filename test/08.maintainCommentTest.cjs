@@ -217,27 +217,48 @@ describe('Maintain comment.add', function () {
   })
 
   describe('failures', function () {
-    it('resolves false without details when saving the comment fails', async function () {
+    it('rejects with the Maintain error when saving the comment fails', async function () {
+      const maintainError = { Status: 1, Message: 'Not authorized' }
       const { client } = clientWithResponses({
         ...workOrderHandlers,
-        'Ams/Comment/Add': () => { throw { Status: 1, Message: 'Not authorized' } }
+        'Ams/Comment/Add': () => { throw maintainError }
       })
 
-      const result = await client.comment.add({ recordType: 'WorkOrder', recordId: 'WO-100', comment: 'Hi.' })
+      const error = await captureRejection(
+        client.comment.add({ recordType: 'WorkOrder', recordId: 'WO-100', comment: 'Hi.' })
+      )
 
-      expect(result).to.equal(false)
+      expect(error).to.equal(maintainError)
     })
 
-    it('resolves false without saving when the record lookup fails', async function () {
+    it('rejects with the Maintain error without saving when the record lookup fails', async function () {
+      const maintainError = { Status: 1, Message: 'Not found' }
       const { client, requests } = clientWithResponses({
         ...workOrderHandlers,
-        'Ams/WorkOrder/ById': () => { throw { Status: 1, Message: 'Not found' } }
+        'Ams/WorkOrder/ById': () => { throw maintainError }
       })
 
-      const result = await client.comment.add({ recordType: 'WorkOrder', recordId: 'WO-404', comment: 'Hi.' })
+      const error = await captureRejection(
+        client.comment.add({ recordType: 'WorkOrder', recordId: 'WO-404', comment: 'Hi.' })
+      )
 
-      expect(result).to.equal(false)
+      expect(error).to.equal(maintainError)
       expect(requests.map(request => request.path)).to.deep.equal(['Ams/WorkOrder/ById'])
+    })
+
+    it('rejects with the Maintain error when the assignee lookup fails', async function () {
+      const maintainError = { Status: 1, Message: 'Employee service unavailable' }
+      const { client, requests } = clientWithResponses({
+        ...workOrderHandlers,
+        'Ams/Employee/ByIds': () => { throw maintainError }
+      })
+
+      const error = await captureRejection(
+        client.comment.add({ recordType: 'WorkOrder', recordId: 'WO-100', comment: 'Hi.' })
+      )
+
+      expect(error).to.equal(maintainError)
+      expect(requests.map(request => request.path)).to.not.include('Ams/Comment/Add')
     })
 
     it('resolves false when the record lookup returns no record', async function () {

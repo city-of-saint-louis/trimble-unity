@@ -291,8 +291,11 @@ await tu.maintain.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', c
 
 - With `email`, the comment starts with `@{email} :` and is public unless `isPublic: false`.
   Without `email`, it is always private.
-- Resolves `true` when the comment is saved and `false` when the record isn't found or Maintain
-  refuses a request, with no further details. Invalid input rejects with an `Error` before any request is sent.
+- Resolves `true` when the comment is saved and `false` when the record isn't found (or a case number
+  matches no case or several). Invalid input rejects with an `Error` before any request is sent.
+- If Maintain refuses a lookup or the save, the promise rejects with the Maintain error, the same way
+  other `tu.maintain` methods do: the response body when `Status` is not `0`, or a `TUError` for
+  authentication, permission, and network failures.
 - The commenter's email is part of the comment text, so public comments show it.
 
 To read work order comments back without those header lines, pass `publicOnly: true`. It returns only
