@@ -3,6 +3,9 @@ import * as Enums from './apiDefinitions/enumDefinitions'
 import * as Types from "./apiDefinitions/typeDefinitions";
 import { API as MaintainAPI } from './apiDefinitions/endpointDefinitions'
 import { createMaintainServiceModules } from './services'
+import { MaintainComments } from './comments'
+export type { MaintainCommentInput, MaintainCommentRecordType } from './comments'
+export type { MaintainGetCommentsOptions } from './services'
 
 import axios from 'axios'
 
@@ -53,6 +56,14 @@ class TrimbleUnityMaintain {
   public readonly asset: ReturnType<typeof createMaintainServiceModules>['asset']
   public readonly employee: ReturnType<typeof createMaintainServiceModules>['employee']
   public readonly cost: ReturnType<typeof createMaintainServiceModules>['cost']
+  /**
+   * Permit (PLL) case operations.
+   */
+  public readonly case: ReturnType<typeof createMaintainServiceModules>['case']
+  /**
+   * Add comments to work orders, service requests, and cases. See {@link MaintainComments.add}.
+   */
+  public readonly comment: MaintainComments
 
   /**
    * Constructor for a new TrimbleUnityMaintain instance
@@ -70,6 +81,8 @@ class TrimbleUnityMaintain {
     this.asset = serviceModules.asset
     this.employee = serviceModules.employee
     this.cost = serviceModules.cost
+    this.case = serviceModules.case
+    this.comment = new MaintainComments((servicePath, data) => this.runRequest(servicePath, data))
 
     if (typeof base_url !== 'undefined') {
       this.configure(base_url, config)
@@ -301,7 +314,9 @@ const getToken = maintainClient.getToken.bind(maintainClient)
 const setToken = maintainClient.setToken.bind(maintainClient)
 const getBaseUrl = maintainClient.getBaseUrl.bind(maintainClient)
 const API = maintainClient.API
-const { workorder, inspection, service_request, asset, employee, cost } = maintainClient
+const { workorder, inspection, service_request, asset, employee, cost, comment } = maintainClient
+// `case` is a reserved word, so it can't be destructured; it is exported under that name below.
+const permitCase = maintainClient.case
 
 export {
   TrimbleUnityMaintain,
@@ -320,6 +335,9 @@ export {
   asset,
   employee,
   cost,
+  comment,
+  permitCase as case,
+  MaintainComments,
   Types as tuTypes,
   Enums as tuEnums,
 }

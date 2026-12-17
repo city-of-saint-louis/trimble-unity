@@ -48,6 +48,7 @@ describe('trimble-unity package', function () {
       expect(tu.maintain.asset).to.be.an('object')
       expect(tu.maintain.employee).to.be.an('object')
       expect(tu.maintain.cost).to.be.an('object')
+      expect(tu.maintain.comment).to.be.an('object')
     })
   })
 
