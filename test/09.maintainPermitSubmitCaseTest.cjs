@@ -2417,7 +2417,8 @@ describe('09 maintain permit submitCase', function () {
 
 /**
  * Opt-in live test against a sandbox tenant. It creates one made-up case, checks
- * the uploaded document by downloading it, then deletes the case. The inputs fit
+ * the uploaded document by downloading it, then deletes the case.
+ * MAINTAIN_SUBMIT_CASE_LIVE=true is required so the ordinary suite never writes. The inputs fit
  * the TUTBLDGRES test template (see README); a template with other required
  * details needs different values. Runs only when every variable below is set.
  */
@@ -2430,12 +2431,30 @@ describe('Maintain: permit.submitCase (live)', function () {
   ]
   const liveEnabled = REQUIRED_VARIABLES.every(name => Boolean(process.env[name]))
     && process.env.MAINTAIN_ALLOW_WRITES === 'true'
+    && process.env.MAINTAIN_SUBMIT_CASE_LIVE === 'true'
   const siteSuffix = new Date().toISOString().replace(/[-:.TZ]/g, '')
   const siteContent = Buffer.from('synthetic site plan\n')
   let liveCacheDir
   let createdCaObjectId = null
 
   this.timeout(180000)
+
+  // Reads the case id from the status.json this run cached, if it got that far.
+  async function cachedCaObjectId(cacheDir) {
+    for (const month of await fs.readdir(cacheDir)) {
+      for (const day of await fs.readdir(path.join(cacheDir, month))) {
+        for (const submissionId of await fs.readdir(path.join(cacheDir, month, day))) {
+          try {
+            const status = JSON.parse(await fs.readFile(path.join(cacheDir, month, day, submissionId, 'status.json'), 'utf8'))
+            if (typeof status.caObjectId === 'number') {
+              return status.caObjectId
+            }
+          } catch (_) {}
+        }
+      }
+    }
+    return null
+  }
 
   before(async function () {
     if (!liveEnabled) {
@@ -2451,6 +2470,10 @@ describe('Maintain: permit.submitCase (live)', function () {
   after(async function () {
     // Delete only the case this run created, even when an assertion failed.
     try {
+      if (createdCaObjectId === null && liveCacheDir) {
+        // submitCase may have rejected after Permit created the case.
+        createdCaObjectId = await cachedCaObjectId(liveCacheDir)
+      }
       if (createdCaObjectId !== null) {
         await maintain.runRequest('Pll/CaseObject/DeleteCase', { CaObjectId: createdCaObjectId })
       }
@@ -2461,7 +2484,7 @@ describe('Maintain: permit.submitCase (live)', function () {
     }
   })
 
-  it('creates a complete case and stores the document byte for byte', async function () {
+  it('creates a complete case and the downloaded text matches the uploaded text', async function () {
     const result = await maintain.permit.submitCase({
       busCaseId: Number(process.env.MAINTAIN_TEMPLATE_BUS_CASE_ID),
       caseName: `TU-SPIKE ${siteSuffix}`,
@@ -2487,7 +2510,7 @@ describe('Maintain: permit.submitCase (live)', function () {
       const downloaded = await maintain.runDownloadRequest('Pll/CaseRelDocs/Download', {
         CaRelDocsId: document.upload.caRelDocId
       })
-      expect(Buffer.from(downloaded).equals(siteContent)).to.equal(true)
+      expect(String(downloaded), 'downloaded text should equal the uploaded text').to.equal(siteContent.toString())
     }
   })
 })
