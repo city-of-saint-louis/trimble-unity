@@ -259,6 +259,14 @@ describe('Maintain: permit.getTemplateDefaults (offline)', function () {
       expect(detailByCode(result, 'DESC').listValues).to.deep.equal([])
     })
 
+    it('reads multi-list options from MultiListValues', async function () {
+      fixture.dataDetails[2].ItemValue = ['MULTI_LIST_VALUE_FLAG']
+      fixture.dataDetails[2].ListValues = ['']
+      fixture.dataDetails[2].MultiListValues = ['Red', '', 'Blue']
+      const result = await getDefaults()
+      expect(detailByCode(result, 'WORK').listValues).to.deep.equal(['Red', 'Blue'])
+    })
+
     it('marks required from a leading asterisk or IntakeFlag', async function () {
       const result = await getDefaults()
       expect(detailByCode(result, 'DESC').required).to.equal(true)

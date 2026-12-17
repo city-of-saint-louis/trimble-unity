@@ -115,6 +115,18 @@ function parseHelpText (help: string | null | undefined): { required: boolean; h
   return { required, helpText: text === '' ? null : text }
 }
 
+const nonEmptyStrings = (values: unknown): string[] =>
+  asList(values).filter(value => typeof value === 'string' && value !== '')
+
+/** Single-list options live in ListValues, multi-list options in MultiListValues. */
+function listOptions (row: any): string[] {
+  const singleListOptions = nonEmptyStrings(row.ListValues)
+  if (singleListOptions.length > 0) {
+    return singleListOptions
+  }
+  return nonEmptyStrings(row.MultiListValues)
+}
+
 function buildDetail (row: any): TemplateDetail {
   const { required: markedRequired, helpText } = parseHelpText(row.PAHelpQuestion)
   return {
@@ -123,7 +135,7 @@ function buildDetail (row: any): TemplateDetail {
     description: row.DetailDesc,
     sequence: row.DetailSequence,
     inputs: asList(row.ItemValue).map(toInputName),
-    listValues: asList(row.ListValues).filter(value => typeof value === 'string' && value !== ''),
+    listValues: listOptions(row),
     required: markedRequired || row.IntakeFlag === 'Y',
     helpText,
     defaultRate: firstDefined(row.DefaultRate, row.Rate),
