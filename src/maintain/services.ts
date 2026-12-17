@@ -5,7 +5,9 @@ type MaintainId = string | number
 type MaintainIdOrIds = MaintainId | readonly MaintainId[]
 type NumericIdOrIds = number | readonly number[]
 type MaintainPayload = Record<string, unknown>
-type MaintainRequest = (servicePath: string, data?: MaintainPayload) => Promise<any>
+type MaintainRequestOptions = { timeoutMs?: number }
+type MaintainRequest = (servicePath: string, data?: MaintainPayload, options?: MaintainRequestOptions) => Promise<any>
+type MaintainUpload = (servicePath: string, form: FormData, options?: MaintainRequestOptions) => Promise<any>
 
 const asArray = (value: MaintainIdOrIds): MaintainId[] =>
   typeof value === 'string' || typeof value === 'number' ? [value] : [...value]
@@ -31,7 +33,12 @@ const activityCommentsPath = (id: MaintainId, activityType: CommentActivityType)
     : { ActivityIds: [id], ActivityType: activityType }
 })
 
-export function createMaintainServiceModules(request: MaintainRequest, getLogin: () => string | undefined) {
+export function createMaintainServiceModules(
+  request: MaintainRequest,
+  getLogin: () => string | undefined,
+  // Not used until the submission functions are attached to `permit`.
+  upload: MaintainUpload
+) {
   const workorder = {
     getById: (ids: MaintainIdOrIds) => {
       const reference = workOrderReference(ids)
