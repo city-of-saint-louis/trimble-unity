@@ -143,8 +143,14 @@ describe('Maintain: permit.getTemplateDefaults (offline)', function () {
         const form = new URLSearchParams(body)
         const data = form.has('data') ? JSON.parse(form.get('data')) : undefined
         requests.push({ path: req.url, data })
+        const response = responseFor(req.url)
+        if (response.httpStatus) {
+          res.writeHead(response.httpStatus, { 'Content-Type': 'text/html' })
+          res.end('<html>Server Error</html>')
+          return
+        }
         res.writeHead(200, { 'Content-Type': 'application/json' })
-        res.end(JSON.stringify(responseFor(req.url)))
+        res.end(JSON.stringify(response))
       })
     })
     server.listen(0, '127.0.0.1', () => {
@@ -205,6 +211,19 @@ describe('Maintain: permit.getTemplateDefaults (offline)', function () {
       }
       expect(rejection).to.be.an('object')
       expect(rejection.Message).to.equal('NoViewPermission')
+    })
+
+    it('rejects with an API error when the template does not exist', async function () {
+      // Unity Maintain answers Pll/Case/GetDefaultItems with HTTP 500 for an unknown BusCaseId.
+      overrides.defaultItems = { httpStatus: 500 }
+      let rejection
+      try {
+        await getDefaults(999999)
+      } catch (error) {
+        rejection = error
+      }
+      expect(rejection).to.be.an('object')
+      expect(rejection.Message).to.equal('API error: 500')
     })
 
     it('rejects a non-positive-integer id without sending', async function () {

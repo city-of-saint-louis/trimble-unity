@@ -263,7 +263,10 @@ configured with, so an intake form knows what to render:
   offers no asset screen for public access.
 - `raw`: the five service responses, for anything the summary leaves out.
 
-It runs five Pll requests in parallel and rejects if any of them fails. The
+It runs five Pll requests in parallel and rejects if any of them fails. A
+`busCaseId` with no template behind it rejects with `API error: 500`, because
+Unity Maintain answers `Pll/Case/GetDefaultItems` with HTTP 500 rather than an
+empty result. A real server fault gives the same error, so check the ID first. The
 required people roles come from `Pll/BusCaseReqRole/GetByBusCaseId`, which is not
 in Trimble's published API contracts and may change without notice. No Pll
 operation looks a template up by code or lists which asset types it allows.

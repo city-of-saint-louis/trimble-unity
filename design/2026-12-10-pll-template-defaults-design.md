@@ -139,6 +139,10 @@ Result:
   Documents. `TabPageName` is trimmed because it came back as `' Address'`.
 - **Validation.** An invalid `busCaseId` (not a positive integer) rejects before
   any request.
+- **Unknown template.** A well-formed `busCaseId` with no template behind it
+  rejects with `API error: 500`, because `Pll/Case/GetDefaultItems` answers
+  HTTP 500 for it (checked live with 999999). The method does not turn that into
+  a "not found" error, because a real server fault gives the same response.
 
 ### Tests
 
