@@ -773,6 +773,7 @@ type EarlierCaseCheck =
   | { outcome: 'adopt'; caObjectId: number; caseNumber: string | null }
   | { outcome: 'none' }
   | { outcome: 'ambiguous'; issue: SubmissionIssue }
+  | { outcome: 'failed'; issue: SubmissionIssue }
 
 /**
  * The CaObjectIds in a Search reply, accepting numeric strings, or null when the reply cannot be
@@ -815,12 +816,19 @@ const ambiguousCase = (message: string, call?: string, permitMessage?: string): 
   issue: { section: 'case', dataSet: 'case', code: 'DUPLICATE_AMBIGUOUS', severity: 'error', message, call, permitMessage }
 })
 
+/** The check could not run, which says nothing about whether the case exists; it can be tried again. */
+const checkFailed = (message: string, call?: string, permitMessage?: string): EarlierCaseCheck => ({
+  outcome: 'failed',
+  issue: { section: 'case', dataSet: 'case', code: 'DUPLICATE_CHECK_FAILED', severity: 'error', message, call, permitMessage }
+})
+
 /**
  * After an unknown create, looks for the case the earlier attempt may have made.
  * Search's CaseName filter matches partially and it has no BusCaseId filter, so it is only a first
  * pass: the ByIds rows must match the name exactly, have the same BusCaseId and be created no
  * earlier than the attempt's start less the clock-skew allowance.
- * If either call fails the check could not run, which is ambiguous: the case is never sent blind.
+ * If either call fails, or its reply cannot be read, the check could not run: the outcome is
+ * `failed` and the case is never sent blind. Only a result that cannot be told apart is ambiguous.
  */
 async function findEarlierCase(
   request: Request,
@@ -841,14 +849,14 @@ async function findEarlierCase(
     const searchResponse = await tagCall(SEARCH_CALL, request(SEARCH_CALL, { CaseName: caseName }))
     const caObjectIds = caseIdsOf(searchResponse)
     if (caObjectIds === null) {
-      return ambiguousCase(`The duplicate check could not read the ${SEARCH_CALL} reply, so the case was not sent again.`, SEARCH_CALL)
+      return checkFailed(`The duplicate check could not read the ${SEARCH_CALL} reply, so the case was not sent again.`, SEARCH_CALL)
     }
     if (caObjectIds.length === 0) {
       return { outcome: 'none' }
     }
     const byIdsResponse = await tagCall(BY_IDS_CALL, request(BY_IDS_CALL, { CaObjectIds: caObjectIds }))
     if (!Array.isArray(byIdsResponse?.Value) || byIdsResponse.Value.length < caObjectIds.length) {
-      return ambiguousCase(
+      return checkFailed(
         `${BY_IDS_CALL} did not return every case ${SEARCH_CALL} found, so the duplicate check could not run and the case was not sent again.`,
         BY_IDS_CALL
       )
@@ -856,7 +864,7 @@ async function findEarlierCase(
     caseRows = byIdsResponse.Value
   } catch (failure: any) {
     const call: string | undefined = failure?.call
-    return ambiguousCase(
+    return checkFailed(
       `The duplicate check could not run${call ? ` (${call})` : ''}, so the case was not sent again.`,
       call,
       permitMessageOf(failure?.error ?? failure)
@@ -917,6 +925,62 @@ async function continueCreatedCase(
     return
   }
   await readBackStep(transport.request, folder, statusFile, buildIntakePayload(submission, template))
+}
+
+const DUPLICATE_CHECK_CODES = ['DUPLICATE_CHECK_TOO_SOON', 'DUPLICATE_CHECK_FAILED']
+
+/**
+ * Before a submission that was sent before (attempts > 0, no caObjectId) is sent again, whatever
+ * its status: looks for the case the earlier attempt may have made. Resolves 'resend' only when
+ * the check ran and found nothing; otherwise the outcome is saved and nothing is sent.
+ * - Inside the quiet period after an unknown or sending attempt, Permit may not have committed the
+ *   case yet, so a Search could miss it: nothing is checked or sent (DUPLICATE_CHECK_TOO_SOON).
+ * - A check that could not run leaves the status unknown, to be tried again (DUPLICATE_CHECK_FAILED).
+ * - An ambiguous result needs a person (needsReview); one clear match is adopted and finished.
+ */
+async function resolveEarlierAttempt(
+  transport: SubmissionTransport,
+  folder: string,
+  statusFile: SubmissionStatusFile,
+  submission: PermitSubmission
+): Promise<'resend' | 'done'> {
+  const issues = statusFile.issues.filter(item => !DUPLICATE_CHECK_CODES.includes(item.code))
+  const attemptStartTime = Date.parse(statusFile.attemptStartedAt ?? '')
+  const mayStillBeProcessing = statusFile.status === 'sending' || statusFile.status === 'unknown'
+  const quietPeriodEndTime = attemptStartTime + LOCK_STALE_MS
+  if (mayStillBeProcessing && !Number.isNaN(attemptStartTime) && Date.now() < quietPeriodEndTime) {
+    const retryAfter = new Date(quietPeriodEndTime).toISOString()
+    await saveStatus(folder, statusFile, 'unknown', [
+      ...issues,
+      {
+        section: 'case',
+        dataSet: 'case',
+        code: 'DUPLICATE_CHECK_TOO_SOON',
+        severity: 'error',
+        message: `The earlier create call may still be in progress at Permit, so nothing was checked or sent. Retry after ${retryAfter}.`
+      }
+    ])
+    return 'done'
+  }
+
+  const earlierCase = await findEarlierCase(transport.request, submission, statusFile.attemptStartedAt)
+  if (earlierCase.outcome === 'failed') {
+    await saveStatus(folder, statusFile, 'unknown', [...issues, earlierCase.issue])
+    return 'done'
+  }
+  if (earlierCase.outcome === 'ambiguous') {
+    await saveStatus(folder, statusFile, 'needsReview', [...issues, earlierCase.issue])
+    return 'done'
+  }
+  if (earlierCase.outcome === 'adopt') {
+    statusFile.caObjectId = earlierCase.caObjectId
+    statusFile.caseNumber = earlierCase.caseNumber
+    await saveStatus(folder, statusFile, 'partial', issues.filter(item => item.section !== 'case'))
+    await continueCreatedCase(transport, folder, statusFile, submission)
+    return 'done'
+  }
+  statusFile.issues = issues
+  return 'resend'
 }
 
 async function readStatusFile(folder: string, submissionId: string): Promise<SubmissionStatusFile> {
@@ -1145,8 +1209,10 @@ export function createSubmissionService(transport: SubmissionTransport) {
 
   /**
    * Continues a cached submission from its saved status, with the same result shape as submitCase.
-   * - `pending` or `failed`: runs again from rule loading.
-   * - `sending` or `unknown`: looks for a case made by the earlier attempt before sending again.
+   * - `pending` or `failed` never sent: runs again from rule loading.
+   * - Sent before (attempts > 0) with no caObjectId, whatever the status: looks for a case made by
+   *   the earlier attempt before sending again. An unknown or sending one inside the quiet period
+   *   (attemptStartedAt + LOCK_STALE_MS) sends nothing and stays unknown.
    * - `partial`: redoes the documents that are not ok, then reads the case back.
    * - `complete`, `invalid`, `needsReview`: rejects with NOT_RESUBMITTABLE.
    * A pending or sending status seen while holding the lock was left by a crashed call.
@@ -1176,17 +1242,10 @@ export function createSubmissionService(transport: SubmissionTransport) {
         return buildResult(statusFile)
       }
 
-      if (statusFile.status === 'sending' || statusFile.status === 'unknown') {
-        const earlierCase = await findEarlierCase(lockedTransport.request, submission, statusFile.attemptStartedAt)
-        if (earlierCase.outcome === 'ambiguous') {
-          await saveStatus(folder, statusFile, 'needsReview', [...statusFile.issues, earlierCase.issue])
-          return buildResult(statusFile)
-        }
-        if (earlierCase.outcome === 'adopt') {
-          statusFile.caObjectId = earlierCase.caObjectId
-          statusFile.caseNumber = earlierCase.caseNumber
-          await saveStatus(folder, statusFile, 'partial', statusFile.issues.filter(item => item.section !== 'case'))
-          await continueCreatedCase(lockedTransport, folder, statusFile, submission)
+      // A create may have reached Permit on any earlier attempt, even one that ended failed.
+      if (statusFile.attempts > 0) {
+        const nextStep = await resolveEarlierAttempt(lockedTransport, folder, statusFile, submission)
+        if (nextStep === 'done') {
           return buildResult(statusFile)
         }
       }

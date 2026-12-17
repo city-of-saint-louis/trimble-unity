@@ -1290,19 +1290,37 @@ describe('09 maintain permit submitCase', function () {
         ...fields
       })
 
-      /** Leaves submission `submissionId` at unknown: the create call answers HTTP 502. */
+      /** Moves the cached attempt's start back, so a test is past the quiet period without waiting. */
+      const backdateAttempt = async (submissionId, minutes) => {
+        const status = await readStatus(submissionId)
+        const attemptStartedAt = new Date(Date.parse(status.attemptStartedAt) - minutes * 60000).toISOString()
+        await editStatus(submissionId, { attemptStartedAt })
+      }
+
+      /**
+       * Leaves submission `submissionId` at unknown (the create call answers HTTP 502), with its attempt
+       * started 16 minutes ago so the quiet period is over.
+       */
       async function submitUnknown (submissionId, changes = {}) {
         responses[CREATE_PATH] = { httpStatus: 502 }
         const first = await submit(changes, { submissionId })
         expect(first.status).to.equal('unknown')
         responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
+        await backdateAttempt(submissionId, 16)
         return requests.length
       }
 
-      it('retries a failed submission from the start', async function () {
+      /** The index in `requests` of the first call after `mark` whose path ends with `suffix`, or -1. */
+      const firstCallIndex = (mark, suffix) => {
+        const index = requests.slice(mark).findIndex(captured => captured.path.endsWith(suffix))
+        return index === -1 ? -1 : mark + index
+      }
+
+      it('retries a failed submission from the start after the duplicate check finds nothing', async function () {
         responses[CREATE_PATH] = { Status: 1, Message: 'Detail Sequence is null.', ErrorMessages: [] }
         await submit({}, { submissionId: 'retry' })
         responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
+        responses[SEARCH_PATH] = envelope([])
         const mark = requests.length
 
         const result = await resubmit('retry')
@@ -1314,7 +1332,8 @@ describe('09 maintain permit submitCase', function () {
         expect(callsSince(mark, CREATE_PATH)).to.have.length(1)
         expect(callsSince(mark, ADD_PATH)).to.have.length(1)
         expect(callsSince(mark, ADD_PATH)[0].rawBody).to.include('%PDF-synthetic')
-        expect(callsSince(mark, SEARCH_PATH)).to.have.length(0)
+        expect(callsSince(mark, SEARCH_PATH)).to.have.length(1)
+        expect(firstCallIndex(mark, SEARCH_PATH)).to.be.lessThan(firstCallIndex(mark, CREATE_PATH))
         const status = await readStatus('retry')
         expect(status).to.include({ status: 'complete', attempts: 2 })
         const lockExists = await fs.access(path.join(folderOf('retry'), 'lock')).then(() => true, () => false)
@@ -1337,6 +1356,80 @@ describe('09 maintain permit submitCase', function () {
         expect(callsSince(mark, ADD_PATH)).to.have.length(1)
         expect(callsSince(mark, ADD_PATH)[0].rawBody).to.include('"CaObjectId":42')
         expect(await readStatus('adopt')).to.include({ status: 'complete', caObjectId: 42, caseNumber: '000042' })
+      })
+
+      it('sends nothing for an unknown submission inside the quiet period', async function () {
+        responses[CREATE_PATH] = { httpStatus: 502 }
+        await submit({}, { submissionId: 'too-soon' })
+        responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
+        responses[SEARCH_PATH] = envelope([])
+        const { attemptStartedAt } = await readStatus('too-soon')
+        const mark = requests.length
+
+        const result = await resubmit('too-soon')
+
+        expect(result.status).to.equal('unknown')
+        expect(result.caObjectId).to.equal(null)
+        const found = result.issues.find(item => item.code === 'DUPLICATE_CHECK_TOO_SOON')
+        expect(found).to.include({ section: 'case', severity: 'error' })
+        const retryAfter = new Date(Date.parse(attemptStartedAt) + 15 * 60000).toISOString()
+        expect(found.message).to.include(retryAfter)
+        expect(requests.length).to.equal(mark)
+        const status = await readStatus('too-soon')
+        expect(status).to.include({ status: 'unknown', attempts: 1, attemptStartedAt })
+      })
+
+      it('sends nothing for a crashed sending submission inside the quiet period and saves it as unknown', async function () {
+        responses[CREATE_PATH] = { httpStatus: 502 }
+        await submit({}, { submissionId: 'sending-too-soon' })
+        await editStatus('sending-too-soon', { status: 'sending', issues: [] })
+        const mark = requests.length
+
+        const result = await resubmit('sending-too-soon')
+
+        expect(result.status).to.equal('unknown')
+        expect(result.issues.map(item => item.code)).to.deep.equal(['DUPLICATE_CHECK_TOO_SOON'])
+        expect(requests.length).to.equal(mark)
+        expect((await readStatus('sending-too-soon')).status).to.equal('unknown')
+      })
+
+      it('runs the duplicate check once the quiet period is over and sends again when nothing matches', async function () {
+        responses[CREATE_PATH] = { httpStatus: 502 }
+        await submit({}, { submissionId: 'after-quiet' })
+        responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
+        await resubmit('after-quiet')
+        await backdateAttempt('after-quiet', 16)
+        responses[SEARCH_PATH] = envelope([])
+        const mark = requests.length
+
+        const result = await resubmit('after-quiet')
+
+        expect(result.status).to.equal('complete')
+        expect(result.issues.map(item => item.code)).to.not.include('DUPLICATE_CHECK_TOO_SOON')
+        expect(callsSince(mark, SEARCH_PATH)).to.have.length(1)
+        expect(callsSince(mark, CREATE_PATH)).to.have.length(1)
+        expect(firstCallIndex(mark, SEARCH_PATH)).to.be.lessThan(firstCallIndex(mark, CREATE_PATH))
+      })
+
+      it('runs the duplicate check before resending a failed submission whose rules reload failed after unknown', async function () {
+        const mark = await submitUnknown('reload-failed')
+        responses[SEARCH_PATH] = envelope([])
+        responses['Pll/BusCaseDocLabel/GetByBusCaseId'] = { httpStatus: 502 }
+        const afterReload = await resubmit('reload-failed')
+        expect(afterReload.status).to.equal('failed')
+        expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
+        installTemplate()
+        // A case made by the first attempt has appeared since.
+        responses[SEARCH_PATH] = envelope([42])
+        responses[BY_IDS_PATH] = envelope([caseRow()])
+        const secondMark = requests.length
+
+        const result = await resubmit('reload-failed')
+
+        expect(result.status).to.equal('complete')
+        expect(result.caObjectId).to.equal(42)
+        expect(callsSince(secondMark, SEARCH_PATH)).to.have.length(1)
+        expect(callsSince(secondMark, CREATE_PATH)).to.have.length(0)
       })
 
       it('sends again after unknown when no case matches', async function () {
@@ -1401,44 +1494,65 @@ describe('09 maintain permit submitCase', function () {
         expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
       })
 
-      it('marks needsReview when the duplicate check cannot run', async function () {
+      it('stays unknown with DUPLICATE_CHECK_FAILED when Search answers HTTP 502', async function () {
+        const mark = await submitUnknown('search-502')
+        responses[SEARCH_PATH] = { httpStatus: 502 }
+
+        const result = await resubmit('search-502')
+
+        expect(result.status).to.equal('unknown')
+        const found = result.issues.find(item => item.code === 'DUPLICATE_CHECK_FAILED')
+        expect(found).to.include({ section: 'case', severity: 'error', call: SEARCH_PATH })
+        expect(found).to.have.property('permitMessage')
+        expect(result.issues.map(item => item.code)).to.not.include('DUPLICATE_AMBIGUOUS')
+        expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
+        expect((await readStatus('search-502')).status).to.equal('unknown')
+      })
+
+      it('stays unknown with DUPLICATE_CHECK_FAILED when Search is refused, and retries the check next time', async function () {
         const mark = await submitUnknown('no-search')
         responses[SEARCH_PATH] = { Status: 1, Message: 'No permissions', ErrorMessages: [] }
 
         const result = await resubmit('no-search')
 
-        expect(result.status).to.equal('needsReview')
-        const found = result.issues.find(item => item.code === 'DUPLICATE_AMBIGUOUS')
+        expect(result.status).to.equal('unknown')
+        const found = result.issues.find(item => item.code === 'DUPLICATE_CHECK_FAILED')
         expect(found).to.include({ call: SEARCH_PATH, permitMessage: 'No permissions' })
         expect(found.message).to.include('could not run')
         expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
+
+        responses[SEARCH_PATH] = envelope([])
+        const retried = await resubmit('no-search')
+        expect(retried.status).to.equal('complete')
+        expect(retried.issues.map(item => item.code)).to.not.include('DUPLICATE_CHECK_FAILED')
+        expect(callsSince(mark, CREATE_PATH)).to.have.length(1)
       })
 
-      it('marks needsReview when ByIds fails', async function () {
+      it('stays unknown with DUPLICATE_CHECK_FAILED when ByIds fails', async function () {
         const mark = await submitUnknown('no-by-ids')
         responses[SEARCH_PATH] = envelope([42])
         responses[BY_IDS_PATH] = { httpStatus: 502 }
 
         const result = await resubmit('no-by-ids')
 
-        expect(result.status).to.equal('needsReview')
-        expect(result.issues.find(item => item.code === 'DUPLICATE_AMBIGUOUS')).to.include({ call: BY_IDS_PATH })
+        expect(result.status).to.equal('unknown')
+        expect(result.issues.find(item => item.code === 'DUPLICATE_CHECK_FAILED')).to.include({ call: BY_IDS_PATH })
         expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
       })
 
-      it('marks needsReview when ByIds returns fewer rows than Search found', async function () {
+      it('stays unknown with DUPLICATE_CHECK_FAILED when ByIds returns fewer rows than Search found', async function () {
         const mark = await submitUnknown('rows-missing')
         responses[SEARCH_PATH] = envelope([42])
         responses[BY_IDS_PATH] = envelope([])
 
         const result = await resubmit('rows-missing')
 
-        expect(result.status).to.equal('needsReview')
-        expect(result.issues.map(item => item.code)).to.include('DUPLICATE_AMBIGUOUS')
+        expect(result.status).to.equal('unknown')
+        expect(result.issues.find(item => item.code === 'DUPLICATE_CHECK_FAILED')).to.include({ call: BY_IDS_PATH })
         expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
       })
 
-      it('marks needsReview when Search answers with something other than a list of ids', async function () {
+      it('stays unknown with DUPLICATE_CHECK_FAILED when Search answers with something other than a list of ids', async function () {
         for (const value of [null, { CaObjectId: 42 }, ['abc'], [42.5]]) {
           const submissionId = `bad-search-${requests.length}`
           const mark = await submitUnknown(submissionId)
@@ -1447,8 +1561,8 @@ describe('09 maintain permit submitCase', function () {
 
           const result = await resubmit(submissionId)
 
-          expect(result.status, JSON.stringify(value)).to.equal('needsReview')
-          expect(result.issues.map(item => item.code), JSON.stringify(value)).to.include('DUPLICATE_AMBIGUOUS')
+          expect(result.status, JSON.stringify(value)).to.equal('unknown')
+          expect(result.issues.find(item => item.code === 'DUPLICATE_CHECK_FAILED'), JSON.stringify(value)).to.include({ call: SEARCH_PATH })
           expect(callsSince(mark, CREATE_PATH), JSON.stringify(value)).to.have.length(0)
         }
       })
@@ -1499,7 +1613,7 @@ describe('09 maintain permit submitCase', function () {
       it('reruns a crashed pending submission from the start', async function () {
         responses[CREATE_PATH] = { Status: 1, Message: 'Refused', ErrorMessages: [] }
         await submit({}, { submissionId: 'crashed-pending' })
-        await editStatus('crashed-pending', { status: 'pending', attemptStartedAt: null, issues: [] })
+        await editStatus('crashed-pending', { status: 'pending', attempts: 0, attemptStartedAt: null, issues: [] })
         responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
         const mark = requests.length
 
@@ -1649,6 +1763,7 @@ describe('09 maintain permit submitCase', function () {
       it('rejects a second concurrent resubmit with SUBMISSION_LOCKED and sends one create', async function () {
         responses[CREATE_PATH] = { Status: 1, Message: 'Refused', ErrorMessages: [] }
         await submit({}, { submissionId: 'race' })
+        responses[SEARCH_PATH] = envelope([])
         const mark = requests.length
 
         // The first call's create request is held open until the second call has rejected.
@@ -1688,11 +1803,21 @@ describe('09 maintain permit submitCase', function () {
         return JSON.parse(await fs.readFile(file, 'utf8'))
       }
 
+      // A failed submission that was sent before runs the duplicate check first; it finds nothing here.
+      beforeEach(function () {
+        responses[SEARCH_PATH] = envelope([])
+      })
+
       it('resubmits failed, unknown and partial submissions in turn', async function () {
         responses[CREATE_PATH] = { Status: 1, Message: 'Refused', ErrorMessages: [] }
         await submit({}, { submissionId: 'a-failed' })
         responses[CREATE_PATH] = { httpStatus: 502 }
         await submit({}, { submissionId: 'b-unknown' })
+        const unknownStatus = await readStatusOf('b-unknown')
+        const sixteenMinutesEarlier = new Date(Date.parse(unknownStatus.attemptStartedAt) - 16 * 60000).toISOString()
+        const now = new Date().toISOString()
+        const unknownFile = path.join(cacheDir, now.slice(0, 7), now.slice(8, 10), 'b-unknown', 'status.json')
+        await fs.writeFile(unknownFile, JSON.stringify({ ...unknownStatus, attemptStartedAt: sixteenMinutesEarlier }))
         responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
         responses[ADD_PATH] = { Status: 1, Message: 'Upload refused', ErrorMessages: [] }
         await submit({}, { submissionId: 'c-partial' })
