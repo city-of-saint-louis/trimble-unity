@@ -331,8 +331,11 @@ The submission:
   absolute path to a file). `contentType` and `comment` are optional.
 
 The call resolves with a result for every outcome except a programming error. It
-rejects only for bad arguments (a `TypeError`) or when the cache cannot be
-written. If the submission cannot be saved, nothing is sent.
+rejects for bad arguments (a `TypeError`), when the cache cannot be written, or
+when the submission ID is already cached (`SUBMISSION_EXISTS`) or is being worked
+on by another call (`SUBMISSION_LOCKED`); the last two are a `TUError` whose
+`Message` starts with the code. If the submission cannot be saved, nothing is
+sent.
 
 ```js
 {
@@ -374,9 +377,11 @@ Every issue has this shape:
 Validation uses the template's rules: required details, radio groups, list
 values, required people roles and fields, required documents, and an address
 when the template has an address step. It also checks the file type against
-Permit's allowed-file-types preference. If that preference is empty or cannot be
-read, the check is skipped, and Permit still refuses a disallowed file at
-upload.
+Permit's allowed-file-types preference. If that preference has no usable value
+(empty or unparseable), the check is skipped, and Permit still refuses a
+disallowed file at upload. If the request for the preference fails, the template
+rules cannot be loaded: the result is `failed` with a `TEMPLATE_LOAD_FAILED`
+issue, and nothing is created.
 
 Statuses in a result:
 
@@ -414,8 +419,7 @@ Each submission gets its own folder, dated in UTC:
 ```
 
 File names are reduced to a base name and characters outside
-`[A-Za-z0-9._ -]` become `_`, so nothing is written outside `cacheDir`. Files are
-written atomically. A lock older than 15 minutes is treated as left behind by a
+`[A-Za-z0-9._ -]` become `_`, so nothing is written outside `cacheDir`. The JSONfiles are written atomically. A lock older than 15 minutes is treated as left behind by a
 crashed call.
 
 The cache holds residents' personal data and their documents, in plain files.
