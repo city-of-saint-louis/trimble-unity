@@ -103,30 +103,43 @@ async function isDirectory(candidate: string): Promise<boolean> {
   try {
     return (await stat(candidate)).isDirectory()
   } catch (error: any) {
-    if (error?.code === 'ENOENT') {
+    if (error?.code === 'ENOENT' || error?.code === 'ENOTDIR') {
       return false
     }
     throw error
   }
 }
 
+/**
+ * Any read or parse error makes the status unreadable, so one damaged folder cannot stop a
+ * listing or a scan. getSubmission and resubmit read the file themselves and still reject.
+ */
 async function readStatusOrNull(folder: string): Promise<SubmissionStatusFile | null> {
   try {
     return await readJson<SubmissionStatusFile>(path.join(folder, 'status.json'))
-  } catch (error: any) {
-    if (error?.code === 'ENOENT' || error instanceof SyntaxError) {
-      return null
-    }
-    throw error
+  } catch {
+    return null
   }
 }
 
-/** Searches every day folder under `cacheDir`, not only today's. */
+/** Searches every day folder under `cacheDir`, not only today's, by folder name only: no status.json is read. */
 export async function findSubmissionFolder(cacheDir: string, submissionId: string): Promise<string | null> {
   assertSubmissionId(submissionId)
-  const submissions = await scanSubmissions(cacheDir)
-  const match = submissions.find(submission => path.basename(submission.folder) === submissionId)
-  return match?.folder ?? null
+  for (const month of await listDirectory(cacheDir)) {
+    if (!MONTH_FOLDER_PATTERN.test(month)) {
+      continue
+    }
+    for (const day of await listDirectory(path.join(cacheDir, month))) {
+      if (!DAY_FOLDER_PATTERN.test(day)) {
+        continue
+      }
+      const folder = path.join(cacheDir, month, day, submissionId)
+      if (await isDirectory(folder)) {
+        return folder
+      }
+    }
+  }
+  return null
 }
 
 /** True when the folder's lock file is older than `staleAfterMs`. A missing lock is not stale. */

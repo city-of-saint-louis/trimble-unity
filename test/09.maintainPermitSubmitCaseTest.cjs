@@ -1127,6 +1127,23 @@ describe('09 maintain permit submitCase', function () {
         expect(list[1].folder).to.equal(folder)
       })
 
+      it('lists a folder whose status.json cannot be read as unreadable and still submits', async function () {
+        const folder = await seedSubmission('bad-folder', new Date('2026-12-05T10:00:00Z'))
+        await fs.rm(path.join(folder, 'status.json'))
+        // A directory in place of status.json makes the read fail with EISDIR rather than ENOENT.
+        await fs.mkdir(path.join(folder, 'status.json'))
+
+        const result = await submit({}, { submissionId: 'after-bad-folder' })
+        const list = await maintain.permit.listSubmissions({ cacheDir })
+        const getError = await rejectionOf(maintain.permit.getSubmission({ cacheDir, submissionId: 'bad-folder' }))
+        const resubmitError = await rejectionOf(maintain.permit.resubmit({ cacheDir, submissionId: 'bad-folder' }))
+
+        expect(result.status).to.equal('complete')
+        expect(list.find(item => item.submissionId === 'bad-folder').status).to.equal('unreadable')
+        expect(getError).to.be.instanceOf(Error)
+        expect(resubmitError).to.be.instanceOf(Error)
+      })
+
       it('ignores folders that are not part of the cache layout', async function () {
         await seedSubmission('real', new Date('2026-12-05T10:00:00Z'))
         await fs.mkdir(path.join(cacheDir, 'notes', '05', 'stray'), { recursive: true })
