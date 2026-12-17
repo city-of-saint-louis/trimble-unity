@@ -76,7 +76,6 @@ export type TemplateDefaults = {
   roles: TemplateRole[]
   screens: TemplateScreen[]
   showAddress: boolean
-  showAsset: boolean
   raw: { defaultItems: any; dataDetails: any; roles: any; screens: any; requiredRoles: any }
 }
 
@@ -241,9 +240,8 @@ function buildScreen (row: any): TemplateScreen {
   }
 }
 
-/** Public-access screen names (FunctionName) that mark a step, compared case-insensitively. */
+/** The public-access screen (FunctionName) that is the address step, compared case-insensitively. */
 const ADDRESS_SCREEN = 'case address'
-const ASSET_SCREEN = 'case asset'
 
 const hasScreenNamed = (screens: TemplateScreen[], screenName: string): boolean =>
   screens.some(screen => typeof screen.functionName === 'string' && screen.functionName.trim().toLowerCase() === screenName)
@@ -288,7 +286,6 @@ export function buildTemplateDefaults(busCaseId: number, responses: TemplateDefa
     roles: buildRoles(roleRows, asList(raw.requiredRoles)),
     screens,
     showAddress: hasScreenNamed(screens, ADDRESS_SCREEN),
-    showAsset: hasScreenNamed(screens, ASSET_SCREEN),
     raw
   }
 }

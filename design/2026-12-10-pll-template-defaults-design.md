@@ -5,7 +5,7 @@
 A developer building a Permit intake form needs one call that says what a case
 template (business case, `BusCaseId`) is configured with. That tells them which
 form fields to render from its data groups and data details, which inputs each
-field needs, which fields are required, and whether to show an address or asset
+field needs, which fields are required, and whether to show an address
 step. Today this takes four or five Pll operations, plus work to join their
 results and decode them.
 
@@ -83,7 +83,7 @@ Result:
               required,                          // on the "Required People Roles" list
               requiredFields, visibleFields }],  // string[], e.g. ['name', 'address']
   screens: [{ functionName, tabPageName, fileName, sequence }],
-  showAddress, showAsset,     // booleans
+  showAddress,                // boolean
   raw: { defaultItems, dataDetails, roles, screens, requiredRoles }
 }
 ```
@@ -130,9 +130,10 @@ Result:
   (`'name|address'`) and are split into arrays.
 - **Address and asset steps.** `showAddress` is true when a screen's
   `FunctionName` is exactly `Case Address`, ignoring case and surrounding spaces
-  (confirmed by the user). `showAsset` uses the same test with `Case Asset`.
-  However, admin's Public Access Controls list has no asset screen, so it is
-  always false today. The full list is: Case Address, Condition, Contractor,
+  (confirmed by the user). There is no `showAsset`: admin's Public Access
+  Controls list has no asset screen, so the user chose to remove the flag rather
+  than return one that is always false. The full list is: Case Address,
+  Condition, Contractor,
   Data Group, Deposit, Fees, Flags, Inspection Request, Instrument, Licenses,
   Notes, Object, Payment, People, Task, Violations, GIS Alerts and Related
   Documents. `TabPageName` is trimmed because it came back as `' Address'`.
@@ -168,8 +169,8 @@ returns only role IDs (`[{ RoleId: 1, ... }]`).
 
 - The `ItemValue` tokens for multi-list, checkbox and Q1/Q2/Q3 details. The
   sandbox template has none of these.
-- Whether public access can include an asset step at all. Admin offers no asset
-  control, so `showAsset` stays false until one appears.
+- Whether public access can ever include an asset step. Admin offers no asset
+  control today; if one appears, an asset flag can be added then.
 
 ## Left to the builder
 

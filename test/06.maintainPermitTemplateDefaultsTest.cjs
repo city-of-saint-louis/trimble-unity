@@ -387,17 +387,18 @@ describe('Maintain: permit.getTemplateDefaults (offline)', function () {
       expect(result.roles[1]).to.deep.include({ requiredFields: [], visibleFields: [] })
     })
 
-    it('trims screen names and detects address and asset steps', async function () {
+    it('trims screen names and detects the address step', async function () {
       const result = await getDefaults()
       expect(result.screens[0]).to.deep.equal({
         functionName: 'Case Address', tabPageName: 'Address', fileName: 'CUFAddress.aspx', sequence: 1
       })
       expect(result.showAddress).to.equal(true)
-      expect(result.showAsset).to.equal(false)
+    })
 
+    it('does not report an asset step', async function () {
       fixture.screens.push({ Sequence: 3, FunctionName: 'Case Asset', TabPageName: 'Asset', FileName: 'CUFAsset.aspx' })
-      const withAsset = await getDefaults()
-      expect(withAsset.showAsset).to.equal(true)
+      const result = await getDefaults()
+      expect(result).to.not.have.property('showAsset')
     })
 
     it('shows the address step only for the Case Address screen', async function () {
@@ -427,8 +428,7 @@ describe('Maintain: permit.getTemplateDefaults (offline)', function () {
         fees: [],
         roles: [],
         screens: [],
-        showAddress: false,
-        showAsset: false
+        showAddress: false
       })
     })
   })
