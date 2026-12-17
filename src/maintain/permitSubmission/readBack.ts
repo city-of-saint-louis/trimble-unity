@@ -28,20 +28,72 @@ const DETAIL_VALUE_FIELDS = [
 const isBlank = (value: unknown): boolean =>
   value === undefined || value === null || (typeof value === 'string' && value.trim() === '')
 
-/** Dates come back with a time part, so only the day is compared; other values compare as text. */
+/** 'Y', 'yes', true and their negatives (case-insensitive) become 'Y' or 'N'; anything else is null. */
+function normalizeYesNo(value: unknown): 'Y' | 'N' | null {
+  if (value === true) {
+    return 'Y'
+  }
+  if (value === false) {
+    return 'N'
+  }
+  if (typeof value !== 'string') {
+    return null
+  }
+  const word = value.trim().toLowerCase()
+  if (word === 'y' || word === 'yes') {
+    return 'Y'
+  }
+  if (word === 'n' || word === 'no') {
+    return 'N'
+  }
+  return null
+}
+
+/**
+ * The calendar day of a date value as YYYY-MM-DD, or null when it is unreadable.
+ * A string that starts with an ISO date keeps that day as written (so a zone-less time such as
+ * 2026-01-05T00:00:00 is never shifted by the machine's offset); any other string that Date.parse
+ * reads is reduced to its UTC day.
+ */
+function calendarDay(value: unknown): string | null {
+  if (typeof value !== 'string') {
+    return null
+  }
+  const isoDay = /^\s*(\d{4}-\d{2}-\d{2})/.exec(value)
+  if (isoDay !== null) {
+    return isoDay[1]
+  }
+  const time = Date.parse(value)
+  if (Number.isNaN(time)) {
+    return null
+  }
+  return new Date(time).toISOString().slice(0, 10)
+}
+
+const isNumeric = (value: unknown): boolean =>
+  (typeof value === 'number' && Number.isFinite(value)) ||
+  (typeof value === 'string' && value.trim() !== '' && Number.isFinite(Number(value)))
+
+/**
+ * True when the saved value means the same as the sent one. Numbers compare numerically (so 5 and
+ * '5.00' match), dates by calendar day, yes/no as Y/N, and other text trimmed but case-sensitive.
+ */
 function sameValue(field: string, sent: unknown, saved: unknown): boolean {
   if (isBlank(saved)) {
     return false
   }
-  if (field === 'DateValue' && typeof sent === 'string' && typeof saved === 'string') {
-    return sent.slice(0, 10) === saved.slice(0, 10)
+  if (field === 'YesNoValue') {
+    const sentAnswer = normalizeYesNo(sent)
+    return sentAnswer !== null && sentAnswer === normalizeYesNo(saved)
   }
-  const sentNumber = Number(sent)
-  const savedNumber = Number(saved)
-  if (typeof sent !== 'boolean' && !Number.isNaN(sentNumber) && !Number.isNaN(savedNumber) && !isBlank(sent)) {
-    return sentNumber === savedNumber
+  if (field === 'DateValue') {
+    const sentDay = calendarDay(sent)
+    return sentDay !== null && sentDay === calendarDay(saved)
   }
-  return String(sent) === String(saved)
+  if (isNumeric(sent) && isNumeric(saved)) {
+    return Number(sent) === Number(saved)
+  }
+  return String(sent).trim() === String(saved).trim()
 }
 
 const notSaved = (

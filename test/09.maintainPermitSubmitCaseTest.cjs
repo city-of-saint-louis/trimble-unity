@@ -935,6 +935,78 @@ describe('09 maintain permit submitCase', function () {
         expect((await readStatus('rb-fail')).status).to.equal('partial')
       })
 
+      /** Reads the sent rows back with some fields rewritten, as Permit might store them. */
+      const readBackWith = rewrite => {
+        responses[DETAIL_READ_PATH] = () => envelope(
+          lastCreateBody().CaseDataDetails.map(row => ({ ...row, CaObjectId: 42, ...rewrite(row) }))
+        )
+      }
+      const withDateDetail = () => {
+        responses['Pll/CaseDataGroup/GetWIPDefaultItemsForXml'].Value.push(
+          detailRow({ CaseDataDetailId: 105, DetailSequence: 5, DetailCode: 'START', DetailDesc: 'Start date', ItemValue: ['DATE_FLAG'] })
+        )
+      }
+
+      it('treats a number read back as a numeric string as the same value', async function () {
+        readBackWith(row => (row.DetailCode === 'SQFT' ? { NumberValue: '1200.00' } : {}))
+
+        const result = await submit({ dataDetails: { DESC: 'Build a deck', SQFT: 1200 } })
+
+        expect(result.status).to.equal('complete')
+      })
+
+      it('treats a date-only value read back with a time as the same day', async function () {
+        withDateDetail()
+        readBackWith(row => (row.DetailCode === 'START' ? { DateValue: '2026-01-05T00:00:00' } : {}))
+
+        const result = await submit({ dataDetails: { DESC: 'Build a deck', START: '2026-01-05' } })
+
+        expect(result.status).to.equal('complete')
+      })
+
+      it('treats a date read back in another format as the same day', async function () {
+        withDateDetail()
+        readBackWith(row => (row.DetailCode === 'START' ? { DateValue: '2026-01-05T12:00:00Z' } : {}))
+
+        const result = await submit({ dataDetails: { DESC: 'Build a deck', START: '2026-01-05' } })
+
+        expect(result.status).to.equal('complete')
+      })
+
+      it('treats a boolean yes/no read back as Y or Yes as the same answer', async function () {
+        for (const savedAnswer of ['Y', 'yes']) {
+          readBackWith(row => (row.DetailCode === 'OCC' ? { YesNoValue: savedAnswer } : {}))
+
+          const result = await submit({ dataDetails: { DESC: 'Build a deck', OCC: { yesNo: true } } })
+
+          expect(result.status, savedAnswer).to.equal('complete')
+        }
+      })
+
+      it('ignores trailing spaces on text read back', async function () {
+        readBackWith(row => (row.DetailCode === 'DESC' ? { TextValue: 'Build a deck ' } : {}))
+
+        const result = await submit()
+
+        expect(result.status).to.equal('complete')
+      })
+
+      it('still reports a text value whose case changed', async function () {
+        readBackWith(row => (row.DetailCode === 'DESC' ? { TextValue: 'BUILD A DECK' } : {}))
+
+        const result = await submit()
+
+        expect(result.status).to.equal('needsReview')
+      })
+
+      it('still reports a genuinely different yes/no answer', async function () {
+        readBackWith(row => (row.DetailCode === 'OCC' ? { YesNoValue: 'N' } : {}))
+
+        const result = await submit({ dataDetails: { DESC: 'Build a deck', OCC: { yesNo: true } } })
+
+        expect(result.status).to.equal('needsReview')
+      })
+
       it('filters detail rows to the case', async function () {
         responses[DETAIL_READ_PATH] = () => envelope(
           lastCreateBody().CaseDataDetails.map(row => ({ ...row, CaObjectId: 999 }))
