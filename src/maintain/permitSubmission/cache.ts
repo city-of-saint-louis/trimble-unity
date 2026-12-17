@@ -7,6 +7,7 @@ import type { SubmissionStatusFile } from './types'
 /** TUError codes for cache failures. */
 export const SUBMISSION_EXISTS_CODE = 200
 export const SUBMISSION_LOCKED_CODE = 201
+export const NOT_RESUBMITTABLE_CODE = 202
 
 const SUBMISSION_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/
 const MONTH_FOLDER_PATTERN = /^\d{4}-\d{2}$/

@@ -135,4 +135,6 @@ export type SubmissionListItem = {
 
 export type GetSubmissionOptions = { cacheDir: string; submissionId: string }
 
+export type ResubmitOptions = { cacheDir: string; submissionId: string; signal?: AbortSignal; createTimeoutMs?: number }
+
 export type SubmissionDetails = SubmissionStatusFile & { submission: PermitSubmission | null }

@@ -9,6 +9,7 @@ import {
   createSubmissionFolder,
   findSubmissionFolder,
   isLockStale,
+  NOT_RESUBMITTABLE_CODE,
   readJson,
   scanSubmissions,
   safeFileName,
@@ -22,6 +23,7 @@ import type {
   GetSubmissionOptions,
   ListSubmissionsOptions,
   PermitSubmission,
+  ResubmitOptions,
   SubmissionDetails,
   SubmissionIssue,
   SubmissionListItem,
@@ -53,6 +55,11 @@ const DETAIL_READ_CALL = 'Pll/CaseDataDetail/SearchObject'
 const DETAIL_READBACK_ROW_LIMIT = 5000
 const PREFERENCE_CALL = 'Ams/Designer/GlobalPreference'
 const TEMPLATE_DEFAULTS_CALL = 'permit.getTemplateDefaults'
+const SEARCH_CALL = 'Pll/CaseObject/Search'
+const BY_IDS_CALL = 'Pll/CaseObject/ByIds'
+/** A case created up to this long (5 minutes) before the attempt started still matches, to allow for clock skew. */
+const DUPLICATE_CLOCK_SKEW_MS = 300000
+const NOT_RESUBMITTABLE_STATUSES: ReadonlyArray<SubmissionStatusFile['status']> = ['complete', 'invalid', 'needsReview']
 
 type SubmitArguments = { cacheDir: string; submissionId: string }
 
@@ -388,7 +395,7 @@ async function createCaseStep(request: Request, input: CreateStepInput): Promise
 }
 
 const documentIssue = (
-  code: 'UPLOAD_FAILED' | 'UPLOAD_UNKNOWN' | 'LABEL_FAILED' | 'LABEL_NOT_PERMITTED',
+  code: 'UPLOAD_FAILED' | 'UPLOAD_UNKNOWN' | 'LABEL_FAILED' | 'LABEL_NOT_PERMITTED' | 'DUPLICATE_AMBIGUOUS',
   document: DocumentState,
   message: string,
   call: string,
@@ -480,48 +487,119 @@ export async function labelDocument(request: Request, document: DocumentState): 
 }
 
 /**
- * Uploads and labels every document of a created case, one at a time, saving status.json after each.
- * A label is only attempted once its upload is ok. The status stays partial; read-back sets the final one.
+ * After an unknown upload, looks for the file on the case before uploading it again.
+ * One unrecorded file with the same name is adopted (the document becomes ok); none leaves the
+ * document unknown so it is uploaded again. Returns an issue, and no upload must follow, when
+ * several files match or the case's files cannot be read.
+ */
+async function adoptLandedUpload(
+  readCaseFiles: () => Promise<any[]>,
+  statusFile: SubmissionStatusFile,
+  document: DocumentState
+): Promise<SubmissionIssue | null> {
+  let caseFiles: any[]
+  try {
+    caseFiles = await readCaseFiles()
+  } catch (error) {
+    return documentIssue(
+      'UPLOAD_UNKNOWN',
+      document,
+      `Could not check whether the earlier upload of document ${document.index} landed, so it was not uploaded again.`,
+      DOCUMENTS_READ_CALL,
+      permitMessageOf(error)
+    )
+  }
+
+  const recordedIds = new Set(statusFile.documents.map(item => item.caRelDocId).filter(id => id !== null))
+  const candidates = caseFiles.filter(
+    file => file?.name === document.fileName && Number.isInteger(Number(file?.reldocsId)) && !recordedIds.has(Number(file.reldocsId))
+  )
+  if (candidates.length > 1) {
+    return documentIssue(
+      'DUPLICATE_AMBIGUOUS',
+      document,
+      `${candidates.length} files named like document ${document.index} are attached to the case, so a person must check which one is the earlier upload.`,
+      DOCUMENTS_READ_CALL
+    )
+  }
+  if (candidates.length === 1) {
+    document.caRelDocId = Number(candidates[0].reldocsId)
+    document.uploadState = 'ok'
+  }
+  return null
+}
+
+/**
+ * Uploads one document from its cached file, saving it as unknown before the call.
+ * Returns the issue it raised, or null when the upload is ok.
+ */
+async function uploadCachedDocument(
+  upload: Upload,
+  folder: string,
+  statusFile: SubmissionStatusFile,
+  document: DocumentState,
+  issues: SubmissionIssue[],
+  contentType?: string
+): Promise<SubmissionIssue | null> {
+  // Saved before the call: a crash during the upload leaves the document unknown.
+  document.uploadState = 'unknown'
+  await saveStatus(folder, statusFile, statusFile.status, issues)
+
+  let bytes: Buffer
+  try {
+    bytes = await readFile(path.join(folder, document.cachedFile))
+  } catch (error) {
+    document.uploadState = 'failed'
+    return documentIssue(
+      'UPLOAD_FAILED',
+      document,
+      `The cached file for document ${document.index} could not be read, so it was not uploaded.`,
+      UPLOAD_CALL,
+      permitMessageOf(error)
+    )
+  }
+  return uploadDocument(upload, statusFile.caObjectId as number, document, bytes, contentType)
+}
+
+/**
+ * Uploads and labels the documents of a created case that are not yet ok, one at a time, saving
+ * status.json after each. A document already uploaded is only labelled; one whose upload was
+ * unknown is first looked for on the case. A label is only attempted once its upload is ok.
+ * The status is left as it was; read-back sets the final one.
  */
 async function documentsStep(transport: SubmissionTransport, folder: string, statusFile: SubmissionStatusFile, submission: PermitSubmission): Promise<void> {
   const caObjectId = statusFile.caObjectId as number
-  const issues = [...statusFile.issues]
+  let issues = [...statusFile.issues]
+
+  // Read at most once, and only when an unknown upload needs checking.
+  let caseFilesRead: Promise<any[]> | null = null
+  const readCaseFiles = (): Promise<any[]> => {
+    caseFilesRead ??= transport
+      .request(DOCUMENTS_READ_CALL, { CaObjectId: caObjectId })
+      .then(response => (Array.isArray(response?.files) ? response.files : []))
+    return caseFilesRead
+  }
 
   for (const document of statusFile.documents) {
-    const contentType = submission.documents?.[document.index]?.contentType
-
-    // Saved before the call: a crash during the upload leaves the document unknown.
-    document.uploadState = 'unknown'
-    await saveStatus(folder, statusFile, statusFile.status, issues)
-
-    let bytes: Buffer | null = null
-    let readError: unknown
-    try {
-      bytes = await readFile(path.join(folder, document.cachedFile))
-    } catch (error) {
-      readError = error
+    if (document.uploadState === 'ok' && document.labelState === 'ok') {
+      continue
     }
+    // A document being redone drops the issues from its earlier attempt.
+    issues = issues.filter(item => item.section !== 'documents' || item.index !== document.index)
 
-    let uploadProblem: SubmissionIssue | null
-    if (bytes === null) {
-      document.uploadState = 'failed'
-      uploadProblem = documentIssue(
-        'UPLOAD_FAILED',
-        document,
-        `The cached file for document ${document.index} could not be read, so it was not uploaded.`,
-        UPLOAD_CALL,
-        permitMessageOf(readError)
-      )
-    } else {
-      uploadProblem = await uploadDocument(transport.upload, caObjectId, document, bytes, contentType)
+    let problem: SubmissionIssue | null = null
+    if (document.uploadState === 'unknown') {
+      problem = await adoptLandedUpload(readCaseFiles, statusFile, document)
     }
-    if (uploadProblem !== null) {
-      issues.push(uploadProblem)
-    } else {
-      const labelProblem = await labelDocument(transport.request, document)
-      if (labelProblem !== null) {
-        issues.push(labelProblem)
-      }
+    if (problem === null && document.uploadState !== 'ok') {
+      const contentType = submission.documents?.[document.index]?.contentType
+      problem = await uploadCachedDocument(transport.upload, folder, statusFile, document, issues, contentType)
+    }
+    if (problem === null) {
+      problem = await labelDocument(transport.request, document)
+    }
+    if (problem !== null) {
+      issues.push(problem)
     }
     await saveStatus(folder, statusFile, statusFile.status, issues)
   }
@@ -543,8 +621,11 @@ async function readDetailRows(request: Request, caObjectId: number): Promise<any
 
 const valueRowsOf = (response: any): any[] => (Array.isArray(response?.Value) ? response.Value : [])
 
-/** Final status: needsReview beats partial, which beats complete. */
+/** Final status: needsReview beats partial, which beats complete. An ambiguous earlier upload needs review too. */
 function finalStatusOf(statusFile: SubmissionStatusFile): SubmissionStatusFile['status'] {
+  if (statusFile.issues.some(item => item.code === 'DUPLICATE_AMBIGUOUS')) {
+    return 'needsReview'
+  }
   const verificationErrors = statusFile.issues.filter(item => item.section === 'verification' && item.severity === 'error')
   const caseDataSets = ['addresses', 'people', 'dataDetails']
   if (verificationErrors.some(item => item.dataSet !== undefined && caseDataSets.includes(item.dataSet))) {
@@ -600,6 +681,204 @@ async function readBackStep(
 
   statusFile.issues = issues
   await saveStatus(folder, statusFile, finalStatusOf(statusFile), issues)
+}
+
+type RunFromRulesInput = {
+  folder: string
+  statusFile: SubmissionStatusFile
+  /** The submission as saved; document bytes are read from the cached files. */
+  submission: PermitSubmission
+  documentSizes: number[]
+  signal?: AbortSignal
+  createTimeoutMs?: number
+}
+
+/**
+ * Loads the rules, validates, creates the case, then uploads documents and reads the case back.
+ * Used by submitCase and by resubmit for a submission whose case was never created.
+ */
+async function runFromRules(transport: SubmissionTransport, input: RunFromRulesInput): Promise<void> {
+  const { folder, statusFile, submission, documentSizes, signal, createTimeoutMs } = input
+
+  const loaded = await loadRules(transport, submission.busCaseId)
+  if (!loaded.ok) {
+    await saveStatus(folder, statusFile, 'failed', [loaded.issue])
+    return
+  }
+
+  const issues = validateSubmission(submission, { ...loaded.rules, documentSizes })
+  if (hasBlockingIssue(issues)) {
+    await saveStatus(folder, statusFile, 'invalid', issues)
+    return
+  }
+
+  if (signal?.aborted) {
+    await saveStatus(folder, statusFile, 'pending', [
+      ...issues,
+      {
+        section: 'submission',
+        code: 'ABORTED',
+        severity: 'error',
+        message: 'The submission was aborted before the create call.'
+      }
+    ])
+    return
+  }
+
+  const { template } = loaded.rules
+  await createCaseStep(transport.request, { folder, statusFile, submission, template, issues, createTimeoutMs })
+  if (statusFile.caObjectId !== null) {
+    await documentsStep(transport, folder, statusFile, submission)
+    await readBackStep(transport.request, folder, statusFile, buildIntakePayload(submission, template))
+  }
+}
+
+type EarlierCaseCheck =
+  | { outcome: 'adopt'; caObjectId: number; caseNumber: string | null }
+  | { outcome: 'none' }
+  | { outcome: 'ambiguous'; issue: SubmissionIssue }
+
+const ambiguousCase = (message: string, call?: string, permitMessage?: string): EarlierCaseCheck => ({
+  outcome: 'ambiguous',
+  issue: { section: 'case', dataSet: 'case', code: 'DUPLICATE_AMBIGUOUS', severity: 'error', message, call, permitMessage }
+})
+
+/**
+ * After an unknown create, looks for the case the earlier attempt may have made.
+ * Search's CaseName filter matches partially and it has no BusCaseId filter, so it is only a first
+ * pass: the ByIds rows must match the name exactly, have the same BusCaseId and be created no
+ * earlier than the attempt's start less the clock-skew allowance.
+ * If either call fails the check could not run, which is ambiguous: the case is never sent blind.
+ */
+async function findEarlierCase(
+  request: Request,
+  submission: PermitSubmission,
+  attemptStartedAt: string | null
+): Promise<EarlierCaseCheck> {
+  const { caseName, busCaseId } = submission
+  if (typeof caseName !== 'string' || caseName.trim() === '') {
+    return ambiguousCase('The submission has no caseName, so a case made by the earlier attempt cannot be matched.')
+  }
+  const attemptStartTime = Date.parse(attemptStartedAt ?? '')
+  if (Number.isNaN(attemptStartTime)) {
+    return ambiguousCase('The earlier attempt has no start time, so a case made by it cannot be matched.')
+  }
+
+  let caseRows: any[]
+  try {
+    const searchResponse = await tagCall(SEARCH_CALL, request(SEARCH_CALL, { CaseName: caseName }))
+    const caObjectIds = valueRowsOf(searchResponse).filter(id => Number.isInteger(id))
+    if (caObjectIds.length === 0) {
+      return { outcome: 'none' }
+    }
+    caseRows = valueRowsOf(await tagCall(BY_IDS_CALL, request(BY_IDS_CALL, { CaObjectIds: caObjectIds })))
+  } catch (failure: any) {
+    const call: string | undefined = failure?.call
+    return ambiguousCase(
+      `The duplicate check could not run${call ? ` (${call})` : ''}, so the case was not sent again.`,
+      call,
+      permitMessageOf(failure?.error ?? failure)
+    )
+  }
+
+  const earliestTime = attemptStartTime - DUPLICATE_CLOCK_SKEW_MS
+  const sameCase = caseRows.filter(row => row?.CaseName === caseName && Number(row?.BusCaseId) === busCaseId)
+  // A row whose DateCreated cannot be read might be the earlier attempt's case, so it counts as a match.
+  const matches = sameCase.filter(row => {
+    const createdTime = Date.parse(row?.DateCreated)
+    return Number.isNaN(createdTime) || createdTime >= earliestTime
+  })
+  if (matches.length === 0) {
+    return { outcome: 'none' }
+  }
+  const [match] = matches
+  if (matches.length > 1 || typeof match.CaObjectId !== 'number' || Number.isNaN(Date.parse(match.DateCreated))) {
+    return ambiguousCase(
+      `${matches.length} case(s) named "${caseName}" may have been made by the earlier attempt, so a person must check.`,
+      BY_IDS_CALL
+    )
+  }
+  return { outcome: 'adopt', caObjectId: match.CaObjectId, caseNumber: match.CaseNumber ?? null }
+}
+
+/**
+ * Finishes a case that already exists: documents not yet ok, then read-back.
+ * Read-back compares with the intake payload, so the template is loaded again first.
+ */
+async function continueCreatedCase(
+  transport: SubmissionTransport,
+  folder: string,
+  statusFile: SubmissionStatusFile,
+  submission: PermitSubmission
+): Promise<void> {
+  statusFile.issues = statusFile.issues.filter(item => item.section !== 'template')
+  await documentsStep(transport, folder, statusFile, submission)
+
+  let template: TemplateDefaults
+  try {
+    template = await transport.getTemplateDefaults(submission.busCaseId)
+  } catch (error) {
+    const templateIssue: SubmissionIssue = {
+      section: 'template',
+      code: 'TEMPLATE_LOAD_FAILED',
+      severity: 'error',
+      message: `Could not load the template (${TEMPLATE_DEFAULTS_CALL}), so the case was not read back.`,
+      call: TEMPLATE_DEFAULTS_CALL,
+      permitMessage: permitMessageOf(error)
+    }
+    statusFile.issues = [...statusFile.issues, templateIssue]
+    let status: SubmissionStatusFile['status'] = 'partial'
+    if (finalStatusOf(statusFile) === 'needsReview') {
+      status = 'needsReview'
+    }
+    await saveStatus(folder, statusFile, status, statusFile.issues)
+    return
+  }
+  await readBackStep(transport.request, folder, statusFile, buildIntakePayload(submission, template))
+}
+
+async function readStatusFile(folder: string, submissionId: string): Promise<SubmissionStatusFile> {
+  try {
+    return await readJson<SubmissionStatusFile>(path.join(folder, 'status.json'))
+  } catch (error: any) {
+    if (error?.code === 'ENOENT' || error instanceof SyntaxError) {
+      throw new Error(`The status.json for submission "${submissionId}" is missing or unreadable.`)
+    }
+    throw error
+  }
+}
+
+async function readSubmissionFile(folder: string, submissionId: string): Promise<PermitSubmission> {
+  try {
+    return await readJson<PermitSubmission>(path.join(folder, 'submission.json'))
+  } catch (error: any) {
+    if (error?.code === 'ENOENT' || error instanceof SyntaxError) {
+      throw new Error(`The submission.json for submission "${submissionId}" is missing or unreadable.`)
+    }
+    throw error
+  }
+}
+
+/** The size of each cached document file, needed to validate again. A missing file rejects. */
+async function cachedDocumentSizes(folder: string, statusFile: SubmissionStatusFile): Promise<number[]> {
+  const documentSizes: number[] = []
+  for (const document of statusFile.documents) {
+    try {
+      documentSizes[document.index] = (await stat(path.join(folder, document.cachedFile))).size
+    } catch (error: any) {
+      if (error?.code === 'ENOENT') {
+        throw new Error(`The cached file for document ${document.index} of submission "${statusFile.submissionId}" is missing.`)
+      }
+      throw error
+    }
+  }
+  return documentSizes
+}
+
+function assertResubmittable(statusFile: SubmissionStatusFile): void {
+  if (NOT_RESUBMITTABLE_STATUSES.includes(statusFile.status)) {
+    throw new TUError(NOT_RESUBMITTABLE_CODE, `NOT_RESUBMITTABLE: ${statusFile.status}`)
+  }
 }
 
 /** Builds the public submission functions from the three transport functions. */
@@ -680,45 +959,14 @@ export function createSubmissionService(transport: SubmissionTransport) {
     const releaseLock = await acquireLock(folder)
     try {
       const { statusFile, documentSizes } = await writeSubmissionCache(folder, submissionId, submission, createdAt)
-
-      const loaded = await loadRules(transport, submission.busCaseId)
-      if (!loaded.ok) {
-        await saveStatus(folder, statusFile, 'failed', [loaded.issue])
-        return buildResult(statusFile)
-      }
-
-      const issues = validateSubmission(submission, { ...loaded.rules, documentSizes })
-      if (hasBlockingIssue(issues)) {
-        await saveStatus(folder, statusFile, 'invalid', issues)
-        return buildResult(statusFile)
-      }
-
-      if (options.signal?.aborted) {
-        await saveStatus(folder, statusFile, 'pending', [
-          ...issues,
-          {
-            section: 'submission',
-            code: 'ABORTED',
-            severity: 'error',
-            message: 'The submission was aborted before the create call.'
-          }
-        ])
-        return buildResult(statusFile)
-      }
-
-      const { template } = loaded.rules
-      await createCaseStep(transport.request, {
+      await runFromRules(transport, {
         folder,
         statusFile,
         submission,
-        template,
-        issues,
+        documentSizes,
+        signal: options.signal,
         createTimeoutMs: options.createTimeoutMs
       })
-      if (statusFile.caObjectId !== null) {
-        await documentsStep(transport, folder, statusFile, submission)
-        await readBackStep(transport.request, folder, statusFile, buildIntakePayload(submission, template))
-      }
       return buildResult(statusFile)
     } finally {
       await releaseLock()
@@ -753,15 +1001,7 @@ export function createSubmissionService(transport: SubmissionTransport) {
       return null
     }
 
-    let statusFile: SubmissionStatusFile
-    try {
-      statusFile = await readJson<SubmissionStatusFile>(path.join(folder, 'status.json'))
-    } catch (error: any) {
-      if (error?.code === 'ENOENT' || error instanceof SyntaxError) {
-        throw new Error(`The status.json for submission "${submissionId}" is missing or unreadable.`)
-      }
-      throw error
-    }
+    const statusFile = await readStatusFile(folder, submissionId)
 
     let submission: PermitSubmission | null = null
     try {
@@ -774,5 +1014,65 @@ export function createSubmissionService(transport: SubmissionTransport) {
     return { ...statusFile, submission }
   }
 
-  return { submitCase, listSubmissions, getSubmission }
+  /**
+   * Continues a cached submission from its saved status, with the same result shape as submitCase.
+   * - `pending` or `failed`: runs again from rule loading.
+   * - `sending` or `unknown`: looks for a case made by the earlier attempt before sending again.
+   * - `partial`: redoes the documents that are not ok, then reads the case back.
+   * - `complete`, `invalid`, `needsReview`: rejects with NOT_RESUBMITTABLE.
+   * A pending or sending status seen while holding the lock was left by a crashed call.
+   */
+  async function resubmit(options: ResubmitOptions): Promise<SubmissionResult> {
+    const cacheDir = assertCacheDir(options?.cacheDir)
+    const { submissionId } = options
+    assertSubmissionId(submissionId)
+
+    const folder = await findSubmissionFolder(cacheDir, submissionId)
+    if (folder === null) {
+      throw new Error(`No cached submission has the id "${submissionId}".`)
+    }
+    assertResubmittable(await readStatusFile(folder, submissionId))
+    const submission = await readSubmissionFile(folder, submissionId)
+
+    const releaseLock = await acquireLock(folder)
+    try {
+      // Read again under the lock: another call may have finished this submission meanwhile.
+      const statusFile = await readStatusFile(folder, submissionId)
+      assertResubmittable(statusFile)
+
+      if (statusFile.caObjectId !== null) {
+        await continueCreatedCase(transport, folder, statusFile, submission)
+        return buildResult(statusFile)
+      }
+
+      if (statusFile.status === 'sending' || statusFile.status === 'unknown') {
+        const earlierCase = await findEarlierCase(transport.request, submission, statusFile.attemptStartedAt)
+        if (earlierCase.outcome === 'ambiguous') {
+          await saveStatus(folder, statusFile, 'needsReview', [...statusFile.issues, earlierCase.issue])
+          return buildResult(statusFile)
+        }
+        if (earlierCase.outcome === 'adopt') {
+          statusFile.caObjectId = earlierCase.caObjectId
+          statusFile.caseNumber = earlierCase.caseNumber
+          await saveStatus(folder, statusFile, 'partial', statusFile.issues.filter(item => item.section !== 'case'))
+          await continueCreatedCase(transport, folder, statusFile, submission)
+          return buildResult(statusFile)
+        }
+      }
+
+      await runFromRules(transport, {
+        folder,
+        statusFile,
+        submission,
+        documentSizes: await cachedDocumentSizes(folder, statusFile),
+        signal: options.signal,
+        createTimeoutMs: options.createTimeoutMs
+      })
+      return buildResult(statusFile)
+    } finally {
+      await releaseLock()
+    }
+  }
+
+  return { submitCase, listSubmissions, getSubmission, resubmit }
 }
