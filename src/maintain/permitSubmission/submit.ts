@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { copyFile, stat, writeFile } from 'node:fs/promises'
+import { copyFile, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { TUError } from '../../error'
 import type { TemplateDefaults } from '../permitTemplateDefaults'
@@ -27,13 +27,14 @@ type Upload = (servicePath: string, form: FormData, options?: { timeoutMs?: numb
 
 export type SubmissionTransport = {
   request: Request
-  // Not used until documents are uploaded (a later task).
   upload: Upload
   getTemplateDefaults: (busCaseId: number) => Promise<TemplateDefaults>
 }
 
 const CREATE_CALL = 'Pll/Case/CreateFromIntake'
 const DEFAULT_CREATE_TIMEOUT_MS = 120000
+const UPLOAD_CALL = 'Pll/CaseRelDocs/Add'
+const LABEL_CALL = 'Pll/CaseRelDocs/Update'
 const DOC_LABEL_CALL = 'Pll/BusCaseDocLabel/GetByBusCaseId'
 const PREFERENCE_CALL = 'Ams/Designer/GlobalPreference'
 const TEMPLATE_DEFAULTS_CALL = 'permit.getTemplateDefaults'
@@ -323,7 +324,7 @@ const createIssue = (code: 'CREATE_FAILED' | 'CREATE_UNKNOWN', message: string, 
 /**
  * Sends CreateFromIntake and records the outcome in status.json.
  * Writes `sending` first, so a crash during the call is later treated as unknown.
- * On success the status is left at `complete`; later steps will refine it.
+ * On success the status is left at `complete`; the documents step then refines it.
  */
 async function createCaseStep(request: Request, input: CreateStepInput): Promise<void> {
   const { folder, statusFile, submission, template, issues, createTimeoutMs } = input
@@ -363,8 +364,128 @@ async function createCaseStep(request: Request, input: CreateStepInput): Promise
 
   statusFile.caObjectId = created.caObjectId
   statusFile.caseNumber = created.caseNumber
-  // Interim: documents and read-back are added in later tasks, which will set the final status.
+  // Interim: the documents step settles the status; read-back is added in a later task.
   await saveStatus(folder, statusFile, 'complete', issues)
+}
+
+const documentIssue = (
+  code: 'UPLOAD_FAILED' | 'UPLOAD_UNKNOWN' | 'LABEL_FAILED' | 'LABEL_NOT_PERMITTED',
+  document: DocumentState,
+  message: string,
+  call: string,
+  permitMessage?: string
+): SubmissionIssue => ({
+  section: 'documents',
+  dataSet: 'documents',
+  index: document.index,
+  code,
+  severity: 'error',
+  message,
+  call,
+  permitMessage
+})
+
+/**
+ * Uploads one document to an existing case and records the outcome on `document`.
+ * Returns the issue it raised, or null when the upload is ok. Never throws for a Permit or network error.
+ */
+export async function uploadDocument(
+  upload: Upload,
+  caObjectId: number,
+  document: DocumentState,
+  bytes: Buffer,
+  contentType?: string
+): Promise<SubmissionIssue | null> {
+  const form = new FormData()
+  form.append('file', new Blob([bytes], { type: contentType ?? 'application/octet-stream' }), document.fileName)
+  form.append('data', JSON.stringify({ CaObjectId: caObjectId, DocName: document.fileName, LocationType: '' }))
+
+  let response: any
+  try {
+    response = await upload(UPLOAD_CALL, form)
+  } catch (error) {
+    const permitMessage = permitMessageOf(error)
+    if (classifyFailure(error) === 'failed') {
+      document.uploadState = 'failed'
+      return documentIssue('UPLOAD_FAILED', document, `Permit refused the upload of document ${document.index}.`, UPLOAD_CALL, permitMessage)
+    }
+    document.uploadState = 'unknown'
+    return documentIssue(
+      'UPLOAD_UNKNOWN',
+      document,
+      `The upload of document ${document.index} ended without an answer, so the file may or may not be attached.`,
+      UPLOAD_CALL,
+      permitMessage
+    )
+  }
+
+  const caRelDocId = Number(response?.files?.[0]?.reldocsId)
+  if (!Number.isInteger(caRelDocId)) {
+    document.uploadState = 'unknown'
+    return documentIssue(
+      'UPLOAD_UNKNOWN',
+      document,
+      `Permit answered the upload of document ${document.index} without a document id, so the file may or may not be attached.`,
+      UPLOAD_CALL
+    )
+  }
+  document.caRelDocId = caRelDocId
+  document.uploadState = 'ok'
+  return null
+}
+
+/**
+ * Gives an uploaded document its label and records the outcome on `document`.
+ * Returns the issue it raised, or null when the label is ok.
+ */
+export async function labelDocument(request: Request, document: DocumentState): Promise<SubmissionIssue | null> {
+  try {
+    await request(LABEL_CALL, { CaRelDocId: document.caRelDocId, LabelText: document.labelText })
+  } catch (error) {
+    const permitMessage = permitMessageOf(error)
+    if (permitMessage !== undefined && /no permissions/i.test(permitMessage)) {
+      document.labelState = 'notPermitted'
+      return documentIssue(
+        'LABEL_NOT_PERMITTED',
+        document,
+        `Permit would not label document ${document.index}: the API user's security role needs the "Related Documents \u2013 Edit" function.`,
+        LABEL_CALL,
+        permitMessage
+      )
+    }
+    document.labelState = 'failed'
+    return documentIssue('LABEL_FAILED', document, `Permit could not label document ${document.index}.`, LABEL_CALL, permitMessage)
+  }
+  document.labelState = 'ok'
+  return null
+}
+
+/**
+ * Uploads and labels every document of a created case, one at a time, saving status.json after each.
+ * A label is only attempted once its upload is ok. The final status is partial if any step is not ok.
+ */
+async function documentsStep(transport: SubmissionTransport, folder: string, statusFile: SubmissionStatusFile, submission: PermitSubmission): Promise<void> {
+  const caObjectId = statusFile.caObjectId as number
+  const issues = [...statusFile.issues]
+
+  for (const document of statusFile.documents) {
+    const bytes = await readFile(path.join(folder, document.cachedFile))
+    const contentType = submission.documents?.[document.index]?.contentType
+
+    const uploadProblem = await uploadDocument(transport.upload, caObjectId, document, bytes, contentType)
+    if (uploadProblem !== null) {
+      issues.push(uploadProblem)
+    } else {
+      const labelProblem = await labelDocument(transport.request, document)
+      if (labelProblem !== null) {
+        issues.push(labelProblem)
+      }
+    }
+    await saveStatus(folder, statusFile, statusFile.status, issues)
+  }
+
+  const allOk = statusFile.documents.every(document => document.uploadState === 'ok' && document.labelState === 'ok')
+  await saveStatus(folder, statusFile, allOk ? 'complete' : 'partial', issues)
 }
 
 /** Builds the public submission functions from the three transport functions. */
@@ -416,6 +537,9 @@ export function createSubmissionService(transport: SubmissionTransport) {
         issues,
         createTimeoutMs: options.createTimeoutMs
       })
+      if (statusFile.caObjectId !== null) {
+        await documentsStep(transport, folder, statusFile, submission)
+      }
       return buildResult(statusFile)
     } finally {
       await releaseLock()

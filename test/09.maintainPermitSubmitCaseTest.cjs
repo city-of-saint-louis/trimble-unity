@@ -154,6 +154,11 @@ describe('09 maintain permit submitCase', function () {
 
   describe('Maintain: permit.submitCase (offline)', function () {
     const CREATE_PATH = 'Pll/Case/CreateFromIntake'
+    const ADD_PATH = 'Pll/CaseRelDocs/Add'
+    const UPDATE_PATH = 'Pll/CaseRelDocs/Update'
+
+    /** CaseRelDocs/Add answers with a files list rather than a Value. */
+    const uploadReply = reldocsId => ({ ...OK, files: [{ name: 'plan.pdf', size: 14, reldocsId }] })
 
     /** A detail row as GetWIPDefaultItemsForXml returns it; only the fields the SDK reads. */
     const detailRow = fields => ({
@@ -230,6 +235,8 @@ describe('09 maintain permit submitCase', function () {
     beforeEach(function () {
       installTemplate()
       responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
+      responses[ADD_PATH] = uploadReply(7)
+      responses[UPDATE_PATH] = envelope(null)
     })
 
     describe('arguments and cache', function () {
@@ -292,7 +299,7 @@ describe('09 maintain permit submitCase', function () {
         expect(savedFile.equals(Buffer.from('%PDF-synthetic'))).to.equal(true)
         const status = JSON.parse(await fs.readFile(path.join(folder, 'status.json'), 'utf8'))
         expect(status).to.include({ submissionId: 'form-1', attempts: 1, caObjectId: 42 })
-        expect(status.documents[0]).to.include({ labelText: 'Site Plan', cachedFile: 'files/0-plan.pdf', uploadState: 'pending' })
+        expect(status.documents[0]).to.include({ labelText: 'Site Plan', cachedFile: 'files/0-plan.pdf', uploadState: 'ok' })
         expect(result.submissionId).to.equal('form-1')
         const lockExists = await fs.access(path.join(folder, 'lock')).then(() => true, () => false)
         expect(lockExists).to.equal(false)
@@ -657,6 +664,111 @@ describe('09 maintain permit submitCase', function () {
         expect(result.issues.map(item => item.code)).to.include('ABORTED')
         expect(createCalls()).to.equal(0)
         expect((await readStatus('aborted')).status).to.equal('pending')
+      })
+    })
+
+    describe('documents', function () {
+      const statusPathOf = submissionId => {
+        const now = new Date().toISOString()
+        return path.join(cacheDir, now.slice(0, 7), now.slice(8, 10), submissionId, 'status.json')
+      }
+      const readStatus = async submissionId => JSON.parse(await fs.readFile(statusPathOf(submissionId), 'utf8'))
+      const callsTo = suffix => requests.filter(captured => captured.path.endsWith(suffix))
+      const twoDocuments = () => ({
+        documents: [
+          { label: 'Site Plan', fileName: 'plan.pdf', content: Buffer.from('%PDF-one') },
+          { label: 'Photos', fileName: 'photo.txt', content: Buffer.from('two') }
+        ]
+      })
+
+      it('uploads each document then labels it', async function () {
+        const result = await submit({}, { submissionId: 'docs-ok' })
+
+        expect(result.status).to.equal('complete')
+        expect(result.sections.documents[0]).to.include({ index: 0, labelText: 'Site Plan', fileName: 'plan.pdf' })
+        expect(result.sections.documents[0].upload).to.deep.equal({ ok: true, caRelDocId: 7 })
+        expect(result.sections.documents[0].label).to.deep.equal({ ok: true })
+        const upload = callsTo(ADD_PATH)[0]
+        expect(upload.rawBody).to.include('name="file"; filename="plan.pdf"')
+        expect(upload.rawBody).to.include('application/octet-stream')
+        expect(upload.rawBody).to.include('{"CaObjectId":42,"DocName":"plan.pdf","LocationType":""}')
+        expect(callsTo(UPDATE_PATH)[0].data).to.deep.equal({ CaRelDocId: 7, LabelText: 'Site Plan' })
+        const status = await readStatus('docs-ok')
+        expect(status.documents[0]).to.include({ uploadState: 'ok', labelState: 'ok', caRelDocId: 7 })
+      })
+
+      it('sends the document contentType as the part type', async function () {
+        await submit({ documents: [{ label: 'Site Plan', fileName: 'plan.pdf', content: Buffer.from('x'), contentType: 'application/pdf' }] })
+
+        expect(callsTo(ADD_PATH)[0].rawBody).to.include('Content-Type: application/pdf')
+      })
+
+      it('records UPLOAD_FAILED and keeps going with the next document', async function () {
+        let addCount = 0
+        responses[ADD_PATH] = () => {
+          addCount += 1
+          if (addCount === 1) {
+            return { Status: 1, Message: 'Upload refused', ErrorMessages: [] }
+          }
+          return uploadReply(9)
+        }
+
+        const result = await submit(twoDocuments(), { submissionId: 'up-failed' })
+
+        expect(result.status).to.equal('partial')
+        expect(result.sections.documents[0].upload).to.deep.equal({ ok: false, caRelDocId: null })
+        expect(result.sections.documents[1].upload).to.deep.equal({ ok: true, caRelDocId: 9 })
+        const found = result.issues.find(item => item.code === 'UPLOAD_FAILED')
+        expect(found).to.include({ section: 'documents', index: 0, severity: 'error', permitMessage: 'Upload refused' })
+        expect(callsTo(UPDATE_PATH)).to.have.length(1)
+        const status = await readStatus('up-failed')
+        expect(status.documents[0]).to.include({ uploadState: 'failed', labelState: 'pending' })
+      })
+
+      it('records UPLOAD_UNKNOWN for HTTP 502', async function () {
+        responses[ADD_PATH] = { httpStatus: 502 }
+
+        const result = await submit({}, { submissionId: 'up-unknown' })
+
+        expect(result.status).to.equal('partial')
+        expect(result.issues.map(item => item.code)).to.include('UPLOAD_UNKNOWN')
+        expect((await readStatus('up-unknown')).documents[0].uploadState).to.equal('unknown')
+        expect(callsTo(UPDATE_PATH)).to.have.length(0)
+      })
+
+      it('records LABEL_NOT_PERMITTED when Permit answers No permissions', async function () {
+        responses[UPDATE_PATH] = { Status: 1, Message: 'No permissions to perform this action.', ErrorMessages: [] }
+
+        const result = await submit({}, { submissionId: 'no-perm' })
+
+        expect(result.status).to.equal('partial')
+        const found = result.issues.find(item => item.code === 'LABEL_NOT_PERMITTED')
+        expect(found).to.include({ section: 'documents', index: 0 })
+        expect(found.message).to.include('Related Documents')
+        expect(result.sections.documents[0].upload.ok).to.equal(true)
+        expect(result.sections.documents[0].label.ok).to.equal(false)
+        const status = await readStatus('no-perm')
+        expect(status.documents[0]).to.include({ uploadState: 'ok', labelState: 'notPermitted' })
+        expect(status.status).to.equal('partial')
+      })
+
+      it('records LABEL_FAILED for other label errors', async function () {
+        responses[UPDATE_PATH] = { Status: 1, Message: 'Label is retired.', ErrorMessages: [] }
+
+        const result = await submit({}, { submissionId: 'label-failed' })
+
+        expect(result.status).to.equal('partial')
+        const found = result.issues.find(item => item.code === 'LABEL_FAILED')
+        expect(found).to.include({ permitMessage: 'Label is retired.' })
+        expect((await readStatus('label-failed')).documents[0].labelState).to.equal('failed')
+      })
+
+      it('sends no uploads when the case was not created', async function () {
+        responses[CREATE_PATH] = { Status: 1, Message: 'Refused', ErrorMessages: [] }
+
+        await submit()
+
+        expect(callsTo(ADD_PATH)).to.have.length(0)
       })
     })
   })
