@@ -1737,6 +1737,150 @@ describe('09 maintain permit submitCase', function () {
       })
     })
 
+    describe('submission lock', function () {
+      /**
+       * The lock functions are not exported from the package, so cache.ts is transpiled from src and
+       * loaded directly; that lets two claims run against the same stale lock without timing tricks.
+       */
+      function loadSourceModule (sourceFile) {
+        const ts = require('typescript')
+        const Module = require('node:module')
+        const { readFileSync, existsSync } = require('node:fs')
+        const { outputText } = ts.transpileModule(readFileSync(sourceFile, 'utf8'), {
+          compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true }
+        })
+        const loaded = new Module(sourceFile, module)
+        loaded.filename = sourceFile
+        loaded.paths = Module._nodeModulePaths(path.dirname(sourceFile))
+        loaded.require = request => {
+          const sourceCandidate = path.resolve(path.dirname(sourceFile), `${request}.ts`)
+          if (request.startsWith('.') && existsSync(sourceCandidate)) {
+            return loadSourceModule(sourceCandidate)
+          }
+          return Module.prototype.require.call(loaded, request)
+        }
+        loaded._compile(outputText, sourceFile)
+        return loaded.exports
+      }
+
+      const cache = loadSourceModule(path.join(__dirname, '..', 'src', 'maintain', 'permitSubmission', 'cache.ts'))
+      const FIFTEEN_MINUTES_MS = 15 * 60000
+
+      let folder
+      let lockFile
+      beforeEach(async function () {
+        folder = path.join(cacheDir, '2026-12', '17', 'locked')
+        lockFile = path.join(folder, 'lock')
+        await fs.mkdir(folder, { recursive: true })
+      })
+
+      const ageFile = async (file, minutes) => {
+        const past = new Date(Date.now() - minutes * 60000)
+        await fs.utimes(file, past, past)
+      }
+
+      it('writes a random token into the lock file', async function () {
+        const lock = await cache.acquireLock(folder)
+
+        const token = await fs.readFile(lockFile, 'utf8')
+        await lock.release()
+
+        expect(token).to.match(/^[0-9a-f]{32}$/)
+        expect(await fs.access(lockFile).then(() => true, () => false)).to.equal(false)
+      })
+
+      it('leaves a lock whose token is not its own when releasing', async function () {
+        const lock = await cache.acquireLock(folder)
+        await fs.writeFile(lockFile, 'another-callers-token')
+
+        await lock.release()
+
+        expect(await fs.readFile(lockFile, 'utf8')).to.equal('another-callers-token')
+      })
+
+      it('refreshes the lock time', async function () {
+        const lock = await cache.acquireLock(folder)
+        await ageFile(lockFile, 10)
+
+        await lock.refresh()
+
+        const lockAgeMs = Date.now() - (await fs.stat(lockFile)).mtimeMs
+        await lock.release()
+        expect(lockAgeMs).to.be.lessThan(60000)
+      })
+
+      it('lets only one of two callers claim the same stale lock', async function () {
+        await fs.writeFile(lockFile, 'crashed-callers-token')
+        await ageFile(lockFile, 20)
+
+        const outcomes = await Promise.all([
+          cache.claimStaleLock(lockFile, FIFTEEN_MINUTES_MS),
+          cache.claimStaleLock(lockFile, FIFTEEN_MINUTES_MS)
+        ])
+
+        expect(outcomes.filter(outcome => outcome === 'claimed')).to.have.length(1)
+        expect(await fs.readdir(folder)).to.deep.equal([])
+      })
+
+      it('puts back a fresh lock that replaced the stale one before the claim', async function () {
+        await fs.writeFile(lockFile, 'fresh-callers-token')
+
+        const outcome = await cache.claimStaleLock(lockFile, FIFTEEN_MINUTES_MS)
+
+        expect(outcome).to.equal('held')
+        expect(await fs.readFile(lockFile, 'utf8')).to.equal('fresh-callers-token')
+      })
+
+      it('lets only one of two acquirers take over a stale lock', async function () {
+        await fs.writeFile(lockFile, 'crashed-callers-token')
+        await ageFile(lockFile, 20)
+
+        const outcomes = await Promise.allSettled([cache.acquireLock(folder), cache.acquireLock(folder)])
+
+        const winners = outcomes.filter(outcome => outcome.status === 'fulfilled')
+        const losers = outcomes.filter(outcome => outcome.status === 'rejected')
+        expect(winners).to.have.length(1)
+        expect(losers).to.have.length(1)
+        expect(losers[0].reason.Code).to.equal(201)
+        const token = await fs.readFile(lockFile, 'utf8')
+        expect(token).to.not.equal('crashed-callers-token')
+        await winners[0].value.release()
+      })
+
+      it('refreshes the lock before the create call', async function () {
+        let lockAgeAtCreateMs = null
+        responses['Pll/BusCaseDocLabel/GetByBusCaseId'] = async () => {
+          const [lockedFolder] = await findLockedFolders()
+          await ageFile(path.join(lockedFolder, 'lock'), 10)
+          return envelope([{ LabelId: 1, LabelText: 'Site Plan', RequiredFlag: 'Y' }])
+        }
+        responses[CREATE_PATH] = async () => {
+          const [lockedFolder] = await findLockedFolders()
+          lockAgeAtCreateMs = Date.now() - (await fs.stat(path.join(lockedFolder, 'lock'))).mtimeMs
+          return envelope({ CaObjectId: 42, CaseNumber: '000042' })
+        }
+
+        const result = await submit({}, { submissionId: 'refreshed' })
+
+        expect(result.status).to.equal('complete')
+        expect(lockAgeAtCreateMs).to.be.a('number')
+        expect(lockAgeAtCreateMs).to.be.lessThan(60000)
+      })
+
+      /** Submission folders under today's date that hold a lock file. */
+      async function findLockedFolders () {
+        const now = new Date().toISOString()
+        const dayFolder = path.join(cacheDir, now.slice(0, 7), now.slice(8, 10))
+        const found = []
+        for (const name of await fs.readdir(dayFolder)) {
+          if (await fs.access(path.join(dayFolder, name, 'lock')).then(() => true, () => false)) {
+            found.push(path.join(dayFolder, name))
+          }
+        }
+        return found
+      }
+    })
+
     describe('rotateSubmissions', function () {
       const DAY_MS = 86400000
       const daysAgo = days => new Date(Date.now() - days * DAY_MS)

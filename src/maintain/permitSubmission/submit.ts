@@ -18,6 +18,7 @@ import {
   scanSubmissions,
   safeFileName,
   submissionFolder,
+  type SubmissionLock,
   writeJsonAtomic
 } from './cache'
 import { buildIntakePayload, type IntakePayload } from './intakePayload'
@@ -1022,6 +1023,27 @@ function hasOnlyLabelPermissionErrors(statusFile: SubmissionStatusFile): boolean
   return openErrors.length > 0 && openErrors.every(issue => issue.code === 'LABEL_NOT_PERMITTED')
 }
 
+/**
+ * The same transport, touching the lock before every call. A run that sends many documents then
+ * never looks crashed to another process, as long as no single call outlives the lock.
+ */
+function refreshingLock(transport: SubmissionTransport, lock: SubmissionLock): SubmissionTransport {
+  return {
+    request: async (servicePath, data, options) => {
+      await lock.refresh()
+      return transport.request(servicePath, data, options)
+    },
+    upload: async (servicePath, form, options) => {
+      await lock.refresh()
+      return transport.upload(servicePath, form, options)
+    },
+    getTemplateDefaults: async busCaseId => {
+      await lock.refresh()
+      return transport.getTemplateDefaults(busCaseId)
+    }
+  }
+}
+
 export function createSubmissionService(transport: SubmissionTransport) {
   /**
    * Validates a permit case submission against its template, saves it to the cache and creates the case.
@@ -1033,10 +1055,10 @@ export function createSubmissionService(transport: SubmissionTransport) {
     const folder = submissionFolder(cacheDir, submissionId, createdAt)
 
     await createSubmissionFolder(folder)
-    const releaseLock = await acquireLock(folder)
+    const lock = await acquireLock(folder)
     try {
       const { statusFile, documentSizes } = await writeSubmissionCache(folder, submissionId, submission, createdAt)
-      await runFromRules(transport, {
+      await runFromRules(refreshingLock(transport, lock), {
         folder,
         statusFile,
         submission,
@@ -1046,7 +1068,7 @@ export function createSubmissionService(transport: SubmissionTransport) {
       })
       return buildResult(statusFile)
     } finally {
-      await releaseLock()
+      await lock.release()
     }
   }
 
@@ -1111,19 +1133,20 @@ export function createSubmissionService(transport: SubmissionTransport) {
     assertResubmittable(await readStatusFile(folder, submissionId))
     const submission = await readSubmissionFile(folder, submissionId)
 
-    const releaseLock = await acquireLock(folder)
+    const lock = await acquireLock(folder)
+    const lockedTransport = refreshingLock(transport, lock)
     try {
       // Read again under the lock: another call may have finished this submission meanwhile.
       const statusFile = await readStatusFile(folder, submissionId)
       assertResubmittable(statusFile)
 
       if (statusFile.caObjectId !== null) {
-        await continueCreatedCase(transport, folder, statusFile, submission)
+        await continueCreatedCase(lockedTransport, folder, statusFile, submission)
         return buildResult(statusFile)
       }
 
       if (statusFile.status === 'sending' || statusFile.status === 'unknown') {
-        const earlierCase = await findEarlierCase(transport.request, submission, statusFile.attemptStartedAt)
+        const earlierCase = await findEarlierCase(lockedTransport.request, submission, statusFile.attemptStartedAt)
         if (earlierCase.outcome === 'ambiguous') {
           await saveStatus(folder, statusFile, 'needsReview', [...statusFile.issues, earlierCase.issue])
           return buildResult(statusFile)
@@ -1132,12 +1155,12 @@ export function createSubmissionService(transport: SubmissionTransport) {
           statusFile.caObjectId = earlierCase.caObjectId
           statusFile.caseNumber = earlierCase.caseNumber
           await saveStatus(folder, statusFile, 'partial', statusFile.issues.filter(item => item.section !== 'case'))
-          await continueCreatedCase(transport, folder, statusFile, submission)
+          await continueCreatedCase(lockedTransport, folder, statusFile, submission)
           return buildResult(statusFile)
         }
       }
 
-      await runFromRules(transport, {
+      await runFromRules(lockedTransport, {
         folder,
         statusFile,
         submission,
@@ -1147,7 +1170,7 @@ export function createSubmissionService(transport: SubmissionTransport) {
       })
       return buildResult(statusFile)
     } finally {
-      await releaseLock()
+      await lock.release()
     }
   }
 
