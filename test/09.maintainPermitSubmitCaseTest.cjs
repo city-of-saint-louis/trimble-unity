@@ -300,6 +300,20 @@ describe('09 maintain permit submitCase', function () {
         expect(allowed.status).to.equal('complete')
       })
 
+      it('rejects a createTimeoutMs outside 1000 to 840000 whole milliseconds before writing anything', async function () {
+        for (const createTimeoutMs of [0, 999, 1e9, 840001, 1.5, '5000', NaN, Infinity, null]) {
+          const rejection = await rejectionOf(submit({}, { submissionId: 'bad-timeout', createTimeoutMs }))
+          expect(rejection, String(createTimeoutMs)).to.be.instanceOf(TypeError)
+        }
+        expect(requests).to.have.length(0)
+        expect(await fs.readdir(cacheDir)).to.deep.equal([])
+
+        for (const createTimeoutMs of [1000, 840000]) {
+          const result = await submit({}, { submissionId: `timeout-${createTimeoutMs}`, createTimeoutMs })
+          expect(result.status, String(createTimeoutMs)).to.equal('complete')
+        }
+      })
+
       it('rejects a document with neither content nor path', async function () {
         const rejection = await rejectionOf(submit({ documents: [{ label: 'Site Plan', fileName: 'plan.pdf' }] }))
         expect(rejection).to.be.instanceOf(TypeError)
@@ -680,7 +694,7 @@ describe('09 maintain permit submitCase', function () {
       it('returns unknown when the create call outlives createTimeoutMs', async function () {
         hangPaths.push(CREATE_PATH)
 
-        const result = await submit({}, { createTimeoutMs: 200, submissionId: 'slow' })
+        const result = await submit({}, { createTimeoutMs: 1000, submissionId: 'slow' })
 
         expect(result.status).to.equal('unknown')
         expect(result.issues.map(item => item.code)).to.include('CREATE_UNKNOWN')
@@ -1592,6 +1606,22 @@ describe('09 maintain permit submitCase', function () {
         const badId = await rejectionOf(resubmit('../x'))
         expect(badId).to.be.instanceOf(TypeError)
         expect(requests.length).to.equal(mark)
+      })
+
+      it('rejects a bad createTimeoutMs before touching the cache or the network', async function () {
+        responses[CREATE_PATH] = { Status: 1, Message: 'Refused', ErrorMessages: [] }
+        await submit({}, { submissionId: 'bad-timeout' })
+        const statusBefore = await fs.readFile(path.join(folderOf('bad-timeout'), 'status.json'), 'utf8')
+        const mark = requests.length
+
+        for (const createTimeoutMs of [0, 999, 1e9, 1.5, '5000']) {
+          const rejection = await rejectionOf(resubmit('bad-timeout', { createTimeoutMs }))
+          expect(rejection, String(createTimeoutMs)).to.be.instanceOf(TypeError)
+        }
+
+        expect(requests.length).to.equal(mark)
+        expect(await fs.readFile(path.join(folderOf('bad-timeout'), 'status.json'), 'utf8')).to.equal(statusBefore)
+        expect(await fs.readdir(folderOf('bad-timeout'))).to.not.include('lock')
       })
 
       it('rejects a second concurrent resubmit with SUBMISSION_LOCKED and sends one create', async function () {

@@ -10,6 +10,7 @@ import {
   findSubmissionFolder,
   hasFreshLock,
   isLockStale,
+  LOCK_STALE_MS,
   NOT_RESUBMITTABLE_CODE,
   SUBMISSION_LOCKED_CODE,
   readJson,
@@ -53,6 +54,9 @@ export type SubmissionTransport = {
 
 const CREATE_CALL = 'Pll/Case/CreateFromIntake'
 const DEFAULT_CREATE_TIMEOUT_MS = 120000
+const MIN_CREATE_TIMEOUT_MS = 1000
+/** The create call must end at least a minute before the lock it runs under could be taken as stale. */
+const MAX_CREATE_TIMEOUT_MS = LOCK_STALE_MS - 60000
 const UPLOAD_CALL = 'Pll/CaseRelDocs/Add'
 const LABEL_CALL = 'Pll/CaseRelDocs/Update'
 const DOC_LABEL_CALL = 'Pll/BusCaseDocLabel/GetByBusCaseId'
@@ -97,6 +101,19 @@ async function assertReadableFile(filePath: unknown, index: number): Promise<voi
   }
 }
 
+/** Undefined means the default; anything else must be a whole number of milliseconds in range. */
+function assertCreateTimeoutMs(createTimeoutMs: unknown): void {
+  if (createTimeoutMs === undefined) {
+    return
+  }
+  const isWholeNumber = typeof createTimeoutMs === 'number' && Number.isInteger(createTimeoutMs)
+  if (!isWholeNumber || createTimeoutMs < MIN_CREATE_TIMEOUT_MS || createTimeoutMs > MAX_CREATE_TIMEOUT_MS) {
+    throw new TypeError(
+      `options.createTimeoutMs must be a whole number from ${MIN_CREATE_TIMEOUT_MS} to ${MAX_CREATE_TIMEOUT_MS}.`
+    )
+  }
+}
+
 /** Rejects with a TypeError for anything that is a programming error, before disk or network is touched. */
 async function checkSubmitArguments(submission: PermitSubmission, options: SubmitOptions): Promise<SubmitArguments> {
   const cacheDir = options?.cacheDir
@@ -106,6 +123,7 @@ async function checkSubmitArguments(submission: PermitSubmission, options: Submi
 
   const submissionId = options.submissionId ?? randomUUID()
   assertSubmissionId(submissionId)
+  assertCreateTimeoutMs(options.createTimeoutMs)
 
   if (!isPlainObject(submission)) {
     throw new TypeError('submission must be an object.')
@@ -1125,6 +1143,7 @@ export function createSubmissionService(transport: SubmissionTransport) {
     const cacheDir = assertCacheDir(options?.cacheDir)
     const { submissionId } = options
     assertSubmissionId(submissionId)
+    assertCreateTimeoutMs(options.createTimeoutMs)
 
     const folder = await findSubmissionFolder(cacheDir, submissionId)
     if (folder === null) {
