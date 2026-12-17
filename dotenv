@@ -11,3 +11,6 @@ MAINTAIN_PASSWORD=yourpassword
 # Keep disabled unless using a test tenant and a disposable code type.
 # MAINTAIN_ALLOW_WRITES=true
 # MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE
+
+# Optional: a permit template's BusCaseId, for live reads that need a real template.
+# MAINTAIN_TEMPLATE_BUS_CASE_ID=1

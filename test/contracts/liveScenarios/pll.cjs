@@ -27,6 +27,31 @@ const READ_OPERATION = /^(All|By|Get|Search|SearchObject|SearchTemp|WIPSearch|La
 // Writes that create records. The rest (updates, deletes, status changes) get scoped IDs.
 const CREATE_OPERATION = /^(Add|Create|WIPAdd|WIPInsert|MakePayment|FinalWIPSave)/
 
+/**
+ * Read MAINTAIN_TEMPLATE_BUS_CASE_ID: the BusCaseId of a permit template the
+ * tenant really has. It is optional; undefined when not set.
+ */
+function readTemplateBusCaseId (value) {
+  if (value === undefined || value === '') {
+    return undefined
+  }
+  const busCaseId = Number(value)
+  if (!Number.isInteger(busCaseId) || busCaseId <= 0) {
+    throw new Error('MAINTAIN_TEMPLATE_BUS_CASE_ID must be a positive integer')
+  }
+  return busCaseId
+}
+
+const TEMPLATE_BUS_CASE_ID = readTemplateBusCaseId(process.env.MAINTAIN_TEMPLATE_BUS_CASE_ID)
+
+// The default-items reads answer HTTP 500 for a template that does not exist,
+// so with MAINTAIN_TEMPLATE_BUS_CASE_ID set they read that real template instead.
+const INPUT_OVERRIDES = {}
+if (TEMPLATE_BUS_CASE_ID !== undefined) {
+  INPUT_OVERRIDES['Case/GetDefaultItems'] = { BusCaseId: TEMPLATE_BUS_CASE_ID }
+  INPUT_OVERRIDES['Case/GetDefaultItemsList'] = { BusCaseIds: [TEMPLATE_BUS_CASE_ID] }
+}
+
 const accepted = () => ({ expect: 'ok', note: 'Inputs match no existing record; the service answers Status 0.' })
 const listed = () => ({ expect: 'ok', note: 'No input narrows the read, so it lists tenant configuration; the service answers Status 0.' })
 const denied = reason => ({ expect: 'error', note: `Refused for permissions (${reason}).` })
@@ -37,6 +62,12 @@ const serverError = () => ({
   known: 'The sandbox answers HTTP 500 instead of an error response.'
 })
 const knownDefect = known => ({ expect: 'ok', note: 'Called with inputs that match no record.', known })
+const templateRead = () => {
+  if (TEMPLATE_BUS_CASE_ID === undefined) {
+    return serverError()
+  }
+  return { expect: 'ok', note: 'Reads the template named by MAINTAIN_TEMPLATE_BUS_CASE_ID; the service answers Status 0.' }
+}
 
 const OUTCOMES = {
   // BusCaseDocLabel
@@ -55,8 +86,8 @@ const OUTCOMES = {
   'Case/CreateChild': accepted(),
   'Case/CreateFromIntake': refused('UnknownError'),
   'Case/CreateFromWorkOrder': refused('WorkOrderNotFound'),
-  'Case/GetDefaultItems': serverError(),
-  'Case/GetDefaultItemsList': serverError(),
+  'Case/GetDefaultItems': templateRead(),
+  'Case/GetDefaultItemsList': templateRead(),
 
   // CaseAddress
   'CaseAddress/Add': refused('CaObjectIdIsInvalid'),
@@ -467,7 +498,10 @@ function scenarioFor (shortPath, outcome) {
   return {
     kind,
     ...outcome,
-    run: (api, context) => callNamed(api.Pll[operation.group][operation.name], contractInputs(operation, context, inputOptions))
+    run: (api, context) => callNamed(api.Pll[operation.group][operation.name], {
+      ...contractInputs(operation, context, inputOptions),
+      ...INPUT_OVERRIDES[shortPath]
+    })
   }
 }
 
