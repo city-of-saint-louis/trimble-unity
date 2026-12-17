@@ -412,3 +412,46 @@ describe('Maintain: permit.getTemplateDefaults (offline)', function () {
     })
   })
 })
+
+/**
+ * Live check against a real template. Runs only when MAINTAIN_TEMPLATE_BUS_CASE_ID
+ * names a template on the configured tenant. It also shows when Trimble changes
+ * or removes the undocumented Pll/BusCaseReqRole/GetByBusCaseId endpoint.
+ */
+describe('Maintain: permit.getTemplateDefaults (live)', function () {
+  const baseUrl = process.env.MAINTAIN_HOST
+  const gatewayEnabled = process.env.MAINTAIN_GATEWAY_ENABLED === 'true'
+  const login = process.env.MAINTAIN_LOGIN
+  const password = process.env.MAINTAIN_PASSWORD
+  const busCaseId = Number(process.env.MAINTAIN_TEMPLATE_BUS_CASE_ID)
+
+  this.timeout(60000)
+
+  before(async function () {
+    if (!baseUrl || !login || !password || !process.env.MAINTAIN_TEMPLATE_BUS_CASE_ID) {
+      this.skip()
+    }
+    maintain.configure(baseUrl, { gatewayEnabled })
+    await maintain.authenticate(login, password)
+  })
+
+  it('describes the configured template', async function () {
+    const result = await maintain.permit.getTemplateDefaults(busCaseId)
+    expect(result.busCaseId).to.equal(busCaseId)
+    expect(result.caseType.code).to.be.a('string').and.not.be.empty
+    expect(result.dataGroups).to.be.an('array')
+    for (const group of result.dataGroups) {
+      for (const detail of group.details) {
+        expect(detail.inputs, detail.code).to.be.an('array')
+        for (const input of detail.inputs) {
+          expect(input, detail.code).to.be.a('string')
+        }
+        expect(detail.required, detail.code).to.be.a('boolean')
+      }
+    }
+    expect(result.roles).to.be.an('array')
+    for (const role of result.roles) {
+      expect(role.required, String(role.roleId)).to.be.a('boolean')
+    }
+  })
+})

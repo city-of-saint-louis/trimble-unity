@@ -235,6 +235,38 @@ tu.maintain.asset.getHistory('WATER_MAIN', 'UID001')
 tu.maintain.asset.getEntityTypes()
 ```
 
+#### Permit templates (PLL)
+
+```js
+const template = await tu.maintain.permit.getTemplateDefaults(busCaseId)
+```
+
+`getTemplateDefaults` describes what a Permit case template (business case) is
+configured with, so an intake form knows what to render:
+
+- `caseType`, `subType`, `initialStatus`, `busCaseCode` and `busCaseDesc`.
+- `dataGroups`: the template's data groups in order. Each has its details sorted
+  by sequence. A group's `selection` is `'none'`, `'radio'` (pick one detail) or
+  `'list'`. Each detail has:
+  - `inputs`: one detail can have several, e.g. `['yesNo', 'comment']`;
+  - `listValues`;
+  - `required`: true when its Public Access Help Question starts with `*`, or
+    when "Required at Intake" is set;
+  - `helpText`: the help question without the `*`;
+  - its default rate, quantity and value.
+- `fees`: the template's default fees.
+- `roles`: default people roles with their required and visible public-access
+  fields. `required` is true for roles on the template's "Required People Roles"
+  list.
+- `screens`: the public-access screens. `showAddress` and `showAsset` say whether
+  an address or asset step is among them.
+- `raw`: the five service responses, for anything the summary leaves out.
+
+It runs five Pll requests in parallel and rejects if any of them fails. The
+required people roles come from `Pll/BusCaseReqRole/GetByBusCaseId`, which is not
+in Trimble's published API contracts and may change without notice. No Pll
+operation looks a template up by code or lists which asset types it allows.
+
 #### Employees
 
 ```js
@@ -316,6 +348,9 @@ MAINTAIN_PASSWORD=yourpassword
 # Uncomment only when using a test tenant and disposable code type.
 # MAINTAIN_ALLOW_WRITES=true
 # MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE
+
+# Opt-in read-only live test of permit.getTemplateDefaults: a template's BusCaseId.
+# MAINTAIN_TEMPLATE_BUS_CASE_ID=1
 ```
 
 For a site root such as `https://maintain.unity.trimble.com/CLIENT_InstanceName`,
