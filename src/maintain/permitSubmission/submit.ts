@@ -8,9 +8,13 @@ import {
   assertSubmissionId,
   createSubmissionFolder,
   findSubmissionFolder,
+  hasFreshLock,
   isLockStale,
   NOT_RESUBMITTABLE_CODE,
+  SUBMISSION_LOCKED_CODE,
   readJson,
+  removeEmptyDateFolders,
+  removeSubmissionFolder,
   scanSubmissions,
   safeFileName,
   submissionFolder,
@@ -23,7 +27,11 @@ import type {
   GetSubmissionOptions,
   ListSubmissionsOptions,
   PermitSubmission,
+  ResubmitFailedItem,
+  ResubmitFailedOptions,
   ResubmitOptions,
+  RotateSubmissionsOptions,
+  RotateSubmissionsResult,
   SubmissionDetails,
   SubmissionIssue,
   SubmissionListItem,
@@ -991,6 +999,29 @@ const sortTimeOf = (item: SubmissionListItem): number => {
   return date.getTime()
 }
 
+const DEFAULT_RESUBMIT_STATUSES: SubmissionStatusFile['status'][] = ['failed', 'unknown', 'partial']
+const FINISHED_STATUSES: SubmissionStatusFile['status'][] = ['complete', 'invalid']
+const MS_PER_DAY = 86400000
+const LABEL_NOT_PERMITTED_SKIP = 'LABEL_NOT_PERMITTED: grant Related Documents \u2013 Edit, then call resubmit'
+
+/** The creation time, from the folder's date when createdAt is missing or not a date. */
+function createdTimeOf(entry: { folder: string; statusFile: SubmissionStatusFile }): number {
+  const createdTime = new Date(entry.statusFile.createdAt).getTime()
+  if (Number.isNaN(createdTime)) {
+    return folderDate(entry.folder).getTime()
+  }
+  return createdTime
+}
+
+/** A partial submission is not worth retrying when a missing permission is the only open error. */
+function hasOnlyLabelPermissionErrors(statusFile: SubmissionStatusFile): boolean {
+  if (statusFile.status !== 'partial') {
+    return false
+  }
+  const openErrors = statusFile.issues.filter(issue => issue.severity === 'error')
+  return openErrors.length > 0 && openErrors.every(issue => issue.code === 'LABEL_NOT_PERMITTED')
+}
+
 export function createSubmissionService(transport: SubmissionTransport) {
   /**
    * Validates a permit case submission against its template, saves it to the cache and creates the case.
@@ -1120,5 +1151,88 @@ export function createSubmissionService(transport: SubmissionTransport) {
     }
   }
 
-  return { submitCase, listSubmissions, getSubmission, resubmit }
+  /**
+   * Runs resubmit on each cached submission whose status is in `statuses` (default failed, unknown, partial), oldest first.
+   * Crashed pending and sending submissions count as failed and unknown, as in listSubmissions.
+   * A partial submission whose only open errors are LABEL_NOT_PERMITTED is skipped, because retrying cannot fix a missing
+   * permission. A locked submission is skipped. An error on one submission is recorded and the loop continues.
+   * `limit` caps the submissions worked on; skipped ones do not count toward it.
+   */
+  async function resubmitFailed(options: ResubmitFailedOptions): Promise<ResubmitFailedItem[]> {
+    const cacheDir = assertCacheDir(options?.cacheDir)
+    const statuses = options.statuses ?? DEFAULT_RESUBMIT_STATUSES
+    const { limit } = options
+    if (limit !== undefined && (!Number.isInteger(limit) || limit < 1)) {
+      throw new TypeError('options.limit must be a positive integer.')
+    }
+
+    const candidates: Array<{ folder: string; statusFile: SubmissionStatusFile }> = []
+    for (const { folder, status } of await scanSubmissions(cacheDir)) {
+      if (status === null) {
+        continue
+      }
+      if (statuses.includes(await effectiveStatus(folder, status.status))) {
+        candidates.push({ folder, statusFile: status })
+      }
+    }
+    candidates.sort((first, second) => createdTimeOf(first) - createdTimeOf(second))
+
+    const items: ResubmitFailedItem[] = []
+    let workedOn = 0
+    for (const { statusFile } of candidates) {
+      if (limit !== undefined && workedOn >= limit) {
+        break
+      }
+      const { submissionId } = statusFile
+      if (hasOnlyLabelPermissionErrors(statusFile)) {
+        items.push({ submissionId, skipped: LABEL_NOT_PERMITTED_SKIP })
+        continue
+      }
+      try {
+        workedOn += 1
+        items.push({ submissionId, result: await resubmit({ cacheDir, submissionId }) })
+      } catch (error: any) {
+        if (error instanceof TUError && error.Code === SUBMISSION_LOCKED_CODE) {
+          workedOn -= 1
+          items.push({ submissionId, skipped: 'SUBMISSION_LOCKED' })
+          continue
+        }
+        items.push({ submissionId, error: error?.Message ?? error?.message ?? String(error) })
+      }
+    }
+    return items
+  }
+
+  /**
+   * Deletes cached submissions created more than `olderThanDays` days ago, then empty day and month folders.
+   * Only complete and invalid submissions go unless `includeUnfinished` is true. A submission with a fresh lock is kept.
+   * An unreadable status.json is dated from its folder and counts as unfinished.
+   */
+  async function rotateSubmissions(options: RotateSubmissionsOptions): Promise<RotateSubmissionsResult> {
+    const cacheDir = assertCacheDir(options?.cacheDir)
+    const { olderThanDays, includeUnfinished = false } = options
+    if (typeof olderThanDays !== 'number' || !Number.isInteger(olderThanDays) || olderThanDays < 0) {
+      throw new TypeError('options.olderThanDays must be a non-negative integer.')
+    }
+    const cutoffTime = Date.now() - olderThanDays * MS_PER_DAY
+
+    const removed: string[] = []
+    const kept: string[] = []
+    for (const { folder, status } of await scanSubmissions(cacheDir)) {
+      const submissionId = path.basename(folder)
+      const isFinished = status !== null && FINISHED_STATUSES.includes(status.status)
+      const createdTime = status === null ? folderDate(folder).getTime() : createdTimeOf({ folder, statusFile: status })
+      const isOldEnough = createdTime < cutoffTime
+      if (!isOldEnough || (!isFinished && !includeUnfinished) || (await hasFreshLock(folder))) {
+        kept.push(submissionId)
+        continue
+      }
+      await removeSubmissionFolder(folder)
+      removed.push(submissionId)
+    }
+    await removeEmptyDateFolders(cacheDir)
+    return { removed, kept }
+  }
+
+  return { submitCase, listSubmissions, getSubmission, resubmit, resubmitFailed, rotateSubmissions }
 }

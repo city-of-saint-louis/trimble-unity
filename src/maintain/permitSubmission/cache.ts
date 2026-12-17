@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import { mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, open, readdir, readFile, rename, rm, rmdir, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { TUError } from '../../error'
 import type { SubmissionStatusFile } from './types'
@@ -223,4 +223,49 @@ export async function acquireLock(
   }
 
   return () => rm(lockFile, { force: true })
+}
+
+/** True when the folder has a lock that is not stale, meaning a call is working on it. */
+export async function hasFreshLock(folder: string, staleAfterMs: number = LOCK_STALE_MS): Promise<boolean> {
+  try {
+    const lockAgeMs = Date.now() - (await stat(path.join(folder, 'lock'))).mtimeMs
+    return lockAgeMs <= staleAfterMs
+  } catch (error: any) {
+    if (error?.code === 'ENOENT') {
+      return false
+    }
+    throw error
+  }
+}
+
+/** Deletes one submission folder. Call it only with a path that `scanSubmissions` returned. */
+export async function removeSubmissionFolder(folder: string): Promise<void> {
+  await rm(folder, { recursive: true })
+}
+
+/** Removes empty `<DD>` and `<YYYY-MM>` folders. `rmdir` fails on a folder that has content, so nothing else can go. */
+export async function removeEmptyDateFolders(cacheDir: string): Promise<void> {
+  for (const month of await listDirectory(cacheDir)) {
+    if (!MONTH_FOLDER_PATTERN.test(month)) {
+      continue
+    }
+    const monthFolder = path.join(cacheDir, month)
+    for (const day of await listDirectory(monthFolder)) {
+      if (DAY_FOLDER_PATTERN.test(day)) {
+        await removeIfEmpty(path.join(monthFolder, day))
+      }
+    }
+    await removeIfEmpty(monthFolder)
+  }
+}
+
+async function removeIfEmpty(folder: string): Promise<void> {
+  try {
+    await rmdir(folder)
+  } catch (error: any) {
+    if (error?.code === 'ENOTEMPTY' || error?.code === 'EEXIST' || error?.code === 'ENOENT' || error?.code === 'ENOTDIR') {
+      return
+    }
+    throw error
+  }
 }

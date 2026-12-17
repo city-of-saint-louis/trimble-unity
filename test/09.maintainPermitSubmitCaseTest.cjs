@@ -1597,5 +1597,247 @@ describe('09 maintain permit submitCase', function () {
         expect(callsSince(mark, CREATE_PATH)).to.have.length(1)
       })
     })
+
+    describe('resubmitFailed', function () {
+      const SEARCH_PATH = 'Pll/CaseObject/Search'
+      const retryAll = (options = {}) => maintain.permit.resubmitFailed({ cacheDir, ...options })
+      const readStatusOf = async submissionId => {
+        const now = new Date().toISOString()
+        const file = path.join(cacheDir, now.slice(0, 7), now.slice(8, 10), submissionId, 'status.json')
+        return JSON.parse(await fs.readFile(file, 'utf8'))
+      }
+
+      it('resubmits failed, unknown and partial submissions in turn', async function () {
+        responses[CREATE_PATH] = { Status: 1, Message: 'Refused', ErrorMessages: [] }
+        await submit({}, { submissionId: 'a-failed' })
+        responses[CREATE_PATH] = { httpStatus: 502 }
+        await submit({}, { submissionId: 'b-unknown' })
+        responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
+        responses[ADD_PATH] = { Status: 1, Message: 'Upload refused', ErrorMessages: [] }
+        await submit({}, { submissionId: 'c-partial' })
+        expect((await readStatusOf('c-partial')).status).to.equal('partial')
+
+        responses[ADD_PATH] = uploadReply(7)
+        responses[SEARCH_PATH] = envelope([])
+        const results = await retryAll()
+
+        expect(results.map(item => item.submissionId)).to.deep.equal(['a-failed', 'b-unknown', 'c-partial'])
+        expect(results.map(item => item.result.status)).to.deep.equal(['complete', 'complete', 'complete'])
+        expect(results.every(item => item.skipped === undefined && item.error === undefined)).to.equal(true)
+      })
+
+      it('picks up a crashed submission whose lock has gone stale', async function () {
+        responses[CREATE_PATH] = { Status: 1, Message: 'Refused', ErrorMessages: [] }
+        await submit({}, { submissionId: 'crashed' })
+        const now = new Date().toISOString()
+        const folder = path.join(cacheDir, now.slice(0, 7), now.slice(8, 10), 'crashed')
+        const status = await readStatusOf('crashed')
+        await fs.writeFile(path.join(folder, 'status.json'), JSON.stringify({ ...status, status: 'pending' }))
+        await fs.writeFile(path.join(folder, 'lock'), '')
+        const longAgo = new Date(Date.now() - 3600000)
+        await fs.utimes(path.join(folder, 'lock'), longAgo, longAgo)
+        responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
+
+        const results = await retryAll()
+
+        expect(results).to.have.length(1)
+        expect(results[0].result.status).to.equal('complete')
+      })
+
+      it('skips label-permission-only partial submissions with the reason', async function () {
+        responses[UPDATE_PATH] = { Status: 1, Message: 'No permissions to perform this action.', ErrorMessages: [] }
+        const first = await submit({}, { submissionId: 'no-label-rights' })
+        expect(first.status).to.equal('partial')
+        const mark = requests.length
+
+        const results = await retryAll()
+
+        expect(results).to.deep.equal([
+          {
+            submissionId: 'no-label-rights',
+            skipped: 'LABEL_NOT_PERMITTED: grant Related Documents \u2013 Edit, then call resubmit'
+          }
+        ])
+        expect(requests.length).to.equal(mark)
+      })
+
+      it('skips a locked submission and carries on after an error', async function () {
+        responses[CREATE_PATH] = { Status: 1, Message: 'Refused', ErrorMessages: [] }
+        await submit({}, { submissionId: 'a-locked' })
+        await submit({}, { submissionId: 'b-broken' })
+        await submit({}, { submissionId: 'c-fine' })
+        const now = new Date().toISOString()
+        const dayFolder = path.join(cacheDir, now.slice(0, 7), now.slice(8, 10))
+        await fs.writeFile(path.join(dayFolder, 'a-locked', 'lock'), '')
+        await fs.unlink(path.join(dayFolder, 'b-broken', 'submission.json'))
+        responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
+
+        const results = await retryAll()
+
+        expect(results).to.have.length(3)
+        expect(results[0]).to.deep.equal({ submissionId: 'a-locked', skipped: 'SUBMISSION_LOCKED' })
+        expect(results[1].submissionId).to.equal('b-broken')
+        expect(results[1].error).to.include('submission.json')
+        expect(results[2].result.status).to.equal('complete')
+      })
+
+      it('respects limit and the statuses option', async function () {
+        responses[CREATE_PATH] = { Status: 1, Message: 'Refused', ErrorMessages: [] }
+        await submit({}, { submissionId: 'one' })
+        await submit({}, { submissionId: 'two' })
+        await submit({}, { submissionId: 'three' })
+        responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
+
+        const limited = await retryAll({ limit: 2 })
+        expect(limited.map(item => item.submissionId)).to.deep.equal(['one', 'two'])
+        expect((await readStatusOf('three')).status).to.equal('failed')
+
+        const none = await retryAll({ statuses: ['unknown'] })
+        expect(none).to.deep.equal([])
+        expect((await readStatusOf('three')).status).to.equal('failed')
+
+        const rest = await retryAll()
+        expect(rest.map(item => item.submissionId)).to.deep.equal(['three'])
+      })
+
+      it('rejects a bad cacheDir or limit', async function () {
+        const badDir = await rejectionOf(maintain.permit.resubmitFailed({ cacheDir: 'relative' }))
+        expect(badDir).to.be.instanceOf(TypeError)
+        const badLimit = await rejectionOf(retryAll({ limit: 0 }))
+        expect(badLimit).to.be.instanceOf(TypeError)
+      })
+    })
+
+    describe('rotateSubmissions', function () {
+      const DAY_MS = 86400000
+      const daysAgo = days => new Date(Date.now() - days * DAY_MS)
+      const rotate = options => maintain.permit.rotateSubmissions({ cacheDir, ...options })
+      const exists = target => fs.access(target).then(() => true, () => false)
+
+      /** Writes a cache folder by hand so a test controls its date, status and lock. */
+      async function seedSubmission (submissionId, createdAt, status) {
+        const iso = createdAt.toISOString()
+        const folder = path.join(cacheDir, iso.slice(0, 7), iso.slice(8, 10), submissionId)
+        await fs.mkdir(path.join(folder, 'files'), { recursive: true })
+        const statusFile = {
+          submissionId,
+          status,
+          createdAt: iso,
+          updatedAt: iso,
+          attempts: 1,
+          attemptStartedAt: null,
+          caObjectId: 42,
+          caseNumber: '000042',
+          documents: [],
+          issues: []
+        }
+        await fs.writeFile(path.join(folder, 'status.json'), JSON.stringify(statusFile))
+        return folder
+      }
+
+      it('removes complete and invalid submissions older than the cutoff', async function () {
+        const oldComplete = await seedSubmission('old-complete', daysAgo(40), 'complete')
+        const oldInvalid = await seedSubmission('old-invalid', daysAgo(35), 'invalid')
+        const newComplete = await seedSubmission('new-complete', daysAgo(2), 'complete')
+
+        const outcome = await rotate({ olderThanDays: 30 })
+
+        expect(outcome.removed.sort()).to.deep.equal(['old-complete', 'old-invalid'])
+        expect(outcome.kept).to.deep.equal(['new-complete'])
+        expect(await exists(oldComplete)).to.equal(false)
+        expect(await exists(oldInvalid)).to.equal(false)
+        expect(await exists(newComplete)).to.equal(true)
+      })
+
+      it('keeps unfinished submissions unless includeUnfinished is true', async function () {
+        const statuses = ['failed', 'unknown', 'partial', 'needsReview', 'pending', 'sending']
+        for (const status of statuses) {
+          await seedSubmission(`old-${status}`, daysAgo(60), status)
+        }
+
+        const kept = await rotate({ olderThanDays: 30 })
+        expect(kept.removed).to.deep.equal([])
+        expect(kept.kept).to.have.length(statuses.length)
+
+        const removed = await rotate({ olderThanDays: 30, includeUnfinished: true })
+        expect(removed.removed).to.have.length(statuses.length)
+        expect(removed.kept).to.deep.equal([])
+      })
+
+      it('skips a folder with a fresh lock but not one with a stale lock', async function () {
+        const freshLocked = await seedSubmission('fresh-lock', daysAgo(60), 'complete')
+        const staleLocked = await seedSubmission('stale-lock', daysAgo(60), 'complete')
+        await fs.writeFile(path.join(freshLocked, 'lock'), '')
+        await fs.writeFile(path.join(staleLocked, 'lock'), '')
+        const longAgo = new Date(Date.now() - 3600000)
+        await fs.utimes(path.join(staleLocked, 'lock'), longAgo, longAgo)
+
+        const outcome = await rotate({ olderThanDays: 30 })
+
+        expect(outcome.removed).to.deep.equal(['stale-lock'])
+        expect(outcome.kept).to.deep.equal(['fresh-lock'])
+        expect(await exists(freshLocked)).to.equal(true)
+      })
+
+      it('removes empty day and month folders', async function () {
+        const oldFolder = await seedSubmission('old', new Date('2026-01-05T10:00:00Z'), 'complete')
+        const keptFolder = await seedSubmission('keeper', new Date('2026-02-05T10:00:00Z'), 'failed')
+        await fs.mkdir(path.join(cacheDir, '2025-12', '01'), { recursive: true })
+
+        await rotate({ olderThanDays: 30 })
+
+        expect(await exists(oldFolder)).to.equal(false)
+        expect(await exists(path.join(cacheDir, '2026-01'))).to.equal(false)
+        expect(await exists(path.join(cacheDir, '2025-12'))).to.equal(false)
+        expect(await exists(keptFolder)).to.equal(true)
+        expect(await exists(path.join(cacheDir, '2026-02', '05'))).to.equal(true)
+      })
+
+      it('leaves unrelated files and folders in cacheDir alone', async function () {
+        await seedSubmission('old', daysAgo(60), 'complete')
+        await fs.mkdir(path.join(cacheDir, 'notes'))
+        await fs.writeFile(path.join(cacheDir, 'readme.txt'), 'keep')
+
+        await rotate({ olderThanDays: 30 })
+
+        expect(await exists(path.join(cacheDir, 'notes'))).to.equal(true)
+        expect(await exists(path.join(cacheDir, 'readme.txt'))).to.equal(true)
+      })
+
+      it('dates an unreadable submission from its folder and keeps it by default', async function () {
+        const folder = await seedSubmission('broken', new Date('2026-01-05T10:00:00Z'), 'complete')
+        await fs.writeFile(path.join(folder, 'status.json'), '{ not json')
+        const recent = await seedSubmission('recent-broken', daysAgo(1), 'complete')
+        await fs.writeFile(path.join(recent, 'status.json'), '{ not json')
+
+        const byDefault = await rotate({ olderThanDays: 30 })
+        expect(byDefault.removed).to.deep.equal([])
+        expect(byDefault.kept.sort()).to.deep.equal(['broken', 'recent-broken'])
+
+        const everything = await rotate({ olderThanDays: 30, includeUnfinished: true })
+        expect(everything.removed).to.deep.equal(['broken'])
+        expect(everything.kept).to.deep.equal(['recent-broken'])
+        expect(await exists(folder)).to.equal(false)
+        expect(await exists(recent)).to.equal(true)
+      })
+
+      it('rejects a negative or fractional olderThanDays and a bad cacheDir', async function () {
+        const seeded = await seedSubmission('old', daysAgo(60), 'complete')
+        for (const olderThanDays of [-1, 1.5, '30', undefined, NaN]) {
+          const error = await rejectionOf(rotate({ olderThanDays }))
+          expect(error, String(olderThanDays)).to.be.instanceOf(TypeError)
+        }
+        const badDir = await rejectionOf(maintain.permit.rotateSubmissions({ cacheDir: 'relative', olderThanDays: 1 }))
+        expect(badDir).to.be.instanceOf(TypeError)
+        expect(await exists(seeded)).to.equal(true)
+      })
+
+      it('accepts zero days', async function () {
+        const seeded = await seedSubmission('today', new Date(Date.now() - 1000), 'complete')
+        const outcome = await rotate({ olderThanDays: 0 })
+        expect(outcome.removed).to.deep.equal(['today'])
+        expect(await exists(seeded)).to.equal(false)
+      })
+    })
   })
 })
