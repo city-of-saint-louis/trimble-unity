@@ -291,8 +291,9 @@ await tu.maintain.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', c
 
 - With `email`, the comment starts with `@{email} :` and is public unless `isPublic: false`.
   Without `email`, it is always private.
-- Resolves `true` when the comment is saved and `false` when the record isn't found (or a case number
-  matches no case or several). Invalid input rejects with an `Error` before any request is sent.
+- Resolves `true` when the comment is saved. Invalid input rejects with an `Error` before any request is sent.
+- If the record isn't found, it rejects with an `Error` such as `WorkOrder WO-100 was not found.` and
+  nothing is saved. A case number that matches more than one case is rejected the same way.
 - If Maintain refuses a lookup or the save, the promise rejects with the Maintain error, the same way
   other `tu.maintain` methods do: the response body when `Status` is not `0`, or a `TUError` for
   authentication, permission, and network failures.

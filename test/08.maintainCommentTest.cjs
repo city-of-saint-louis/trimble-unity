@@ -197,21 +197,27 @@ describe('Maintain comment.add', function () {
       ])
     })
 
-    it('fails without saving when the CaseNumber matches no case', async function () {
+    it('rejects as not found without saving when the CaseNumber matches no case', async function () {
       const { client, requests } = clientWithResponses({ ...caseHandlers, 'Pll/CaseObject/Search': ok([]) })
 
-      const result = await client.comment.add({ recordType: 'Case', recordId: 'BLD-0000', comment: 'Hello.' })
+      const error = await captureRejection(
+        client.comment.add({ recordType: 'Case', recordId: 'BLD-0000', comment: 'Hello.' })
+      )
 
-      expect(result).to.equal(false)
+      expect(error).to.be.an('error')
+      expect(error.message).to.equal('Case BLD-0000 was not found.')
       expect(requests.map(request => request.path)).to.deep.equal(['Pll/CaseObject/Search'])
     })
 
-    it('fails without saving when the CaseNumber matches more than one case', async function () {
+    it('rejects without saving when the CaseNumber matches more than one case', async function () {
       const { client, requests } = clientWithResponses({ ...caseHandlers, 'Pll/CaseObject/Search': ok([42, 43]) })
 
-      const result = await client.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', comment: 'Hello.' })
+      const error = await captureRejection(
+        client.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', comment: 'Hello.' })
+      )
 
-      expect(result).to.equal(false)
+      expect(error).to.be.an('error')
+      expect(error.message).to.equal('Case BLD-2026-0001 was not found: the case number matches 2 cases.')
       expect(requests.map(request => request.path)).to.deep.equal(['Pll/CaseObject/Search'])
     })
   })
@@ -261,13 +267,44 @@ describe('Maintain comment.add', function () {
       expect(requests.map(request => request.path)).to.not.include('Ams/Comment/Add')
     })
 
-    it('resolves false when the record lookup returns no record', async function () {
-      const { client } = clientWithResponses({ ...workOrderHandlers, 'Ams/WorkOrder/BySids': ok([]) })
+    const notFoundCases = [
+      {
+        title: 'a work order by WorkOrderId',
+        handlers: { ...workOrderHandlers, 'Ams/WorkOrder/ById': ok(null) },
+        input: { recordType: 'WorkOrder', recordId: 'WO-404' },
+        message: 'WorkOrder WO-404 was not found.'
+      },
+      {
+        title: 'a work order by WorkOrderSid',
+        handlers: { ...workOrderHandlers, 'Ams/WorkOrder/BySids': ok([]) },
+        input: { recordType: 'WorkOrder', recordId: 404 },
+        message: 'WorkOrder 404 was not found.'
+      },
+      {
+        title: 'a service request',
+        handlers: { 'Ams/ServiceRequest/ById': ok(null) },
+        input: { recordType: 'ServiceRequest', recordId: 404 },
+        message: 'ServiceRequest 404 was not found.'
+      },
+      {
+        title: 'a case by CaObjectId',
+        handlers: { 'Pll/CaseObject/ByIds': ok([]) },
+        input: { recordType: 'Case', recordId: 404 },
+        message: 'Case 404 was not found.'
+      }
+    ]
 
-      const result = await client.comment.add({ recordType: 'WorkOrder', recordId: 404, comment: 'Hi.' })
+    for (const { title, handlers, input, message } of notFoundCases) {
+      it(`rejects as not found without saving when ${title} does not exist`, async function () {
+        const { client, requests } = clientWithResponses(handlers)
 
-      expect(result).to.equal(false)
-    })
+        const error = await captureRejection(client.comment.add({ ...input, comment: 'Hi.' }))
+
+        expect(error).to.be.an('error')
+        expect(error.message).to.equal(message)
+        expect(requests.some(request => request.path.endsWith('/Add'))).to.equal(false)
+      })
+    }
   })
 
   describe('invalid input', function () {

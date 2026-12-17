@@ -49,6 +49,10 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // types this field as a plain string without listing its values; these follow PLL's Y/N flag convention.
 const CASE_COMMENT_VISIBILITY = { public: 'Y', private: 'N' } as const
 
+function recordNotFoundError(recordType: MaintainCommentRecordType, recordId: number | string): Error {
+  return new Error(`${recordType} ${recordId} was not found.`)
+}
+
 interface CommentTarget {
   /** Username of the user to notify with an @mention, if the record has one. */
   assigneeLogin?: string
@@ -194,11 +198,13 @@ export class MaintainComments {
    *   `Pll/CaseObjectComments/Add` (`PAVisibleFlag` `Y` for public, `N` for private).
    *
    * @param input - The record, comment, and optional commenter email and visibility.
-   * @returns `true` if the comment was saved. `false` if the record could not be found (including a
-   * `CaseNumber` that matches no case or more than one), in which case nothing is saved.
+   * @returns `true` once the comment is saved.
    * @throws Error (as a rejected promise) when the input is invalid, before any request is sent: an unknown
    * `recordType`, a `recordId` of the wrong kind, an empty `comment`, a malformed `email`, or
    * `isPublic: true` without an `email`.
+   * @throws Error (as a rejected promise) when the record is not found, before anything is saved, with a
+   * message such as `"WorkOrder WO-100 was not found."`. A `CaseNumber` that matches more than one case is
+   * also rejected as not found, with the number of matches in the message.
    * @throws The Maintain error (as a rejected promise) when a lookup or the save fails, exactly as
    * `runRequest` rejects: the Maintain response body when its `Status` is not `0`, or a `TUError` for
    * authentication, permission, and network failures. If a lookup fails, the comment is not saved.
@@ -242,28 +248,26 @@ export class MaintainComments {
    *
    * @example Private case comment by case number (no email, so private)
    * ```ts
-   * const saved = await maintain.comment.add({
-   *   recordType: 'Case',
-   *   recordId: 'BLD-2026-0001', // CaseNumber; use a number for CaObjectId
-   *   comment: 'Revised plans received.'
-   * })
-   * if (!saved) {
-   *   // The case was not found. Maintain errors reject instead.
+   * try {
+   *   await maintain.comment.add({
+   *     recordType: 'Case',
+   *     recordId: 'BLD-2026-0001', // CaseNumber; use a number for CaObjectId
+   *     comment: 'Revised plans received.'
+   *   })
+   * } catch (error) {
+   *   // The case was not found, or Maintain refused a lookup or the save.
    * }
    * ```
    */
-  public async add(input: MaintainCommentInput): Promise<boolean> {
+  public async add(input: MaintainCommentInput): Promise<true> {
     const { commentText, email, isPublic } = validateCommentInput(input)
 
     const target = await this.findTarget(input.recordType, input.recordId)
-    if (!target) {
-      return false
-    }
     await target.save(formatComment(commentText, target.assigneeLogin, email), isPublic)
     return true
   }
 
-  private findTarget(recordType: MaintainCommentRecordType, recordId: number | string): Promise<CommentTarget | undefined> {
+  private findTarget(recordType: MaintainCommentRecordType, recordId: number | string): Promise<CommentTarget> {
     if (recordType === 'WorkOrder') {
       return this.findWorkOrder(recordId)
     }
@@ -273,7 +277,7 @@ export class MaintainComments {
     return this.findCase(recordId)
   }
 
-  private async findWorkOrder(recordId: number | string): Promise<CommentTarget | undefined> {
+  private async findWorkOrder(recordId: number | string): Promise<CommentTarget> {
     let workOrder
     if (typeof recordId === 'number') {
       const response = await this.request('Ams/WorkOrder/BySids', { WorkOrderSids: [recordId] })
@@ -283,7 +287,7 @@ export class MaintainComments {
       workOrder = response?.Value
     }
     if (!workOrder) {
-      return undefined
+      throw recordNotFoundError('WorkOrder', recordId)
     }
 
     const activityReference = typeof recordId === 'number' ? { ActivitySid: recordId } : { ActivityId: recordId }
@@ -298,11 +302,11 @@ export class MaintainComments {
     }
   }
 
-  private async findServiceRequest(requestId: number): Promise<CommentTarget | undefined> {
+  private async findServiceRequest(requestId: number): Promise<CommentTarget> {
     const response = await this.request('Ams/ServiceRequest/ById', { RequestId: requestId })
     const serviceRequest = response?.Value
     if (!serviceRequest) {
-      return undefined
+      throw recordNotFoundError('ServiceRequest', requestId)
     }
 
     return {
@@ -316,14 +320,17 @@ export class MaintainComments {
     }
   }
 
-  private async findCase(recordId: number | string): Promise<CommentTarget | undefined> {
+  private async findCase(recordId: number | string): Promise<CommentTarget> {
     let caObjectId = recordId
     if (typeof recordId === 'string') {
       const searchResponse = await this.request('Pll/CaseObject/Search', { CaseNumber: recordId })
       const matchingIds = searchResponse?.Value ?? []
-      // A case number should identify one case; anything else is treated as not found rather than guessed.
-      if (matchingIds.length !== 1) {
-        return undefined
+      if (matchingIds.length === 0) {
+        throw recordNotFoundError('Case', recordId)
+      }
+      // A case number should identify one case; with several, commenting on any of them would be a guess.
+      if (matchingIds.length > 1) {
+        throw new Error(`Case ${recordId} was not found: the case number matches ${matchingIds.length} cases.`)
       }
       caObjectId = matchingIds[0]
     }
@@ -331,7 +338,7 @@ export class MaintainComments {
     const response = await this.request('Pll/CaseObject/ByIds', { CaObjectIds: [caObjectId] })
     const caseObject = response?.Value?.[0]
     if (!caseObject) {
-      return undefined
+      throw recordNotFoundError('Case', recordId)
     }
 
     return {
