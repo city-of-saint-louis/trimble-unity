@@ -364,6 +364,13 @@ MAINTAIN_PASSWORD=yourpassword
 # Uncomment only when using a test tenant and disposable code type.
 # MAINTAIN_ALLOW_WRITES=true
 # MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE
+
+# Opt-in live case comment tests (test/09.maintainCommentLiveTest.cjs).
+# CaObjectId of a disposable case; with MAINTAIN_ALLOW_WRITES=true, the tests add
+# comments to it and delete them afterwards.
+# MAINTAIN_TEST_CASE_ID=12345
+# Optional: a CaseNumber that several cases share, to check that it is rejected.
+# MAINTAIN_TEST_DUPLICATE_CASE_NUMBER=YOUR_SHARED_CASE_NUMBER
 ```
 
 For a site root such as `https://maintain.unity.trimble.com/CLIENT_InstanceName`,
@@ -412,3 +419,8 @@ records, tagged `TU-CONTRACT-…`, and delete them afterwards. The API cannot de
 everything it creates, so some tagged records stay behind: each run with writes leaves
 one Ams project (`Projects/Create`) and one Permit work-in-progress row
 (`CasePeople/WIPInsert`). Run them only against a non-production tenant.
+
+`test/09.maintainCommentLiveTest.cjs` checks `tu.maintain.comment.add` for cases against
+the tenant. Its lookup and error checks run with the credentials alone and save nothing.
+Its save checks also need `MAINTAIN_ALLOW_WRITES=true` and `MAINTAIN_TEST_CASE_ID`: they
+add a public and two private comments to that case, read them back, and delete them.

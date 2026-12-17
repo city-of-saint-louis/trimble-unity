@@ -11,3 +11,10 @@ MAINTAIN_PASSWORD=yourpassword
 # Keep disabled unless using a test tenant and a disposable code type.
 # MAINTAIN_ALLOW_WRITES=true
 # MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE
+
+# Opt-in live case comment tests (test/09.maintainCommentLiveTest.cjs).
+# CaObjectId of a disposable case; with MAINTAIN_ALLOW_WRITES=true, the tests add
+# comments to it and delete them afterwards.
+# MAINTAIN_TEST_CASE_ID=12345
+# Optional: a CaseNumber that several cases share, to check that it is rejected.
+# MAINTAIN_TEST_DUPLICATE_CASE_NUMBER=YOUR_SHARED_CASE_NUMBER
