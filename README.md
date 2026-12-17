@@ -449,6 +449,91 @@ whose `status.json` is missing or is not valid JSON is listed with status
 (from `submission.json`), or `null` if no cached submission has that ID. It
 rejects if the `status.json` is missing or unreadable.
 
+##### Retrying a submission
+
+```js
+const result = await tu.maintain.permit.resubmit({ cacheDir, submissionId })
+```
+
+`resubmit` continues one cached submission and resolves with the same result
+shape as `submitCase`. What it does depends on the stored status:
+
+- `pending` or `failed`: runs again from loading the rules, so a fixed template
+  or a corrected permission takes effect. The cached files are used; nothing
+  has to be passed in again.
+- `sending` or `unknown`: the earlier attempt might have created the case, so it
+  looks before sending again. It searches by `CaseName` (`Pll/CaseObject/Search`),
+  reads the matches with `Pll/CaseObject/ByIds`, and adopts a case whose
+  `CaseName` is exactly the submission's, with the same `BusCaseId`, and a
+  `DateCreated` within 5 minutes before the attempt. No match means it sends the
+  create call again. Several matches, a `DateCreated` without a time zone, a
+  reply it cannot read, or a failed search give `needsReview` with
+  `DUPLICATE_AMBIGUOUS`, and so does a submission with no `caseName`, because
+  nothing can be searched for.
+- `partial`: the case exists, so it redoes only the uploads and labels that
+  failed, then reads the case back. An upload that did land is adopted instead
+  of being sent twice. When a landed document matches several files,
+  `DUPLICATE_AMBIGUOUS` is recorded and the submission becomes `needsReview`.
+  `DUPLICATE_AMBIGUOUS` therefore covers both an ambiguous case and an ambiguous
+  document.
+- `complete`, `invalid` and `needsReview`: rejects with `NOT_RESUBMITTABLE: <status>`.
+  An `invalid` submission needs a new `submitCase` call with corrected data;
+  a `needsReview` submission needs a person.
+
+A fresh lock rejects with `SUBMISSION_LOCKED`, so two calls cannot work on one
+submission at once. A `status.json` that cannot be read rejects with an error
+naming the file.
+
+To retry everything that can be retried:
+
+```js
+const outcomes = await tu.maintain.permit.resubmitFailed({
+  cacheDir,
+  statuses: ['failed', 'unknown', 'partial'],  // optional: this is the default
+  limit: 20                                    // optional: at most 20 submissions
+})
+// [{ submissionId, result? , skipped?, error? }, ...]
+```
+
+It works on one submission at a time, oldest first, using `resubmit` for each.
+It uses the same statuses as `listSubmissions`, so a call that crashed while
+`pending` or `sending` is picked up as `failed` or `unknown`. Each item has a
+`result`, a `skipped` reason or an `error`; an error on one submission is
+recorded and the loop carries on. Two kinds are skipped:
+
+- a `partial` submission whose only open errors are `LABEL_NOT_PERMITTED`.
+  Retrying cannot help until the role is given "Related Documents - Edit", so
+  it is skipped with `LABEL_NOT_PERMITTED: grant Related Documents – Edit, then call resubmit`.
+  Call `resubmit` yourself once the permission is fixed.
+- a submission another call is working on: `SUBMISSION_LOCKED`.
+
+`limit` counts the submissions worked on; skipped ones do not use it up.
+
+##### Rotating the cache
+
+```js
+const { removed, kept } = await tu.maintain.permit.rotateSubmissions({
+  cacheDir,
+  olderThanDays: 30,
+  includeUnfinished: false   // optional: the default
+})
+```
+
+`rotateSubmissions` deletes submissions created more than `olderThanDays` days
+ago (a non-negative whole number, else it throws a `TypeError`), then removes
+empty day and month folders. It resolves with the IDs it removed and kept.
+
+- By default it removes only `complete` and `invalid` submissions. It keeps
+  `failed`, `unknown`, `partial`, `needsReview`, `pending` and `sending`
+  submissions, because they still hold the only copy of data that has not
+  reached Permit. Pass `includeUnfinished: true` to remove those too.
+- A folder whose `status.json` cannot be read is dated from its `YYYY-MM/DD`
+  folder and counts as unfinished.
+- A folder with a fresh lock is never removed.
+
+Run `rotateSubmissions` on a schedule, for example daily, so the cache does not
+grow without limit.
+
 Notes on Permit:
 
 - Labelling a document uses `Pll/CaseRelDocs/Update`, which is not in Trimble's
