@@ -7,6 +7,10 @@ import {
   acquireLock,
   assertSubmissionId,
   createSubmissionFolder,
+  findSubmissionFolder,
+  isLockStale,
+  readJson,
+  scanSubmissions,
   safeFileName,
   submissionFolder,
   writeJsonAtomic
@@ -15,8 +19,12 @@ import { buildIntakePayload, type IntakePayload } from './intakePayload'
 import { compareReadBack } from './readBack'
 import type {
   DocumentState,
+  GetSubmissionOptions,
+  ListSubmissionsOptions,
   PermitSubmission,
+  SubmissionDetails,
   SubmissionIssue,
+  SubmissionListItem,
   SubmissionResult,
   SubmissionStatusFile,
   SubmitOptions
@@ -595,6 +603,69 @@ async function readBackStep(
 }
 
 /** Builds the public submission functions from the three transport functions. */
+function assertCacheDir(cacheDir: unknown): string {
+  if (typeof cacheDir !== 'string' || !path.isAbsolute(cacheDir)) {
+    throw new TypeError('options.cacheDir is required and must be an absolute path.')
+  }
+  return cacheDir
+}
+
+/** A lock that outlived its call means the run crashed: pending never reached Permit, sending might have. */
+async function effectiveStatus(
+  folder: string,
+  stored: SubmissionStatusFile['status']
+): Promise<SubmissionStatusFile['status']> {
+  if (stored !== 'pending' && stored !== 'sending') {
+    return stored
+  }
+  if (!(await isLockStale(folder))) {
+    return stored
+  }
+  if (stored === 'pending') {
+    return 'failed'
+  }
+  return 'unknown'
+}
+
+/** Folder dates are UTC, so an unreadable status.json can still be dated from its path. */
+function folderDate(folder: string): Date {
+  const dayFolder = path.dirname(folder)
+  const day = path.basename(dayFolder)
+  const month = path.basename(path.dirname(dayFolder))
+  return new Date(`${month}-${day}T00:00:00.000Z`)
+}
+
+async function toListItem(entry: { folder: string; status: SubmissionStatusFile | null }): Promise<SubmissionListItem> {
+  const { folder, status } = entry
+  if (status === null) {
+    return {
+      submissionId: path.basename(folder),
+      status: 'unreadable',
+      createdAt: null,
+      updatedAt: null,
+      caObjectId: null,
+      caseNumber: null,
+      attempts: 0,
+      folder
+    }
+  }
+  return {
+    submissionId: status.submissionId,
+    status: await effectiveStatus(folder, status.status),
+    createdAt: status.createdAt ?? null,
+    updatedAt: status.updatedAt ?? null,
+    caObjectId: status.caObjectId ?? null,
+    caseNumber: status.caseNumber ?? null,
+    attempts: status.attempts ?? 0,
+    folder
+  }
+}
+
+const sortTimeOf = (item: SubmissionListItem): number => {
+  const date = item.createdAt === null ? folderDate(item.folder) : new Date(item.createdAt)
+  return date.getTime()
+}
+
 export function createSubmissionService(transport: SubmissionTransport) {
   /**
    * Validates a permit case submission against its template, saves it to the cache and creates the case.
@@ -654,5 +725,54 @@ export function createSubmissionService(transport: SubmissionTransport) {
     }
   }
 
-  return { submitCase }
+  /**
+   * Lists cached submissions, newest first. `status` and the UTC `from`/`to` dates are optional filters.
+   * A folder whose status.json cannot be read is listed as 'unreadable' rather than throwing.
+   */
+  async function listSubmissions(options: ListSubmissionsOptions): Promise<SubmissionListItem[]> {
+    const cacheDir = assertCacheDir(options?.cacheDir)
+    const wanted = options.status === undefined ? null : [options.status].flat()
+    const fromTime = options.from?.getTime() ?? -Infinity
+    const toTime = options.to?.getTime() ?? Infinity
+
+    const items = await Promise.all((await scanSubmissions(cacheDir)).map(toListItem))
+    return items
+      .filter(item => wanted === null || wanted.includes(item.status))
+      .filter(item => sortTimeOf(item) >= fromTime && sortTimeOf(item) <= toTime)
+      .sort((first, second) => sortTimeOf(second) - sortTimeOf(first))
+  }
+
+  /** The status file plus the saved submission, or null when no cached submission has this ID. */
+  async function getSubmission(options: GetSubmissionOptions): Promise<SubmissionDetails | null> {
+    const cacheDir = assertCacheDir(options?.cacheDir)
+    const { submissionId } = options
+    assertSubmissionId(submissionId)
+
+    const folder = await findSubmissionFolder(cacheDir, submissionId)
+    if (folder === null) {
+      return null
+    }
+
+    let statusFile: SubmissionStatusFile
+    try {
+      statusFile = await readJson<SubmissionStatusFile>(path.join(folder, 'status.json'))
+    } catch (error: any) {
+      if (error?.code === 'ENOENT' || error instanceof SyntaxError) {
+        throw new Error(`The status.json for submission "${submissionId}" is missing or unreadable.`)
+      }
+      throw error
+    }
+
+    let submission: PermitSubmission | null = null
+    try {
+      submission = await readJson<PermitSubmission>(path.join(folder, 'submission.json'))
+    } catch (error: any) {
+      if (error?.code !== 'ENOENT' && !(error instanceof SyntaxError)) {
+        throw error
+      }
+    }
+    return { ...statusFile, submission }
+  }
+
+  return { submitCase, listSubmissions, getSubmission }
 }

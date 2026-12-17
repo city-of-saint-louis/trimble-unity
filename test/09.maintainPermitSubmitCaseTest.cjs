@@ -1031,5 +1031,170 @@ describe('09 maintain permit submitCase', function () {
         expect(result.sections.verification.ok).to.equal(true)
       })
     })
+
+    describe('listSubmissions and getSubmission', function () {
+      /** Writes a cache folder by hand so a test controls its date, status and lock. */
+      async function seedSubmission (submissionId, createdAt, fields = {}) {
+        const iso = createdAt.toISOString()
+        const folder = path.join(cacheDir, iso.slice(0, 7), iso.slice(8, 10), submissionId)
+        await fs.mkdir(path.join(folder, 'files'), { recursive: true })
+        const statusFile = {
+          submissionId,
+          status: 'complete',
+          createdAt: iso,
+          updatedAt: iso,
+          attempts: 1,
+          attemptStartedAt: null,
+          caObjectId: 42,
+          caseNumber: '000042',
+          documents: [],
+          issues: [],
+          ...fields
+        }
+        await fs.writeFile(path.join(folder, 'status.json'), JSON.stringify(statusFile))
+        await fs.writeFile(path.join(folder, 'submission.json'), JSON.stringify({ busCaseId: 7, caseName: `case ${submissionId}` }))
+        return folder
+      }
+
+      const idsOf = list => list.map(item => item.submissionId)
+
+      it('lists submissions newest first and filters by status', async function () {
+        await seedSubmission('old', new Date('2026-11-02T10:00:00Z'), { status: 'failed' })
+        await seedSubmission('new', new Date('2026-12-10T10:00:00Z'), { status: 'complete' })
+        await seedSubmission('mid', new Date('2026-11-20T10:00:00Z'), { status: 'failed' })
+
+        const all = await maintain.permit.listSubmissions({ cacheDir })
+        expect(idsOf(all)).to.deep.equal(['new', 'mid', 'old'])
+        expect(all[0]).to.include({ status: 'complete', caObjectId: 42, caseNumber: '000042', attempts: 1 })
+        expect(all[0].folder).to.include(path.join('2026-12', '10', 'new'))
+
+        const failed = await maintain.permit.listSubmissions({ cacheDir, status: 'failed' })
+        expect(idsOf(failed)).to.deep.equal(['mid', 'old'])
+
+        const either = await maintain.permit.listSubmissions({ cacheDir, status: ['failed', 'complete'] })
+        expect(either).to.have.length(3)
+      })
+
+      it('filters by UTC date range', async function () {
+        await seedSubmission('before', new Date('2026-11-30T23:59:59Z'))
+        await seedSubmission('start', new Date('2026-12-01T00:00:00Z'))
+        await seedSubmission('end', new Date('2026-12-02T23:59:59Z'))
+        await seedSubmission('after', new Date('2026-12-03T00:00:00Z'))
+
+        const inRange = await maintain.permit.listSubmissions({
+          cacheDir,
+          from: new Date('2026-12-01T00:00:00Z'),
+          to: new Date('2026-12-02T23:59:59Z')
+        })
+
+        expect(idsOf(inRange)).to.deep.equal(['end', 'start'])
+      })
+
+      it('returns an empty list for a cache that does not exist', async function () {
+        const list = await maintain.permit.listSubmissions({ cacheDir: path.join(cacheDir, 'nothing') })
+        expect(list).to.deep.equal([])
+      })
+
+      it('requires an absolute cacheDir', async function () {
+        const error = await rejectionOf(maintain.permit.listSubmissions({ cacheDir: 'relative' }))
+        expect(error).to.be.instanceOf(TypeError)
+        const getError = await rejectionOf(maintain.permit.getSubmission({ submissionId: 'x' }))
+        expect(getError).to.be.instanceOf(TypeError)
+      })
+
+      it('reports an unreadable status.json as unreadable', async function () {
+        const folder = await seedSubmission('broken', new Date('2026-12-05T10:00:00Z'))
+        await fs.writeFile(path.join(folder, 'status.json'), '{ not json')
+        const missingFolder = await seedSubmission('missing', new Date('2026-12-06T10:00:00Z'))
+        await fs.rm(path.join(missingFolder, 'status.json'))
+
+        const list = await maintain.permit.listSubmissions({ cacheDir })
+
+        expect(idsOf(list)).to.deep.equal(['missing', 'broken'])
+        expect(list[1]).to.include({ status: 'unreadable', createdAt: null, updatedAt: null, caObjectId: null, caseNumber: null, attempts: 0 })
+        expect(list[1].folder).to.equal(folder)
+      })
+
+      it('ignores folders that are not part of the cache layout', async function () {
+        await seedSubmission('real', new Date('2026-12-05T10:00:00Z'))
+        await fs.mkdir(path.join(cacheDir, 'notes', '05', 'stray'), { recursive: true })
+        await fs.mkdir(path.join(cacheDir, '2026-12', 'x'), { recursive: true })
+        await fs.writeFile(path.join(cacheDir, '2026-12', '05', 'file.txt'), 'x')
+
+        const list = await maintain.permit.listSubmissions({ cacheDir })
+
+        expect(idsOf(list)).to.deep.equal(['real'])
+      })
+
+      const ageLock = async (folder, minutes) => {
+        const lockFile = path.join(folder, 'lock')
+        await fs.writeFile(lockFile, '')
+        const past = new Date(Date.now() - minutes * 60000)
+        await fs.utimes(lockFile, past, past)
+      }
+
+      it('shows a stale-locked sending submission as unknown', async function () {
+        const sending = await seedSubmission('sending-stale', new Date('2026-12-05T10:00:00Z'), { status: 'sending' })
+        const pending = await seedSubmission('pending-stale', new Date('2026-12-05T11:00:00Z'), { status: 'pending' })
+        const fresh = await seedSubmission('sending-fresh', new Date('2026-12-05T12:00:00Z'), { status: 'sending' })
+        const unlocked = await seedSubmission('sending-unlocked', new Date('2026-12-05T13:00:00Z'), { status: 'sending' })
+        await ageLock(sending, 20)
+        await ageLock(pending, 20)
+        await ageLock(fresh, 1)
+
+        const list = await maintain.permit.listSubmissions({ cacheDir })
+        const statusOf = submissionId => list.find(item => item.submissionId === submissionId).status
+
+        expect(statusOf('sending-stale')).to.equal('unknown')
+        expect(statusOf('pending-stale')).to.equal('failed')
+        expect(statusOf('sending-fresh')).to.equal('sending')
+        expect(statusOf('sending-unlocked')).to.equal('sending')
+        expect(unlocked).to.be.a('string')
+
+        const unknownOnly = await maintain.permit.listSubmissions({ cacheDir, status: 'unknown' })
+        expect(idsOf(unknownOnly)).to.deep.equal(['sending-stale'])
+      })
+
+      it('lists a submission made by submitCase', async function () {
+        installReadBack()
+        const result = await submit({}, { submissionId: 'made-by-submit' })
+
+        const [listed] = await maintain.permit.listSubmissions({ cacheDir })
+
+        expect(listed).to.include({ submissionId: 'made-by-submit', status: result.status, caObjectId: 42 })
+      })
+
+      it('getSubmission returns the status file and the submission', async function () {
+        await seedSubmission('known', new Date('2026-12-05T10:00:00Z'), { status: 'partial' })
+
+        const found = await maintain.permit.getSubmission({ cacheDir, submissionId: 'known' })
+
+        expect(found).to.include({ submissionId: 'known', status: 'partial', caObjectId: 42 })
+        expect(found.submission).to.deep.equal({ busCaseId: 7, caseName: 'case known' })
+      })
+
+      it('getSubmission returns null for an unknown id', async function () {
+        await seedSubmission('known', new Date('2026-12-05T10:00:00Z'))
+
+        const found = await maintain.permit.getSubmission({ cacheDir, submissionId: 'nope' })
+
+        expect(found).to.equal(null)
+      })
+
+      it('getSubmission rejects an id that tries to leave the cache', async function () {
+        const error = await rejectionOf(maintain.permit.getSubmission({ cacheDir, submissionId: '../x' }))
+        expect(error).to.be.instanceOf(TypeError)
+      })
+
+      it('getSubmission rejects with a clear error when status.json is unreadable', async function () {
+        const folder = await seedSubmission('broken', new Date('2026-12-05T10:00:00Z'))
+        await fs.writeFile(path.join(folder, 'status.json'), '{ not json')
+
+        const error = await rejectionOf(maintain.permit.getSubmission({ cacheDir, submissionId: 'broken' }))
+
+        expect(error).to.be.instanceOf(Error)
+        expect(error.message).to.include('status.json')
+      })
+    })
   })
 })

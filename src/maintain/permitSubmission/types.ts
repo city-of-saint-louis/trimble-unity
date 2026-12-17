@@ -114,3 +114,25 @@ export type SubmissionResult = {
   }
   issues: SubmissionIssue[]
 }
+
+export type ListSubmissionsOptions = {
+  cacheDir: string
+  status?: SubmissionStatus | 'unreadable' | Array<SubmissionStatus | 'unreadable'>
+  from?: Date
+  to?: Date
+}
+
+export type SubmissionListItem = {
+  submissionId: string
+  status: SubmissionStatus | 'unreadable'
+  createdAt: string | null
+  updatedAt: string | null
+  caObjectId: number | null
+  caseNumber: string | null
+  attempts: number
+  folder: string
+}
+
+export type GetSubmissionOptions = { cacheDir: string; submissionId: string }
+
+export type SubmissionDetails = SubmissionStatusFile & { submission: PermitSubmission | null }

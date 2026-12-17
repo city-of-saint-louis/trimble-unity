@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto'
 import { mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { TUError } from '../../error'
+import type { SubmissionStatusFile } from './types'
 
 /** TUError codes for cache failures. */
 export const SUBMISSION_EXISTS_CODE = 200
@@ -11,7 +12,8 @@ const SUBMISSION_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/
 const MONTH_FOLDER_PATTERN = /^\d{4}-\d{2}$/
 const DAY_FOLDER_PATTERN = /^\d{2}$/
 const MAX_FILE_NAME_LENGTH = 100
-const DEFAULT_LOCK_STALE_MS = 900000
+/** A lock older than this (15 minutes) belongs to a crashed call. */
+export const LOCK_STALE_MS = 900000
 
 export function assertSubmissionId(id: string): void {
   if (typeof id !== 'string' || !SUBMISSION_ID_PATTERN.test(id)) {
@@ -58,9 +60,14 @@ async function listDirectory(directory: string): Promise<string[]> {
   }
 }
 
-/** Searches every day folder under `cacheDir`, not only today's. */
-export async function findSubmissionFolder(cacheDir: string, submissionId: string): Promise<string | null> {
-  assertSubmissionId(submissionId)
+/**
+ * Walks `<cacheDir>/<YYYY-MM>/<DD>/*`, ignoring other names. `status` is null
+ * when a folder's `status.json` is missing or is not valid JSON.
+ */
+export async function scanSubmissions(
+  cacheDir: string
+): Promise<Array<{ folder: string; status: SubmissionStatusFile | null }>> {
+  const found: Array<{ folder: string; status: SubmissionStatusFile | null }> = []
   for (const month of await listDirectory(cacheDir)) {
     if (!MONTH_FOLDER_PATTERN.test(month)) {
       continue
@@ -69,20 +76,59 @@ export async function findSubmissionFolder(cacheDir: string, submissionId: strin
       if (!DAY_FOLDER_PATTERN.test(day)) {
         continue
       }
-      const candidate = path.join(cacheDir, month, day, submissionId)
-      try {
-        const candidateStat = await stat(candidate)
-        if (candidateStat.isDirectory()) {
-          return candidate
+      const dayFolder = path.join(cacheDir, month, day)
+      for (const name of await listDirectory(dayFolder)) {
+        const folder = path.join(dayFolder, name)
+        if (!(await isDirectory(folder))) {
+          continue
         }
-      } catch (error: any) {
-        if (error?.code !== 'ENOENT') {
-          throw error
-        }
+        found.push({ folder, status: await readStatusOrNull(folder) })
       }
     }
   }
-  return null
+  return found
+}
+
+async function isDirectory(candidate: string): Promise<boolean> {
+  try {
+    return (await stat(candidate)).isDirectory()
+  } catch (error: any) {
+    if (error?.code === 'ENOENT') {
+      return false
+    }
+    throw error
+  }
+}
+
+async function readStatusOrNull(folder: string): Promise<SubmissionStatusFile | null> {
+  try {
+    return await readJson<SubmissionStatusFile>(path.join(folder, 'status.json'))
+  } catch (error: any) {
+    if (error?.code === 'ENOENT' || error instanceof SyntaxError) {
+      return null
+    }
+    throw error
+  }
+}
+
+/** Searches every day folder under `cacheDir`, not only today's. */
+export async function findSubmissionFolder(cacheDir: string, submissionId: string): Promise<string | null> {
+  assertSubmissionId(submissionId)
+  const submissions = await scanSubmissions(cacheDir)
+  const match = submissions.find(submission => path.basename(submission.folder) === submissionId)
+  return match?.folder ?? null
+}
+
+/** True when the folder's lock file is older than `staleAfterMs`. A missing lock is not stale. */
+export async function isLockStale(folder: string, staleAfterMs: number = LOCK_STALE_MS): Promise<boolean> {
+  try {
+    return Date.now() - (await stat(path.join(folder, 'lock'))).mtimeMs > staleAfterMs
+  } catch (error: any) {
+    if (error?.code === 'ENOENT') {
+      return false
+    }
+    throw error
+  }
 }
 
 /** Creates the submission folder and its `files` folder; rejects with SUBMISSION_EXISTS if the ID is already cached. */
@@ -149,7 +195,7 @@ async function createLockFile(lockFile: string): Promise<boolean> {
  */
 export async function acquireLock(
   folder: string,
-  staleAfterMs: number = DEFAULT_LOCK_STALE_MS
+  staleAfterMs: number = LOCK_STALE_MS
 ): Promise<() => Promise<void>> {
   const lockFile = path.join(folder, 'lock')
   let acquired = await createLockFile(lockFile)
