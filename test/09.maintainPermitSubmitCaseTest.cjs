@@ -232,11 +232,35 @@ describe('09 maintain permit submitCase', function () {
       return null
     }
 
+    const ADDRESS_READ_PATH = 'Pll/CaseAddress/ByCaObjectId'
+    const PEOPLE_READ_PATH = 'Pll/CasePeople/ByCaObjectId'
+    const DOCS_READ_PATH = 'Pll/CaseRelDocs/ByCaObjectId'
+    const DETAIL_READ_PATH = 'Pll/CaseDataDetail/SearchObject'
+
+    const lastCreateBody = () => requests.filter(captured => captured.path.endsWith(CREATE_PATH)).pop()?.data ?? {}
+
+    /** Default read-back fixtures: Permit answers with exactly what was sent and uploaded. */
+    function installReadBack () {
+      responses[ADDRESS_READ_PATH] = () => envelope(lastCreateBody().CaseAddresses ?? [])
+      responses[PEOPLE_READ_PATH] = () => envelope(lastCreateBody().CasePeoples ?? [])
+      responses[DETAIL_READ_PATH] = () =>
+        envelope((lastCreateBody().CaseDataDetails ?? []).map(row => ({ ...row, CaObjectId: 42 })))
+      responses[DOCS_READ_PATH] = () => {
+        const labelled = new Map()
+        for (const captured of requests.filter(item => item.path.endsWith(UPDATE_PATH))) {
+          labelled.set(String(captured.data.CaRelDocId), captured.data.LabelText)
+        }
+        const files = [...labelled].map(([reldocsId, LabelText]) => ({ reldocsId, name: 'x', size: 0, LabelText }))
+        return { ...OK, files }
+      }
+    }
+
     beforeEach(function () {
       installTemplate()
       responses[CREATE_PATH] = envelope({ CaObjectId: 42, CaseNumber: '000042' })
       responses[ADD_PATH] = uploadReply(7)
       responses[UPDATE_PATH] = envelope(null)
+      installReadBack()
     })
 
     describe('arguments and cache', function () {
@@ -599,6 +623,7 @@ describe('09 maintain permit submitCase', function () {
 
       it('accepts the create reply Value as a one-item array', async function () {
         responses[CREATE_PATH] = envelope([{ CaObjectId: 43, CaseNumber: '000043' }])
+        responses[DETAIL_READ_PATH] = () => envelope(lastCreateBody().CaseDataDetails.map(row => ({ ...row, CaObjectId: 43 })))
 
         const result = await submit()
 
@@ -799,6 +824,139 @@ describe('09 maintain permit submitCase', function () {
         await submit()
 
         expect(callsTo(ADD_PATH)).to.have.length(0)
+      })
+    })
+
+    describe('read-back', function () {
+      const statusPathOf = submissionId => {
+        const now = new Date().toISOString()
+        return path.join(cacheDir, now.slice(0, 7), now.slice(8, 10), submissionId, 'status.json')
+      }
+      const readStatus = async submissionId => JSON.parse(await fs.readFile(statusPathOf(submissionId), 'utf8'))
+      const callsTo = suffix => requests.filter(captured => captured.path.endsWith(suffix))
+
+      it('returns complete when everything reads back', async function () {
+        const result = await submit({}, { submissionId: 'rb-ok' })
+
+        expect(result.status).to.equal('complete')
+        expect(result.sections.verification).to.deep.equal({ ok: true, issues: [] })
+        for (const readPath of [ADDRESS_READ_PATH, PEOPLE_READ_PATH, DOCS_READ_PATH, DETAIL_READ_PATH]) {
+          expect(callsTo(readPath), readPath).to.have.length(1)
+        }
+        expect(callsTo(ADDRESS_READ_PATH)[0].data).to.deep.equal({ CaObjectId: 42 })
+        expect((await readStatus('rb-ok')).status).to.equal('complete')
+      })
+
+      it('reads the case back when there are no documents', async function () {
+        responses['Pll/BusCaseDocLabel/GetByBusCaseId'] = envelope([{ LabelId: 2, LabelText: 'Photos', RequiredFlag: 'N' }])
+        const result = await submit({ documents: [] })
+
+        expect(result.status).to.equal('complete')
+        expect(callsTo(ADDRESS_READ_PATH)).to.have.length(1)
+      })
+
+      it('returns needsReview when an address is missing on read-back', async function () {
+        responses[ADDRESS_READ_PATH] = envelope([])
+
+        const result = await submit({}, { submissionId: 'rb-address' })
+
+        expect(result.status).to.equal('needsReview')
+        expect(result.sections.verification.ok).to.equal(false)
+        const found = result.issues.find(item => item.code === 'NOT_SAVED')
+        expect(found).to.include({ section: 'verification', dataSet: 'addresses', severity: 'error' })
+        expect((await readStatus('rb-address')).status).to.equal('needsReview')
+      })
+
+      it('returns needsReview when a person role is missing on read-back', async function () {
+        responses[PEOPLE_READ_PATH] = envelope([{ Name: 'Pat Example', Roles: [{ RoleId: 99 }] }])
+
+        const result = await submit()
+
+        expect(result.status).to.equal('needsReview')
+        expect(result.issues.find(item => item.code === 'NOT_SAVED')).to.include({ dataSet: 'people' })
+      })
+
+      it('returns needsReview when a detail value differs', async function () {
+        responses[DETAIL_READ_PATH] = () => envelope(
+          lastCreateBody().CaseDataDetails.map(row => ({ ...row, CaObjectId: 42, TextValue: 'Something else' }))
+        )
+
+        const result = await submit()
+
+        expect(result.status).to.equal('needsReview')
+        const found = result.issues.find(item => item.code === 'NOT_SAVED')
+        expect(found).to.include({ dataSet: 'dataDetails', field: 'DESC' })
+      })
+
+      it('returns partial when a document is missing on read-back', async function () {
+        responses[DOCS_READ_PATH] = { ...OK, files: [] }
+
+        const result = await submit({}, { submissionId: 'rb-doc' })
+
+        expect(result.status).to.equal('partial')
+        expect(result.issues.find(item => item.code === 'NOT_SAVED')).to.include({ dataSet: 'documents', index: 0 })
+        expect((await readStatus('rb-doc')).status).to.equal('partial')
+      })
+
+      it('returns partial when a document is attached with a different label', async function () {
+        responses[DOCS_READ_PATH] = { ...OK, files: [{ reldocsId: '7', name: 'plan.pdf', size: 0, LabelText: 'Photos' }] }
+
+        const result = await submit()
+
+        expect(result.status).to.equal('partial')
+      })
+
+      it('prefers needsReview over partial when both apply', async function () {
+        responses[ADDRESS_READ_PATH] = envelope([])
+        responses[DOCS_READ_PATH] = { ...OK, files: [] }
+
+        const result = await submit()
+
+        expect(result.status).to.equal('needsReview')
+      })
+
+      it('keeps partial when an upload failed even though read-back is clean', async function () {
+        responses[ADD_PATH] = { Status: 1, Message: 'Refused', ErrorMessages: [] }
+
+        const result = await submit()
+
+        expect(result.status).to.equal('partial')
+        expect(result.sections.verification.ok).to.equal(true)
+      })
+
+      it('returns partial with the call and message when a read-back request fails', async function () {
+        responses[PEOPLE_READ_PATH] = { Status: 1, Message: 'Cannot read people', ErrorMessages: [] }
+
+        const result = await submit({}, { submissionId: 'rb-fail' })
+
+        expect(result.status).to.equal('partial')
+        const found = result.sections.verification.issues[0]
+        expect(found).to.include({ section: 'verification', severity: 'error', call: PEOPLE_READ_PATH, permitMessage: 'Cannot read people' })
+        expect((await readStatus('rb-fail')).status).to.equal('partial')
+      })
+
+      it('filters detail rows to the case', async function () {
+        responses[DETAIL_READ_PATH] = () => envelope(
+          lastCreateBody().CaseDataDetails.map(row => ({ ...row, CaObjectId: 999 }))
+        )
+
+        const result = await submit()
+
+        expect(result.status).to.equal('needsReview')
+        expect(result.issues.find(item => item.code === 'NOT_SAVED')).to.include({ dataSet: 'dataDetails' })
+      })
+
+      it('warns DETAILS_NOT_VERIFIED when detail rows exceed the limit', async function () {
+        responses[DETAIL_READ_PATH] = () => envelope(
+          Array.from({ length: 5001 }, (unused, index) => ({ CaObjectId: 1000 + index, DetailCode: 'DESC', TextValue: 'other case' }))
+        )
+
+        const result = await submit()
+
+        expect(result.status).to.equal('complete')
+        const found = result.sections.verification.issues.find(item => item.code === 'DETAILS_NOT_VERIFIED')
+        expect(found).to.include({ severity: 'warning' })
+        expect(result.sections.verification.ok).to.equal(true)
       })
     })
   })

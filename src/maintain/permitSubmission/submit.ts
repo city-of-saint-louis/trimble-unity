@@ -11,7 +11,8 @@ import {
   submissionFolder,
   writeJsonAtomic
 } from './cache'
-import { buildIntakePayload } from './intakePayload'
+import { buildIntakePayload, type IntakePayload } from './intakePayload'
+import { compareReadBack } from './readBack'
 import type {
   DocumentState,
   PermitSubmission,
@@ -36,6 +37,12 @@ const DEFAULT_CREATE_TIMEOUT_MS = 120000
 const UPLOAD_CALL = 'Pll/CaseRelDocs/Add'
 const LABEL_CALL = 'Pll/CaseRelDocs/Update'
 const DOC_LABEL_CALL = 'Pll/BusCaseDocLabel/GetByBusCaseId'
+const ADDRESS_READ_CALL = 'Pll/CaseAddress/ByCaObjectId'
+const PEOPLE_READ_CALL = 'Pll/CasePeople/ByCaObjectId'
+const DOCUMENTS_READ_CALL = 'Pll/CaseRelDocs/ByCaObjectId'
+const DETAIL_READ_CALL = 'Pll/CaseDataDetail/SearchObject'
+/** SearchObject ignores a case filter, so every row comes back; above this many the details are not verified. */
+const DETAIL_READBACK_ROW_LIMIT = 5000
 const PREFERENCE_CALL = 'Ams/Designer/GlobalPreference'
 const TEMPLATE_DEFAULTS_CALL = 'permit.getTemplateDefaults'
 
@@ -269,6 +276,7 @@ async function saveStatus(
 
 function buildResult(statusFile: SubmissionStatusFile): SubmissionResult {
   const validationIssues = statusFile.issues.filter(item => item.section === 'validation')
+  const verificationIssues = statusFile.issues.filter(item => item.section === 'verification')
   const caseIssues = statusFile.issues.filter(item => item.section === 'template' || item.section === 'case')
   return {
     submissionId: statusFile.submissionId,
@@ -285,7 +293,10 @@ function buildResult(statusFile: SubmissionStatusFile): SubmissionResult {
         upload: { ok: document.uploadState === 'ok', caRelDocId: document.caRelDocId },
         label: { ok: document.labelState === 'ok' }
       })),
-      verification: { ok: false, issues: [] }
+      verification: {
+        ok: statusFile.caObjectId !== null && !hasBlockingIssue(verificationIssues),
+        issues: verificationIssues
+      }
     },
     issues: statusFile.issues
   }
@@ -324,7 +335,7 @@ const createIssue = (code: 'CREATE_FAILED' | 'CREATE_UNKNOWN', message: string, 
 /**
  * Sends CreateFromIntake and records the outcome in status.json.
  * Writes `sending` first, so a crash during the call is later treated as unknown.
- * On success the status is left at `complete`; the documents step then refines it.
+ * On success the status is left at `partial`; read-back then sets the final status.
  */
 async function createCaseStep(request: Request, input: CreateStepInput): Promise<void> {
   const { folder, statusFile, submission, template, issues, createTimeoutMs } = input
@@ -364,10 +375,8 @@ async function createCaseStep(request: Request, input: CreateStepInput): Promise
 
   statusFile.caObjectId = created.caObjectId
   statusFile.caseNumber = created.caseNumber
-  // With documents to send, stay at partial until the documents step finishes, so a crash
-  // mid-documents is never reported as complete. Read-back is added in a later task.
-  const hasDocuments = statusFile.documents.length > 0
-  await saveStatus(folder, statusFile, hasDocuments ? 'partial' : 'complete', issues)
+  // Stay at partial until read-back finishes, so a crash before then is never reported as complete.
+  await saveStatus(folder, statusFile, 'partial', issues)
 }
 
 const documentIssue = (
@@ -464,7 +473,7 @@ export async function labelDocument(request: Request, document: DocumentState): 
 
 /**
  * Uploads and labels every document of a created case, one at a time, saving status.json after each.
- * A label is only attempted once its upload is ok. The final status is partial if any step is not ok.
+ * A label is only attempted once its upload is ok. The status stays partial; read-back sets the final one.
  */
 async function documentsStep(transport: SubmissionTransport, folder: string, statusFile: SubmissionStatusFile, submission: PermitSubmission): Promise<void> {
   const caObjectId = statusFile.caObjectId as number
@@ -508,9 +517,81 @@ async function documentsStep(transport: SubmissionTransport, folder: string, sta
     }
     await saveStatus(folder, statusFile, statusFile.status, issues)
   }
+}
 
-  const allOk = statusFile.documents.every(document => document.uploadState === 'ok' && document.labelState === 'ok')
-  await saveStatus(folder, statusFile, allOk ? 'complete' : 'partial', issues)
+/**
+ * The detail rows saved on one case, or null when they cannot be checked.
+ * Kept in one place so the endpoint can change: SearchObject ignores its CaObjectId filter,
+ * so all rows are read and filtered here.
+ */
+async function readDetailRows(request: Request, caObjectId: number): Promise<any[] | null> {
+  const response = await request(DETAIL_READ_CALL, {})
+  const rows: any[] = Array.isArray(response?.Value) ? response.Value : []
+  if (rows.length > DETAIL_READBACK_ROW_LIMIT) {
+    return null
+  }
+  return rows.filter(row => row?.CaObjectId === caObjectId)
+}
+
+const valueRowsOf = (response: any): any[] => (Array.isArray(response?.Value) ? response.Value : [])
+
+/** Final status: needsReview beats partial, which beats complete. */
+function finalStatusOf(statusFile: SubmissionStatusFile): SubmissionStatusFile['status'] {
+  const verificationErrors = statusFile.issues.filter(item => item.section === 'verification' && item.severity === 'error')
+  const caseDataSets = ['addresses', 'people', 'dataDetails']
+  if (verificationErrors.some(item => item.dataSet !== undefined && caseDataSets.includes(item.dataSet))) {
+    return 'needsReview'
+  }
+  const documentsOk = statusFile.documents.every(document => document.uploadState === 'ok' && document.labelState === 'ok')
+  if (!documentsOk || verificationErrors.length > 0) {
+    return 'partial'
+  }
+  return 'complete'
+}
+
+/**
+ * Reads the created case back (four requests in parallel), compares it with what was sent and
+ * saves the final status. A failed request is a verification issue and leaves the status partial.
+ * Runs on its own so a later resubmit can repeat just this step.
+ */
+async function readBackStep(
+  request: Request,
+  folder: string,
+  statusFile: SubmissionStatusFile,
+  payload: IntakePayload
+): Promise<void> {
+  const caObjectId = statusFile.caObjectId as number
+  const issues = statusFile.issues.filter(item => item.section !== 'verification')
+
+  try {
+    const [addresses, people, documentsResponse, detailRows] = await Promise.all([
+      tagCall(ADDRESS_READ_CALL, request(ADDRESS_READ_CALL, { CaObjectId: caObjectId })),
+      tagCall(PEOPLE_READ_CALL, request(PEOPLE_READ_CALL, { CaObjectId: caObjectId })),
+      tagCall(DOCUMENTS_READ_CALL, request(DOCUMENTS_READ_CALL, { CaObjectId: caObjectId })),
+      tagCall(DETAIL_READ_CALL, readDetailRows(request, caObjectId))
+    ])
+    const documentFiles: any[] = Array.isArray(documentsResponse?.files) ? documentsResponse.files : []
+    issues.push(
+      ...compareReadBack(
+        { payload, documents: statusFile.documents },
+        { addresses: valueRowsOf(addresses), people: valueRowsOf(people), detailRows, documents: documentFiles }
+      )
+    )
+  } catch (failure: any) {
+    const call: string | undefined = failure?.call
+    issues.push({
+      section: 'verification',
+      dataSet: 'case',
+      code: 'NOT_SAVED',
+      severity: 'error',
+      message: `Could not read the case back from Permit${call ? ` (${call})` : ''}, so it was not verified.`,
+      call,
+      permitMessage: permitMessageOf(failure?.error ?? failure)
+    })
+  }
+
+  statusFile.issues = issues
+  await saveStatus(folder, statusFile, finalStatusOf(statusFile), issues)
 }
 
 /** Builds the public submission functions from the three transport functions. */
@@ -554,16 +635,18 @@ export function createSubmissionService(transport: SubmissionTransport) {
         return buildResult(statusFile)
       }
 
+      const { template } = loaded.rules
       await createCaseStep(transport.request, {
         folder,
         statusFile,
         submission,
-        template: loaded.rules.template,
+        template,
         issues,
         createTimeoutMs: options.createTimeoutMs
       })
       if (statusFile.caObjectId !== null) {
         await documentsStep(transport, folder, statusFile, submission)
+        await readBackStep(transport.request, folder, statusFile, buildIntakePayload(submission, template))
       }
       return buildResult(statusFile)
     } finally {
