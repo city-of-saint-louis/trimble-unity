@@ -1,5 +1,6 @@
 import { ActivityLinkActivityType, ActivityLinkType, CommentActivityType } from './apiDefinitions/enumDefinitions'
-import { stripCommentHeaders } from './comments'
+import { recordNotFoundError, stripCommentHeaders } from './comments'
+import { findCaseObject } from './caseLookup'
 
 type MaintainId = string | number
 type MaintainIdOrIds = MaintainId | readonly MaintainId[]
@@ -32,7 +33,7 @@ const activityCommentsPath = (id: MaintainId, activityType: CommentActivityType)
 })
 
 /**
- * Options for `workorder.getComments`.
+ * Options for `workorder.getComments`, `service_request.getComments`, and `case.getComments`.
  */
 export interface MaintainGetCommentsOptions {
   /**
@@ -58,6 +59,30 @@ const stripPublicComments = (response: any) => {
   return { ...response, Value: strippedGroups }
 }
 
+// Pll/CaseObjectComments/ByCaObjectId returns a flat list and has no public filter, so private comments
+// are dropped here. A comment saved with PAVisibleFlag Y reads back with IsPublic true.
+const keepPublicCaseComments = (response: any) => {
+  const comments = response?.Value
+  if (!Array.isArray(comments)) {
+    return response
+  }
+  const publicComments = comments.filter(comment => comment?.IsPublic === true).map(stripCommentRecord)
+  return { ...response, Value: publicComments }
+}
+
+const getActivityComments = async (
+  request: MaintainRequest,
+  id: MaintainId,
+  activityType: CommentActivityType,
+  options: MaintainGetCommentsOptions
+) => {
+  const { path, data } = activityCommentsPath(id, activityType)
+  if (!options.publicOnly) {
+    return request(path, data)
+  }
+  return stripPublicComments(await request(path, { ...data, IsPublic: true }))
+}
+
 export function createMaintainServiceModules(request: MaintainRequest, getLogin: () => string | undefined) {
   const workorder = {
     getById: (ids: MaintainIdOrIds) => {
@@ -74,13 +99,8 @@ export function createMaintainServiceModules(request: MaintainRequest, getLogin:
     close: (ids: MaintainIdOrIds) => request('Ams/WorkOrder/Close', workOrderReference(ids).data),
     cancel: (ids: MaintainIdOrIds) => request('Ams/WorkOrder/Cancel', workOrderReference(ids).data),
     delete: (ids: NumericIdOrIds) => request('Ams/WorkOrder/Delete', { WorkOrderSids: asNumericArray(ids) }),
-    getComments: async (id: MaintainId, options: MaintainGetCommentsOptions = {}) => {
-      const { path, data } = activityCommentsPath(id, CommentActivityType.WorkOrder)
-      if (!options.publicOnly) {
-        return request(path, data)
-      }
-      return stripPublicComments(await request(path, { ...data, IsPublic: true }))
-    },
+    getComments: (id: MaintainId, options: MaintainGetCommentsOptions = {}) =>
+      getActivityComments(request, id, CommentActivityType.WorkOrder, options),
     addComment: (id: MaintainId, comment: string) => request('Ams/Comment/Add', {
       ActivityType: CommentActivityType.WorkOrder,
       Comments: comment,
@@ -122,7 +142,28 @@ export function createMaintainServiceModules(request: MaintainRequest, getLogin:
       SourceSid: requestSid,
       SourceType: ActivityLinkActivityType.ServiceRequest
     }),
-    getProblemCodes: () => request('Ams/ServiceRequest/Problems', {})
+    getProblemCodes: () => request('Ams/ServiceRequest/Problems', {}),
+    getComments: (id: number, options: MaintainGetCommentsOptions = {}) =>
+      getActivityComments(request, id, CommentActivityType.Request, options)
+  }
+
+  const permitCase = {
+    /**
+     * Read a case's comments, by CaObjectId (number) or exact CaseNumber (string). Rejects as not found
+     * when no case has the CaseNumber.
+     */
+    getComments: async (id: number | string, options: MaintainGetCommentsOptions = {}) => {
+      let caObjectId = id
+      if (typeof id === 'string') {
+        const caseObject = await findCaseObject(request, id)
+        if (!caseObject) {
+          throw recordNotFoundError('Case', id)
+        }
+        caObjectId = caseObject.CaObjectId
+      }
+      const response = await request('Pll/CaseObjectComments/ByCaObjectId', { CaObjectId: caObjectId })
+      return options.publicOnly ? keepPublicCaseComments(response) : response
+    }
   }
 
   const asset = {
@@ -195,5 +236,5 @@ export function createMaintainServiceModules(request: MaintainRequest, getLogin:
     })
   }
 
-  return { workorder, inspection, service_request, asset, employee, cost }
+  return { workorder, inspection, service_request, case: permitCase, asset, employee, cost }
 }

@@ -465,3 +465,118 @@ describe('Maintain workorder.getComments', function () {
     expect(response).to.deep.equal({ Status: 1, Value: null })
   })
 })
+
+describe('Maintain service_request.getComments', function () {
+  const savedComments = {
+    5001: [
+      { CommentId: 1, Comments: `@dispatcher\n@${COMMENTER_EMAIL} :\n\nWater is still pooling at the corner.` },
+      { CommentId: 2, Comments: 'Plain comment.' }
+    ]
+  }
+
+  it('is available on the default client and new clients', function () {
+    expect(tu.maintain.service_request.getComments).to.be.a('function')
+    expect(new tu.maintain.TrimbleUnityMaintain().service_request.getComments).to.be.a('function')
+  })
+
+  it('returns every comment unchanged by default', async function () {
+    const { client, requests } = clientWithResponses({ 'Ams/Comment/ByActivitySids': ok(savedComments) })
+
+    const response = await client.service_request.getComments(5001)
+
+    expect(requests).to.deep.equal([
+      { path: 'Ams/Comment/ByActivitySids', data: { ActivitySids: [5001], ActivityType: 1 } }
+    ])
+    expect(response.Value).to.deep.equal(savedComments)
+  })
+
+  it('requests only public comments and strips the mention and commenter lines when publicOnly is set', async function () {
+    const { client, requests } = clientWithResponses({ 'Ams/Comment/ByActivitySids': ok(savedComments) })
+
+    const response = await client.service_request.getComments(5001, { publicOnly: true })
+
+    expect(requests).to.deep.equal([
+      { path: 'Ams/Comment/ByActivitySids', data: { ActivitySids: [5001], ActivityType: 1, IsPublic: true } }
+    ])
+    expect(response.Value[5001].map(comment => comment.Comments)).to.deep.equal([
+      'Water is still pooling at the corner.',
+      'Plain comment.'
+    ])
+  })
+})
+
+describe('Maintain case.getComments', function () {
+  const savedCaseComments = [
+    { CommentId: 11, Comments: `@inspector\n@${COMMENTER_EMAIL} :\n\nRevised plans received.`, IsPublic: true, PAVisibleFlag: 'Y' },
+    { CommentId: 12, Comments: '@inspector\n\nInternal review note.', IsPublic: false, PAVisibleFlag: 'N' },
+    { CommentId: 13, Comments: 'Permit issued.', IsPublic: true, PAVisibleFlag: 'Y' }
+  ]
+  const caseReadHandlers = {
+    'Pll/CaseObject/Search': ok([42, 420]),
+    'Pll/CaseObject/ByIds': ok([
+      { CaObjectId: 42, CaseNumber: 'BLD-2026-0001' },
+      { CaObjectId: 420, CaseNumber: 'BLD-2026-00010' }
+    ]),
+    'Pll/CaseObjectComments/ByCaObjectId': ok(savedCaseComments)
+  }
+
+  it('is available on the default client and new clients', function () {
+    expect(tu.maintain.case.getComments).to.be.a('function')
+    expect(new tu.maintain.TrimbleUnityMaintain().case.getComments).to.be.a('function')
+  })
+
+  it('returns every comment, public and private, unchanged by default', async function () {
+    const { client, requests } = clientWithResponses(caseReadHandlers)
+
+    const response = await client.case.getComments(42)
+
+    expect(requests).to.deep.equal([
+      { path: 'Pll/CaseObjectComments/ByCaObjectId', data: { CaObjectId: 42 } }
+    ])
+    expect(response.Value).to.deep.equal(savedCaseComments)
+  })
+
+  it('returns only public comments, with the mention and commenter lines removed, when publicOnly is set', async function () {
+    const { client } = clientWithResponses(caseReadHandlers)
+
+    const response = await client.case.getComments(42, { publicOnly: true })
+
+    expect(response.Value.map(comment => comment.CommentId)).to.deep.equal([11, 13])
+    expect(response.Value.map(comment => comment.Comments)).to.deep.equal([
+      'Revised plans received.',
+      'Permit issued.'
+    ])
+  })
+
+  it('reads comments by an exact CaseNumber match', async function () {
+    const { client, requests } = clientWithResponses(caseReadHandlers)
+
+    const response = await client.case.getComments('BLD-2026-0001', { publicOnly: true })
+
+    expect(requests.map(request => request.path)).to.deep.equal([
+      'Pll/CaseObject/Search',
+      'Pll/CaseObject/ByIds',
+      'Pll/CaseObjectComments/ByCaObjectId'
+    ])
+    expect(requests[2].data).to.deep.equal({ CaObjectId: 42 })
+    expect(response.Value).to.have.length(2)
+  })
+
+  it('rejects as not found when no case has the CaseNumber', async function () {
+    const { client, requests } = clientWithResponses({ ...caseReadHandlers, 'Pll/CaseObject/Search': ok([]) })
+
+    const error = await captureRejection(client.case.getComments('BLD-0000'))
+
+    expect(error).to.be.an('error')
+    expect(error.message).to.equal('Case BLD-0000 was not found.')
+    expect(requests.map(request => request.path)).to.deep.equal(['Pll/CaseObject/Search'])
+  })
+
+  it('returns the response unchanged when Maintain sends no comments', async function () {
+    const { client } = clientWithResponses({ 'Pll/CaseObjectComments/ByCaObjectId': () => ({ Status: 1, Value: null }) })
+
+    const response = await client.case.getComments(42, { publicOnly: true })
+
+    expect(response).to.deep.equal({ Status: 1, Value: null })
+  })
+})

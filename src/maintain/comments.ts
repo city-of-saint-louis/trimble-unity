@@ -1,4 +1,5 @@
 import { CommentActivityType } from './apiDefinitions/enumDefinitions'
+import { findCaseObject } from './caseLookup'
 
 /**
  * Sends a request to a Maintain service path and resolves with the response body.
@@ -50,7 +51,10 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // Pll/CaseObjectComments/ByCaObjectId reads back with IsPublic true, and N one with IsPublic false.
 const CASE_COMMENT_VISIBILITY = { public: 'Y', private: 'N' } as const
 
-function recordNotFoundError(recordType: MaintainCommentRecordType, recordId: number | string): Error {
+/**
+ * The error a comment method rejects with when its record does not exist.
+ */
+export function recordNotFoundError(recordType: MaintainCommentRecordType, recordId: number | string): Error {
   return new Error(`${recordType} ${recordId} was not found.`)
 }
 
@@ -214,8 +218,10 @@ export class MaintainComments {
    * authentication, permission, and network failures. If a lookup fails, the comment is not saved.
    *
    * @remarks
-   * The commenter's email is part of the comment text, so a public comment shows it to anyone who can
-   * see public comments.
+   * The assignee mention and `@{email} :` line are saved as part of the comment text. To show public
+   * comments without them, read them back with `publicOnly: true`: `workorder.getComments`,
+   * `service_request.getComments`, or `case.getComments` then return only public comments, with those
+   * lines removed.
    *
    * @example Public work order comment from a resident
    * ```ts
@@ -325,13 +331,7 @@ export class MaintainComments {
   }
 
   private async findCase(recordId: number | string): Promise<CommentTarget> {
-    let caseObject
-    if (typeof recordId === 'string') {
-      caseObject = await this.findCaseByNumber(recordId)
-    } else {
-      const response = await this.request('Pll/CaseObject/ByIds', { CaObjectIds: [recordId] })
-      caseObject = response?.Value?.[0]
-    }
+    const caseObject = await findCaseObject(this.request, recordId)
     if (!caseObject) {
       throw recordNotFoundError('Case', recordId)
     }
@@ -345,31 +345,6 @@ export class MaintainComments {
         PAVisibleFlag: isPublic ? CASE_COMMENT_VISIBILITY.public : CASE_COMMENT_VISIBILITY.private
       })
     }
-  }
-
-  /**
-   * Returns the one case whose CaseNumber equals `caseNumber`, ignoring letter case and surrounding spaces,
-   * or undefined when there is none. Throws when several cases share the number.
-   */
-  private async findCaseByNumber(caseNumber: string): Promise<any> {
-    const searchResponse = await this.request('Pll/CaseObject/Search', { CaseNumber: caseNumber })
-    const candidateIds = searchResponse?.Value ?? []
-    if (candidateIds.length === 0) {
-      return undefined
-    }
-
-    // Search matches CaseNumber as a substring (and treats % and _ as wildcards), so "8" also finds
-    // "000008". Keep only the cases whose number is the one asked for.
-    const casesResponse = await this.request('Pll/CaseObject/ByIds', { CaObjectIds: candidateIds })
-    const wantedNumber = caseNumber.trim().toUpperCase()
-    const matchingCases = (casesResponse?.Value ?? []).filter(
-      (caseObject: any) => typeof caseObject?.CaseNumber === 'string' && caseObject.CaseNumber.trim().toUpperCase() === wantedNumber
-    )
-    // A case number should identify one case; with several, commenting on any of them would be a guess.
-    if (matchingCases.length > 1) {
-      throw new Error(`Case ${caseNumber} was not found: the case number matches ${matchingCases.length} cases.`)
-    }
-    return matchingCases[0]
   }
 
   /**

@@ -222,6 +222,7 @@ tu.maintain.service_request.create({ ProblemCode: 'POTHOLE', Description: 'Large
 tu.maintain.service_request.getLinkedWorkOrders(reqId)
 tu.maintain.service_request.linkWorkOrder(reqId, woid)
 tu.maintain.service_request.getProblemCodes()
+tu.maintain.service_request.getComments(reqId)
 ```
 
 #### Assets (GIS)
@@ -300,16 +301,21 @@ await tu.maintain.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', c
 - If Maintain refuses a lookup or the save, the promise rejects with the Maintain error, the same way
   other `tu.maintain` methods do: the response body when `Status` is not `0`, or a `TUError` for
   authentication, permission, and network failures.
-- The commenter's email is part of the comment text, so public comments show it.
 
-To read work order comments back without those header lines, pass `publicOnly: true`. It returns only
-public comments, with the assignee mention and `@{email} :` line removed from each. Without it,
-`getComments` returns every comment, public and private, exactly as saved.
+To read comments back without those header lines, for example to show them to the public, pass
+`publicOnly: true`. It returns only public comments, with the assignee mention and `@{email} :` line
+removed from each. Without it, `getComments` returns every comment, public and private, exactly as saved.
 
 ```js
-tu.maintain.workorder.getComments(1234)                        // all comments, as saved
-tu.maintain.workorder.getComments(1234, { publicOnly: true })  // public comments, header lines removed
+tu.maintain.workorder.getComments(1234)                               // all comments, as saved
+tu.maintain.workorder.getComments('WO-100', { publicOnly: true })     // public comments, header lines removed
+tu.maintain.service_request.getComments(5001, { publicOnly: true })   // by RequestId
+tu.maintain.case.getComments(42, { publicOnly: true })                // by CaObjectId
+tu.maintain.case.getComments('BLD-2026-0001', { publicOnly: true })   // by exact CaseNumber
 ```
+
+`case.getComments` resolves a case number the same way `comment.add` does, and rejects with
+`Case … was not found.` when no case has it.
 
 #### Code types and descriptions
 
