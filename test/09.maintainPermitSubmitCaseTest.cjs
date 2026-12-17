@@ -763,6 +763,36 @@ describe('09 maintain permit submitCase', function () {
         expect((await readStatus('label-failed')).documents[0].labelState).to.equal('failed')
       })
 
+      it('shows partial with the document unknown in status.json while an upload is in flight', async function () {
+        let seenDuringUpload
+        responses[ADD_PATH] = async () => {
+          seenDuringUpload = await readStatus('in-flight')
+          return uploadReply(7)
+        }
+
+        await submit({}, { submissionId: 'in-flight' })
+
+        expect(seenDuringUpload.status).to.equal('partial')
+        expect(seenDuringUpload.caObjectId).to.equal(42)
+        expect(seenDuringUpload.documents[0].uploadState).to.equal('unknown')
+      })
+
+      it('records UPLOAD_FAILED for an unreadable cached file and uploads the next document', async function () {
+        responses[CREATE_PATH] = async () => {
+          await fs.rm(path.join(path.dirname(statusPathOf('no-file')), 'files', '0-plan.pdf'))
+          return envelope({ CaObjectId: 42, CaseNumber: '000042' })
+        }
+
+        const result = await submit(twoDocuments(), { submissionId: 'no-file' })
+
+        expect(result.status).to.equal('partial')
+        const found = result.issues.find(item => item.code === 'UPLOAD_FAILED')
+        expect(found).to.include({ section: 'documents', index: 0, severity: 'error' })
+        expect(result.sections.documents[1].upload.ok).to.equal(true)
+        expect(callsTo(ADD_PATH)).to.have.length(1)
+        expect((await readStatus('no-file')).documents[0].uploadState).to.equal('failed')
+      })
+
       it('sends no uploads when the case was not created', async function () {
         responses[CREATE_PATH] = { Status: 1, Message: 'Refused', ErrorMessages: [] }
 

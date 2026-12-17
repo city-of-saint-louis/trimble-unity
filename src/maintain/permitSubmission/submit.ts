@@ -364,8 +364,10 @@ async function createCaseStep(request: Request, input: CreateStepInput): Promise
 
   statusFile.caObjectId = created.caObjectId
   statusFile.caseNumber = created.caseNumber
-  // Interim: the documents step settles the status; read-back is added in a later task.
-  await saveStatus(folder, statusFile, 'complete', issues)
+  // With documents to send, stay at partial until the documents step finishes, so a crash
+  // mid-documents is never reported as complete. Read-back is added in a later task.
+  const hasDocuments = statusFile.documents.length > 0
+  await saveStatus(folder, statusFile, hasDocuments ? 'partial' : 'complete', issues)
 }
 
 const documentIssue = (
@@ -469,10 +471,33 @@ async function documentsStep(transport: SubmissionTransport, folder: string, sta
   const issues = [...statusFile.issues]
 
   for (const document of statusFile.documents) {
-    const bytes = await readFile(path.join(folder, document.cachedFile))
     const contentType = submission.documents?.[document.index]?.contentType
 
-    const uploadProblem = await uploadDocument(transport.upload, caObjectId, document, bytes, contentType)
+    // Saved before the call: a crash during the upload leaves the document unknown.
+    document.uploadState = 'unknown'
+    await saveStatus(folder, statusFile, statusFile.status, issues)
+
+    let bytes: Buffer | null = null
+    let readError: unknown
+    try {
+      bytes = await readFile(path.join(folder, document.cachedFile))
+    } catch (error) {
+      readError = error
+    }
+
+    let uploadProblem: SubmissionIssue | null
+    if (bytes === null) {
+      document.uploadState = 'failed'
+      uploadProblem = documentIssue(
+        'UPLOAD_FAILED',
+        document,
+        `The cached file for document ${document.index} could not be read, so it was not uploaded.`,
+        UPLOAD_CALL,
+        permitMessageOf(readError)
+      )
+    } else {
+      uploadProblem = await uploadDocument(transport.upload, caObjectId, document, bytes, contentType)
+    }
     if (uploadProblem !== null) {
       issues.push(uploadProblem)
     } else {
