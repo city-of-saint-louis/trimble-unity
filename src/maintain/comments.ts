@@ -46,7 +46,8 @@ const RECORD_TYPES: readonly MaintainCommentRecordType[] = ['WorkOrder', 'Servic
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 // Values for the case comment PAVisibleFlag (Public Access visibility). Trimble's API contract
-// types this field as a plain string without listing its values; these follow PLL's Y/N flag convention.
+// types this field as a plain string without listing its values. On a live tenant, Y saves a comment that
+// Pll/CaseObjectComments/ByCaObjectId reads back with IsPublic true, and N one with IsPublic false.
 const CASE_COMMENT_VISIBILITY = { public: 'Y', private: 'N' } as const
 
 function recordNotFoundError(recordType: MaintainCommentRecordType, recordId: number | string): Error {
