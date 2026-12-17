@@ -1361,6 +1361,58 @@ describe('09 maintain permit submitCase', function () {
         expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
       })
 
+      it('marks needsReview when ByIds returns fewer rows than Search found', async function () {
+        const mark = await submitUnknown('rows-missing')
+        responses[SEARCH_PATH] = envelope([42])
+        responses[BY_IDS_PATH] = envelope([])
+
+        const result = await resubmit('rows-missing')
+
+        expect(result.status).to.equal('needsReview')
+        expect(result.issues.map(item => item.code)).to.include('DUPLICATE_AMBIGUOUS')
+        expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
+      })
+
+      it('marks needsReview when Search answers with something other than a list of ids', async function () {
+        for (const value of [null, { CaObjectId: 42 }, ['abc'], [42.5]]) {
+          const submissionId = `bad-search-${requests.length}`
+          const mark = await submitUnknown(submissionId)
+          responses[SEARCH_PATH] = envelope(value)
+          responses[BY_IDS_PATH] = envelope([caseRow()])
+
+          const result = await resubmit(submissionId)
+
+          expect(result.status, JSON.stringify(value)).to.equal('needsReview')
+          expect(result.issues.map(item => item.code), JSON.stringify(value)).to.include('DUPLICATE_AMBIGUOUS')
+          expect(callsSince(mark, CREATE_PATH), JSON.stringify(value)).to.have.length(0)
+        }
+      })
+
+      it('accepts ids Search sends as numeric strings', async function () {
+        const mark = await submitUnknown('string-ids')
+        responses[SEARCH_PATH] = envelope(['42'])
+        responses[BY_IDS_PATH] = envelope([caseRow()])
+
+        const result = await resubmit('string-ids')
+
+        expect(result.status).to.equal('complete')
+        expect(callsSince(mark, BY_IDS_PATH)[0].data).to.deep.equal({ CaObjectIds: [42] })
+        expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
+      })
+
+      it('marks needsReview for a matching case whose DateCreated has no time zone', async function () {
+        const mark = await submitUnknown('zone-less')
+        const zoneLess = new Date().toISOString().replace('Z', '')
+        responses[SEARCH_PATH] = envelope([42])
+        responses[BY_IDS_PATH] = envelope([caseRow({ DateCreated: zoneLess })])
+
+        const result = await resubmit('zone-less')
+
+        expect(result.status).to.equal('needsReview')
+        expect(result.issues.map(item => item.code)).to.include('DUPLICATE_AMBIGUOUS')
+        expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
+      })
+
       it('treats a crashed sending submission as unknown', async function () {
         const mark = await submitUnknown('crashed')
         await editStatus('crashed', { status: 'sending', issues: [] })

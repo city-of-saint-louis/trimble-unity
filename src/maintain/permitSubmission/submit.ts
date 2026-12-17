@@ -738,6 +738,42 @@ type EarlierCaseCheck =
   | { outcome: 'none' }
   | { outcome: 'ambiguous'; issue: SubmissionIssue }
 
+/**
+ * The CaObjectIds in a Search reply, accepting numeric strings, or null when the reply cannot be
+ * read: a Value that is not an array, or any id that is not a positive integer.
+ */
+function caseIdsOf(searchResponse: any): number[] | null {
+  const value = searchResponse?.Value
+  if (!Array.isArray(value)) {
+    return null
+  }
+  const caObjectIds: number[] = []
+  for (const id of value) {
+    const isNumericString = typeof id === 'string' && /^\d+$/.test(id.trim())
+    if (typeof id !== 'number' && !isNumericString) {
+      return null
+    }
+    const caObjectId = Number(id)
+    if (!Number.isSafeInteger(caObjectId) || caObjectId <= 0) {
+      return null
+    }
+    caObjectIds.push(caObjectId)
+  }
+  return caObjectIds
+}
+
+/**
+ * The time of a date-time string that names its zone (Z or an offset), or NaN.
+ * A zone-less time could be the Permit server's local time, so it is treated as unreadable
+ * rather than read in this machine's zone.
+ */
+function zonedTimeOf(dateTime: unknown): number {
+  if (typeof dateTime !== 'string' || !/(Z|[+-]\d{2}:?\d{2})$/i.test(dateTime.trim())) {
+    return NaN
+  }
+  return Date.parse(dateTime)
+}
+
 const ambiguousCase = (message: string, call?: string, permitMessage?: string): EarlierCaseCheck => ({
   outcome: 'ambiguous',
   issue: { section: 'case', dataSet: 'case', code: 'DUPLICATE_AMBIGUOUS', severity: 'error', message, call, permitMessage }
@@ -767,11 +803,21 @@ async function findEarlierCase(
   let caseRows: any[]
   try {
     const searchResponse = await tagCall(SEARCH_CALL, request(SEARCH_CALL, { CaseName: caseName }))
-    const caObjectIds = valueRowsOf(searchResponse).filter(id => Number.isInteger(id))
+    const caObjectIds = caseIdsOf(searchResponse)
+    if (caObjectIds === null) {
+      return ambiguousCase(`The duplicate check could not read the ${SEARCH_CALL} reply, so the case was not sent again.`, SEARCH_CALL)
+    }
     if (caObjectIds.length === 0) {
       return { outcome: 'none' }
     }
-    caseRows = valueRowsOf(await tagCall(BY_IDS_CALL, request(BY_IDS_CALL, { CaObjectIds: caObjectIds })))
+    const byIdsResponse = await tagCall(BY_IDS_CALL, request(BY_IDS_CALL, { CaObjectIds: caObjectIds }))
+    if (!Array.isArray(byIdsResponse?.Value) || byIdsResponse.Value.length < caObjectIds.length) {
+      return ambiguousCase(
+        `${BY_IDS_CALL} did not return every case ${SEARCH_CALL} found, so the duplicate check could not run and the case was not sent again.`,
+        BY_IDS_CALL
+      )
+    }
+    caseRows = byIdsResponse.Value
   } catch (failure: any) {
     const call: string | undefined = failure?.call
     return ambiguousCase(
@@ -785,14 +831,14 @@ async function findEarlierCase(
   const sameCase = caseRows.filter(row => row?.CaseName === caseName && Number(row?.BusCaseId) === busCaseId)
   // A row whose DateCreated cannot be read might be the earlier attempt's case, so it counts as a match.
   const matches = sameCase.filter(row => {
-    const createdTime = Date.parse(row?.DateCreated)
+    const createdTime = zonedTimeOf(row?.DateCreated)
     return Number.isNaN(createdTime) || createdTime >= earliestTime
   })
   if (matches.length === 0) {
     return { outcome: 'none' }
   }
   const [match] = matches
-  if (matches.length > 1 || typeof match.CaObjectId !== 'number' || Number.isNaN(Date.parse(match.DateCreated))) {
+  if (matches.length > 1 || typeof match.CaObjectId !== 'number' || Number.isNaN(zonedTimeOf(match.DateCreated))) {
     return ambiguousCase(
       `${matches.length} case(s) named "${caseName}" may have been made by the earlier attempt, so a person must check.`,
       BY_IDS_CALL
