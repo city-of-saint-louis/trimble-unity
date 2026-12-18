@@ -299,7 +299,7 @@ const result = await tu.maintain.permit.submitCase(
     busCaseId: 1,
     caseName: 'Rear deck addition 2027-0001',
     location: '1200 Market St',
-    addresses: [{ streetNumber: '1200', streetName: 'MARKET', streetType: 'ST', city: 'EXAMPLEVILLE', state: 'MO', zip: '63000' }],
+    addresses: [{ assetId: 'HYD-0001', assetType: 'HYDRANT' }],
     people: [{ role: 'APPL', name: 'Pat Example', email: 'pat@example.com' }],
     dataDetails: {
       DESC: 'Build a rear deck',
@@ -316,7 +316,9 @@ const result = await tu.maintain.permit.submitCase(
 template, saves it to a cache folder, creates the case, uploads and labels each
 document, then reads the case back to confirm Permit saved everything. All the
 codes and labels above (`APPL`, `DESC`, `Site Plan`) are examples; use the ones
-`getTemplateDefaults` reports for your template.
+`getTemplateDefaults` reports for your template. So is the asset
+(`HYD-0001`, `HYDRANT`): use an asset ID and asset type from your own Maintain
+data.
 
 Options:
 
@@ -345,9 +347,17 @@ The submission:
 
 - `busCaseId` (required): the template to use.
 - `caseName`, `location`: optional text.
-- `addresses`: `streetNumber`, `streetName`, `streetType`, `streetDirection`,
-  `suite`, `city`, `state`, `zip`, `crossStreet`. The first one is the master
-  address.
+- `addresses`: each one is a Permit case address. The first one is the master
+  address. Give an asset when you have one, otherwise a street address:
+  - Asset (preferred): `assetId` and `assetType`, always together. They are
+    sent as `AssetId` and `AssetType`, and also as `FeatureAssetId` and
+    `FeatureClass`, which usually hold the same values. When yours differ,
+    pass `featureAssetId` or `featureClass` to send those instead. With an
+    asset, the street fields are optional.
+  - Street address: `streetName`, plus `streetNumber` or `crossStreet`.
+    `streetType`, `streetDirection`, `suite`, `city`, `state` and `zip` are
+    optional. Permit stores the street number as a whole number, so give
+    digits only.
 - `people`: `role` (a role code or ID), `name`, `company`, `address`, `city`,
   `state`, `zip`, `email`, `phone`, `mobile`, `comment`.
 - `dataDetails`: an object keyed by detail code. Use a plain value for a detail
@@ -408,7 +418,10 @@ Every issue has this shape:
 
 Validation uses the template's rules: required details, radio groups, list
 values, required people roles and fields, required documents, and an address
-when the template has an address step. It also checks the file type against
+when the template has an address step. Each address needs an asset (`assetId`
+and `assetType`) or a street address (`streetName` plus `streetNumber` or
+`crossStreet`); otherwise it gets `ADDRESS_INCOMPLETE`, whose `field` names
+what is missing. It also checks the file type against
 Permit's allowed-file-types preference. If that preference has no usable value
 (empty or unparseable), the check is skipped, and Permit still refuses a
 disallowed file at upload. If the request for the preference fails, the template

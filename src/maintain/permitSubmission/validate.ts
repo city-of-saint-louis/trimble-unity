@@ -324,13 +324,41 @@ function validateAddresses(submission: PermitSubmission, showAddress: boolean): 
   }
 
   addresses.forEach((address, index) => {
+    const hasAssetId = !isBlank(address.assetId)
+    const hasAssetType = !isBlank(address.assetType)
+
+    // An asset identifies the location on its own, so street fields become optional.
+    if (hasAssetId && hasAssetType) {
+      return
+    }
+    if (hasAssetId) {
+      issues.push(issue({
+        dataSet: 'addresses',
+        index,
+        field: 'assetType',
+        code: 'ADDRESS_INCOMPLETE',
+        message: `Address ${index} has an assetId but no assetType.`
+      }))
+      return
+    }
+    if (hasAssetType) {
+      issues.push(issue({
+        dataSet: 'addresses',
+        index,
+        field: 'assetId',
+        code: 'ADDRESS_INCOMPLETE',
+        message: `Address ${index} has an assetType but no assetId.`
+      }))
+      return
+    }
+
     if (isBlank(address.streetName)) {
       issues.push(issue({
         dataSet: 'addresses',
         index,
         field: 'streetName',
         code: 'ADDRESS_INCOMPLETE',
-        message: `Address ${index} needs a streetName.`
+        message: `Address ${index} needs an assetId and assetType, or a streetName.`
       }))
     }
     if (isBlank(address.streetNumber) && isBlank(address.crossStreet)) {

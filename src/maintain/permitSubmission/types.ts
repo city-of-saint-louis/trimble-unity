@@ -19,6 +19,14 @@ export type SubmissionIssue = {
 }
 
 export type PermitAddressInput = {
+  /** The asset's ID. Preferred over street fields when the case is about an asset. */
+  assetId?: string
+  /** The asset's type. Required with assetId. */
+  assetType?: string
+  /** Sent as FeatureAssetId. Defaults to assetId, which is usually the same value. */
+  featureAssetId?: string
+  /** Sent as FeatureClass. Defaults to assetType, which is usually the same value. */
+  featureClass?: string
   streetNumber?: string
   streetName?: string
   streetType?: string
