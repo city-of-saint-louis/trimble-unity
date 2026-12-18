@@ -528,6 +528,32 @@ describe('09 maintain permit submitCase', function () {
         expect(result.status).to.equal('complete')
       })
 
+      it('accepts an address with only an assetId and assetType', async function () {
+        const result = await submit({ addresses: [{ assetId: 'HYD-0001', assetType: 'HYDRANT' }] })
+        expect(result.status).to.equal('complete')
+      })
+
+      it('reports ADDRESS_INCOMPLETE for an assetId without an assetType', async function () {
+        await expectInvalid(
+          { addresses: [{ assetId: 'HYD-0001', streetNumber: '1', streetName: 'MAIN' }] },
+          { code: 'ADDRESS_INCOMPLETE', dataSet: 'addresses', index: 0, field: 'assetType' }
+        )
+      })
+
+      it('reports ADDRESS_INCOMPLETE for an assetType without an assetId', async function () {
+        await expectInvalid(
+          { addresses: [{ assetType: 'HYDRANT' }] },
+          { code: 'ADDRESS_INCOMPLETE', dataSet: 'addresses', index: 0, field: 'assetId' }
+        )
+      })
+
+      it('does not count featureAssetId and featureClass as an asset on their own', async function () {
+        await expectInvalid(
+          { addresses: [{ featureAssetId: 'HYD-0001', featureClass: 'HYDRANT' }] },
+          { code: 'ADDRESS_INCOMPLETE', dataSet: 'addresses', index: 0, field: 'streetName' }
+        )
+      })
+
       it('reports ADDRESS_REQUIRED when the template shows the address step and none is given', async function () {
         await expectInvalid({ addresses: [] }, { code: 'ADDRESS_REQUIRED', dataSet: 'addresses' })
       })
@@ -642,6 +668,44 @@ describe('09 maintain permit submitCase', function () {
         expect(CasePeoples[0]).to.include({ Name: 'Pat Example', CompanyName: 'Example Co', Email: 'pat@example.com', PhoneWork: '555-0100', PhoneMobile: '555-0101' })
         expect(CasePeoples[0].Roles[0].RoleId).to.equal(1)
         expect(CasePeoples[0].Roles[0].RoleCode).to.equal('APPL')
+      })
+
+      it('sends an asset as AssetId and AssetType, and copies them to FeatureAssetId and FeatureClass', async function () {
+        await submit({ addresses: [{ assetId: 'HYD-0001', assetType: 'HYDRANT' }] })
+
+        const [address] = createBody().CaseAddresses
+        expect(address).to.deep.equal({
+          AssetId: 'HYD-0001',
+          AssetType: 'HYDRANT',
+          FeatureAssetId: 'HYD-0001',
+          FeatureClass: 'HYDRANT',
+          MasterFlag: 'Y'
+        })
+      })
+
+      it('sends featureAssetId and featureClass in place of the copies when given', async function () {
+        await submit({
+          addresses: [{ assetId: 'HYD-0001', assetType: 'HYDRANT', featureAssetId: '9001', featureClass: 'wHydrant' }]
+        })
+
+        const [address] = createBody().CaseAddresses
+        expect(address).to.include({ AssetId: 'HYD-0001', AssetType: 'HYDRANT', FeatureAssetId: '9001', FeatureClass: 'wHydrant' })
+      })
+
+      it('sends street fields alongside an asset', async function () {
+        await submit({ addresses: [{ assetId: 'HYD-0001', assetType: 'HYDRANT', streetNumber: '1', streetName: 'MAIN' }] })
+
+        const [address] = createBody().CaseAddresses
+        expect(address).to.include({ AssetId: 'HYD-0001', StreetNumber: '1', StreetName: 'MAIN' })
+      })
+
+      it('sends no asset fields for a street-only address', async function () {
+        await submit({ addresses: [{ streetNumber: '1', streetName: 'MAIN' }] })
+
+        const [address] = createBody().CaseAddresses
+        for (const field of ['AssetId', 'AssetType', 'FeatureAssetId', 'FeatureClass']) {
+          expect(address).to.not.have.property(field)
+        }
       })
 
       it('resolves a numeric role id to the template role', async function () {

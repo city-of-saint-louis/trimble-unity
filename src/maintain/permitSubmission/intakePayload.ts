@@ -13,6 +13,10 @@ export type IntakePayload = {
 const STAMP_FIELDS = /Login|^CreatedBy$|^ModifiedBy$|^DateCreated$|^DateModified$/
 
 const ADDRESS_FIELDS: Record<keyof PermitAddressInput, string> = {
+  assetId: 'AssetId',
+  assetType: 'AssetType',
+  featureAssetId: 'FeatureAssetId',
+  featureClass: 'FeatureClass',
   streetNumber: 'StreetNumber',
   streetName: 'StreetName',
   streetType: 'StreetType',
@@ -141,6 +145,13 @@ export function buildIntakePayload(submission: PermitSubmission, template: Templ
 
   const CaseAddresses = (submission.addresses ?? []).map((address, index) => {
     const mapped = mapFields(address as Record<string, unknown>, ADDRESS_FIELDS)
+    // The feature fields usually hold the same values as the asset fields, so they default to them.
+    if (isBlank(address.featureAssetId) && !isBlank(address.assetId)) {
+      mapped.FeatureAssetId = address.assetId
+    }
+    if (isBlank(address.featureClass) && !isBlank(address.assetType)) {
+      mapped.FeatureClass = address.assetType
+    }
     if (index === 0) {
       mapped.MasterFlag = 'Y'
     }
