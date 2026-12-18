@@ -143,6 +143,11 @@ tu.process.getSteps(processId)
 
 Wraps the Cityworks REST API as hosted in the Trimble Unity Maintain SaaS platform.
 
+For worked examples (looking up service requests by caller email or phone, inspections
+and work orders by service request or asset, cases by a person's email, and batch
+execute), see the [Maintain Usage Guide](https://github.com/city-of-saint-louis/trimble-unity/wiki/Maintain-Usage-Guide)
+on the wiki.
+
 ### Configure and authenticate
 
 **Unity Maintain SaaS**:
@@ -190,12 +195,16 @@ tu.maintain.API.Ams.Designer.UpdateCodeDescription(
 
 #### Work Orders (AMS)
 
+Search filters such as `Status` and `EntityUids` take arrays, even for one value.
+`getById`, `close` and the other ID helpers take `WorkOrderId` strings or
+`WorkOrderSid` numbers, but not both in one call.
+
 ```js
-tu.maintain.workorder.search({ Status: 'Open', EntityType: 'WATER_MAIN' })
-tu.maintain.workorder.getById([woid1, woid2])
-tu.maintain.workorder.create({ EntityType: 'WATER_MAIN', Description: 'Fix leak' })
-tu.maintain.workorder.update({ WorkOrderSid: 1234, Status: 'Closed' })
-tu.maintain.workorder.close([1234])
+tu.maintain.workorder.search({ Status: ['Open'], EntityType: 'WATER_MAIN' })
+tu.maintain.workorder.getById(['WO-100', 'WO-101'])
+tu.maintain.workorder.create({ WOTemplateId: woTemplateId, EntityType: 'WATER_MAIN', Comments: 'Fix leak' })
+tu.maintain.workorder.update({ WorkOrderId: 'WO-100', Status: 'Closed' })
+tu.maintain.workorder.close(['WO-100'])
 tu.maintain.workorder.getComments(1234)
 tu.maintain.workorder.addComment(1234, 'Work completed.')
 tu.maintain.workorder.getTasks(1234)
@@ -206,9 +215,14 @@ tu.maintain.workorder.getEntityTypes()
 #### Inspections (AMS)
 
 ```js
-tu.maintain.inspection.search({ EntityType: 'SEWER_MAIN', Status: 'Open' })
+tu.maintain.inspection.search({ EntityType: 'SEWER_MAIN', Status: ['Open'] })
+tu.maintain.inspection.search({ RequestId: [reqId] })   // inspections linked to a service request
 tu.maintain.inspection.getById([inspId])
-tu.maintain.inspection.create({ EntityType: 'SEWER_MAIN', EntityUID: 'ABC123' })
+tu.maintain.inspection.create({
+  InspTemplateId: inspTemplateId,
+  EntityType: 'SEWER_MAIN',
+  Entity: { EntityType: 'SEWER_MAIN', EntityUid: 'ABC123' }
+})
 tu.maintain.inspection.getResults(inspId)
 tu.maintain.inspection.getEntityTypes()
 ```
@@ -216,11 +230,16 @@ tu.maintain.inspection.getEntityTypes()
 #### Service Requests (AMS)
 
 ```js
-tu.maintain.service_request.search({ ProblemCode: 'POTHOLE' })
+tu.maintain.service_request.search({ ProblemCode: ['POTHOLE'] })
+tu.maintain.service_request.search({ CallerEmail: ['resident@example.com'] })
 tu.maintain.service_request.getById([reqId])
-tu.maintain.service_request.create({ ProblemCode: 'POTHOLE', Description: 'Large pothole on Main St' })
+tu.maintain.service_request.create({
+  ProblemSid: problemSid,   // from getProblemCodes(), not the ProblemCode text
+  Address: '1200 Market St',
+  CallerComments: 'Large pothole in the right lane.'
+})
 tu.maintain.service_request.getLinkedWorkOrders(reqId)
-tu.maintain.service_request.linkWorkOrder(reqId, woid)
+tu.maintain.service_request.linkWorkOrder(reqId, woSid)
 tu.maintain.service_request.getProblemCodes()
 tu.maintain.service_request.getComments(reqId)
 ```
@@ -277,7 +296,7 @@ operation looks a template up by code or lists which asset types it allows.
 ```js
 tu.maintain.employee.current()
 tu.maintain.employee.getById([empSid])
-tu.maintain.employee.search({ FullName: 'Smith' })
+tu.maintain.employee.search({ LastName: ['Smith'] })
 tu.maintain.employee.getAll()
 tu.maintain.employee.getGroups(empSid)
 tu.maintain.employee.getWorkOrders(empSid)
@@ -288,7 +307,7 @@ tu.maintain.employee.getWorkOrders(empSid)
 ```js
 // Work order costs
 tu.maintain.cost.getWorkOrderLabor(woid)
-tu.maintain.cost.addWorkOrderLabor({ WorkOrderSid: woid, EmployeeSid: empSid, Hours: 4 })
+tu.maintain.cost.addWorkOrderLabor({ WorkOrderId: 'WO-100', EmployeeSids: [empSid], Hours: 4 })
 tu.maintain.cost.getWorkOrderMaterial(woid)
 tu.maintain.cost.getWorkOrderEquipment(woid)
 
@@ -374,11 +393,22 @@ returns every code description with its `CodeType`.
 
 ## Error handling
 
-All methods return Promises. Errors are instances of `TUError` with `code`, `message`, and optional `data` fields:
+All methods return Promises. HTTP, network and authentication failures reject with a
+`TUError`. It is not an `Error` subclass: its fields are capitalized, `Name` is always
+`'Trimble Unity Exception'`, `Code` and `Message` describe the failure, and `Info`
+holds the response details as a JSON string.
+
+Maintain also rejects when the service answers with a non-zero `Status`. In that
+case the rejection is Maintain's own response body, with `Status`, `Message` and
+`ErrorMessages`.
 
 ```js
-tu.maintain.workorder.search({ Status: 'Open' }).catch(err => {
-  console.error(`Error ${err.code}: ${err.message}`)
+tu.maintain.workorder.search({ Status: ['Open'] }).catch(err => {
+  if (err.Name === 'Trimble Unity Exception') {
+    console.error(`Error ${err.Code}: ${err.Message}`)
+  } else {
+    console.error(`Maintain status ${err.Status}: ${err.Message}`)
+  }
 })
 ```
 
