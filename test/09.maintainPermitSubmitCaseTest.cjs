@@ -1356,6 +1356,20 @@ describe('09 maintain permit submitCase', function () {
         expect(lockExists).to.equal(false)
       })
 
+      it('searches with the trimmed caseName and adopts the case Permit stored trimmed', async function () {
+        const mark = await submitUnknown('padded-name', { caseName: '  TU-SPIKE offline  ' })
+        // Like Permit, this Search matches the stored (trimmed) name only.
+        responses[SEARCH_PATH] = captured => envelope('TU-SPIKE offline'.includes(captured.data.CaseName) ? [42] : [])
+        responses[BY_IDS_PATH] = envelope([caseRow()])
+
+        const result = await resubmit('padded-name')
+
+        expect(callsSince(mark, SEARCH_PATH)[0].data).to.deep.equal({ CaseName: 'TU-SPIKE offline' })
+        expect(result.status).to.equal('complete')
+        expect(result.caObjectId).to.equal(42)
+        expect(callsSince(mark, CREATE_PATH)).to.have.length(0)
+      })
+
       it('adopts the one matching case after unknown and sends no create call', async function () {
         const mark = await submitUnknown('adopt')
         responses[SEARCH_PATH] = envelope([42, 43])

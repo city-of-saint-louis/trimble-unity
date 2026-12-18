@@ -863,7 +863,8 @@ async function findEarlierCase(
 
   let caseRows: any[]
   try {
-    const searchResponse = await tagCall(SEARCH_CALL, request(SEARCH_CALL, { CaseName: caseName }))
+    // Trimmed, because Permit may store the name trimmed and Search would then miss the padded one.
+    const searchResponse = await tagCall(SEARCH_CALL, request(SEARCH_CALL, { CaseName: caseName.trim() }))
     const caObjectIds = caseIdsOf(searchResponse)
     if (caObjectIds === null) {
       return checkFailed(`The duplicate check could not read the ${SEARCH_CALL} reply, so the case was not sent again.`, SEARCH_CALL)
