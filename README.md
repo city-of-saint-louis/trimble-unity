@@ -730,6 +730,10 @@ MAINTAIN_PASSWORD=yourpassword
 # including the read-only live test of permit.getTemplateDefaults.
 # MAINTAIN_TEMPLATE_BUS_CASE_ID=1
 
+# The live permit.submitCase test also needs MAINTAIN_ALLOW_WRITES=true, the
+# template above and this flag. It creates and deletes one case.
+# MAINTAIN_SUBMIT_CASE_LIVE=true
+
 # Opt-in live case comment tests (test/09.maintainCommentLiveTest.cjs).
 # CaObjectId of a disposable case; with MAINTAIN_ALLOW_WRITES=true, the tests add
 # comments to it and delete them afterwards.
@@ -784,6 +788,13 @@ records, tagged `TU-CONTRACT-…`, and delete them afterwards. The API cannot de
 everything it creates, so some tagged records stay behind: each run with writes leaves
 one Ams project (`Projects/Create`) and one Permit work-in-progress row
 (`CasePeople/WIPInsert`). Run them only against a non-production tenant.
+
+The live test of `permit.submitCase` (`npx mocha test/09.maintainPermitSubmitCaseTest.cjs -g live`) is skipped unless
+`MAINTAIN_HOST`, `MAINTAIN_LOGIN`, `MAINTAIN_PASSWORD`, `MAINTAIN_TEMPLATE_BUS_CASE_ID` and
+`MAINTAIN_ALLOW_WRITES=true` and `MAINTAIN_SUBMIT_CASE_LIVE=true` are all set. It submits one made-up case named `TU-SPIKE …`,
+downloads its document to compare the text, and deletes the case with
+`Pll/CaseObject/DeleteCase`. Its inputs fit the `TUTBLDGRES` test template (bus case id 1,
+with a `TU Site Plan` label and the `TUTAPPL` role); use a sandbox, never production.
 
 `Pll/Case/GetDefaultItems` and `Pll/Case/GetDefaultItemsList` answer HTTP 500 for a
 template that does not exist. Set `MAINTAIN_TEMPLATE_BUS_CASE_ID` to a real permit
