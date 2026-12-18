@@ -1,5 +1,6 @@
 import { ActivityLinkActivityType, ActivityLinkType, CommentActivityType } from './apiDefinitions/enumDefinitions'
 import { buildTemplateDefaults, TemplateDefaults } from './permitTemplateDefaults'
+import { createSubmissionService } from './permitSubmission/submit'
 import { recordNotFoundError, stripCommentHeaders } from './comments'
 import { findCaseObject } from './caseLookup'
 
@@ -7,7 +8,9 @@ type MaintainId = string | number
 type MaintainIdOrIds = MaintainId | readonly MaintainId[]
 type NumericIdOrIds = number | readonly number[]
 type MaintainPayload = Record<string, unknown>
-type MaintainRequest = (servicePath: string, data?: MaintainPayload) => Promise<any>
+type MaintainRequestOptions = { timeoutMs?: number }
+type MaintainRequest = (servicePath: string, data?: MaintainPayload, options?: MaintainRequestOptions) => Promise<any>
+type MaintainUpload = (servicePath: string, form: FormData, options?: MaintainRequestOptions) => Promise<any>
 
 const asArray = (value: MaintainIdOrIds): MaintainId[] =>
   typeof value === 'string' || typeof value === 'number' ? [value] : [...value]
@@ -84,7 +87,11 @@ const getActivityComments = async (
   return stripPublicComments(await request(path, { ...data, IsPublic: true }))
 }
 
-export function createMaintainServiceModules(request: MaintainRequest, getLogin: () => string | undefined) {
+export function createMaintainServiceModules(
+  request: MaintainRequest,
+  getLogin: () => string | undefined,
+  upload: MaintainUpload
+) {
   const workorder = {
     getById: (ids: MaintainIdOrIds) => {
       const reference = workOrderReference(ids)
@@ -237,7 +244,7 @@ export function createMaintainServiceModules(request: MaintainRequest, getLogin:
     })
   }
 
-  const permit = {
+  const permitTemplate = {
     /**
      * Describe everything a Permit case template (business case) is configured with:
      * case type, subtype, initial status, data groups with their render-ready details,
@@ -268,6 +275,14 @@ export function createMaintainServiceModules(request: MaintainRequest, getLogin:
       return buildTemplateDefaults(busCaseId, { defaultItems, dataDetails, roles, screens, requiredRoles })
     }
   }
+
+  const submissionService = createSubmissionService({
+    request,
+    upload,
+    getTemplateDefaults: permitTemplate.getTemplateDefaults
+  })
+
+  const permit = { ...permitTemplate, ...submissionService }
 
   return { workorder, inspection, service_request, case: permitCase, asset, employee, cost, permit }
 }
