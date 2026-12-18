@@ -12,7 +12,8 @@ MAINTAIN_PASSWORD=yourpassword
 # MAINTAIN_ALLOW_WRITES=true
 # MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE
 
-# Optional: a permit template's BusCaseId, for live reads that need a real template.
+# Optional: a permit template's BusCaseId, for live reads that need a real template,
+# including the read-only live test of permit.getTemplateDefaults.
 # MAINTAIN_TEMPLATE_BUS_CASE_ID=1
 
 # Opt-in live case comment tests (test/09.maintainCommentLiveTest.cjs).

@@ -56,6 +56,7 @@ class TrimbleUnityMaintain {
   public readonly asset: ReturnType<typeof createMaintainServiceModules>['asset']
   public readonly employee: ReturnType<typeof createMaintainServiceModules>['employee']
   public readonly cost: ReturnType<typeof createMaintainServiceModules>['cost']
+  public readonly permit: ReturnType<typeof createMaintainServiceModules>['permit']
   /**
    * Permit (PLL) case operations.
    */
@@ -81,6 +82,7 @@ class TrimbleUnityMaintain {
     this.asset = serviceModules.asset
     this.employee = serviceModules.employee
     this.cost = serviceModules.cost
+    this.permit = serviceModules.permit
     this.case = serviceModules.case
     this.comment = new MaintainComments((servicePath, data) => this.runRequest(servicePath, data))
 
@@ -314,7 +316,7 @@ const getToken = maintainClient.getToken.bind(maintainClient)
 const setToken = maintainClient.setToken.bind(maintainClient)
 const getBaseUrl = maintainClient.getBaseUrl.bind(maintainClient)
 const API = maintainClient.API
-const { workorder, inspection, service_request, asset, employee, cost, comment } = maintainClient
+const { workorder, inspection, service_request, asset, employee, cost, comment, permit } = maintainClient
 // `case` is a reserved word, so it can't be destructured; it is exported under that name below.
 const permitCase = maintainClient.case
 
@@ -338,6 +340,7 @@ export {
   comment,
   permitCase as case,
   MaintainComments,
+  permit,
   Types as tuTypes,
   Enums as tuEnums,
 }

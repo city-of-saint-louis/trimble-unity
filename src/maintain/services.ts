@@ -1,4 +1,5 @@
 import { ActivityLinkActivityType, ActivityLinkType, CommentActivityType } from './apiDefinitions/enumDefinitions'
+import { buildTemplateDefaults, TemplateDefaults } from './permitTemplateDefaults'
 import { recordNotFoundError, stripCommentHeaders } from './comments'
 import { findCaseObject } from './caseLookup'
 
@@ -236,5 +237,37 @@ export function createMaintainServiceModules(request: MaintainRequest, getLogin:
     })
   }
 
-  return { workorder, inspection, service_request, case: permitCase, asset, employee, cost }
+  const permit = {
+    /**
+     * Describe everything a Permit case template (business case) is configured with:
+     * case type, subtype, initial status, data groups with their render-ready details,
+     * default fees, people roles and public-access screens.
+     *
+     * Runs these requests in parallel and rejects with the first failure:
+     * `Pll/Case/GetDefaultItems`, `Pll/CaseDataGroup/GetWIPDefaultItemsForXml`,
+     * `Pll/DefaultRole/Search`, `Pll/ScreenFlow/GetPAControlsByBusCaseId` and
+     * `Pll/BusCaseReqRole/GetByBusCaseId`. The last one supplies the template's
+     * "Required People Roles"; it is not in Trimble's published API contracts,
+     * so Trimble may change or remove it without notice.
+     *
+     * @param busCaseId - The template's BusCaseId (a positive integer).
+     */
+    getTemplateDefaults: async (busCaseId: number): Promise<TemplateDefaults> => {
+      if (!Number.isInteger(busCaseId) || busCaseId <= 0) {
+        throw new TypeError('busCaseId must be a positive integer.')
+      }
+
+      const [defaultItems, dataDetails, roles, screens, requiredRoles] = await Promise.all([
+        request('Pll/Case/GetDefaultItems', { BusCaseId: busCaseId }),
+        request('Pll/CaseDataGroup/GetWIPDefaultItemsForXml', { BusCaseId: busCaseId, CaObjectId: 0 }),
+        request('Pll/DefaultRole/Search', { BusCaseId: busCaseId }),
+        request('Pll/ScreenFlow/GetPAControlsByBusCaseId', { BusCaseId: busCaseId }),
+        request('Pll/BusCaseReqRole/GetByBusCaseId', { BusCaseId: busCaseId })
+      ])
+
+      return buildTemplateDefaults(busCaseId, { defaultItems, dataDetails, roles, screens, requiredRoles })
+    }
+  }
+
+  return { workorder, inspection, service_request, case: permitCase, asset, employee, cost, permit }
 }

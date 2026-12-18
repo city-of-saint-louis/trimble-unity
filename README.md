@@ -236,6 +236,42 @@ tu.maintain.asset.getHistory('WATER_MAIN', 'UID001')
 tu.maintain.asset.getEntityTypes()
 ```
 
+#### Permit templates (PLL)
+
+```js
+const template = await tu.maintain.permit.getTemplateDefaults(busCaseId)
+```
+
+`getTemplateDefaults` describes what a Permit case template (business case) is
+configured with, so an intake form knows what to render:
+
+- `caseType`, `subType`, `initialStatus`, `busCaseCode` and `busCaseDesc`.
+- `dataGroups`: the template's data groups in order. Each has its details sorted
+  by sequence. A group's `selection` is `'none'`, `'radio'` (pick one detail) or
+  `'list'`. Each detail has:
+  - `inputs`: one detail can have several, e.g. `['yesNo', 'comment']`;
+  - `listValues`;
+  - `required`: true when its Public Access Help Question starts with `*`, or
+    when "Required at Intake" is set;
+  - `helpText`: the help question without the `*`;
+  - its default rate, quantity and value.
+- `fees`: the template's default fees.
+- `roles`: default people roles with their required and visible public-access
+  fields. `required` is true for roles on the template's "Required People Roles"
+  list.
+- `screens`: the public-access screens. `showAddress` is true when the template
+  includes the `Case Address` screen. There is no asset equivalent: the admin site
+  offers no asset screen for public access.
+- `raw`: the five service responses, for anything the summary leaves out.
+
+It runs five Pll requests in parallel and rejects if any of them fails. A
+`busCaseId` with no template behind it rejects with `API error: 500`, because
+Unity Maintain answers `Pll/Case/GetDefaultItems` with HTTP 500 rather than an
+empty result. A real server fault gives the same error, so check the ID first. The
+required people roles come from `Pll/BusCaseReqRole/GetByBusCaseId`, which is not
+in Trimble's published API contracts and may change without notice. No Pll
+operation looks a template up by code or lists which asset types it allows.
+
 #### Employees
 
 ```js
@@ -371,7 +407,8 @@ MAINTAIN_PASSWORD=yourpassword
 # MAINTAIN_ALLOW_WRITES=true
 # MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE
 
-# Optional: a permit template's BusCaseId, for live reads that need a real template.
+# Optional: a permit template's BusCaseId, for live reads that need a real template,
+# including the read-only live test of permit.getTemplateDefaults.
 # MAINTAIN_TEMPLATE_BUS_CASE_ID=1
 
 # Opt-in live case comment tests (test/09.maintainCommentLiveTest.cjs).

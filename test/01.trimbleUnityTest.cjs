@@ -269,6 +269,10 @@ describe('trimble-unity package', function () {
 
   // ─── Maintain service modules (method presence) ────────────────────────────
 
+  describe('Maintain: permit module', function () {
+    it('has getTemplateDefaults method', function () { expect(tu.maintain.permit.getTemplateDefaults).to.be.a('function') })
+  })
+
   describe('Maintain: workorder module', function () {
     it('has getById method', function () { expect(tu.maintain.workorder.getById).to.be.a('function') })
     it('has search method', function () { expect(tu.maintain.workorder.search).to.be.a('function') })
