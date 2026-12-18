@@ -695,6 +695,21 @@ describe('09 maintain permit submitCase', function () {
         expect((await readStatus('refused')).status).to.equal('failed')
       })
 
+      it("joins Permit's ErrorMessages into the CREATE_FAILED permitMessage", async function () {
+        responses[CREATE_PATH] = {
+          Status: 1,
+          Message: 'Validation failed.',
+          ErrorMessages: [{ Message: 'Detail Sequence is null.' }, { Message: 'Role is required.' }]
+        }
+        const withMessage = await submit({}, { submissionId: 'refused-with-errors' })
+        responses[CREATE_PATH] = { Status: 1, Message: null, ErrorMessages: [{ Message: 'Case type is retired.' }] }
+        const errorsOnly = await submit({}, { submissionId: 'refused-errors-only' })
+
+        const permitMessageOf = result => result.issues.find(item => item.code === 'CREATE_FAILED').permitMessage
+        expect(permitMessageOf(withMessage)).to.equal('Validation failed. Detail Sequence is null. Role is required.')
+        expect(permitMessageOf(errorsOnly)).to.equal('Case type is retired.')
+      })
+
       it('returns unknown with CREATE_UNKNOWN for HTTP 500, 502 and 504', async function () {
         for (const httpStatus of [500, 502, 504]) {
           responses[CREATE_PATH] = { httpStatus }
@@ -1721,6 +1736,20 @@ describe('09 maintain permit submitCase', function () {
         expect(result.issues.map(item => item.code)).to.not.include('UPLOAD_UNKNOWN')
         expect(callsSince(mark, ADD_PATH)).to.have.length(0)
         expect(callsSince(mark, UPDATE_PATH)[0].data).to.deep.equal({ CaRelDocId: 77, LabelText: 'Site Plan' })
+      })
+
+      it('does not upload again when the case files reply has no files list', async function () {
+        responses[ADD_PATH] = { httpStatus: 502 }
+        await submit({}, { submissionId: 'files-unreadable' })
+        responses[ADD_PATH] = uploadReply(7)
+        responses[DOCS_READ_PATH] = { ...OK, files: null }
+        const mark = requests.length
+
+        const result = await resubmit('files-unreadable')
+
+        expect(result.status).to.equal('partial')
+        expect(result.issues.find(item => item.code === 'UPLOAD_UNKNOWN')).to.include({ section: 'documents', index: 0, call: DOCS_READ_PATH })
+        expect(callsSince(mark, ADD_PATH)).to.have.length(0)
       })
 
       it('uploads again when an unknown upload did not land', async function () {

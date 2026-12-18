@@ -237,6 +237,17 @@ const permitMessageOf = (error: any): string | undefined => {
   return typeof message === 'string' ? message : undefined
 }
 
+/** Permit's Message followed by each ErrorMessages[].Message, which often say what was wrong. */
+function createFailureMessageOf(error: any): string | undefined {
+  const errorMessages: unknown[] = Array.isArray(error?.ErrorMessages) ? error.ErrorMessages : []
+  const parts = [permitMessageOf(error), ...errorMessages.map(item => (item as any)?.Message)]
+  const messages = parts.filter((part): part is string => typeof part === 'string' && part.trim() !== '')
+  if (messages.length === 0) {
+    return undefined
+  }
+  return messages.join(' ')
+}
+
 /** Runs one rule request, remembering which call it was so a failure can name it. */
 async function tagCall<T>(call: string, pending: Promise<T>): Promise<T> {
   try {
@@ -404,7 +415,7 @@ async function createCaseStep(request: Request, input: CreateStepInput): Promise
     if (classifyFailure(error) === 'failed') {
       await saveStatus(folder, statusFile, 'failed', [
         ...issues,
-        createIssue('CREATE_FAILED', 'Permit refused to create the case.', permitMessage)
+        createIssue('CREATE_FAILED', 'Permit refused to create the case.', createFailureMessageOf(error))
       ])
       return
     }
@@ -607,12 +618,16 @@ async function documentsStep(transport: SubmissionTransport, folder: string, sta
   const caObjectId = statusFile.caObjectId as number
   let issues = [...statusFile.issues]
 
-  // Read at most once, and only when an unknown upload needs checking.
+  // Read at most once, and only when an unknown upload needs checking. A reply without a files list
+  // cannot say whether the file landed, so it rejects and the document stays unknown.
   let caseFilesRead: Promise<any[]> | null = null
   const readCaseFiles = (): Promise<any[]> => {
-    caseFilesRead ??= transport
-      .request(DOCUMENTS_READ_CALL, { CaObjectId: caObjectId })
-      .then(response => (Array.isArray(response?.files) ? response.files : []))
+    caseFilesRead ??= transport.request(DOCUMENTS_READ_CALL, { CaObjectId: caObjectId }).then(response => {
+      if (!Array.isArray(response?.files)) {
+        throw new Error(`${DOCUMENTS_READ_CALL} answered without a files list.`)
+      }
+      return response.files
+    })
     return caseFilesRead
   }
 
