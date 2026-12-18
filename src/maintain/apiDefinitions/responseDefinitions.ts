@@ -11,7 +11,7 @@ export type AddActivityFileLinkResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AttachmentExtendedBase | null
 }
@@ -23,7 +23,7 @@ export type AddInspectionAttachmentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspAttachment | null
 }
@@ -35,7 +35,7 @@ export type AddManholeInspAttachmentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SMhInspImg | null
 }
@@ -47,7 +47,7 @@ export type AddRequestAttachmentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.RequestAttachment | null
 }
@@ -59,7 +59,7 @@ export type AddTvInspectionAttachmentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvInspAttachment | null
 }
@@ -71,7 +71,7 @@ export type AddTvObservationAttachmentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvObsvAttachment | null
 }
@@ -83,7 +83,7 @@ export type AddWorkOrderAttachmentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WOAttachment | null
 }
@@ -103,7 +103,7 @@ export type DeleteManholeInspAttachmentsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -131,7 +131,7 @@ export type DeleteTvInspectionAttachmentsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -143,7 +143,7 @@ export type DeleteTvObservationAttachmentsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -211,7 +211,7 @@ export type InspectionAttachmentByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspAttachment | null
 }
@@ -223,7 +223,7 @@ export type InspectionAttachmentsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspAttachment] | null
 }
@@ -235,7 +235,7 @@ export type InspectionAttachmentsByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionGetFileItem] | null
 }
@@ -247,7 +247,7 @@ export type ManholeInspAttachmentByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SMhInspImg | null
 }
@@ -259,7 +259,7 @@ export type ManholeInspAttachmentsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SMhInspImg] | null
 }
@@ -271,7 +271,7 @@ export type RequestAttachmentByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.RequestAttachment | null
 }
@@ -283,7 +283,7 @@ export type RequestAttachmentsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestAttachment] | null
 }
@@ -295,7 +295,7 @@ export type TvInspectionAttachmentByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvInspAttachment | null
 }
@@ -307,7 +307,7 @@ export type TvInspectionAttachmentsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TvInspAttachment] | null
 }
@@ -319,7 +319,7 @@ export type TvObservationAttachmentByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvObsvAttachment | null
 }
@@ -331,7 +331,7 @@ export type TvObservationAttachmentsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TvObsvAttachment] | null
 }
@@ -343,7 +343,7 @@ export type WorkOrderAttachmentsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WOAttachment] | null
 }
@@ -355,7 +355,7 @@ export type AddBookmarkResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.UserMapExtent | null
 }
@@ -367,7 +367,7 @@ export type AddScaleResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.UserMapScale | null
 }
@@ -379,7 +379,7 @@ export type DeleteBookmarksResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -391,7 +391,7 @@ export type DeleteScalesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -403,7 +403,7 @@ export type GetBookmarksResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.UserMapExtent] | null
 }
@@ -415,7 +415,7 @@ export type GetScalesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.UserMapScale] | null
 }
@@ -427,7 +427,7 @@ export type SetInitialExtentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.UserMapExtent | null
 }
@@ -439,7 +439,7 @@ export type UpdateBookmarkResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.UserMapExtent | null
 }
@@ -451,7 +451,7 @@ export type UpdateScaleResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.UserMapScale | null
 }
@@ -463,7 +463,7 @@ export type AddCodeDescriptionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CodeDesc | null
 }
@@ -475,7 +475,7 @@ export type AddCodeDescriptionResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CodeDesc | null
 }
@@ -487,7 +487,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -499,7 +499,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractorBase] | null
 }
@@ -511,7 +511,7 @@ export type AllResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeBase] | null
 }
@@ -523,7 +523,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipmentBase] | null
 }
@@ -535,7 +535,7 @@ export type AllResponse =
 	WarningMessages: [Errors.EventLayer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EventLayer] | null
 }
@@ -547,7 +547,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialBase] | null
 }
@@ -559,7 +559,7 @@ export type AllResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProjectBase] | null
 }
@@ -571,7 +571,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CwHoliday] | null
 }
@@ -583,7 +583,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosObsvActivityDetail] | null
 }
@@ -595,7 +595,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosPlanningPeriod] | null
 }
@@ -607,7 +607,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractorTypeItem] | null
 }
@@ -619,7 +619,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.DepositItemBase] | null
 }
@@ -631,7 +631,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.DisciplineItem] | null
 }
@@ -643,7 +643,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.FeeSetupItemBase] | null
 }
@@ -655,7 +655,7 @@ export type AllResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TenderTypeItem] | null
 }
@@ -667,7 +667,7 @@ export type AllCCTVCodeDescScoreResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDescScore] | null
 }
@@ -679,7 +679,7 @@ export type AllDescScoreResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.DescScore] | null
 }
@@ -691,7 +691,7 @@ export type ByCodeTypeResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -711,7 +711,7 @@ export type DeleteCodeDescriptionsResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -723,7 +723,7 @@ export type ExportResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -735,7 +735,7 @@ export type ExportResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -747,7 +747,7 @@ export type ExportResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -759,7 +759,7 @@ export type ImportResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -771,7 +771,7 @@ export type ImportResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -783,7 +783,7 @@ export type ImportCCTVCodeDescScoreResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -795,7 +795,7 @@ export type ImportDescScoreResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -807,7 +807,7 @@ export type UpdateCodeDescriptionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CodeDesc | null
 }
@@ -819,7 +819,7 @@ export type UpdateCodeDescriptionResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CodeDesc | null
 }
@@ -831,7 +831,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CommentRecord | null
 }
@@ -843,7 +843,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractorBase | null
 }
@@ -855,7 +855,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CustomerAcct | null
 }
@@ -867,7 +867,7 @@ export type AddResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EmployeeBase | null
 }
@@ -879,7 +879,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipmentBase | null
 }
@@ -891,7 +891,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.MaterialBase | null
 }
@@ -903,7 +903,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EntityReading | null
 }
@@ -915,7 +915,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WOTask] | null
 }
@@ -927,7 +927,7 @@ export type AddResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CWField | null
 }
@@ -939,7 +939,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ActivityLink | null
 }
@@ -951,7 +951,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CwHoliday | null
 }
@@ -963,7 +963,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WeatherDataItem | null
 }
@@ -975,7 +975,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.BusinessCaseItem | null
 }
@@ -987,7 +987,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaAddressItemBase | null
 }
@@ -999,7 +999,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaConditionItemBase | null
 }
@@ -1011,7 +1011,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaContractorItemBase | null
 }
@@ -1023,7 +1023,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaCorrectionsItemBase | null
 }
@@ -1035,7 +1035,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaCorrStatusItemBase | null
 }
@@ -1047,7 +1047,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaDataDetailItemBase | null
 }
@@ -1059,7 +1059,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaDataDetailItemBase | null
 }
@@ -1071,7 +1071,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaseDataDetailFeeInsertItem] | null
 }
@@ -1083,7 +1083,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaDataGroupItemBase | null
 }
@@ -1095,7 +1095,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -1107,7 +1107,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaDepositItemBase | null
 }
@@ -1119,7 +1119,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaFeesItemBase | null
 }
@@ -1131,7 +1131,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaFeesDataDetailItemBase | null
 }
@@ -1143,7 +1143,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaFeesDataGroupItemBase | null
 }
@@ -1155,7 +1155,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaFlagsItemBase | null
 }
@@ -1167,7 +1167,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaInspectionRequestItemBase | null
 }
@@ -1179,7 +1179,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaInstReleasesItemBase | null
 }
@@ -1191,7 +1191,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaInstrumentItemBase | null
 }
@@ -1203,7 +1203,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaLicenseItemBase | null
 }
@@ -1215,7 +1215,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaNotesItemBase | null
 }
@@ -1227,7 +1227,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaObjectCommentsItemBase | null
 }
@@ -1239,7 +1239,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaPaymentItemBase | null
 }
@@ -1251,7 +1251,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaPaymentRefundItemBase | null
 }
@@ -1263,7 +1263,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaPeopleItemBase | null
 }
@@ -1275,7 +1275,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaReceiptItem | null
 }
@@ -1287,7 +1287,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ViewDataUploadFilesResult] | null
 }
@@ -1299,7 +1299,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaseStatusItem | null
 }
@@ -1311,7 +1311,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaTaskItemBase | null
 }
@@ -1323,7 +1323,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaTaskCommentsItemBase | null
 }
@@ -1335,7 +1335,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaTaskResultsItem | null
 }
@@ -1347,7 +1347,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaseTypeItem | null
 }
@@ -1359,7 +1359,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaViolationsItemBase | null
 }
@@ -1371,7 +1371,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CountryItem | null
 }
@@ -1383,7 +1383,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.DepartmentItem | null
 }
@@ -1395,7 +1395,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.DisciplineItem | null
 }
@@ -1407,7 +1407,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.DivisionItem | null
 }
@@ -1419,7 +1419,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EscrowPaymentItem] | null
 }
@@ -1431,7 +1431,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EscrowPaymentReceiptItem | null
 }
@@ -1443,7 +1443,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ExpirationTypeItem | null
 }
@@ -1455,7 +1455,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GeneralCommentsItem | null
 }
@@ -1467,7 +1467,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.HolidaysItem | null
 }
@@ -1479,7 +1479,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspectionTimeBlocksItem | null
 }
@@ -1491,7 +1491,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.NumberingGroupItem | null
 }
@@ -1503,7 +1503,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PeopleItem | null
 }
@@ -1515,7 +1515,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PeopleRoleItem | null
 }
@@ -1527,7 +1527,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.StateItem | null
 }
@@ -1539,7 +1539,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SubTypeItem | null
 }
@@ -1551,7 +1551,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TaskReportItem | null
 }
@@ -1563,7 +1563,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TaskResultDetailItem | null
 }
@@ -1575,7 +1575,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TenderTypeItem | null
 }
@@ -1587,7 +1587,7 @@ export type AddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ZipItem | null
 }
@@ -1599,7 +1599,7 @@ export type ByActivityIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -1611,7 +1611,7 @@ export type ByActivityIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ActivityLink] | null
 }
@@ -1623,7 +1623,7 @@ export type ByActivitySidsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -1635,7 +1635,7 @@ export type ByActivitySidsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ActivityLink] | null
 }
@@ -1647,7 +1647,7 @@ export type ByActivityTypesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CategoryComment] | null
 }
@@ -1659,7 +1659,7 @@ export type ProblemCommentsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProblemComment] | null
 }
@@ -1671,7 +1671,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CommentRecord | null
 }
@@ -1683,7 +1683,7 @@ export type UpdateResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractBase | null
 }
@@ -1695,7 +1695,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractorBase | null
 }
@@ -1707,7 +1707,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CustomerAcct] | null
 }
@@ -1719,7 +1719,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CustomerCallBase | null
 }
@@ -1731,7 +1731,7 @@ export type UpdateResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeBase] | null
 }
@@ -1743,7 +1743,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipmentBase] | null
 }
@@ -1755,7 +1755,7 @@ export type UpdateResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspectionBase | null
 }
@@ -1767,7 +1767,7 @@ export type UpdateResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ManholeInspBase | null
 }
@@ -1779,7 +1779,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.MaterialBase | null
 }
@@ -1791,7 +1791,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PavementInspBase | null
 }
@@ -1803,7 +1803,7 @@ export type UpdateResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ProjectBase | null
 }
@@ -1823,7 +1823,7 @@ export type UpdateResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.RequestBase | null
 }
@@ -1835,7 +1835,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WOTask | null
 }
@@ -1847,7 +1847,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvInspectionBase | null
 }
@@ -1859,7 +1859,7 @@ export type UpdateResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CWField | null
 }
@@ -1871,7 +1871,7 @@ export type UpdateResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderBase | null
 }
@@ -1883,7 +1883,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -1895,7 +1895,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosLifeExpectancy | null
 }
@@ -1907,7 +1907,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosMultiplicationFactor | null
 }
@@ -1919,7 +1919,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosPlanningPeriod | null
 }
@@ -1931,7 +1931,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosScenario | null
 }
@@ -1943,7 +1943,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosScenarioDetail | null
 }
@@ -1955,7 +1955,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.QueueMessage | null
 }
@@ -1967,7 +1967,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WeatherDataItem | null
 }
@@ -1979,7 +1979,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.BusinessCaseItem | null
 }
@@ -1991,7 +1991,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaCorrectionsItemBase | null
 }
@@ -2003,7 +2003,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaDataDetailItem | null
 }
@@ -2015,7 +2015,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaseDataDetailFeeInsertItem | null
 }
@@ -2027,7 +2027,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaObjectCommentsItemBase | null
 }
@@ -2039,7 +2039,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaPaymentItem | null
 }
@@ -2051,7 +2051,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaPaymentRefundItemBase | null
 }
@@ -2063,7 +2063,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaseStatusItem | null
 }
@@ -2075,7 +2075,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaTaskItemBase | null
 }
@@ -2087,7 +2087,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaTaskCommentsItemBase | null
 }
@@ -2099,7 +2099,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaseTypeItem | null
 }
@@ -2111,7 +2111,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaViolationsItem | null
 }
@@ -2123,7 +2123,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CountryItem | null
 }
@@ -2135,7 +2135,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.DisciplineItem | null
 }
@@ -2147,7 +2147,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EscrowPaymentItem | null
 }
@@ -2159,7 +2159,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EscrowPaymentReceiptItem | null
 }
@@ -2171,7 +2171,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.NumberingGroupItem | null
 }
@@ -2183,7 +2183,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.StateItem | null
 }
@@ -2195,7 +2195,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SubTypeItem | null
 }
@@ -2207,7 +2207,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TaskReportItem | null
 }
@@ -2219,7 +2219,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TaskResultDetailItem | null
 }
@@ -2231,7 +2231,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TenderTypeItem | null
 }
@@ -2243,7 +2243,7 @@ export type UpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ZipItem | null
 }
@@ -2255,7 +2255,7 @@ export type CurrentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ConditionScore] | null
 }
@@ -2267,7 +2267,7 @@ export type HistoryResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -2279,7 +2279,7 @@ export type HistoryResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipmentChangeOutHistory | null
 }
@@ -2291,7 +2291,7 @@ export type AddInvoiceResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractInvoice | null
 }
@@ -2303,7 +2303,7 @@ export type AddInvoiceItemResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InvoiceItem | null
 }
@@ -2315,7 +2315,7 @@ export type AddLineItemResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractLineItem | null
 }
@@ -2327,7 +2327,7 @@ export type ByIdsResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractBase] | null
 }
@@ -2339,7 +2339,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CrewBase] | null
 }
@@ -2351,7 +2351,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CustomerAcct] | null
 }
@@ -2363,7 +2363,7 @@ export type ByIdsResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeBase] | null
 }
@@ -2375,7 +2375,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipmentBase] | null
 }
@@ -2387,7 +2387,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipChangeOutBase] | null
 }
@@ -2399,7 +2399,7 @@ export type ByIdsResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionBase] | null
 }
@@ -2411,7 +2411,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspTemplateBase] | null
 }
@@ -2423,7 +2423,7 @@ export type ByIdsResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ManholeInspBase] | null
 }
@@ -2435,7 +2435,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialBase] | null
 }
@@ -2447,7 +2447,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PavementInsp] | null
 }
@@ -2459,7 +2459,7 @@ export type ByIdsResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProjectBase] | null
 }
@@ -2471,7 +2471,7 @@ export type ByIdsResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestBase] | null
 }
@@ -2483,7 +2483,7 @@ export type ByIdsResponse =
 	WarningMessages: [Errors.ServiceRequestTemplate_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProblemLeafBase] | null
 }
@@ -2495,7 +2495,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TvInspection] | null
 }
@@ -2507,7 +2507,7 @@ export type ByIdsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -2519,7 +2519,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntity] | null
 }
@@ -2531,7 +2531,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WOTemplateBase] | null
 }
@@ -2543,7 +2543,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosPlanningPeriod] | null
 }
@@ -2555,7 +2555,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.QueueMessage] | null
 }
@@ -2567,7 +2567,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SavedQuery] | null
 }
@@ -2579,7 +2579,7 @@ export type ByIdsResponse =
 	WarningMessages: [Errors.ScheduleEvent_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ScheduleEvent] | null
 }
@@ -2591,7 +2591,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaObjectItemBase] | null
 }
@@ -2603,7 +2603,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaTaskItemBase] | null
 }
@@ -2615,7 +2615,7 @@ export type ByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaViolationsItem] | null
 }
@@ -2627,7 +2627,7 @@ export type ClaimsResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractClaimBase] | null
 }
@@ -2639,7 +2639,7 @@ export type CreateResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractBase | null
 }
@@ -2651,7 +2651,7 @@ export type CreateResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspectionBase | null
 }
@@ -2663,7 +2663,7 @@ export type CreateResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ManholeInspBase | null
 }
@@ -2675,7 +2675,7 @@ export type CreateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PavementInsp | null
 }
@@ -2687,7 +2687,7 @@ export type CreateResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ProjectBase | null
 }
@@ -2699,7 +2699,7 @@ export type CreateResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.RequestBase | null
 }
@@ -2711,7 +2711,7 @@ export type CreateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvInspection | null
 }
@@ -2723,7 +2723,7 @@ export type CreateResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -2735,7 +2735,7 @@ export type CreateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosLifeExpectancy | null
 }
@@ -2747,7 +2747,7 @@ export type CreateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosMultiplicationFactor | null
 }
@@ -2759,7 +2759,7 @@ export type CreateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosPlanningPeriod | null
 }
@@ -2771,7 +2771,7 @@ export type CreateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosScenario | null
 }
@@ -2783,7 +2783,7 @@ export type CreateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaObjectItem | null
 }
@@ -2795,7 +2795,7 @@ export type CreateFundSourceResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractFundSource | null
 }
@@ -2807,7 +2807,7 @@ export type CreateSearchDefinitionResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinition | null
 }
@@ -2819,7 +2819,7 @@ export type CreateSearchDefinitionResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinition | null
 }
@@ -2831,7 +2831,7 @@ export type CreateSearchDefinitionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinition | null
 }
@@ -2843,7 +2843,7 @@ export type CreateSearchDefinitionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinition | null
 }
@@ -2855,7 +2855,7 @@ export type CreateSearchDefinitionResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinition | null
 }
@@ -2867,7 +2867,7 @@ export type CreateSearchDefinitionResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinition | null
 }
@@ -2879,7 +2879,7 @@ export type CreateSearchDefinitionResponse =
 	WarningMessages: [Errors.ServiceRequestTemplate_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinition | null
 }
@@ -2891,7 +2891,7 @@ export type CreateSearchDefinitionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinition | null
 }
@@ -2903,7 +2903,7 @@ export type CreateSearchDefinitionResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinition | null
 }
@@ -2915,7 +2915,7 @@ export type CreateSearchDefinitionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinition | null
 }
@@ -2927,7 +2927,7 @@ export type CreateSubcontractorResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractSubcontractor | null
 }
@@ -2939,7 +2939,7 @@ export type CreateSubmittalResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractSubmittal | null
 }
@@ -2951,7 +2951,7 @@ export type DeleteResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -2963,7 +2963,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -2975,7 +2975,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -2995,7 +2995,7 @@ export type DeleteResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3007,7 +3007,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3019,7 +3019,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3031,7 +3031,7 @@ export type DeleteResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3043,7 +3043,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3055,7 +3055,7 @@ export type DeleteResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3075,7 +3075,7 @@ export type DeleteResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3087,7 +3087,7 @@ export type DeleteResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3107,7 +3107,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CwHoliday] | null
 }
@@ -3119,7 +3119,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -3131,7 +3131,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -3143,7 +3143,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -3155,7 +3155,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -3167,7 +3167,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -3179,7 +3179,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3199,7 +3199,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaAddressItemBase | null
 }
@@ -3211,7 +3211,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -3223,7 +3223,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -3235,7 +3235,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaDepositItemBase | null
 }
@@ -3247,7 +3247,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaFeesItemBase | null
 }
@@ -3259,7 +3259,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaFeesDataDetailItemBase | null
 }
@@ -3271,7 +3271,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaFeesDataGroupItemBase | null
 }
@@ -3283,7 +3283,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaFlagsItemBase | null
 }
@@ -3295,7 +3295,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaInspectionRequestItemBase | null
 }
@@ -3307,7 +3307,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaInstReleasesItemBase | null
 }
@@ -3319,7 +3319,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaInstrumentItemBase | null
 }
@@ -3331,7 +3331,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaLicenseItemBase | null
 }
@@ -3343,7 +3343,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaNotesItemBase | null
 }
@@ -3355,7 +3355,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3367,7 +3367,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaPaymentItemBase | null
 }
@@ -3379,7 +3379,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaPaymentRefundItemBase | null
 }
@@ -3391,7 +3391,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaPeopleItemBase | null
 }
@@ -3403,7 +3403,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaRelDocsItemBase | null
 }
@@ -3415,7 +3415,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaseStatusItem | null
 }
@@ -3427,7 +3427,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaTaskItemBase | null
 }
@@ -3439,7 +3439,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3451,7 +3451,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaViolationsItemBase | null
 }
@@ -3463,7 +3463,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CountryItem | null
 }
@@ -3475,7 +3475,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GeneralCommentsItem | null
 }
@@ -3487,7 +3487,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.HolidaysItem | null
 }
@@ -3499,7 +3499,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.StateItem | null
 }
@@ -3511,7 +3511,7 @@ export type DeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ZipItem | null
 }
@@ -3523,7 +3523,7 @@ export type DeleteFundSourceResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3535,7 +3535,7 @@ export type DeleteInvoiceItemsResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3547,7 +3547,7 @@ export type DeleteInvoicesResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3559,7 +3559,7 @@ export type DeleteLineItemsResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3571,7 +3571,7 @@ export type DeleteSubcontractorResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3583,7 +3583,7 @@ export type DeleteSubmittalResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -3595,7 +3595,7 @@ export type FundSourcesResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractFundSource] | null
 }
@@ -3607,7 +3607,7 @@ export type InvoiceItemsResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InvoiceItem] | null
 }
@@ -3619,7 +3619,7 @@ export type InvoicesResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractInvoice] | null
 }
@@ -3631,7 +3631,7 @@ export type LineItemsResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractLineItem] | null
 }
@@ -3643,7 +3643,7 @@ export type LineItemSummaryResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractLineItemSummary] | null
 }
@@ -3655,7 +3655,7 @@ export type MoveResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISPoint | null
 }
@@ -3667,7 +3667,7 @@ export type MoveResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISPoint | null
 }
@@ -3679,7 +3679,7 @@ export type MoveResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISPoint | null
 }
@@ -3691,7 +3691,7 @@ export type MoveResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISPoint | null
 }
@@ -3703,7 +3703,7 @@ export type MoveResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISPoint | null
 }
@@ -3715,7 +3715,7 @@ export type MoveResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISPoint | null
 }
@@ -3727,7 +3727,7 @@ export type MoveResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISPoint | null
 }
@@ -3739,7 +3739,7 @@ export type MoveResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISPoint | null
 }
@@ -3751,7 +3751,7 @@ export type MoveResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISPoint | null
 }
@@ -3763,7 +3763,7 @@ export type PermitsResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractPermit] | null
 }
@@ -3775,7 +3775,7 @@ export type PermitsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PermitBase] | null
 }
@@ -3787,7 +3787,7 @@ export type SearchResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3799,7 +3799,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractorBase] | null
 }
@@ -3811,7 +3811,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3823,7 +3823,7 @@ export type SearchResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3835,7 +3835,7 @@ export type SearchResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISResult | null
 }
@@ -3847,7 +3847,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3859,7 +3859,7 @@ export type SearchResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3871,7 +3871,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3883,7 +3883,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialBase] | null
 }
@@ -3895,7 +3895,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3907,7 +3907,7 @@ export type SearchResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3919,7 +3919,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchSecurity | null
 }
@@ -3931,7 +3931,7 @@ export type SearchResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3943,7 +3943,7 @@ export type SearchResponse =
 	WarningMessages: [Errors.ServiceRequestTemplate_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3955,7 +3955,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3967,7 +3967,7 @@ export type SearchResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [string] | null
 }
@@ -3979,7 +3979,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -3991,7 +3991,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [string] | null
 }
@@ -4003,7 +4003,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4015,7 +4015,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4027,7 +4027,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4039,7 +4039,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4051,7 +4051,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4063,7 +4063,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4075,7 +4075,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4087,7 +4087,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4099,7 +4099,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4111,7 +4111,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4123,7 +4123,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4135,7 +4135,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4147,7 +4147,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4159,7 +4159,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4171,7 +4171,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4183,7 +4183,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4195,7 +4195,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4207,7 +4207,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4219,7 +4219,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4231,7 +4231,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4243,7 +4243,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4255,7 +4255,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4267,7 +4267,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4279,7 +4279,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4291,7 +4291,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4303,7 +4303,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4315,7 +4315,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4327,7 +4327,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4339,7 +4339,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4351,7 +4351,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4363,7 +4363,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4375,7 +4375,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4387,7 +4387,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.DefaultRoleItem] | null
 }
@@ -4399,7 +4399,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4411,7 +4411,7 @@ export type SearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4423,7 +4423,7 @@ export type SubcontractorsResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractSubcontractor] | null
 }
@@ -4435,7 +4435,7 @@ export type SubmittalsResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractSubmittal] | null
 }
@@ -4447,7 +4447,7 @@ export type UninvoicedLineItemCostsResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LineItemCost] | null
 }
@@ -4459,7 +4459,7 @@ export type UpdateFundSourceResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractFundSource | null
 }
@@ -4471,7 +4471,7 @@ export type UpdateInvoiceResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractInvoice | null
 }
@@ -4483,7 +4483,7 @@ export type UpdateInvoiceItemResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InvoiceItem | null
 }
@@ -4495,7 +4495,7 @@ export type UpdateLineItemResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractLineItem | null
 }
@@ -4507,7 +4507,7 @@ export type UpdateSubcontractorResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractSubcontractor | null
 }
@@ -4519,7 +4519,7 @@ export type UpdateSubmittalResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractSubmittal | null
 }
@@ -4531,7 +4531,7 @@ export type UseOpxPermissionsResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -4543,7 +4543,7 @@ export type UseOpxPermissionsResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -4555,7 +4555,7 @@ export type UserResponse =
 	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractBase] | null
 }
@@ -4567,7 +4567,7 @@ export type UserResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.UserPreferences | null
 }
@@ -4579,7 +4579,7 @@ export type UserResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RecentActivity] | null
 }
@@ -4591,7 +4591,7 @@ export type UserResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ActivityNotificationItem] | null
 }
@@ -4603,7 +4603,7 @@ export type UserResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CWUser | null
 }
@@ -4615,7 +4615,7 @@ export type UserResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SimpleGisServiceInfo] | null
 }
@@ -4627,7 +4627,7 @@ export type AddKeywordsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractorKeywordBase] | null
 }
@@ -4639,7 +4639,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractorBase | null
 }
@@ -4651,7 +4651,7 @@ export type ByIdResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EmployeeBase | null
 }
@@ -4663,7 +4663,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipmentBase | null
 }
@@ -4675,7 +4675,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipChangeOut | null
 }
@@ -4687,7 +4687,7 @@ export type ByIdResponse =
 	WarningMessages: [Errors.EventLayer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EventLayer | null
 }
@@ -4699,7 +4699,7 @@ export type ByIdResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspectionBase | null
 }
@@ -4711,7 +4711,7 @@ export type ByIdResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ManholeInspBase | null
 }
@@ -4723,7 +4723,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.MaterialBase | null
 }
@@ -4735,7 +4735,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PavementInsp | null
 }
@@ -4747,7 +4747,7 @@ export type ByIdResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.RequestBase | null
 }
@@ -4759,7 +4759,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WOTask | null
 }
@@ -4771,7 +4771,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvInspection | null
 }
@@ -4783,7 +4783,7 @@ export type ByIdResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWField] | null
 }
@@ -4795,7 +4795,7 @@ export type ByIdResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderBase | null
 }
@@ -4807,7 +4807,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosLifeExpectancy | null
 }
@@ -4819,7 +4819,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosMultiplicationFactor | null
 }
@@ -4831,7 +4831,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosObsvActivityDetail | null
 }
@@ -4843,7 +4843,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosScenario | null
 }
@@ -4855,7 +4855,7 @@ export type ByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosScenarioDetail | null
 }
@@ -4867,7 +4867,7 @@ export type CustomDataFieldsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CwCustField] | null
 }
@@ -4879,7 +4879,7 @@ export type CustomDataFieldsResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CwCustField] | null
 }
@@ -4891,7 +4891,7 @@ export type CustomDataFieldsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CwCustField] | null
 }
@@ -4903,7 +4903,7 @@ export type CustomDataFieldsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CwCustField] | null
 }
@@ -4923,7 +4923,7 @@ export type KeywordsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractorKeywordBase] | null
 }
@@ -4935,7 +4935,7 @@ export type KeywordsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialKeyword] | null
 }
@@ -4947,7 +4947,7 @@ export type KeywordsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TaskKeyword] | null
 }
@@ -4959,7 +4959,7 @@ export type ByEmployeeResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -4971,7 +4971,7 @@ export type ByOtherSystemIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CrewBase] | null
 }
@@ -4983,7 +4983,7 @@ export type ByOtherSystemIdsResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeBase] | null
 }
@@ -4995,7 +4995,7 @@ export type ByOtherSystemIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipmentBase] | null
 }
@@ -5007,7 +5007,7 @@ export type ByOtherSystemIdsResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionBase] | null
 }
@@ -5019,7 +5019,7 @@ export type ByOtherSystemIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialBase] | null
 }
@@ -5031,7 +5031,7 @@ export type ByOtherSystemIdsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -5043,7 +5043,7 @@ export type EmployeesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5055,7 +5055,7 @@ export type EquipmentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5067,7 +5067,7 @@ export type IdNamesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CrewIdName] | null
 }
@@ -5079,7 +5079,7 @@ export type MaterialResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5091,7 +5091,7 @@ export type ByAccountNumbersResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CustomerAcct] | null
 }
@@ -5103,7 +5103,7 @@ export type AddToRequestResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CustomerCallBase | null
 }
@@ -5115,7 +5115,7 @@ export type ByIncidentNumResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CustomerCallBase | null
 }
@@ -5127,7 +5127,7 @@ export type ByRequestIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CustomerCallBase] | null
 }
@@ -5139,7 +5139,7 @@ export type ByRequestIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CustomerCallBase] | null
 }
@@ -5151,7 +5151,7 @@ export type ByRequestIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntity] | null
 }
@@ -5163,7 +5163,7 @@ export type CallerQuestionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CustCallQuestionBase] | null
 }
@@ -5175,7 +5175,7 @@ export type CallerQuestionsByRequestIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5195,7 +5195,7 @@ export type AddAttachmentMappingResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AttachmentMapping | null
 }
@@ -5207,7 +5207,7 @@ export type AddCodeDescScoreResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CodeDescScore | null
 }
@@ -5219,7 +5219,7 @@ export type AddCodeTypeResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CWCodeType | null
 }
@@ -5231,7 +5231,7 @@ export type AddDescScoreResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.DescScore | null
 }
@@ -5243,7 +5243,7 @@ export type AddDomainResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CWDomain | null
 }
@@ -5255,7 +5255,7 @@ export type AddEmployeeSkillCodeResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CodeDesc | null
 }
@@ -5267,7 +5267,7 @@ export type AddGroupResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CWGroup | null
 }
@@ -5279,7 +5279,7 @@ export type AddRoleResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -5291,7 +5291,7 @@ export type AddUsersToRoleResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5303,7 +5303,7 @@ export type AttachmentMappingsResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.AttachmentMapping] | null
 }
@@ -5315,7 +5315,7 @@ export type CctvCodesResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CctvCode] | null
 }
@@ -5327,7 +5327,7 @@ export type CodeDescriptionsResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -5339,7 +5339,7 @@ export type CodeDescriptionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvInspectionCodeDescs | null
 }
@@ -5351,7 +5351,7 @@ export type CodeDescScoresResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDescScore] | null
 }
@@ -5363,7 +5363,7 @@ export type CodeTypesResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWCodeType] | null
 }
@@ -5375,7 +5375,7 @@ export type CreateUserResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CWUser | null
 }
@@ -5387,7 +5387,7 @@ export type DeleteAttachmentMappingsResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5399,7 +5399,7 @@ export type DeleteCodeTypeResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -5411,7 +5411,7 @@ export type DeleteDomainsResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5423,7 +5423,7 @@ export type DeleteEmployeeSkillCodesResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5435,7 +5435,7 @@ export type DeleteGroupsResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5447,7 +5447,7 @@ export type DeleteLoginResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -5459,7 +5459,7 @@ export type DeleteRolesResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5471,7 +5471,7 @@ export type DescScoresResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.DescScore] | null
 }
@@ -5483,7 +5483,7 @@ export type DomainsResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWDomain] | null
 }
@@ -5495,7 +5495,7 @@ export type DomainsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWDomain] | null
 }
@@ -5507,7 +5507,7 @@ export type EmployeeGroupsResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5519,7 +5519,7 @@ export type FleetResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.FleetInfo | null
 }
@@ -5531,7 +5531,7 @@ export type GroupMembersResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -5543,7 +5543,7 @@ export type GroupsResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWGroup] | null
 }
@@ -5555,7 +5555,7 @@ export type GroupsResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CwGroupEmployees] | null
 }
@@ -5567,7 +5567,7 @@ export type GroupsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PWModule] | null
 }
@@ -5579,7 +5579,7 @@ export type GroupsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWGroup] | null
 }
@@ -5591,7 +5591,7 @@ export type PavementExpressResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PavementExpressInfo | null
 }
@@ -5603,7 +5603,7 @@ export type RemoveUsersFromRoleResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5615,7 +5615,7 @@ export type RolesResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [string] | null
 }
@@ -5627,7 +5627,7 @@ export type SaveCctvCodeResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CctvCode | null
 }
@@ -5639,7 +5639,7 @@ export type UnlockUsersResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5651,7 +5651,7 @@ export type UpdateAttachmentMappingResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AttachmentMapping | null
 }
@@ -5663,7 +5663,7 @@ export type UpdateCodeDescScoreResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CodeDescScore | null
 }
@@ -5675,7 +5675,7 @@ export type UpdateCodeTypeResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CWCodeType | null
 }
@@ -5687,7 +5687,7 @@ export type UpdateDescScoreResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.DescScore | null
 }
@@ -5699,7 +5699,7 @@ export type UpdateDomainResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CWDomain | null
 }
@@ -5711,7 +5711,7 @@ export type UpdateGroupResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CWGroup | null
 }
@@ -5723,7 +5723,7 @@ export type UpdateMembershipEmailResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -5735,7 +5735,7 @@ export type UpdateMembershipIsApiUserResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -5747,7 +5747,7 @@ export type UpdatePreferenceResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.DomainPreference | null
 }
@@ -5759,7 +5759,7 @@ export type UserRolesResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5771,7 +5771,7 @@ export type UsersInRoleResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [string] | null
 }
@@ -5783,7 +5783,7 @@ export type UserStatusResponse =
 	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5795,7 +5795,7 @@ export type AddLicensedItemsResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5807,7 +5807,7 @@ export type ByAdminUnitsResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeBase] | null
 }
@@ -5819,7 +5819,7 @@ export type ByClassCodesResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeBase] | null
 }
@@ -5831,7 +5831,7 @@ export type ByClassCodesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipmentBase] | null
 }
@@ -5843,7 +5843,7 @@ export type ByGroupIdResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeBase] | null
 }
@@ -5855,7 +5855,7 @@ export type DeleteLicensedItemsResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5867,7 +5867,7 @@ export type NamesAreUniqueResponse =
 	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -5879,7 +5879,7 @@ export type AddAliasResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AssetAlias | null
 }
@@ -5891,7 +5891,7 @@ export type AddGroupAliasResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AssetAlias | null
 }
@@ -5903,7 +5903,7 @@ export type AddIdentifierResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EntityIdentifier | null
 }
@@ -5915,7 +5915,7 @@ export type AddIdentifiersResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EntityIdentifier] | null
 }
@@ -5927,7 +5927,7 @@ export type AddSplitResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AssetSplitRecord | null
 }
@@ -5939,7 +5939,7 @@ export type AliasAssetsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.AliasAsset] | null
 }
@@ -5951,7 +5951,7 @@ export type AliasesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AssetAlias | null
 }
@@ -5963,7 +5963,7 @@ export type AllAliasesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.AssetAlias] | null
 }
@@ -5975,7 +5975,7 @@ export type AllGroupAliasesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.AssetAlias] | null
 }
@@ -5987,7 +5987,7 @@ export type AssetCostHistoryResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.AssetCostSummary] | null
 }
@@ -5999,7 +5999,7 @@ export type AttributesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EsriServiceLayerAttribute] | null
 }
@@ -6011,7 +6011,7 @@ export type ChildPathsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6023,7 +6023,7 @@ export type ChildrenResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.GISNode] | null
 }
@@ -6035,7 +6035,7 @@ export type CircularParentChildConfigurationsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ParChildType] | null
 }
@@ -6047,7 +6047,7 @@ export type CircularParentChildPathsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -6059,7 +6059,7 @@ export type CloneWorkOrderEntitiesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EntityUidSidUpdate] | null
 }
@@ -6071,7 +6071,7 @@ export type ConfigurationResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EntityConfiguration] | null
 }
@@ -6083,7 +6083,7 @@ export type ConfigurationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EntityReadingConfiguration] | null
 }
@@ -6095,7 +6095,7 @@ export type ConfigurationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SimpleGisServiceInfo] | null
 }
@@ -6107,7 +6107,7 @@ export type CostHistoryResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderCostSummary] | null
 }
@@ -6119,7 +6119,7 @@ export type CostTotalResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EntityCostTotal] | null
 }
@@ -6131,7 +6131,7 @@ export type DirectParentResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.GISParentChild] | null
 }
@@ -6143,7 +6143,7 @@ export type DirectParentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ParentChildItem | null
 }
@@ -6155,7 +6155,7 @@ export type DistinctValuesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -6167,7 +6167,7 @@ export type DomainTypesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PWEntity] | null
 }
@@ -6179,7 +6179,7 @@ export type DuplicateAliasesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6191,7 +6191,7 @@ export type EntityUidFieldResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: string | null
 }
@@ -6203,7 +6203,7 @@ export type EntityUrlInfosResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6215,7 +6215,7 @@ export type FilterRecordToWorkOrderEntityResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.FilterRecordToWorkOrderEntityResult] | null
 }
@@ -6227,7 +6227,7 @@ export type FiveNumberSummaryResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.FiveNumberStatistic | null
 }
@@ -6239,7 +6239,7 @@ export type GetByIdentifierResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EntityIdentifier | null
 }
@@ -6251,7 +6251,7 @@ export type GetByIdentifiersResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EntityIdentifier] | null
 }
@@ -6263,7 +6263,7 @@ export type GISAttributesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6275,7 +6275,7 @@ export type GroupAliasesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AssetAlias | null
 }
@@ -6287,7 +6287,7 @@ export type GroupByTypeResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PWModule | null
 }
@@ -6299,7 +6299,7 @@ export type InspectionCostHistoryResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspCostSummary] | null
 }
@@ -6311,7 +6311,7 @@ export type OrphansResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISResult | null
 }
@@ -6323,7 +6323,7 @@ export type ParentPathsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6335,7 +6335,7 @@ export type ParentsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.GISParentChild] | null
 }
@@ -6347,7 +6347,7 @@ export type ProcessSplitsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6359,7 +6359,7 @@ export type PwEntitiesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6371,7 +6371,7 @@ export type RemoveAliasResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AssetAlias | null
 }
@@ -6383,7 +6383,7 @@ export type RemoveGroupAliasResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AssetAlias | null
 }
@@ -6395,7 +6395,7 @@ export type ResolveResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6407,7 +6407,7 @@ export type SearchAsWorkOrderEntityResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntity] | null
 }
@@ -6419,7 +6419,7 @@ export type SplitEntitiesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.AssetTypeId] | null
 }
@@ -6431,7 +6431,7 @@ export type SplitsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.AssetSplitRecord] | null
 }
@@ -6443,7 +6443,7 @@ export type SubTypesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISSubTypes | null
 }
@@ -6455,7 +6455,7 @@ export type TypeRelationshipsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ParChildType] | null
 }
@@ -6467,7 +6467,7 @@ export type TypesResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PWEntity] | null
 }
@@ -6479,7 +6479,7 @@ export type TypesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchTypeInfo] | null
 }
@@ -6491,7 +6491,7 @@ export type UpdateEntityOidUidByGisLegacyIdResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.DaemonLogItem | null
 }
@@ -6503,7 +6503,7 @@ export type UpdateEntityOidUidByGisLegacyIdStatusResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.DaemonLogItem] | null
 }
@@ -6515,7 +6515,7 @@ export type UpdateEntityUidsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EntityUidUpdate] | null
 }
@@ -6527,7 +6527,7 @@ export type VisibleFieldsResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [string] | null
 }
@@ -6539,7 +6539,7 @@ export type WorkActivityHistoryResponse =
 	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EntityHistory] | null
 }
@@ -6551,7 +6551,7 @@ export type AddChangeOutReadResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ChangeOutRead | null
 }
@@ -6563,7 +6563,7 @@ export type AddOperationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ChangeOutOperation | null
 }
@@ -6575,7 +6575,7 @@ export type AttachResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipChangeOut | null
 }
@@ -6587,7 +6587,7 @@ export type DeleteChangeOutReadsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6599,7 +6599,7 @@ export type DeleteOperationsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6611,7 +6611,7 @@ export type DetachResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipChangeOut | null
 }
@@ -6623,7 +6623,7 @@ export type EntitiesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntity] | null
 }
@@ -6635,7 +6635,7 @@ export type EntitiesResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProjectEntity] | null
 }
@@ -6647,7 +6647,7 @@ export type EntitiesResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntity] | null
 }
@@ -6659,7 +6659,7 @@ export type EntityResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderEntity | null
 }
@@ -6671,7 +6671,7 @@ export type ReadResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipChangeOut | null
 }
@@ -6683,7 +6683,7 @@ export type ReadConfigsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ChgOutReadConfig] | null
 }
@@ -6695,7 +6695,7 @@ export type RelatedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntity] | null
 }
@@ -6707,7 +6707,7 @@ export type ReplaceResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipChangeOut | null
 }
@@ -6719,7 +6719,7 @@ export type UpdateChangeOutReadResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ChangeOutRead | null
 }
@@ -6731,7 +6731,7 @@ export type UpdateOperationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ChangeOutOperation | null
 }
@@ -6743,7 +6743,7 @@ export type AddInspectionCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionEquipmentCost] | null
 }
@@ -6755,7 +6755,7 @@ export type AddInspectionCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionLaborCost] | null
 }
@@ -6767,7 +6767,7 @@ export type AddRequestCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestEquipmentCost] | null
 }
@@ -6779,7 +6779,7 @@ export type AddRequestCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestLaborCost] | null
 }
@@ -6791,7 +6791,7 @@ export type AddWorkOrderCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipmentCost] | null
 }
@@ -6803,7 +6803,7 @@ export type AddWorkOrderCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderLaborCost] | null
 }
@@ -6815,7 +6815,7 @@ export type AddWorkOrderCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialCost] | null
 }
@@ -6827,7 +6827,7 @@ export type DeleteInspectionCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6839,7 +6839,7 @@ export type DeleteInspectionCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6851,7 +6851,7 @@ export type DeleteRequestCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6863,7 +6863,7 @@ export type DeleteRequestCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6875,7 +6875,7 @@ export type DeleteWorkOrderCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6887,7 +6887,7 @@ export type DeleteWorkOrderCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6899,7 +6899,7 @@ export type DeleteWorkOrderCostsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -6911,7 +6911,7 @@ export type InspectionCostsByInspectionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionEquipmentCost] | null
 }
@@ -6923,7 +6923,7 @@ export type InspectionCostsByInspectionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionLaborCost] | null
 }
@@ -6935,7 +6935,7 @@ export type RequestCostsByRequestResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestEquipmentCost] | null
 }
@@ -6947,7 +6947,7 @@ export type RequestCostsByRequestResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestLaborCost] | null
 }
@@ -6959,7 +6959,7 @@ export type WorkOrderCostsByWorkOrderResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipmentCost] | null
 }
@@ -6971,7 +6971,7 @@ export type WorkOrderCostsByWorkOrderResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderLaborCost] | null
 }
@@ -6983,7 +6983,7 @@ export type WorkOrderCostsByWorkOrderResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialCost] | null
 }
@@ -6995,7 +6995,7 @@ export type CheckedOutResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipTransHistory] | null
 }
@@ -7007,7 +7007,7 @@ export type CheckInResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipTransHistory | null
 }
@@ -7019,7 +7019,7 @@ export type CheckOutResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipTransHistory | null
 }
@@ -7031,7 +7031,7 @@ export type CheckOutHistoryResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipTransHistory] | null
 }
@@ -7051,7 +7051,7 @@ export type ReservationsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipTransHistory] | null
 }
@@ -7063,7 +7063,7 @@ export type ReserveResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipTransHistory | null
 }
@@ -7075,7 +7075,7 @@ export type StatusResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EquipmentReservationStatus] | null
 }
@@ -7087,7 +7087,7 @@ export type UpdateReservationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EquipTransHistory | null
 }
@@ -7099,7 +7099,7 @@ export type AddGISServiceDefinitionResponse =
 	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISServiceDefinitionBase | null
 }
@@ -7111,7 +7111,7 @@ export type AddGISServiceEndPointSecurityResponse =
 	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISServiceEndPointSecurity | null
 }
@@ -7123,7 +7123,7 @@ export type CloneGISServiceDefinitionResponse =
 	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISServiceDefinitionBase | null
 }
@@ -7135,7 +7135,7 @@ export type DeleteGISServiceDefinitionsResponse =
 	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7147,7 +7147,7 @@ export type DeleteGISServiceEndPointSecuritiesResponse =
 	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7159,7 +7159,7 @@ export type GISServiceDefinitionsResponse =
 	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.GISServiceDefinitionBase] | null
 }
@@ -7171,7 +7171,7 @@ export type UpdateGISServiceEndPointSecurityResponse =
 	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GISServiceEndPointSecurity | null
 }
@@ -7183,7 +7183,7 @@ export type ValidateServiceSecurityResponse =
 	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7195,7 +7195,7 @@ export type CopyWidgetContainerTabResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7207,7 +7207,7 @@ export type CreateWidgetResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.IWidget | null
 }
@@ -7219,7 +7219,7 @@ export type CreateWidgetContainerResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.IWidgetContainer | null
 }
@@ -7231,7 +7231,7 @@ export type CreateWidgetContainerTabResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.IWidgetContainerTab | null
 }
@@ -7243,7 +7243,7 @@ export type CreateWidgetZoneResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.IWidgetZone | null
 }
@@ -7255,7 +7255,7 @@ export type DeleteWidgetResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -7267,7 +7267,7 @@ export type DeleteWidgetContainerResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -7279,7 +7279,7 @@ export type DeleteWidgetContainerTabResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -7291,7 +7291,7 @@ export type DeleteWidgetZoneResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -7303,7 +7303,7 @@ export type MoveWidgetResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.IWidget | null
 }
@@ -7315,7 +7315,7 @@ export type MoveWidgetContainerTabResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.IWidgetContainerTab | null
 }
@@ -7327,7 +7327,7 @@ export type MoveWidgetZoneResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.IWidgetZone | null
 }
@@ -7339,7 +7339,7 @@ export type UpdateChartWidgetResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ChartWidget | null
 }
@@ -7351,7 +7351,7 @@ export type UpdateHtmlWidgetResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.HtmlWidget | null
 }
@@ -7363,7 +7363,7 @@ export type UpdateNotesWidgetResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.NotesWidget | null
 }
@@ -7375,7 +7375,7 @@ export type UpdateReportLinksWidgetResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ReportLinksWidget | null
 }
@@ -7387,7 +7387,7 @@ export type UpdateSearchResultsWidgetResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchResultsWidget | null
 }
@@ -7399,7 +7399,7 @@ export type UpdateWeatherWidgetResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WeatherWidget | null
 }
@@ -7411,7 +7411,7 @@ export type UpdateWidgetContainerResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.IWidgetContainer | null
 }
@@ -7423,7 +7423,7 @@ export type UpdateWidgetContainerTabResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.IWidgetContainerTab | null
 }
@@ -7435,7 +7435,7 @@ export type UpdateWidgetZoneResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.IWidgetZone | null
 }
@@ -7447,7 +7447,7 @@ export type AddEntityResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderEntity | null
 }
@@ -7459,7 +7459,7 @@ export type AnswersResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionAnswer] | null
 }
@@ -7471,7 +7471,7 @@ export type AuditLogResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWMetaData] | null
 }
@@ -7483,7 +7483,7 @@ export type AuditLogResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWMetaData] | null
 }
@@ -7495,7 +7495,7 @@ export type AuditLogResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWMetaData] | null
 }
@@ -7507,7 +7507,7 @@ export type AuditLogResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWMetaData] | null
 }
@@ -7519,7 +7519,7 @@ export type ByWorkOrderIdsResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionBase] | null
 }
@@ -7531,7 +7531,7 @@ export type ByWorkOrderIdsResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ManholeInspBase] | null
 }
@@ -7543,7 +7543,7 @@ export type ByWorkOrderIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntity] | null
 }
@@ -7555,7 +7555,7 @@ export type CancelResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionBase] | null
 }
@@ -7567,7 +7567,7 @@ export type CancelResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestBase] | null
 }
@@ -7579,7 +7579,7 @@ export type CancelResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -7591,7 +7591,7 @@ export type CloseResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionBase] | null
 }
@@ -7603,7 +7603,7 @@ export type CloseResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestBase] | null
 }
@@ -7615,7 +7615,7 @@ export type CloseResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -7627,7 +7627,7 @@ export type CreateFromCaseResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspectionBase | null
 }
@@ -7639,7 +7639,7 @@ export type CreateFromEntitiesResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionBase] | null
 }
@@ -7651,7 +7651,7 @@ export type CreateFromEntitiesResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestBase] | null
 }
@@ -7663,7 +7663,7 @@ export type CreateFromParentResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspectionBase | null
 }
@@ -7675,7 +7675,7 @@ export type CreateFromParentResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -7687,7 +7687,7 @@ export type CreateFromServiceRequestResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspectionBase | null
 }
@@ -7699,7 +7699,7 @@ export type CreateFromServiceRequestResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -7711,7 +7711,7 @@ export type CreateFromWorkOrderResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspectionBase | null
 }
@@ -7723,7 +7723,7 @@ export type CreateFromWorkOrderResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaObjectItem | null
 }
@@ -7735,7 +7735,7 @@ export type CycleFromResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7747,7 +7747,7 @@ export type CycleFromResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7759,7 +7759,7 @@ export type CycleIntervalsResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7771,7 +7771,7 @@ export type CycleIntervalsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7783,7 +7783,7 @@ export type CycleTypesResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7795,7 +7795,7 @@ export type CycleTypesResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7807,7 +7807,7 @@ export type DistrictsResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -7819,7 +7819,7 @@ export type InspectionInspectionsResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionRelatedInspection] | null
 }
@@ -7831,7 +7831,7 @@ export type InspectionServiceRequestsResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestInspection] | null
 }
@@ -7843,7 +7843,7 @@ export type InspectionWorkOrdersResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderInspection] | null
 }
@@ -7855,7 +7855,7 @@ export type PrioritiesResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -7867,7 +7867,7 @@ export type PrioritiesResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7879,7 +7879,7 @@ export type PrioritiesResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -7891,7 +7891,7 @@ export type QAResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspTemplateQA | null
 }
@@ -7903,7 +7903,7 @@ export type QAResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspTemplateQA] | null
 }
@@ -7915,7 +7915,7 @@ export type QAResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ProblemQA | null
 }
@@ -7927,7 +7927,7 @@ export type QAResponse =
 	WarningMessages: [Errors.ServiceRequestTemplate_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProblemQA] | null
 }
@@ -7939,7 +7939,7 @@ export type QuestionsResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspQuestion] | null
 }
@@ -7951,7 +7951,7 @@ export type RemoveEntityResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -7963,7 +7963,7 @@ export type ReopenResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionBase] | null
 }
@@ -7975,7 +7975,7 @@ export type ReopenResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestBase] | null
 }
@@ -7987,7 +7987,7 @@ export type ResolutionsResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -7999,7 +7999,7 @@ export type SearchObjectResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionBase] | null
 }
@@ -8011,7 +8011,7 @@ export type SearchObjectResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestBase] | null
 }
@@ -8023,7 +8023,7 @@ export type SearchObjectResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -8035,7 +8035,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaAddressItemBase] | null
 }
@@ -8047,7 +8047,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaAssetItemBase] | null
 }
@@ -8059,7 +8059,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaChildObjectItemBase] | null
 }
@@ -8071,7 +8071,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaConditionItemBase] | null
 }
@@ -8083,7 +8083,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaContractorItemBase] | null
 }
@@ -8095,7 +8095,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaDataDetailItemBase] | null
 }
@@ -8107,7 +8107,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaDataListValuesItemBase] | null
 }
@@ -8119,7 +8119,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaFeesItemBase] | null
 }
@@ -8131,7 +8131,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaPaymentItemBase] | null
 }
@@ -8143,7 +8143,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaPaymentRefundItemBase] | null
 }
@@ -8155,7 +8155,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaPeopleItemBase] | null
 }
@@ -8167,7 +8167,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaReceiptItem] | null
 }
@@ -8179,7 +8179,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaseStatusItem] | null
 }
@@ -8191,7 +8191,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaTaskResultsItem] | null
 }
@@ -8203,7 +8203,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaseTypeItem] | null
 }
@@ -8215,7 +8215,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractorItem] | null
 }
@@ -8227,7 +8227,7 @@ export type SearchObjectResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractorTypeItem] | null
 }
@@ -8239,7 +8239,7 @@ export type ShopsResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -8251,7 +8251,7 @@ export type StatusesResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.StatusCodeDesc] | null
 }
@@ -8263,7 +8263,7 @@ export type StatusesResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -8275,7 +8275,7 @@ export type StatusesResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.StatusCodeDesc] | null
 }
@@ -8287,7 +8287,7 @@ export type StatusesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -8299,7 +8299,7 @@ export type StatusesResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.StatusCodeDesc] | null
 }
@@ -8311,7 +8311,7 @@ export type SubmitToEmployeesAndCrewsResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SubmitTosEmployeeCrew | null
 }
@@ -8323,7 +8323,7 @@ export type SubmitToEmployeesAndCrewsResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SubmitTosEmployeeCrew | null
 }
@@ -8335,7 +8335,7 @@ export type SubmitToEmployeesAndCrewsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SubmitTosEmployeeCrew | null
 }
@@ -8347,7 +8347,7 @@ export type SubmitTosResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeNameId] | null
 }
@@ -8359,7 +8359,7 @@ export type SubmitTosResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeNameId] | null
 }
@@ -8371,7 +8371,7 @@ export type TemplatesResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspTemplateBase] | null
 }
@@ -8383,7 +8383,7 @@ export type TemplatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspTemplateBase] | null
 }
@@ -8395,7 +8395,7 @@ export type TemplatesResponse =
 	WarningMessages: [Errors.ServiceRequestTemplate_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProblemLeafBase] | null
 }
@@ -8407,7 +8407,7 @@ export type TemplatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TaskLeafBase] | null
 }
@@ -8419,7 +8419,7 @@ export type TemplatesResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WOTemplateName] | null
 }
@@ -8431,7 +8431,7 @@ export type UncancelResponse =
 	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionBase] | null
 }
@@ -8443,7 +8443,7 @@ export type UncancelResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestBase] | null
 }
@@ -8455,7 +8455,7 @@ export type UncancelResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -8467,7 +8467,7 @@ export type EntityTypesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspTempEntityBase] | null
 }
@@ -8479,7 +8479,7 @@ export type EntityTypesResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [string] | null
 }
@@ -8491,7 +8491,7 @@ export type EntityTypesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [string] | null
 }
@@ -8503,7 +8503,7 @@ export type QuestionConditionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -8515,7 +8515,7 @@ export type TestTypesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -8527,7 +8527,7 @@ export type CostCodesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CostCode] | null
 }
@@ -8539,7 +8539,7 @@ export type JobCodesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.JobCode] | null
 }
@@ -8551,7 +8551,7 @@ export type AddImageResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SMhInspImg | null
 }
@@ -8563,7 +8563,7 @@ export type AddObservationResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SMhiObserv | null
 }
@@ -8575,7 +8575,7 @@ export type AddObservationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvObservation | null
 }
@@ -8587,7 +8587,7 @@ export type AddPipeObservationResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SPipeInManhole | null
 }
@@ -8599,7 +8599,7 @@ export type ByEntityTypeIdsResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ManholeInspBase] | null
 }
@@ -8611,7 +8611,7 @@ export type ByWorkOrdersResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ManholeInspBase] | null
 }
@@ -8623,7 +8623,7 @@ export type ChangeCustomFieldCategoryResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ManholeInspBase] | null
 }
@@ -8635,7 +8635,7 @@ export type ChangeCustomFieldCategoryResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestBase] | null
 }
@@ -8647,7 +8647,7 @@ export type ChangeCustomFieldCategoryResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TvInspectionBase] | null
 }
@@ -8659,7 +8659,7 @@ export type ChangeCustomFieldCategoryResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -8671,7 +8671,7 @@ export type CloneInspectionResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ManholeInsp | null
 }
@@ -8683,7 +8683,7 @@ export type ImagesResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SMhInspImg] | null
 }
@@ -8695,7 +8695,7 @@ export type InspectedByResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RelEmpToField] | null
 }
@@ -8707,7 +8707,7 @@ export type InspectedByResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RelEmpToField] | null
 }
@@ -8719,7 +8719,7 @@ export type ObservationsResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SMhiObserv] | null
 }
@@ -8731,7 +8731,7 @@ export type ObservationsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TvObservation] | null
 }
@@ -8743,7 +8743,7 @@ export type ObservationsByIdsResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SMhiObserv] | null
 }
@@ -8755,7 +8755,7 @@ export type PipeObservationsResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SPipeInManhole] | null
 }
@@ -8767,7 +8767,7 @@ export type PipeObservationsByIdsResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SPipeInManhole] | null
 }
@@ -8779,7 +8779,7 @@ export type UpdateObservationResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SMhiObserv | null
 }
@@ -8791,7 +8791,7 @@ export type UpdateObservationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvObservation | null
 }
@@ -8803,7 +8803,7 @@ export type UpdatePipeObservationResponse =
 	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SPipeInManhole | null
 }
@@ -8815,7 +8815,7 @@ export type ByParentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialNode] | null
 }
@@ -8827,7 +8827,7 @@ export type ByStoreroomResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialBase] | null
 }
@@ -8839,7 +8839,7 @@ export type ByStoreroomAndIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialBase] | null
 }
@@ -8851,7 +8851,7 @@ export type MaterialBomResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.AssemblyMaterialDetail] | null
 }
@@ -8863,7 +8863,7 @@ export type MaterialCategoriesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -8875,7 +8875,7 @@ export type MaterialNodesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialNode] | null
 }
@@ -8887,7 +8887,7 @@ export type SerialNumbersByMaterialCostIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -8899,7 +8899,7 @@ export type ByWorkOrderSidsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialRequest] | null
 }
@@ -8911,7 +8911,7 @@ export type ByWorkOrderSidsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntity] | null
 }
@@ -8923,7 +8923,7 @@ export type AddDistressResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SampleDistress | null
 }
@@ -8935,7 +8935,7 @@ export type AddSampleResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PavementSample | null
 }
@@ -8947,7 +8947,7 @@ export type CodeDescResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PavementInspCodeDescs | null
 }
@@ -8959,7 +8959,7 @@ export type DistressCodesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.DistressCode] | null
 }
@@ -8971,7 +8971,7 @@ export type DistressesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SampleDistress] | null
 }
@@ -8983,7 +8983,7 @@ export type SamplesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PavementSampleBase] | null
 }
@@ -8995,7 +8995,7 @@ export type UpdateDistressResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SampleDistress | null
 }
@@ -9007,7 +9007,7 @@ export type UpdateSampleResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PavementSample | null
 }
@@ -9019,7 +9019,7 @@ export type AddWorkOrderPermitsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WOPermitBase] | null
 }
@@ -9031,7 +9031,7 @@ export type CreatePermitResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PermitBase | null
 }
@@ -9043,7 +9043,7 @@ export type DeletePermitsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -9055,7 +9055,7 @@ export type DeleteWorkOrderPermitsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -9067,7 +9067,7 @@ export type PermitTypesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PermitType] | null
 }
@@ -9079,7 +9079,7 @@ export type UpdatePermitResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PermitBase | null
 }
@@ -9091,7 +9091,7 @@ export type WorkOrderPermitsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WOPermitBase] | null
 }
@@ -9103,7 +9103,7 @@ export type DefinitionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PluginLayoutDefinition | null
 }
@@ -9115,7 +9115,7 @@ export type DefinitionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PluginLayoutDefinition | null
 }
@@ -9127,7 +9127,7 @@ export type DefinitionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinition | null
 }
@@ -9139,7 +9139,7 @@ export type DefinitionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PluginLayoutDefinition] | null
 }
@@ -9151,7 +9151,7 @@ export type DefinitionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PluginLayoutDefinition] | null
 }
@@ -9163,7 +9163,7 @@ export type DefinitionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinition] | null
 }
@@ -9175,7 +9175,7 @@ export type GlobalResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.GlobalPreference] | null
 }
@@ -9187,7 +9187,7 @@ export type HideDefaultLoginResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -9199,7 +9199,7 @@ export type MobileResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.MobilePreferences | null
 }
@@ -9211,7 +9211,7 @@ export type UserSaveResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.UserPreference | null
 }
@@ -9223,7 +9223,7 @@ export type AddEntitiesResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProjectEntity] | null
 }
@@ -9235,7 +9235,7 @@ export type AddEntitiesResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntity] | null
 }
@@ -9247,7 +9247,7 @@ export type AddEntitiesResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntity] | null
 }
@@ -9259,7 +9259,7 @@ export type AddToContractIdResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -9271,7 +9271,7 @@ export type ByContractIdsResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -9283,7 +9283,7 @@ export type CategoriesResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -9295,7 +9295,7 @@ export type CategoriesResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -9307,7 +9307,7 @@ export type CircularPathsResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -9319,7 +9319,7 @@ export type DeleteFromContractIdResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -9331,7 +9331,7 @@ export type QuickViewResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProjectNameDescription] | null
 }
@@ -9343,7 +9343,7 @@ export type RemoveEntitiesResponse =
 	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -9355,7 +9355,7 @@ export type RemoveEntitiesResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [string] | null
 }
@@ -9367,7 +9367,7 @@ export type RemoveEntitiesResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [string] | null
 }
@@ -9379,7 +9379,7 @@ export type ByEntityResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EntityReading] | null
 }
@@ -9399,7 +9399,7 @@ export type ClearResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [string] | null
 }
@@ -9467,7 +9467,7 @@ export type AreContractPermissionsEnabledResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -9479,7 +9479,7 @@ export type AreContractPermissionsEnabledResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -9491,7 +9491,7 @@ export type AreProjectPermissionsEnabledResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -9503,7 +9503,7 @@ export type AreProjectPermissionsEnabledResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -9515,7 +9515,7 @@ export type ByTableNameResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RelEmpToField] | null
 }
@@ -9527,7 +9527,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9539,7 +9539,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9551,7 +9551,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9563,7 +9563,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9575,7 +9575,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9587,7 +9587,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9599,7 +9599,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9611,7 +9611,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9623,7 +9623,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9635,7 +9635,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9647,7 +9647,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9659,7 +9659,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9671,7 +9671,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9683,7 +9683,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9695,7 +9695,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9707,7 +9707,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9719,7 +9719,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9731,7 +9731,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9743,7 +9743,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9755,7 +9755,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9767,7 +9767,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9779,7 +9779,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9791,7 +9791,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9803,7 +9803,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9815,7 +9815,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9827,7 +9827,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9839,7 +9839,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9851,7 +9851,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9863,7 +9863,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9875,7 +9875,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9887,7 +9887,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9899,7 +9899,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9911,7 +9911,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9923,7 +9923,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9935,7 +9935,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9947,7 +9947,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9959,7 +9959,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9971,7 +9971,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9983,7 +9983,7 @@ export type EmployeeRelatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -9995,7 +9995,7 @@ export type IsNegativeStockEnabledResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -10007,7 +10007,7 @@ export type IsStoreroomEnabledResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -10019,7 +10019,7 @@ export type TableFieldsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmpRelTableField] | null
 }
@@ -10031,7 +10031,7 @@ export type DownloadInspReportResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -10043,7 +10043,7 @@ export type DownloadPreviewReportResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -10055,7 +10055,7 @@ export type DownloadSrReportResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -10067,7 +10067,7 @@ export type DownloadWoReportResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -10079,7 +10079,7 @@ export type GetParameterValuesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -10091,7 +10091,7 @@ export type GetReportParametersForPreviewResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ReportParameters | null
 }
@@ -10103,7 +10103,7 @@ export type AssetCalculationResultSavedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10115,7 +10115,7 @@ export type DefinitionNamesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10127,7 +10127,7 @@ export type DeleteDefinitionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -10139,7 +10139,7 @@ export type DisplayFieldsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDisplayField] | null
 }
@@ -10151,7 +10151,7 @@ export type ExecuteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -10163,7 +10163,7 @@ export type ExecuteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.BatchResponse] | null
 }
@@ -10175,7 +10175,7 @@ export type GetDaemonLogJobStatusResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.DaemonLogItem] | null
 }
@@ -10187,7 +10187,7 @@ export type GISSavedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10199,7 +10199,7 @@ export type InspectionSavedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10211,7 +10211,7 @@ export type MaterialSavedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10223,7 +10223,7 @@ export type PllSavedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10235,7 +10235,7 @@ export type RecentActivityResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RecentActivity] | null
 }
@@ -10247,7 +10247,7 @@ export type RequestSavedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10259,7 +10259,7 @@ export type RequisitionSavedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10271,7 +10271,7 @@ export type SavedByTypeResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10283,7 +10283,7 @@ export type SaveDefinitionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SearchDefinitionName | null
 }
@@ -10295,7 +10295,7 @@ export type StoreTransactionSavedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10307,7 +10307,7 @@ export type UpdateEurlResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -10319,7 +10319,7 @@ export type WorkActivitySavedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10331,7 +10331,7 @@ export type WorkOrderEntitySavedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10343,7 +10343,7 @@ export type WorkOrderSavedResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -10355,7 +10355,7 @@ export type ContractResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ContractSecurity | null
 }
@@ -10367,7 +10367,7 @@ export type ContractResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWField] | null
 }
@@ -10379,7 +10379,7 @@ export type ContractsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ContractSecurity] | null
 }
@@ -10391,7 +10391,7 @@ export type EmployeeResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeSecurity] | null
 }
@@ -10403,7 +10403,7 @@ export type InspectionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspectionSecurity | null
 }
@@ -10415,7 +10415,7 @@ export type InspectionResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWField] | null
 }
@@ -10427,7 +10427,7 @@ export type InspectionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionSecurity] | null
 }
@@ -10439,7 +10439,7 @@ export type InspectionTemplateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspectionTemplateSecurity | null
 }
@@ -10451,7 +10451,7 @@ export type InspectionTemplatesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionTemplateSecurity] | null
 }
@@ -10463,7 +10463,7 @@ export type IsDomainAdminResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -10475,7 +10475,7 @@ export type LosPermissionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosEmployeePermissions | null
 }
@@ -10487,7 +10487,7 @@ export type MQASurveyResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.MQASurveySecurity | null
 }
@@ -10499,7 +10499,7 @@ export type ProblemResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ProblemSecurity | null
 }
@@ -10511,7 +10511,7 @@ export type ProblemsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProblemSecurity] | null
 }
@@ -10523,7 +10523,7 @@ export type ProblemsResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProblemName] | null
 }
@@ -10535,7 +10535,7 @@ export type ProjectsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProjectSecurity] | null
 }
@@ -10547,7 +10547,7 @@ export type ServiceRequestResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ServiceRequestSecurity | null
 }
@@ -10559,7 +10559,7 @@ export type ServiceRequestResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWField] | null
 }
@@ -10571,7 +10571,7 @@ export type ServiceRequestsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ServiceRequestSecurity] | null
 }
@@ -10583,7 +10583,7 @@ export type StoreroomAccessResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.StoreroomAccessSecurity | null
 }
@@ -10595,7 +10595,7 @@ export type WorkOrderResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderSecurity | null
 }
@@ -10607,7 +10607,7 @@ export type WorkOrderResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWField] | null
 }
@@ -10619,7 +10619,7 @@ export type WorkOrderBySidResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderSecurity | null
 }
@@ -10631,7 +10631,7 @@ export type WorkOrdersResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderSecurity] | null
 }
@@ -10643,7 +10643,7 @@ export type WorkOrderTemplateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderTemplateSecurity | null
 }
@@ -10655,7 +10655,7 @@ export type AddCommentsResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: string | null
 }
@@ -10667,7 +10667,7 @@ export type AddCommentsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: string | null
 }
@@ -10679,7 +10679,7 @@ export type AllStreetCodeResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.StreetCode] | null
 }
@@ -10691,7 +10691,7 @@ export type ByIncidentAndEmailResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.RequestBase | null
 }
@@ -10703,7 +10703,7 @@ export type ByOtherSystemIdResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.RequestBase | null
 }
@@ -10715,7 +10715,7 @@ export type ChangeProblemResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.RequestBase | null
 }
@@ -10727,7 +10727,7 @@ export type CombineResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestBase] | null
 }
@@ -10739,7 +10739,7 @@ export type CombineResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -10751,7 +10751,7 @@ export type CommentsResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: string | null
 }
@@ -10763,7 +10763,7 @@ export type CommentsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: string | null
 }
@@ -10775,7 +10775,7 @@ export type CommentsByRequestIdsResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -10787,7 +10787,7 @@ export type CustomFieldCategoriesResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CustFieldCategoryBase] | null
 }
@@ -10799,7 +10799,7 @@ export type CustomFieldCategoriesResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CustFieldCategoryBase] | null
 }
@@ -10811,7 +10811,7 @@ export type CustomFieldCategoriesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CustFieldCategoryBase] | null
 }
@@ -10823,7 +10823,7 @@ export type CustomFieldsResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -10835,7 +10835,7 @@ export type CustomFieldsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -10847,7 +10847,7 @@ export type CustomFieldsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -10859,7 +10859,7 @@ export type DefaultStatusResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -10871,7 +10871,7 @@ export type DispatchToResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -10883,7 +10883,7 @@ export type ProblemLeafByOtherSysCodeDescsResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ProblemLeafBase | null
 }
@@ -10895,7 +10895,7 @@ export type ProblemLeafBySidResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ProblemLeafBase | null
 }
@@ -10907,7 +10907,7 @@ export type ProblemNodesResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProblemNode] | null
 }
@@ -10919,7 +10919,7 @@ export type ProblemsByKeywordsResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProblemName] | null
 }
@@ -10931,7 +10931,7 @@ export type RequestInspectionsResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestInspection] | null
 }
@@ -10943,7 +10943,7 @@ export type RequestWorkOrdersResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestWorkOrder] | null
 }
@@ -10955,7 +10955,7 @@ export type SubmitToResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeRelate] | null
 }
@@ -10967,7 +10967,7 @@ export type TemplateCustomFieldsResponse =
 	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CategoryCustField] | null
 }
@@ -10979,7 +10979,7 @@ export type TemplateCustomFieldsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CategoryCustField] | null
 }
@@ -10991,7 +10991,7 @@ export type WorkOrderTemplatesResponse =
 	WarningMessages: [Errors.ServiceRequestTemplate_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProblemWOTemplate] | null
 }
@@ -11003,7 +11003,7 @@ export type AccountsResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -11015,7 +11015,7 @@ export type AddAuditResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.Audit | null
 }
@@ -11027,7 +11027,7 @@ export type AddIssueResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.IssueResultSet | null
 }
@@ -11039,7 +11039,7 @@ export type AddReceiveResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.Receive | null
 }
@@ -11051,7 +11051,7 @@ export type AddRequisitionResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.Requisition | null
 }
@@ -11063,7 +11063,7 @@ export type AddRequisitionItemResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.RequisitionItem | null
 }
@@ -11075,7 +11075,7 @@ export type AddSupplierResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SupplierBase | null
 }
@@ -11087,7 +11087,7 @@ export type AddSupplierMaterialResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SupplierMaterialBase | null
 }
@@ -11099,7 +11099,7 @@ export type AddTransferResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.Transfer | null
 }
@@ -11111,7 +11111,7 @@ export type AssemblyMaterialResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.AssemblyMaterialDetail] | null
 }
@@ -11123,7 +11123,7 @@ export type BuildAssemblyMaterialResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AssemblyTransactions | null
 }
@@ -11135,7 +11135,7 @@ export type MaterialsByEmployeeSidResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialBase] | null
 }
@@ -11147,7 +11147,7 @@ export type MaterialSearchResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MaterialBase] | null
 }
@@ -11159,7 +11159,7 @@ export type RequisitionItemsResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequisitionItem] | null
 }
@@ -11171,7 +11171,7 @@ export type RequisitionsResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.Requisition] | null
 }
@@ -11183,7 +11183,7 @@ export type SearchSuppliersByUidResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.Supplier] | null
 }
@@ -11195,7 +11195,7 @@ export type StockResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.StorermStock] | null
 }
@@ -11207,7 +11207,7 @@ export type StoreDomainsByEmployeeResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.StoreDomainBase] | null
 }
@@ -11219,7 +11219,7 @@ export type StoreroomsResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -11231,7 +11231,7 @@ export type StoreroomSecurityResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.StoreroomSecurityBase | null
 }
@@ -11243,7 +11243,7 @@ export type StoreroomStocksResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.StorermStock] | null
 }
@@ -11255,7 +11255,7 @@ export type SupplierMaterialResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SupplierMaterialBase | null
 }
@@ -11267,7 +11267,7 @@ export type SupplierNameIdsResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SupplierNameId] | null
 }
@@ -11279,7 +11279,7 @@ export type SuppliersResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.Supplier] | null
 }
@@ -11291,7 +11291,7 @@ export type TransactionsByStoreroomsResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -11303,7 +11303,7 @@ export type UpdateRequisitionResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.Requisition | null
 }
@@ -11315,7 +11315,7 @@ export type UpdateStoreroomStockResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.StorermStock | null
 }
@@ -11327,7 +11327,7 @@ export type UpdateSupplierResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SupplierBase | null
 }
@@ -11339,7 +11339,7 @@ export type UpdateSupplierBulkResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SupplierBase] | null
 }
@@ -11351,7 +11351,7 @@ export type UpdateSupplierMaterialResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.SupplierMaterialBase | null
 }
@@ -11363,7 +11363,7 @@ export type UpdateSupplierMaterialBulkResponse =
 	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SupplierMaterialBase] | null
 }
@@ -11375,7 +11375,7 @@ export type ByWorkOrderResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WOTask] | null
 }
@@ -11387,7 +11387,7 @@ export type ByWorkOrderResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TvInspection] | null
 }
@@ -11399,7 +11399,7 @@ export type ByWorkOrderTemplateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WOTempTask] | null
 }
@@ -11411,7 +11411,7 @@ export type TaskCodesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TaskCode] | null
 }
@@ -11423,7 +11423,7 @@ export type TaskNodesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TaskNode] | null
 }
@@ -11435,7 +11435,7 @@ export type TemplateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TaskLeafBase | null
 }
@@ -11447,7 +11447,7 @@ export type TemplateResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WOTemplateBase | null
 }
@@ -11459,7 +11459,7 @@ export type DeleteInspectionInstancesByInspectionIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -11471,7 +11471,7 @@ export type DeleteServiceRequestInstancesByRequestIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -11483,7 +11483,7 @@ export type DeleteWorkOrderInstancesByWorkOrdertIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -11495,7 +11495,7 @@ export type InspectionInstanceMapLayersByInspectionIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InstanceMapLayer] | null
 }
@@ -11507,7 +11507,7 @@ export type ServiceRequestInstanceMapLayersByRequestIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InstanceMapLayer] | null
 }
@@ -11519,7 +11519,7 @@ export type UpdateInspectionInstanceMapLayersResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.InspectionZoneValues | null
 }
@@ -11531,7 +11531,7 @@ export type UpdateServiceRequestInstanceMapLayersResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ServiceRequestZoneValues | null
 }
@@ -11543,7 +11543,7 @@ export type UpdateWorkOrderInstanceMapLayersResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderZoneValues | null
 }
@@ -11555,7 +11555,7 @@ export type WorkOrderInstanceMapLayersByWorkOrderIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InstanceMapLayer] | null
 }
@@ -11567,7 +11567,7 @@ export type WorkOrderInstanceMapLayersByWorkOrderSidResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InstanceMapLayer] | null
 }
@@ -11579,7 +11579,7 @@ export type CctvObservationCodeTypesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CctvCodeDescGrade] | null
 }
@@ -11591,7 +11591,7 @@ export type ConfirmDyeLeaksResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -11603,7 +11603,7 @@ export type ConfirmSmokeTestsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -11615,7 +11615,7 @@ export type CreateFromPacpResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvInspection | null
 }
@@ -11627,7 +11627,7 @@ export type DescriptionScoresResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvInspectionDescScores | null
 }
@@ -11639,7 +11639,7 @@ export type DownstreamNodeResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderEntity | null
 }
@@ -11651,7 +11651,7 @@ export type ObservationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvObservation | null
 }
@@ -11663,7 +11663,7 @@ export type ObservationCauseCodeDescriptionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDesc] | null
 }
@@ -11675,7 +11675,7 @@ export type ObservationCodeTypesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CodeDescScore] | null
 }
@@ -11687,7 +11687,7 @@ export type ReviewedByResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RelEmpToField] | null
 }
@@ -11699,7 +11699,7 @@ export type UnitsOfMeasureResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TvInspectionFieldUnits | null
 }
@@ -11711,7 +11711,7 @@ export type UpstreamNodeResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderEntity | null
 }
@@ -11723,7 +11723,7 @@ export type ByTypeResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWField] | null
 }
@@ -11735,7 +11735,7 @@ export type CustomerCallResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWField] | null
 }
@@ -11747,7 +11747,7 @@ export type MoveFieldResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CWField | null
 }
@@ -11759,7 +11759,7 @@ export type ProjectResponse =
 	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWField] | null
 }
@@ -11771,7 +11771,7 @@ export type BySidResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderBase | null
 }
@@ -11783,7 +11783,7 @@ export type BySidsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -11795,7 +11795,7 @@ export type ChangeWOTemplateResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderBase | null
 }
@@ -11807,7 +11807,7 @@ export type CommentsByWorkOrderIdsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -11819,7 +11819,7 @@ export type CreateFromInspectionResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -11831,7 +11831,7 @@ export type CustomFieldsByWorkOrderSidsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -11843,7 +11843,7 @@ export type ExpenseTypesResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -11855,7 +11855,7 @@ export type InstructionsByWorkOrderIdsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -11867,7 +11867,7 @@ export type InstructionsByWorkOrderSidsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -11879,7 +11879,7 @@ export type ReOpenResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderBase] | null
 }
@@ -11891,7 +11891,7 @@ export type SearchForSidsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -11903,7 +11903,7 @@ export type StagesResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -11915,7 +11915,7 @@ export type SupervisorsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EmployeeNameId] | null
 }
@@ -11927,7 +11927,7 @@ export type UpdateEntityResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.WorkOrderEntity | null
 }
@@ -11939,7 +11939,7 @@ export type WorkOrderInspectionsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderInspection] | null
 }
@@ -11951,7 +11951,7 @@ export type WorkOrderServiceRequestsResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.RequestWorkOrder] | null
 }
@@ -11963,7 +11963,7 @@ export type WorkOrderWorkOrdersResponse =
 	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderRelatedWorkOrder] | null
 }
@@ -11975,7 +11975,7 @@ export type ByProblemSidsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProblemWOTemplateBase] | null
 }
@@ -11987,7 +11987,7 @@ export type ByServiceRequestIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ProblemWOTemplateBase] | null
 }
@@ -11999,7 +11999,7 @@ export type ByServiceRequestIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -12011,7 +12011,7 @@ export type ByTemplateClassIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -12023,7 +12023,7 @@ export type TemplateInspectionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WOTemplateDefaultTestBase] | null
 }
@@ -12035,7 +12035,7 @@ export type TemplateNamesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WOTemplateName] | null
 }
@@ -12047,7 +12047,7 @@ export type InspectionTemplatesValidationGroupsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -12059,7 +12059,7 @@ export type ServiceRequestTemplatesValidationGroupsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -12071,7 +12071,7 @@ export type WorkOrderTemplatesValidationGroupsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -12083,7 +12083,7 @@ export type CloneByActivitySidResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ActivityLink] | null
 }
@@ -12103,7 +12103,7 @@ export type UserWatchingResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -12115,7 +12115,7 @@ export type CurrentLocationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.GeocodeRequest | null
 }
@@ -12127,7 +12127,7 @@ export type SelectedEntitiesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntity] | null
 }
@@ -12139,7 +12139,7 @@ export type ApiVersionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: string | null
 }
@@ -12151,7 +12151,7 @@ export type SessionContextResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CwSessionContext | null
 }
@@ -12163,7 +12163,7 @@ export type AuthenticateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AuthToken | null
 }
@@ -12175,7 +12175,7 @@ export type AuthenticateGisTokenResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AuthToken | null
 }
@@ -12187,7 +12187,7 @@ export type AuthenticateMfaTokenResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AuthToken | null
 }
@@ -12199,7 +12199,7 @@ export type AuthenticateTidTokenResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AuthToken | null
 }
@@ -12211,7 +12211,7 @@ export type CityworksOnlineAuthenticateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CityworksOnlineAuthToken | null
 }
@@ -12223,7 +12223,7 @@ export type CityworksOnlineSitesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CityworksOnlineSite] | null
 }
@@ -12235,7 +12235,7 @@ export type GetTokenResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.AuthToken | null
 }
@@ -12247,7 +12247,7 @@ export type ValidateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -12259,7 +12259,7 @@ export type VersionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: string | null
 }
@@ -12271,7 +12271,7 @@ export type LicensedApiCheckResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -12283,7 +12283,7 @@ export type LicensedExtensionCheckResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -12295,7 +12295,7 @@ export type LicensedExtensionsCheckResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -12307,7 +12307,7 @@ export type LicensedFeatureCheckResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -12319,7 +12319,7 @@ export type LicensedFeaturesCheckResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -12331,7 +12331,7 @@ export type LicensedServicesCheckResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -12343,7 +12343,7 @@ export type WorkOrderEntityResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntityCostSummary] | null
 }
@@ -12355,7 +12355,7 @@ export type WorkOrderEntitySearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WorkOrderEntityCostSummary] | null
 }
@@ -12367,7 +12367,7 @@ export type ByTableNameSidsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWMetaData] | null
 }
@@ -12379,7 +12379,7 @@ export type FindReplaceConfigurationTextResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -12391,7 +12391,7 @@ export type ByDateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CwHoliday | null
 }
@@ -12403,7 +12403,7 @@ export type LocalizationSettingsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LocalizationSettings | null
 }
@@ -12415,7 +12415,7 @@ export type TimeZonesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SystemTimeZone] | null
 }
@@ -12427,7 +12427,7 @@ export type ByMqaSurveyTemplateObsvIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosLifeExpectancy | null
 }
@@ -12439,7 +12439,7 @@ export type ByMqaSurveyTemplateObsvIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosMultiplicationFactor] | null
 }
@@ -12451,7 +12451,7 @@ export type ByScenarioDetailIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosObsvActivityDetail] | null
 }
@@ -12463,7 +12463,7 @@ export type ByScenarioIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosObsvActivityDetail] | null
 }
@@ -12475,7 +12475,7 @@ export type ByScenarioIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosScenarioDetail] | null
 }
@@ -12487,7 +12487,7 @@ export type GetByTimePeriodResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosPlanningPeriod] | null
 }
@@ -12499,7 +12499,7 @@ export type GetSummariesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosHistoricalPlanningPeriodSummary] | null
 }
@@ -12511,7 +12511,7 @@ export type GetActualWorkAccomplishedBySurveyIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosRelatedSurveyWorkAccomplished] | null
 }
@@ -12523,7 +12523,7 @@ export type GetBySurveyIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosRelatedSurvey] | null
 }
@@ -12535,7 +12535,7 @@ export type SummariesByPlanningPeriodIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.LosScenarioSummary] | null
 }
@@ -12547,7 +12547,7 @@ export type UpdateStatusResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.LosScenario | null
 }
@@ -12559,7 +12559,7 @@ export type PreferencesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.GlobalPreference] | null
 }
@@ -12571,7 +12571,7 @@ export type UpdateMessageStatusResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -12583,7 +12583,7 @@ export type WebHooksResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WebHookBase] | null
 }
@@ -12595,7 +12595,7 @@ export type InfoByPlatformResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PlatformInfo | null
 }
@@ -12607,7 +12607,7 @@ export type InfosResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PlatformInfo] | null
 }
@@ -12619,7 +12619,7 @@ export type LoginLinksResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.Oauth2LoginLink] | null
 }
@@ -12631,7 +12631,7 @@ export type LogoutLinksResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.Oauth2LogoutLink] | null
 }
@@ -12643,7 +12643,7 @@ export type ScopesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.Oauth2ClientScopes] | null
 }
@@ -12655,7 +12655,7 @@ export type TidIntegrationNameResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: string | null
 }
@@ -12667,7 +12667,7 @@ export type InspectionHtmlResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: string | null
 }
@@ -12679,7 +12679,7 @@ export type ServiceRequestHtmlResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: string | null
 }
@@ -12691,7 +12691,7 @@ export type WorkOrderHtmlResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: string | null
 }
@@ -12703,7 +12703,7 @@ export type ExportInspectionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PaverInspectionUpdates | null
 }
@@ -12715,7 +12715,7 @@ export type ExportInventoryResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PaverAssetUpdates | null
 }
@@ -12727,7 +12727,7 @@ export type ExportWorkHistoryResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -12739,7 +12739,7 @@ export type GeneratePaverDataResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PaverDataFile] | null
 }
@@ -12751,7 +12751,7 @@ export type GetPavementInspectionsByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PavementInsp] | null
 }
@@ -12763,7 +12763,7 @@ export type GISQueriesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SavedQuery] | null
 }
@@ -12775,7 +12775,7 @@ export type GISSavedSearchesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchDefinitionName] | null
 }
@@ -12787,7 +12787,7 @@ export type ImportInspectionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PavementInsp | null
 }
@@ -12799,7 +12799,7 @@ export type ImportInspectionsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PavementInsp] | null
 }
@@ -12811,7 +12811,7 @@ export type PavementInspectionSearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [number] | null
 }
@@ -12823,7 +12823,7 @@ export type ProcessInspectionXmlFileResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ImportInspectionData] | null
 }
@@ -12835,7 +12835,7 @@ export type ProcessInventoryXmlFileResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ImportInventoryData | null
 }
@@ -12847,7 +12847,7 @@ export type ProcessProjectXmlFileResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ImportProjectData] | null
 }
@@ -12859,7 +12859,7 @@ export type ProcessRecommendedWorkCsvFileResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ImportRecommendedWorkData] | null
 }
@@ -12871,7 +12871,7 @@ export type ProcessRecommendedWorkXmlFileResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ImportRecommendedWorkData] | null
 }
@@ -12883,7 +12883,7 @@ export type TemplateMappingResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PaverWorkCodeTemplate] | null
 }
@@ -12895,7 +12895,7 @@ export type AddBoundaryResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.Boundary | null
 }
@@ -12907,7 +12907,7 @@ export type BuilderResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.QueryBuilderResult | null
 }
@@ -12919,7 +12919,7 @@ export type DeleteBoundariesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -12931,7 +12931,7 @@ export type QueryResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.QueryResult | null
 }
@@ -12943,7 +12943,7 @@ export type QueryBoundariesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.Boundary] | null
 }
@@ -12955,7 +12955,7 @@ export type QueryBoundaryIdNamesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.BoundaryIdName] | null
 }
@@ -12967,7 +12967,7 @@ export type QuerySchemaResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.ISchema | null
 }
@@ -12979,7 +12979,7 @@ export type QueryTypeInformationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.QueryTypeInfo] | null
 }
@@ -12991,7 +12991,7 @@ export type QueryTypesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [string] | null
 }
@@ -13003,7 +13003,7 @@ export type RunByIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.QueryResult | null
 }
@@ -13015,7 +13015,7 @@ export type SavedQueriesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SavedQuery] | null
 }
@@ -13027,7 +13027,7 @@ export type SearchToQueryResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SearchToQueryResult] | null
 }
@@ -13039,7 +13039,7 @@ export type UpdateBoundaryResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.Boundary | null
 }
@@ -13051,7 +13051,7 @@ export type ValidateQueryResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.Error] | null
 }
@@ -13063,7 +13063,7 @@ export type ValidateResponseDefinitionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.Error] | null
 }
@@ -13075,7 +13075,7 @@ export type QuickSearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.QuickSearchResult | null
 }
@@ -13087,7 +13087,7 @@ export type ByEmployeeSidsResponse =
 	WarningMessages: [Errors.ScheduleEvent_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ScheduleEvent] | null
 }
@@ -13099,7 +13099,7 @@ export type ByUserIdsResponse =
 	WarningMessages: [Errors.ScheduleEvent_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ScheduleEvent] | null
 }
@@ -13111,7 +13111,7 @@ export type RevokeUserResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -13123,7 +13123,7 @@ export type GetByActivityTypeIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -13135,7 +13135,7 @@ export type GetByIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.WeatherDataItem] | null
 }
@@ -13147,7 +13147,7 @@ export type GetByWorkOrderIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -13159,7 +13159,7 @@ export type SetTemperatureScaleResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -13171,7 +13171,7 @@ export type SetWindSpeedUnitResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -13183,7 +13183,7 @@ export type ProcessMessagesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.QueueMessage] | null
 }
@@ -13195,7 +13195,7 @@ export type AssignmentsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.GisIntegrationAssignment] | null
 }
@@ -13207,7 +13207,7 @@ export type DomainResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SimpleGisServiceInfo] | null
 }
@@ -13227,7 +13227,7 @@ export type InitialExtentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.EsriExtent | null
 }
@@ -13239,7 +13239,7 @@ export type InspectionConfigurationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SimpleGisServiceInfo] | null
 }
@@ -13251,7 +13251,7 @@ export type ServiceRequestConfigurationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SimpleGisServiceInfo] | null
 }
@@ -13263,7 +13263,7 @@ export type WorkOrderConfigurationResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.SimpleGisServiceInfo] | null
 }
@@ -13275,7 +13275,7 @@ export type GetByBusCaseIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.BusCaseDocLabelItem] | null
 }
@@ -13287,7 +13287,7 @@ export type DownloadReportResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [object] | null
 }
@@ -13299,7 +13299,7 @@ export type GetPAReportsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PaaReportsItem] | null
 }
@@ -13311,7 +13311,7 @@ export type CreateChildResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaObjectItem | null
 }
@@ -13323,7 +13323,7 @@ export type CreateFromIntakeResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaObjectItem] | null
 }
@@ -13335,7 +13335,7 @@ export type GetDefaultItemsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaseData | null
 }
@@ -13347,7 +13347,7 @@ export type GetDefaultItemsListResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaseData] | null
 }
@@ -13359,7 +13359,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaAddressItemBase] | null
 }
@@ -13371,7 +13371,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaAssetItemBase] | null
 }
@@ -13383,7 +13383,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaChildObjectItemBase] | null
 }
@@ -13395,7 +13395,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaConditionItemBase] | null
 }
@@ -13407,7 +13407,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaContractorItemBase] | null
 }
@@ -13419,7 +13419,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaDataGroupItemBase] | null
 }
@@ -13431,7 +13431,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaDepositItemBase] | null
 }
@@ -13443,7 +13443,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaFeesItemBase] | null
 }
@@ -13455,7 +13455,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaFlagsItemBase] | null
 }
@@ -13467,7 +13467,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaInspectionRequestItemBase] | null
 }
@@ -13479,7 +13479,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaInstrumentItemBase] | null
 }
@@ -13491,7 +13491,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaLicenseItemBase] | null
 }
@@ -13503,7 +13503,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaNotesItemBase] | null
 }
@@ -13515,7 +13515,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaseCommentRecord] | null
 }
@@ -13527,7 +13527,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaPaymentItemBase] | null
 }
@@ -13539,7 +13539,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaPeopleItem] | null
 }
@@ -13551,7 +13551,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ViewDataUploadFilesResult] | null
 }
@@ -13563,7 +13563,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaTaskItemBase] | null
 }
@@ -13575,7 +13575,7 @@ export type ByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaViolationsItemBase] | null
 }
@@ -13587,7 +13587,7 @@ export type ByCaObjectIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaAddressItem] | null
 }
@@ -13599,7 +13599,7 @@ export type ByCaObjectIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaInspectionRequestItem] | null
 }
@@ -13611,7 +13611,7 @@ export type ByCaObjectIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaseCommentRecord] | null
 }
@@ -13623,7 +13623,7 @@ export type ByCaObjectIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ViewDataUploadFilesResult] | null
 }
@@ -13635,7 +13635,7 @@ export type ByCaObjectIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaViolationsItemBase] | null
 }
@@ -13647,7 +13647,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13659,7 +13659,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13671,7 +13671,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13683,7 +13683,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13695,7 +13695,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13707,7 +13707,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13719,7 +13719,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13731,7 +13731,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13743,7 +13743,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13755,7 +13755,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13767,7 +13767,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13779,7 +13779,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13791,7 +13791,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13803,7 +13803,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13815,7 +13815,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13835,7 +13835,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13847,7 +13847,7 @@ export type DeleteByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -13859,7 +13859,7 @@ export type WIPInsertResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -13871,7 +13871,7 @@ export type WIPInsertResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -13883,7 +13883,7 @@ export type WIPInsertResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -13895,7 +13895,7 @@ export type WIPInsertResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaDepositItem] | null
 }
@@ -13907,7 +13907,7 @@ export type WIPInsertResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaFeesItem] | null
 }
@@ -13919,7 +13919,7 @@ export type WIPInsertResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -13931,7 +13931,7 @@ export type WIPSearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaAddressItem] | null
 }
@@ -13943,7 +13943,7 @@ export type WIPSearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaContractorItem] | null
 }
@@ -13955,7 +13955,7 @@ export type WIPSearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaPeopleItem] | null
 }
@@ -13967,7 +13967,7 @@ export type WIPSearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaSubContractorItem] | null
 }
@@ -13979,7 +13979,7 @@ export type GetListResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaChildObjectItemBase] | null
 }
@@ -13991,7 +13991,7 @@ export type GetListResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaInstrumentItem] | null
 }
@@ -14003,7 +14003,7 @@ export type GetListResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaseTypeItem] | null
 }
@@ -14015,7 +14015,7 @@ export type GetListResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EscrowPaymentItem] | null
 }
@@ -14027,7 +14027,7 @@ export type GetListResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.EscrowPaymentReceiptItem] | null
 }
@@ -14039,7 +14039,7 @@ export type GetListResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PAGuidedAccessItem] | null
 }
@@ -14051,7 +14051,7 @@ export type GetListResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.MessageBoardItem] | null
 }
@@ -14063,7 +14063,7 @@ export type ByCaTaskIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaCorrectionsItemBase] | null
 }
@@ -14075,7 +14075,7 @@ export type ByCaTaskIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaTaskCommentsItemBase] | null
 }
@@ -14087,7 +14087,7 @@ export type ByCaTaskIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaTaskResultsItem] | null
 }
@@ -14099,7 +14099,7 @@ export type ByCaCorrectionsIdsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaCorrStatusItemBase] | null
 }
@@ -14111,7 +14111,7 @@ export type UpdateLockResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaDataDetailItem | null
 }
@@ -14123,7 +14123,7 @@ export type DeleteByCaseDataDetailIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -14135,7 +14135,7 @@ export type AddDefaultResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaDataGroupItemBase] | null
 }
@@ -14147,7 +14147,7 @@ export type AddDefaultResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaDepositItemBase] | null
 }
@@ -14159,7 +14159,7 @@ export type AddDefaultResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaFeesItemBase] | null
 }
@@ -14171,7 +14171,7 @@ export type CheckGISChangesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaDataDetailChanges] | null
 }
@@ -14183,7 +14183,7 @@ export type GetWIPDefaultItemsForXmlResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaDataDetailItem] | null
 }
@@ -14195,7 +14195,7 @@ export type GetWIPItemsForXmlResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaDataDetailItem] | null
 }
@@ -14207,7 +14207,7 @@ export type UpdateFromAssetResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaDataGroupItem] | null
 }
@@ -14219,7 +14219,7 @@ export type WIPUpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -14231,7 +14231,7 @@ export type WIPUpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaObjectItem | null
 }
@@ -14243,7 +14243,7 @@ export type WIPUpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaPeopleItem | null
 }
@@ -14255,7 +14255,7 @@ export type WIPUpdateResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaRelDocsItem | null
 }
@@ -14267,7 +14267,7 @@ export type WIPDepositAmountResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -14279,7 +14279,7 @@ export type WIPFeesAmountResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -14291,7 +14291,7 @@ export type CreateCaseFromServiceRequestResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaObjectItem | null
 }
@@ -14303,7 +14303,7 @@ export type DeleteCaseResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -14315,7 +14315,7 @@ export type FinalWIPSaveResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.FinalWIPSaveResultItem | null
 }
@@ -14327,7 +14327,7 @@ export type SearchTempResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CaObjectItem] | null
 }
@@ -14339,7 +14339,7 @@ export type WIPAddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaObjectItem | null
 }
@@ -14351,7 +14351,7 @@ export type WIPAddResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ViewDataUploadFilesResult] | null
 }
@@ -14363,7 +14363,7 @@ export type AddDepositResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaPaymentItemBase | null
 }
@@ -14375,7 +14375,7 @@ export type DownloadReceiptResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.DownloadReceiptBase | null
 }
@@ -14387,7 +14387,7 @@ export type MakePaymentResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -14399,7 +14399,7 @@ export type WIPDeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaPeopleItemBase | null
 }
@@ -14411,7 +14411,7 @@ export type WIPDeleteResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaRelDocsItemBase | null
 }
@@ -14423,7 +14423,7 @@ export type ByWIPCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ViewDataUploadFilesResult] | null
 }
@@ -14435,7 +14435,7 @@ export type DownloadCaRelDocsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaRelDocsItem | null
 }
@@ -14447,7 +14447,7 @@ export type AvailableInspectionTimesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.InspectionAvailableTimeItem] | null
 }
@@ -14459,7 +14459,7 @@ export type CancelInspectionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: number | null
 }
@@ -14471,7 +14471,7 @@ export type ScheduleInspectionResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaTaskItem | null
 }
@@ -14483,7 +14483,7 @@ export type SetResultResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaTaskItemBase | null
 }
@@ -14495,7 +14495,7 @@ export type ByCaTaskIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.TaskCommentRecord] | null
 }
@@ -14507,7 +14507,7 @@ export type CompleteViolationsResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.CaViolationsItemBase | null
 }
@@ -14519,7 +14519,7 @@ export type GetNotificationCaseListResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.NotificationCaseItem] | null
 }
@@ -14531,7 +14531,7 @@ export type GetNotificationTypeListResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.NotificationTypeItem] | null
 }
@@ -14543,7 +14543,7 @@ export type LabelTreeResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.PABusinessCaseLabelItem] | null
 }
@@ -14555,7 +14555,7 @@ export type GetByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PaCaseProgressItem | null
 }
@@ -14567,7 +14567,7 @@ export type UpdateByCaObjectIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.PaCaseProgressItem | null
 }
@@ -14579,7 +14579,7 @@ export type GetPAControlsByBusCaseIdResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.ScreenFlowItem] | null
 }
@@ -14591,7 +14591,7 @@ export type DownloadEmployeeImageResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -14603,7 +14603,7 @@ export type DownloadEquipmentImageResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -14615,7 +14615,7 @@ export type DownloadMaterialImageResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: object | null
 }
@@ -14627,7 +14627,7 @@ export type DeleteLoginByEmployeeSidResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: boolean | null
 }
@@ -14639,7 +14639,7 @@ export type AuditLogSearchResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: [Types.CWMetaData] | null
 }
@@ -14651,7 +14651,7 @@ export type TemplatePrioritiesResponse =
 	WarningMessages: [Types.BaseMessageType] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
-|
+&
 {
 	Value: Types.TemplatePriorityGroupsById | null
 }
