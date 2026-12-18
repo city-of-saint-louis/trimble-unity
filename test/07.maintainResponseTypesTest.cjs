@@ -35,12 +35,16 @@ function compileUsageWithProjectSettings() {
   const { options } = ts.parseJsonConfigFileContent(config, ts.sys, REPO_ROOT)
   const compilerOptions = { ...options, noEmit: true, rootDir: REPO_ROOT }
 
+  // TypeScript passes Windows paths back with forward slashes (C:/...), while path.join
+  // uses backslashes, so compare resolved paths rather than the raw strings.
+  const isUsageFile = fileName => path.resolve(fileName) === USAGE_FILE_PATH
+
   const host = ts.createCompilerHost(compilerOptions)
   const { getSourceFile, fileExists, readFile } = host
-  host.fileExists = fileName => fileName === USAGE_FILE_PATH || fileExists(fileName)
-  host.readFile = fileName => (fileName === USAGE_FILE_PATH ? USAGE_SOURCE : readFile(fileName))
+  host.fileExists = fileName => isUsageFile(fileName) || fileExists(fileName)
+  host.readFile = fileName => (isUsageFile(fileName) ? USAGE_SOURCE : readFile(fileName))
   host.getSourceFile = (fileName, languageVersion, ...rest) => {
-    if (fileName === USAGE_FILE_PATH) {
+    if (isUsageFile(fileName)) {
       return ts.createSourceFile(fileName, USAGE_SOURCE, languageVersion)
     }
     return getSourceFile(fileName, languageVersion, ...rest)
