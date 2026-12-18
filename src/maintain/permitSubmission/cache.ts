@@ -305,10 +305,15 @@ export async function claimStaleLock(
   return 'held'
 }
 
-/** A held lock. `refresh` keeps it fresh during a long run; `release` removes it only while it is still this caller's. */
+/**
+ * A held lock. `refresh` keeps it fresh during a long run and `release` removes it, both only while
+ * it is still this caller's. `assertHeld` rejects with SUBMISSION_LOCKED once another call has taken
+ * it over (or it is gone), so a call that stalled past the stale age stops before sending anything.
+ */
 export type SubmissionLock = {
   refresh: () => Promise<void>
   release: () => Promise<void>
+  assertHeld: () => Promise<void>
 }
 
 /**
@@ -332,6 +337,10 @@ export async function acquireLock(folder: string, staleAfterMs: number = LOCK_ST
 
   return {
     refresh: async () => {
+      // Never touch a lock another call has taken over.
+      if ((await readLockToken(lockFile)) !== token) {
+        return
+      }
       const now = new Date()
       try {
         await utimes(lockFile, now, now)
@@ -344,6 +353,14 @@ export async function acquireLock(folder: string, staleAfterMs: number = LOCK_ST
     release: async () => {
       if ((await readLockToken(lockFile)) === token) {
         await rm(lockFile, { force: true })
+      }
+    },
+    assertHeld: async () => {
+      if ((await readLockToken(lockFile)) !== token) {
+        throw new TUError(
+          SUBMISSION_LOCKED_CODE,
+          `SUBMISSION_LOCKED: the lock on submission "${path.basename(folder)}" was taken over by another call, so this call stopped.`
+        )
       }
     }
   }

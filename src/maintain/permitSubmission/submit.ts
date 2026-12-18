@@ -49,6 +49,8 @@ export type SubmissionTransport = {
   request: Request
   upload: Upload
   getTemplateDefaults: (busCaseId: number) => Promise<TemplateDefaults>
+  /** Set while a lock is held: rejects with SUBMISSION_LOCKED once another call has taken the lock over. */
+  assertLockHeld?: () => Promise<void>
 }
 
 const CREATE_CALL = 'Pll/Case/CreateFromIntake'
@@ -382,6 +384,7 @@ type CreateStepInput = {
   /** Issues already found (validation warnings); kept alongside any create issue. */
   issues: SubmissionIssue[]
   createTimeoutMs?: number
+  assertLockHeld?: () => Promise<void>
 }
 
 const createIssue = (code: 'CREATE_FAILED' | 'CREATE_UNKNOWN', message: string, permitMessage?: string): SubmissionIssue => ({
@@ -400,8 +403,11 @@ const createIssue = (code: 'CREATE_FAILED' | 'CREATE_UNKNOWN', message: string, 
  * On success the status is left at `partial`; read-back then sets the final status.
  */
 async function createCaseStep(request: Request, input: CreateStepInput): Promise<void> {
-  const { folder, statusFile, submission, template, issues, createTimeoutMs } = input
+  const { folder, statusFile, submission, template, issues, createTimeoutMs, assertLockHeld } = input
 
+  // Outside any catch: a call that lost its lock (it stalled and another call took over) must not
+  // write over the other call's status.json or send a second create.
+  await assertLockHeld?.()
   statusFile.attempts += 1
   statusFile.attemptStartedAt = new Date().toISOString()
   await saveStatus(folder, statusFile, 'sending', issues)
@@ -643,6 +649,8 @@ async function documentsStep(transport: SubmissionTransport, folder: string, sta
       problem = await adoptLandedUpload(readCaseFiles, statusFile, document)
     }
     if (problem === null && document.uploadState !== 'ok') {
+      // A call that lost its lock stops here rather than upload the document a second time.
+      await transport.assertLockHeld?.()
       const contentType = submission.documents?.[document.index]?.contentType
       problem = await uploadCachedDocument(transport.upload, folder, statusFile, document, issues, contentType)
     }
@@ -777,7 +785,15 @@ async function runFromRules(transport: SubmissionTransport, input: RunFromRulesI
   }
 
   const { template } = loaded.rules
-  await createCaseStep(transport.request, { folder, statusFile, submission, template, issues, createTimeoutMs })
+  await createCaseStep(transport.request, {
+    folder,
+    statusFile,
+    submission,
+    template,
+    issues,
+    createTimeoutMs,
+    assertLockHeld: transport.assertLockHeld
+  })
   if (statusFile.caObjectId !== null) {
     await documentsStep(transport, folder, statusFile, submission)
     await readBackStep(transport.request, folder, statusFile, buildIntakePayload(submission, template))
@@ -1180,7 +1196,8 @@ function refreshingLock(transport: SubmissionTransport, lock: SubmissionLock): S
     getTemplateDefaults: async busCaseId => {
       await lock.refresh()
       return transport.getTemplateDefaults(busCaseId)
-    }
+    },
+    assertLockHeld: lock.assertHeld
   }
 }
 

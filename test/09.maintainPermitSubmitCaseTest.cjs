@@ -2107,6 +2107,72 @@ describe('09 maintain permit submitCase', function () {
         await winners[0].value.release()
       })
 
+      it('refuses to refresh a lock whose token is not its own', async function () {
+        const lock = await cache.acquireLock(folder)
+        await fs.writeFile(lockFile, 'another-callers-token')
+        await ageFile(lockFile, 10)
+
+        await lock.refresh()
+
+        const lockAgeMs = Date.now() - (await fs.stat(lockFile)).mtimeMs
+        expect(lockAgeMs).to.be.greaterThan(9 * 60000)
+      })
+
+      it('rejects assertHeld with SUBMISSION_LOCKED once the lock is taken over or gone', async function () {
+        const lock = await cache.acquireLock(folder)
+        await lock.assertHeld()
+
+        await fs.writeFile(lockFile, 'another-callers-token')
+        const takenOver = await rejectionOf(lock.assertHeld())
+        await fs.rm(lockFile)
+        const gone = await rejectionOf(lock.assertHeld())
+
+        expect(takenOver.Code).to.equal(201)
+        expect(takenOver.Message).to.match(/^SUBMISSION_LOCKED/)
+        expect(gone.Code).to.equal(201)
+      })
+
+      it('stops before the create call when another call took the lock over meanwhile', async function () {
+        let statusAtTakeover = null
+        let lockedFolder = null
+        // The last rule request is the gate: the lock is replaced as if a stalled call lost it.
+        responses['Ams/Designer/GlobalPreference'] = async () => {
+          ;[lockedFolder] = await findLockedFolders()
+          await fs.writeFile(path.join(lockedFolder, 'lock'), 'another-callers-token')
+          statusAtTakeover = await fs.readFile(path.join(lockedFolder, 'status.json'), 'utf8')
+          return envelope('pdf|txt')
+        }
+
+        const rejection = await rejectionOf(submit({}, { submissionId: 'taken-over' }))
+
+        expect(rejection.Code).to.equal(201)
+        expect(rejection.Message).to.match(/^SUBMISSION_LOCKED/)
+        expect(createCalls()).to.equal(0)
+        expect(await fs.readFile(path.join(lockedFolder, 'status.json'), 'utf8')).to.equal(statusAtTakeover)
+        expect(await fs.readFile(path.join(lockedFolder, 'lock'), 'utf8')).to.equal('another-callers-token')
+      })
+
+      it('stops before the next document upload when another call took the lock over meanwhile', async function () {
+        const twoDocuments = [
+          { label: 'Site Plan', fileName: 'plan.pdf', content: Buffer.from('%PDF-one') },
+          { label: 'Photos', fileName: 'photo.pdf', content: Buffer.from('%PDF-two') }
+        ]
+        responses[ADD_PATH] = { Status: 1, Message: 'Upload refused', ErrorMessages: [] }
+        const first = await submit({ documents: twoDocuments }, { submissionId: 'upload-taken-over' })
+        expect(first.status).to.equal('partial')
+        const mark = requests.length
+        responses[ADD_PATH] = async () => {
+          const [lockedFolder] = await findLockedFolders()
+          await fs.writeFile(path.join(lockedFolder, 'lock'), 'another-callers-token')
+          return uploadReply(7)
+        }
+
+        const rejection = await rejectionOf(maintain.permit.resubmit({ cacheDir, submissionId: 'upload-taken-over' }))
+
+        expect(rejection.Code).to.equal(201)
+        expect(requests.slice(mark).filter(captured => captured.path.endsWith(ADD_PATH))).to.have.length(1)
+      })
+
       it('refreshes the lock before the create call', async function () {
         let lockAgeAtCreateMs = null
         responses['Pll/BusCaseDocLabel/GetByBusCaseId'] = async () => {
