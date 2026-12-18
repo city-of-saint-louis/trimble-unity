@@ -430,6 +430,10 @@ URL. Authentication uses `/api/public`, while attachment downloads use
 Running the test suite needs Node.js 20.19+ or 22.12+ (a requirement of mocha 12). The
 published package itself still supports Node.js 18.
 
+The tests load the built package from `dist/`, so `npm test` runs `npm run build`
+first. Running `mocha` directly skips that step and tests whatever `dist/` was last
+built from.
+
 `test/contracts/` holds snapshots of Trimble's published OpenAPI documents. Contract
 tests check that the wrapper's requests and the service's responses match them, using
 a local stub server, so they run without credentials. When Trimble publishes a new API
