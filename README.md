@@ -433,7 +433,9 @@ Each submission gets its own folder, dated in UTC:
 File names are reduced to a base name and characters outside
 `[A-Za-z0-9._ -]` become `_`, so nothing is written outside `cacheDir`. The JSON files are written atomically. The lock holds a random token, so a call removes
 only its own lock, and it is refreshed before every request to Permit. A lock older than
-15 minutes is treated as left behind by a crashed call.
+15 minutes is treated as left behind by a crashed call. A call whose lock was taken over
+meanwhile (for example, after the machine slept) stops with `SUBMISSION_LOCKED` before
+the create call or the next upload, without touching `status.json`.
 
 The cache holds residents' personal data and their documents, in plain files.
 Put it in a protected folder that only the service can read, and rotate it so
