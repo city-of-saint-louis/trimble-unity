@@ -306,10 +306,18 @@ Options:
   `TypeError` before anything touches the disk or the network.
 - `submissionId`: your own ID, such as your form's record ID. It is 1 to 100
   characters of letters, digits, `.`, `_` or `-`, starting with a letter or
-  digit. If you leave it out, a random UUID is used. An ID that is already in
-  the cache rejects with `SUBMISSION_EXISTS`, which stops a double submit.
+  digit. It cannot end in `.` or be a Windows device name (`CON`, `PRN`,
+  `AUX`, `NUL`, `COM1`-`COM9`, `LPT1`-`LPT9`, in any case, with or
+  without an extension); those reject with a `TypeError`. If you leave it out,
+  a random UUID is used. An ID that is already in the cache rejects with
+  `SUBMISSION_EXISTS`. That guards against a double submit only when you pass
+  your own `submissionId`: two calls without one each get a new UUID, so both
+  are sent.
 - `createTimeoutMs`: how long to wait for the create call. The default is
-  `120000`. Document uploads wait 60 seconds each.
+  `120000`. It must be a whole number from `1000` to `840000` (14 minutes,
+  a minute less than the 15-minute lock age), or the call rejects with a
+  `TypeError` before anything is written. `resubmit` checks it the same way.
+  Document uploads wait 60 seconds each.
 - `signal`: an `AbortSignal`. It is checked once, before the create call. If it
   has fired by then, nothing is sent and the submission stays `pending` with an
   `ABORTED` issue. Once the create call is sent, the run finishes.
@@ -373,7 +381,11 @@ Every issue has this shape:
   `REQUIRED_DOCUMENT_MISSING`, `FILE_TYPE_NOT_ALLOWED`, `CREATE_FAILED`,
   `UPLOAD_FAILED`, `LABEL_NOT_PERMITTED` or `NOT_SAVED`.
 - `call` and `permitMessage` are set for Permit failures: the operation that
-  failed and Permit's own message.
+  failed and Permit's own message. For `CREATE_FAILED`, `permitMessage` is
+  Permit's `Message` followed by each of its `ErrorMessages`.
+- `DETAILS_NOT_VERIFIED` is a warning: the case's data details could not be
+  read back (Permit returned more than 5000 detail rows), so they were not
+  compared. It does not change the status.
 
 Validation uses the template's rules: required details, radio groups, list
 values, required people roles and fields, required documents, and an address
@@ -391,9 +403,9 @@ Statuses in a result:
 | `invalid` | Validation failed and nothing was sent. Fix the submission and submit again with a new ID. |
 | `failed` | Permit refused the create call, or the template could not be loaded. No case exists. |
 | `unknown` | The create call ended without a usable answer (a timeout, a network error or any HTTP error), so the case may or may not exist. |
-| `partial` | The case exists, but a document upload or label failed, or a document was missing on read-back. |
+| `partial` | The case exists, but a document upload or label failed, a document was missing on read-back, or read-back could not run. |
 | `complete` | The case exists, every document is uploaded and labelled, and read-back found everything. |
-| `needsReview` | Read-back found an address, person or data detail missing (`NOT_SAVED`). A person should look at the case. |
+| `needsReview` | Read-back found an address, person or data detail missing (`NOT_SAVED`), or a retry could not tell whether an earlier attempt made the case or attached a document (`DUPLICATE_AMBIGUOUS`, for cases and for documents). A person should look at the case. |
 
 A Permit envelope with `Status` other than 0 means `failed`. Anything else that
 goes wrong on the create call means `unknown`, because the case might exist.
@@ -420,8 +432,14 @@ Each submission gets its own folder, dated in UTC:
 ```
 
 File names are reduced to a base name and characters outside
-`[A-Za-z0-9._ -]` become `_`, so nothing is written outside `cacheDir`. The JSON files are written atomically. A lock older than 15 minutes is treated as left behind by a
-crashed call.
+`[A-Za-z0-9._ -]` become `_`, so nothing is written outside `cacheDir`. The JSON files are written atomically. The lock holds a random token, so a call removes
+only its own lock, and it is refreshed before every request to Permit. A lock older than
+15 minutes is treated as left behind by a crashed call. A call whose lock was taken over
+meanwhile (for example, after the machine slept) stops with `SUBMISSION_LOCKED` at its next
+write of `status.json`, before the create call and before each upload, so it never writes
+over the record of the call that took over. The lock is a best-effort guard kept by the
+client: a call can still stall between its last check and a send, so run one
+`resubmitFailed` at a time and keep the cache on a local disk.
 
 The cache holds residents' personal data and their documents, in plain files.
 Put it in a protected folder that only the service can read, and rotate it so
@@ -441,14 +459,122 @@ const details = await tu.maintain.permit.getSubmission({ cacheDir, submissionId 
 
 `listSubmissions` resolves newest first with `submissionId`, `status`,
 `createdAt`, `updatedAt`, `caObjectId`, `caseNumber`, `attempts` and `folder`.
-It reports the status as stored, with two exceptions for a lock that has gone
-stale: `pending` shows as `failed`, and `sending` shows as `unknown`. A folder
-whose `status.json` is missing or is not valid JSON is listed with status
-`unreadable` rather than throwing.
+It reports the status as stored, with two exceptions when the lock is missing
+or has gone stale: `pending` shows as `failed`, and `sending` shows as
+`unknown`. A call holds the lock whenever `status.json` says `pending` or
+`sending`, so no lock means the call ended without finishing. A submission
+aborted by `signal` stays `pending` without a lock, so it lists as `failed`
+too. A folder whose `status.json` cannot be read for any reason is listed with
+status `unreadable` rather than throwing.
 
 `getSubmission` resolves with the contents of `status.json` plus `submission`
 (from `submission.json`), or `null` if no cached submission has that ID. It
 rejects if the `status.json` is missing or unreadable.
+
+##### Retrying a submission
+
+```js
+const result = await tu.maintain.permit.resubmit({ cacheDir, submissionId })
+```
+
+`resubmit` continues one cached submission and resolves with the same result
+shape as `submitCase`. What it does depends on the stored status:
+
+- `pending` or `failed`, never sent: runs again from loading the rules, so a
+  fixed template or a corrected permission takes effect. The cached files are
+  used; nothing has to be passed in again.
+- Sent before (`attempts` above 0) with no `caObjectId`, whatever the status
+  (`sending`, `unknown`, or `failed` and `pending` after an earlier send):
+  the earlier attempt might have created the case, so it looks before sending
+  again.
+  - Quiet period: right after an `unknown` or `sending` attempt, Permit may
+    still be processing the first create, so a search could miss it. Until 15
+    minutes after the attempt started (`attemptStartedAt`), `resubmit` sends
+    nothing, not even the search. The result stays `unknown` with
+    `DUPLICATE_CHECK_TOO_SOON`, whose message says when it may be retried.
+  - After that it searches by `CaseName` (`Pll/CaseObject/Search`), reads the
+    matches with `Pll/CaseObject/ByIds`, and adopts the one case whose
+    `CaseName` matches the submission's (ignoring case and surrounding
+    spaces), with the same `BusCaseId`, created no earlier than 5 minutes
+    before the attempt started. No match means it sends the create call again.
+  - If the search or ByIds call fails, or its reply cannot be read (including
+    ByIds returning fewer cases than the search found), the check could not
+    run: nothing is sent, and the result stays `unknown` with
+    `DUPLICATE_CHECK_FAILED` (with `call` and `permitMessage`). A later
+    `resubmit` tries the check again.
+  - An ambiguous result gives `needsReview` with `DUPLICATE_AMBIGUOUS`:
+    several matches, a case whose name contains the submission's (but is not
+    equal), a case with no `BusCaseId`, a `DateCreated` without a time zone,
+    or a submission with no `caseName` or no recorded attempt start, because
+    nothing can be matched.
+- `partial`: the case exists, so it redoes only the uploads and labels that
+  failed, then reads the case back. An upload that did land is adopted instead
+  of being sent twice. When a landed document matches several files,
+  `DUPLICATE_AMBIGUOUS` is recorded and the submission becomes `needsReview`.
+  `DUPLICATE_AMBIGUOUS` therefore covers both an ambiguous case and an ambiguous
+  document.
+- `complete`, `invalid` and `needsReview`: rejects with `NOT_RESUBMITTABLE: <status>`.
+  An `invalid` submission needs a new `submitCase` call with corrected data;
+  a `needsReview` submission needs a person.
+
+A fresh lock rejects with `SUBMISSION_LOCKED`, so two calls cannot work on one
+submission at once. A `status.json` that cannot be read rejects with an error
+naming the file.
+
+To retry everything that can be retried:
+
+```js
+const outcomes = await tu.maintain.permit.resubmitFailed({
+  cacheDir,
+  statuses: ['failed', 'unknown', 'partial'],  // optional: this is the default
+  limit: 20                                    // optional: at most 20 submissions
+})
+// [{ submissionId, result? , skipped?, error? }, ...]
+```
+
+It works on one submission at a time, oldest first, using `resubmit` for each.
+It uses the same statuses as `listSubmissions`, so a call that crashed while
+`pending` or `sending` is picked up as `failed` or `unknown`. Each item has a
+`result`, a `skipped` reason or an `error`; an error on one submission is
+recorded and the loop carries on. Two kinds are skipped:
+
+- a `partial` submission whose only open errors are `LABEL_NOT_PERMITTED`.
+  Retrying cannot help until the role is given "Related Documents - Edit", so
+  it is skipped with `LABEL_NOT_PERMITTED: grant Related Documents – Edit, then call resubmit`.
+  Call `resubmit` yourself once the permission is fixed.
+- a submission another call is working on: `SUBMISSION_LOCKED`.
+
+`limit` counts the submissions worked on; skipped ones do not use it up.
+
+Run one `resubmitFailed` at a time (for example, from a single scheduled job).
+The lock stops two calls from working on the same submission, but overlapping
+runs still compete for the same submissions and skip each other's with
+`SUBMISSION_LOCKED`.
+
+##### Rotating the cache
+
+```js
+const { removed, kept } = await tu.maintain.permit.rotateSubmissions({
+  cacheDir,
+  olderThanDays: 30,
+  includeUnfinished: false   // optional: the default
+})
+```
+
+`rotateSubmissions` deletes submissions created more than `olderThanDays` days
+ago (a non-negative whole number, else it throws a `TypeError`), then removes
+empty day and month folders. It resolves with the IDs it removed and kept.
+
+- By default it removes only `complete` and `invalid` submissions. It keeps
+  `failed`, `unknown`, `partial`, `needsReview`, `pending` and `sending`
+  submissions, because they still hold the only copy of data that has not
+  reached Permit. Pass `includeUnfinished: true` to remove those too.
+- A folder whose `status.json` cannot be read is dated from its `YYYY-MM/DD`
+  folder and counts as unfinished.
+- A folder with a fresh lock is never removed.
+
+Run `rotateSubmissions` on a schedule, for example daily, so the cache does not
+grow without limit.
 
 Notes on Permit:
 

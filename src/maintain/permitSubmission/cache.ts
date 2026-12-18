@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import { mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { link, mkdir, open, readdir, readFile, rename, rm, rmdir, stat, utimes, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { TUError } from '../../error'
 import type { SubmissionStatusFile } from './types'
@@ -7,8 +7,11 @@ import type { SubmissionStatusFile } from './types'
 /** TUError codes for cache failures. */
 export const SUBMISSION_EXISTS_CODE = 200
 export const SUBMISSION_LOCKED_CODE = 201
+export const NOT_RESUBMITTABLE_CODE = 202
 
 const SUBMISSION_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/
+/** Device names Windows reserves in any case, with or without an extension; a folder cannot use them. */
+const WINDOWS_RESERVED_NAME_PATTERN = /^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\..*)?$/i
 const MONTH_FOLDER_PATTERN = /^\d{4}-\d{2}$/
 const DAY_FOLDER_PATTERN = /^\d{2}$/
 const MAX_FILE_NAME_LENGTH = 100
@@ -16,9 +19,16 @@ const MAX_FILE_NAME_LENGTH = 100
 export const LOCK_STALE_MS = 900000
 
 export function assertSubmissionId(id: string): void {
-  if (typeof id !== 'string' || !SUBMISSION_ID_PATTERN.test(id)) {
+  // Windows drops a trailing "." from a folder name, so such an ID would not be found again.
+  if (
+    typeof id !== 'string' ||
+    !SUBMISSION_ID_PATTERN.test(id) ||
+    id.endsWith('.') ||
+    WINDOWS_RESERVED_NAME_PATTERN.test(id)
+  ) {
     throw new TypeError(
-      'submissionId must be 1 to 100 characters of letters, digits, ".", "_" or "-", starting with a letter or digit.'
+      'submissionId must be 1 to 100 characters of letters, digits, ".", "_" or "-", starting with a letter or digit, ' +
+        'not ending in "." and not a Windows device name such as CON or NUL.'
     )
   }
 }
@@ -93,42 +103,43 @@ async function isDirectory(candidate: string): Promise<boolean> {
   try {
     return (await stat(candidate)).isDirectory()
   } catch (error: any) {
-    if (error?.code === 'ENOENT') {
+    if (error?.code === 'ENOENT' || error?.code === 'ENOTDIR') {
       return false
     }
     throw error
   }
 }
 
+/**
+ * Any read or parse error makes the status unreadable, so one damaged folder cannot stop a
+ * listing or a scan. getSubmission and resubmit read the file themselves and still reject.
+ */
 async function readStatusOrNull(folder: string): Promise<SubmissionStatusFile | null> {
   try {
     return await readJson<SubmissionStatusFile>(path.join(folder, 'status.json'))
-  } catch (error: any) {
-    if (error?.code === 'ENOENT' || error instanceof SyntaxError) {
-      return null
-    }
-    throw error
+  } catch {
+    return null
   }
 }
 
-/** Searches every day folder under `cacheDir`, not only today's. */
+/** Searches every day folder under `cacheDir`, not only today's, by folder name only: no status.json is read. */
 export async function findSubmissionFolder(cacheDir: string, submissionId: string): Promise<string | null> {
   assertSubmissionId(submissionId)
-  const submissions = await scanSubmissions(cacheDir)
-  const match = submissions.find(submission => path.basename(submission.folder) === submissionId)
-  return match?.folder ?? null
-}
-
-/** True when the folder's lock file is older than `staleAfterMs`. A missing lock is not stale. */
-export async function isLockStale(folder: string, staleAfterMs: number = LOCK_STALE_MS): Promise<boolean> {
-  try {
-    return Date.now() - (await stat(path.join(folder, 'lock'))).mtimeMs > staleAfterMs
-  } catch (error: any) {
-    if (error?.code === 'ENOENT') {
-      return false
+  for (const month of await listDirectory(cacheDir)) {
+    if (!MONTH_FOLDER_PATTERN.test(month)) {
+      continue
     }
-    throw error
+    for (const day of await listDirectory(path.join(cacheDir, month))) {
+      if (!DAY_FOLDER_PATTERN.test(day)) {
+        continue
+      }
+      const folder = path.join(cacheDir, month, day, submissionId)
+      if (await isDirectory(folder)) {
+        return folder
+      }
+    }
   }
+  return null
 }
 
 /** Creates the submission folder and its `files` folder; rejects with SUBMISSION_EXISTS if the ID is already cached. */
@@ -176,50 +187,226 @@ function submissionLockedError(folder: string): TUError {
   )
 }
 
-async function createLockFile(lockFile: string): Promise<boolean> {
+/** Creates the lock file holding `token`, or resolves false when a lock already exists. */
+async function createLockFile(lockFile: string, token: string): Promise<boolean> {
+  let handle
   try {
-    const handle = await open(lockFile, 'wx')
-    await handle.close()
-    return true
+    handle = await open(lockFile, 'wx')
   } catch (error: any) {
     if (error?.code === 'EEXIST') {
       return false
     }
     throw error
   }
+  try {
+    await handle.writeFile(token, 'utf8')
+  } finally {
+    await handle.close()
+  }
+  return true
+}
+
+/** The lock file's token, or null when there is no lock file. */
+async function readLockToken(lockFile: string): Promise<string | null> {
+  try {
+    return await readFile(lockFile, 'utf8')
+  } catch (error: any) {
+    if (error?.code === 'ENOENT') {
+      return null
+    }
+    throw error
+  }
+}
+
+async function lockAgeMsOrNull(lockFile: string): Promise<number | null> {
+  try {
+    return Date.now() - (await stat(lockFile)).mtimeMs
+  } catch (error: any) {
+    if (error?.code === 'ENOENT') {
+      return null
+    }
+    throw error
+  }
 }
 
 /**
- * Takes the folder's lock. A lock older than `staleAfterMs` is replaced; a
- * fresh one rejects with SUBMISSION_LOCKED. Resolves with the release function.
+ * Errors that mean another caller moved or deleted the lock first. On Windows a file another
+ * caller has deleted, but still has open, refuses a rename with EPERM until it is gone.
  */
-export async function acquireLock(
-  folder: string,
-  staleAfterMs: number = LOCK_STALE_MS
-): Promise<() => Promise<void>> {
-  const lockFile = path.join(folder, 'lock')
-  let acquired = await createLockFile(lockFile)
+function isLostClaimError(error: any): boolean {
+  return error?.code === 'ENOENT' || error?.code === 'EPERM' || error?.code === 'EACCES' || error?.code === 'EBUSY'
+}
 
-  if (!acquired) {
-    // A lock that vanished between the two calls is free, so it is handled like a stale one.
-    let lockIsFresh = false
-    try {
-      const lockAgeMs = Date.now() - (await stat(lockFile)).mtimeMs
-      lockIsFresh = lockAgeMs <= staleAfterMs
-    } catch (error: any) {
-      if (error?.code !== 'ENOENT') {
-        throw error
-      }
+/**
+ * Tries to take a stale lock out of the way by renaming it to a name only this caller knows.
+ * - `claimed`: this caller's rename moved the stale lock aside; it may now create its own.
+ * - `gone`: there was no lock to claim (released, or claimed by another caller first).
+ * - `held`: the lock is fresh, so another call is working on the submission.
+ * A lock that turns out to be fresh after the rename (it replaced the stale one meanwhile) is put back.
+ *
+ * On Windows two renames of the same file can both resolve (the later one moves the file again),
+ * so the claim is only decided when this caller deletes the stale lock under its own claim name:
+ * the file has one name at a time, so only one caller can do that.
+ */
+export async function claimStaleLock(
+  lockFile: string,
+  staleAfterMs: number = LOCK_STALE_MS
+): Promise<'claimed' | 'gone' | 'held'> {
+  const lockAgeMs = await lockAgeMsOrNull(lockFile)
+  if (lockAgeMs === null) {
+    return 'gone'
+  }
+  if (lockAgeMs <= staleAfterMs) {
+    return 'held'
+  }
+  const staleToken = await readLockToken(lockFile)
+  if (staleToken === null) {
+    return 'gone'
+  }
+
+  const claimFile = `${lockFile}.${randomBytes(6).toString('hex')}`
+  try {
+    await rename(lockFile, claimFile)
+  } catch (error: any) {
+    if (isLostClaimError(error)) {
+      return 'gone'
     }
-    if (lockIsFresh) {
+    throw error
+  }
+
+  const claimedAgeMs = await lockAgeMsOrNull(claimFile)
+  const claimedToken = await readLockToken(claimFile)
+  if (claimedAgeMs === null || claimedToken === null) {
+    // Another caller's rename moved the file on from this claim name.
+    return 'gone'
+  }
+  if (claimedToken === staleToken && claimedAgeMs > staleAfterMs) {
+    try {
+      await rm(claimFile)
+    } catch (error: any) {
+      if (isLostClaimError(error)) {
+        return 'gone'
+      }
+      throw error
+    }
+    return 'claimed'
+  }
+
+  // The rename moved a newer, fresh lock. link fails rather than overwrite a lock made since.
+  try {
+    await link(claimFile, lockFile)
+  } catch (error: any) {
+    if (error?.code !== 'EEXIST' && !isLostClaimError(error)) {
+      throw error
+    }
+  } finally {
+    await rm(claimFile, { force: true })
+  }
+  return 'held'
+}
+
+/**
+ * A held lock. `refresh` keeps it fresh during a long run and `release` removes it, both only while
+ * it is still this caller's. `assertHeld` rejects with SUBMISSION_LOCKED once another call has taken
+ * it over (or it is gone), so a call that stalled past the stale age stops before sending anything.
+ */
+export type SubmissionLock = {
+  refresh: () => Promise<void>
+  release: () => Promise<void>
+  assertHeld: () => Promise<void>
+}
+
+/**
+ * Takes the folder's lock, writing a random token into it. A lock older than `staleAfterMs` is
+ * claimed by rename and replaced; a fresh one rejects with SUBMISSION_LOCKED.
+ */
+export async function acquireLock(folder: string, staleAfterMs: number = LOCK_STALE_MS): Promise<SubmissionLock> {
+  const lockFile = path.join(folder, 'lock')
+  const token = randomBytes(16).toString('hex')
+
+  if (!(await createLockFile(lockFile, token))) {
+    const claim = await claimStaleLock(lockFile, staleAfterMs)
+    if (claim === 'held') {
       throw submissionLockedError(folder)
     }
-    await rm(lockFile, { force: true })
-    acquired = await createLockFile(lockFile)
-    if (!acquired) {
+    // Creating with 'wx' is atomic, so if two callers get here only one succeeds.
+    if (!(await createLockFile(lockFile, token))) {
       throw submissionLockedError(folder)
     }
   }
 
-  return () => rm(lockFile, { force: true })
+  return {
+    refresh: async () => {
+      // Never touch a lock another call has taken over.
+      if ((await readLockToken(lockFile)) !== token) {
+        return
+      }
+      const now = new Date()
+      try {
+        await utimes(lockFile, now, now)
+      } catch (error: any) {
+        if (error?.code !== 'ENOENT') {
+          throw error
+        }
+      }
+    },
+    release: async () => {
+      if ((await readLockToken(lockFile)) === token) {
+        await rm(lockFile, { force: true })
+      }
+    },
+    assertHeld: async () => {
+      if ((await readLockToken(lockFile)) !== token) {
+        throw new TUError(
+          SUBMISSION_LOCKED_CODE,
+          `SUBMISSION_LOCKED: the lock on submission "${path.basename(folder)}" was taken over by another call, so this call stopped.`
+        )
+      }
+    }
+  }
+}
+
+/** True when the folder has a lock that is not stale, meaning a call is working on it. */
+export async function hasFreshLock(folder: string, staleAfterMs: number = LOCK_STALE_MS): Promise<boolean> {
+  try {
+    const lockAgeMs = Date.now() - (await stat(path.join(folder, 'lock'))).mtimeMs
+    return lockAgeMs <= staleAfterMs
+  } catch (error: any) {
+    if (error?.code === 'ENOENT') {
+      return false
+    }
+    throw error
+  }
+}
+
+/** Deletes one submission folder. Call it only with a path that `scanSubmissions` returned. */
+export async function removeSubmissionFolder(folder: string): Promise<void> {
+  await rm(folder, { recursive: true })
+}
+
+/** Removes empty `<DD>` and `<YYYY-MM>` folders. `rmdir` fails on a folder that has content, so nothing else can go. */
+export async function removeEmptyDateFolders(cacheDir: string): Promise<void> {
+  for (const month of await listDirectory(cacheDir)) {
+    if (!MONTH_FOLDER_PATTERN.test(month)) {
+      continue
+    }
+    const monthFolder = path.join(cacheDir, month)
+    for (const day of await listDirectory(monthFolder)) {
+      if (DAY_FOLDER_PATTERN.test(day)) {
+        await removeIfEmpty(path.join(monthFolder, day))
+      }
+    }
+    await removeIfEmpty(monthFolder)
+  }
+}
+
+async function removeIfEmpty(folder: string): Promise<void> {
+  try {
+    await rmdir(folder)
+  } catch (error: any) {
+    if (error?.code === 'ENOTEMPTY' || error?.code === 'EEXIST' || error?.code === 'ENOENT' || error?.code === 'ENOTDIR') {
+      return
+    }
+    throw error
+  }
 }

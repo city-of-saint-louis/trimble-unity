@@ -135,4 +135,30 @@ export type SubmissionListItem = {
 
 export type GetSubmissionOptions = { cacheDir: string; submissionId: string }
 
+export type ResubmitOptions = { cacheDir: string; submissionId: string; signal?: AbortSignal; createTimeoutMs?: number }
+
 export type SubmissionDetails = SubmissionStatusFile & { submission: PermitSubmission | null }
+
+export type ResubmitFailedOptions = {
+  cacheDir: string
+  /** Statuses to pick up; defaults to failed, unknown and partial. */
+  statuses?: SubmissionStatus[]
+  /** The most submissions to work on in one call. Skipped ones do not count. */
+  limit?: number
+}
+
+export type ResubmitFailedItem = {
+  submissionId: string
+  result?: SubmissionResult
+  skipped?: string
+  error?: string
+}
+
+export type RotateSubmissionsOptions = {
+  cacheDir: string
+  olderThanDays: number
+  /** Also remove failed, unknown, partial, needsReview, pending, sending and unreadable submissions. */
+  includeUnfinished?: boolean
+}
+
+export type RotateSubmissionsResult = { removed: string[]; kept: string[] }
