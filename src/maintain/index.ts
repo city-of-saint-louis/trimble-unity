@@ -6,10 +6,24 @@ import { createMaintainServiceModules } from './services'
 import { MaintainComments } from './comments'
 export type { MaintainCommentInput, MaintainCommentRecordType } from './comments'
 export type { MaintainGetCommentsOptions } from './services'
+export type {
+  PermitSubmission,
+  SubmitOptions,
+  SubmissionResult,
+  SubmissionIssue,
+  SubmissionStatus
+} from './permitSubmission/types'
 
 import axios from 'axios'
 
 type MaintainRequestScope = 'protected' | 'public' | 'download'
+
+interface MaintainRequestOptions {
+  timeoutMs?: number
+}
+
+const DEFAULT_REQUEST_TIMEOUT_MS = 30000
+const DEFAULT_UPLOAD_TIMEOUT_MS = 60000
 
 interface TrimbleUnityMaintainConfig {
   gatewayEnabled?: boolean
@@ -73,8 +87,9 @@ class TrimbleUnityMaintain {
    */
   constructor(base_url?: string, config?: TrimbleUnityMaintainConfig) {
     const serviceModules = createMaintainServiceModules(
-      (servicePath, data) => this.runRequest(servicePath, data),
-      () => this.login
+      (servicePath, data, options) => this.runRequest(servicePath, data, options),
+      () => this.login,
+      (servicePath, form, options) => this.runUploadRequest(servicePath, form, options)
     )
     this.workorder = serviceModules.workorder
     this.inspection = serviceModules.inspection
@@ -163,10 +178,11 @@ class TrimbleUnityMaintain {
    *
    * @param {string} service_path - The service path (e.g., 'Ams/WorkOrder/ById')
    * @param {any} [post_data] - The data object to be sent to the API
+   * @param {object} [options] - Optional `timeoutMs`; defaults to 30000
    * @return {Object} Returns Promise object that represents the JSON object returned from the API
    */
-  public runRequest(service_path: string, post_data?: any) {
-    return this.sendRequest(service_path, post_data, 'protected')
+  public runRequest(service_path: string, post_data?: any, options?: MaintainRequestOptions) {
+    return this.sendRequest(service_path, post_data, 'protected', options)
   }
 
   /**
@@ -183,30 +199,54 @@ class TrimbleUnityMaintain {
     return this.sendRequest(service_path, post_data, 'download')
   }
 
-  private sendRequest(service_path: string, post_data: any, scope: MaintainRequestScope) {
+  /**
+   * Post a multipart form to a protected Unity Maintain endpoint, such as a
+   * document upload. Axios sets the multipart boundary itself.
+   *
+   * @param {string} service_path - The service path
+   * @param {FormData} form - The form to send; append the file part before the data part
+   * @param {object} [options] - Optional `timeoutMs`; defaults to 60000
+   */
+  public runUploadRequest(service_path: string, form: FormData, options?: MaintainRequestOptions): Promise<any> {
+    return this.sendRequest(service_path, undefined, 'protected', options, form)
+  }
+
+  private sendRequest(
+    service_path: string,
+    post_data: any,
+    scope: MaintainRequestScope,
+    options?: MaintainRequestOptions,
+    form?: FormData
+  ): Promise<any> {
     return new Promise((resolve, reject) => {
       const url = this.buildUrl(service_path, scope)
-      const headers: Record<string, string> = {
-        'Content-Type': 'application/x-www-form-urlencoded'
-      }
+      const headers: Record<string, string> = {}
+      let body: string | FormData
+      let timeout = options?.timeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS
 
-      const payload: any = {}
+      if (form) {
+        body = form
+        timeout = options?.timeoutMs ?? DEFAULT_UPLOAD_TIMEOUT_MS
+      } else {
+        headers['Content-Type'] = 'application/x-www-form-urlencoded'
+        const payload: any = {}
 
-      if (typeof (post_data) !== 'undefined') {
-        payload.data = JSON.stringify(post_data)
+        if (typeof (post_data) !== 'undefined') {
+          payload.data = JSON.stringify(post_data)
+        }
+
+        body = Object.keys(payload)
+          .map(k => encodeURIComponent(k) + '=' + encodeURIComponent(payload[k]))
+          .join('&')
       }
 
       if (scope !== 'public' && this.Token) {
         headers['Authorization'] = 'bearer ' + this.Token
       }
 
-      const formBody = Object.keys(payload)
-        .map(k => encodeURIComponent(k) + '=' + encodeURIComponent(payload[k]))
-        .join('&')
-
-      axios.post(url, formBody, {
+      axios.post(url, body, {
         headers,
-        timeout: 30000
+        timeout
       }).then((response) => {
         //console.log(response.data);
         const obj = response.data
@@ -311,6 +351,7 @@ const configure = maintainClient.configure.bind(maintainClient)
 const runRequest = maintainClient.runRequest.bind(maintainClient)
 const runPublicRequest = maintainClient.runPublicRequest.bind(maintainClient)
 const runDownloadRequest = maintainClient.runDownloadRequest.bind(maintainClient)
+const runUploadRequest = maintainClient.runUploadRequest.bind(maintainClient)
 const authenticate = maintainClient.authenticate.bind(maintainClient)
 const getToken = maintainClient.getToken.bind(maintainClient)
 const setToken = maintainClient.setToken.bind(maintainClient)
@@ -326,6 +367,7 @@ export {
   runRequest,
   runPublicRequest,
   runDownloadRequest,
+  runUploadRequest,
   authenticate,
   getToken,
   setToken,
