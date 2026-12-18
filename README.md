@@ -222,6 +222,7 @@ tu.maintain.service_request.create({ ProblemCode: 'POTHOLE', Description: 'Large
 tu.maintain.service_request.getLinkedWorkOrders(reqId)
 tu.maintain.service_request.linkWorkOrder(reqId, woid)
 tu.maintain.service_request.getProblemCodes()
+tu.maintain.service_request.getComments(reqId)
 ```
 
 #### Assets (GIS)
@@ -492,6 +493,59 @@ tu.maintain.cost.addInspectionLabor({ InspectionId: inspId, Hours: 2 })
 tu.maintain.cost.getServiceRequestLabor(reqId)
 ```
 
+#### Comments (Work Orders, Service Requests, Cases)
+
+One method adds a comment to any of the three record types and @mentions the person
+responsible for it, so Maintain notifies them: the work order's SubmitTo user, the
+service request's DispatchTo user, or the case's AssignedTo user.
+
+```js
+// Public by default because an email is given; saved as
+// "@{assignee}\n@commenter@example.com :\n\nThe streetlight is still out."
+await tu.maintain.comment.add({
+  recordType: 'WorkOrder',      // 'WorkOrder' | 'ServiceRequest' | 'Case'
+  recordId: 'WO-100',           // see the table below
+  comment: 'The streetlight is still out.',
+  email: 'commenter@example.com'
+})
+
+// Private: no email given (isPublic: true without an email is rejected)
+await tu.maintain.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', comment: 'Revised plans received.' })
+```
+
+| recordType       | numeric `recordId` | string `recordId` |
+| ---------------- | ------------------ | ----------------- |
+| `WorkOrder`      | `WorkOrderSid`     | `WorkOrderId`     |
+| `ServiceRequest` | `RequestId`        | not accepted      |
+| `Case`           | `CaObjectId`       | `CaseNumber`      |
+
+- With `email`, the comment starts with `@{email} :` and is public unless `isPublic: false`.
+  Without `email`, it is always private.
+- Resolves `true` when the comment is saved. Invalid input rejects with an `Error` before any request is sent.
+- If the record isn't found, it rejects with an `Error` such as `WorkOrder WO-100 was not found.` and
+  nothing is saved. A case number that matches more than one case is rejected the same way.
+- A case number must match the whole `CaseNumber` (letter case and surrounding spaces are ignored).
+  Maintain's case search also returns cases whose number only contains the one given, such as
+  `000008` for `8`; those are not used.
+- If Maintain refuses a lookup or the save, the promise rejects with the Maintain error, the same way
+  other `tu.maintain` methods do: the response body when `Status` is not `0`, or a `TUError` for
+  authentication, permission, and network failures.
+
+To read comments back without those header lines, for example to show them to the public, pass
+`publicOnly: true`. It returns only public comments, with the assignee mention and `@{email} :` line
+removed from each. Without it, `getComments` returns every comment, public and private, exactly as saved.
+
+```js
+tu.maintain.workorder.getComments(1234)                               // all comments, as saved
+tu.maintain.workorder.getComments('WO-100', { publicOnly: true })     // public comments, header lines removed
+tu.maintain.service_request.getComments(5001, { publicOnly: true })   // by RequestId
+tu.maintain.case.getComments(42, { publicOnly: true })                // by CaObjectId
+tu.maintain.case.getComments('BLD-2026-0001', { publicOnly: true })   // by exact CaseNumber
+```
+
+`case.getComments` resolves a case number the same way `comment.add` does, and rejects with
+`Case … was not found.` when no case has it.
+
 #### Code types and descriptions
 
 List the code types with `Designer.CodeTypes`, passing the format `"STD"`. Its
@@ -546,8 +600,16 @@ MAINTAIN_PASSWORD=yourpassword
 # MAINTAIN_ALLOW_WRITES=true
 # MAINTAIN_CODE_DESC_CODE_TYPE=YOUR_TEST_CODE_TYPE
 
-# Opt-in read-only live test of permit.getTemplateDefaults: a template's BusCaseId.
+# Optional: a permit template's BusCaseId, for live reads that need a real template,
+# including the read-only live test of permit.getTemplateDefaults.
 # MAINTAIN_TEMPLATE_BUS_CASE_ID=1
+
+# Opt-in live case comment tests (test/09.maintainCommentLiveTest.cjs).
+# CaObjectId of a disposable case; with MAINTAIN_ALLOW_WRITES=true, the tests add
+# comments to it and delete them afterwards.
+# MAINTAIN_TEST_CASE_ID=12345
+# Optional: a CaseNumber that several cases share, to check that it is rejected.
+# MAINTAIN_TEST_DUPLICATE_CASE_NUMBER=YOUR_SHARED_CASE_NUMBER
 ```
 
 For a site root such as `https://maintain.unity.trimble.com/CLIENT_InstanceName`,
@@ -596,3 +658,13 @@ records, tagged `TU-CONTRACT-…`, and delete them afterwards. The API cannot de
 everything it creates, so some tagged records stay behind: each run with writes leaves
 one Ams project (`Projects/Create`) and one Permit work-in-progress row
 (`CasePeople/WIPInsert`). Run them only against a non-production tenant.
+
+`Pll/Case/GetDefaultItems` and `Pll/Case/GetDefaultItemsList` answer HTTP 500 for a
+template that does not exist. Set `MAINTAIN_TEMPLATE_BUS_CASE_ID` to a real permit
+template's `BusCaseId` and they read that template and are checked against the
+contract; without it they are reported as known defects (pending).
+
+`test/09.maintainCommentLiveTest.cjs` checks `tu.maintain.comment.add` for cases against
+the tenant. Its lookup and error checks run with the credentials alone and save nothing.
+Its save checks also need `MAINTAIN_ALLOW_WRITES=true` and `MAINTAIN_TEST_CASE_ID`: they
+add a public and two private comments to that case, read them back, and delete them.
