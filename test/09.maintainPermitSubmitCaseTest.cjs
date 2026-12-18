@@ -2161,9 +2161,12 @@ describe('09 maintain permit submitCase', function () {
         const first = await submit({ documents: twoDocuments }, { submissionId: 'upload-taken-over' })
         expect(first.status).to.equal('partial')
         const mark = requests.length
+        let lockedFolder = null
+        let statusAtTakeover = null
         responses[ADD_PATH] = async () => {
-          const [lockedFolder] = await findLockedFolders()
+          ;[lockedFolder] = await findLockedFolders()
           await fs.writeFile(path.join(lockedFolder, 'lock'), 'another-callers-token')
+          statusAtTakeover = await fs.readFile(path.join(lockedFolder, 'status.json'), 'utf8')
           return uploadReply(7)
         }
 
@@ -2171,6 +2174,73 @@ describe('09 maintain permit submitCase', function () {
 
         expect(rejection.Code).to.equal(201)
         expect(requests.slice(mark).filter(captured => captured.path.endsWith(ADD_PATH))).to.have.length(1)
+        expect(await fs.readFile(path.join(lockedFolder, 'status.json'), 'utf8')).to.equal(statusAtTakeover)
+      })
+
+      /**
+       * Simulates another call taking the lock over and finishing the submission: a foreign token in the
+       * lock and the winner's own status.json. Resolves with the winner's status.json text.
+       */
+      async function takeOverAndFinish (lockedFolder) {
+        await fs.writeFile(path.join(lockedFolder, 'lock'), 'winning-callers-token')
+        const winnerStatus = JSON.stringify({ submissionId: path.basename(lockedFolder), status: 'complete', caObjectId: 99, winner: true })
+        await fs.writeFile(path.join(lockedFolder, 'status.json'), winnerStatus)
+        return winnerStatus
+      }
+
+      it('writes nothing after a takeover during rule loading, even when the rule request then fails', async function () {
+        let lockedFolder = null
+        let winnerStatus = null
+        responses['Ams/Designer/GlobalPreference'] = async () => {
+          ;[lockedFolder] = await findLockedFolders()
+          winnerStatus = await takeOverAndFinish(lockedFolder)
+          return { httpStatus: 502 }
+        }
+
+        const rejection = await rejectionOf(submit({}, { submissionId: 'rules-taken-over' }))
+
+        expect(rejection?.Code).to.equal(201)
+        expect(createCalls()).to.equal(0)
+        expect(requests.filter(captured => captured.path.endsWith(ADD_PATH))).to.have.length(0)
+        expect(await fs.readFile(path.join(lockedFolder, 'status.json'), 'utf8')).to.equal(winnerStatus)
+      })
+
+      it('writes nothing after a takeover during a document upload', async function () {
+        const twoDocuments = [
+          { label: 'Site Plan', fileName: 'plan.pdf', content: Buffer.from('%PDF-one') },
+          { label: 'Photos', fileName: 'photo.pdf', content: Buffer.from('%PDF-two') }
+        ]
+        let lockedFolder = null
+        let winnerStatus = null
+        responses[ADD_PATH] = async () => {
+          ;[lockedFolder] = await findLockedFolders()
+          winnerStatus = await takeOverAndFinish(lockedFolder)
+          return uploadReply(7)
+        }
+
+        const rejection = await rejectionOf(submit({ documents: twoDocuments }, { submissionId: 'doc-taken-over' }))
+
+        expect(rejection?.Code).to.equal(201)
+        expect(createCalls()).to.equal(1)
+        expect(requests.filter(captured => captured.path.endsWith(ADD_PATH))).to.have.length(1)
+        expect(await fs.readFile(path.join(lockedFolder, 'status.json'), 'utf8')).to.equal(winnerStatus)
+      })
+
+      it('writes nothing after a takeover during the create call, which then fails', async function () {
+        let lockedFolder = null
+        let winnerStatus = null
+        responses[CREATE_PATH] = async () => {
+          ;[lockedFolder] = await findLockedFolders()
+          winnerStatus = await takeOverAndFinish(lockedFolder)
+          return { httpStatus: 502 }
+        }
+
+        const rejection = await rejectionOf(submit({}, { submissionId: 'create-taken-over' }))
+
+        expect(rejection?.Code).to.equal(201)
+        expect(createCalls()).to.equal(1)
+        expect(requests.filter(captured => captured.path.endsWith(ADD_PATH))).to.have.length(0)
+        expect(await fs.readFile(path.join(lockedFolder, 'status.json'), 'utf8')).to.equal(winnerStatus)
       })
 
       it('refreshes the lock before the create call', async function () {

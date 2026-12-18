@@ -434,8 +434,11 @@ File names are reduced to a base name and characters outside
 `[A-Za-z0-9._ -]` become `_`, so nothing is written outside `cacheDir`. The JSON files are written atomically. The lock holds a random token, so a call removes
 only its own lock, and it is refreshed before every request to Permit. A lock older than
 15 minutes is treated as left behind by a crashed call. A call whose lock was taken over
-meanwhile (for example, after the machine slept) stops with `SUBMISSION_LOCKED` before
-the create call or the next upload, without touching `status.json`.
+meanwhile (for example, after the machine slept) stops with `SUBMISSION_LOCKED` at its next
+write of `status.json`, before the create call and before each upload, so it never writes
+over the record of the call that took over. The lock is a best-effort guard kept by the
+client: a call can still stall between its last check and a send, so run one
+`resubmitFailed` at a time and keep the cache on a local disk.
 
 The cache holds residents' personal data and their documents, in plain files.
 Put it in a protected folder that only the service can read, and rotate it so

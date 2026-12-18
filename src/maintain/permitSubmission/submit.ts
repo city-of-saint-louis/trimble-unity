@@ -326,12 +326,25 @@ export function classifyFailure(error: unknown): 'failed' | 'unknown' {
 
 const hasBlockingIssue = (issues: SubmissionIssue[]): boolean => issues.some(item => item.severity === 'error')
 
+/**
+ * The lock check for each in-memory status file a call holds the lock for, registered by submitCase and
+ * resubmit as soon as they have it. Kept here rather than passed through every step, so that no save
+ * can skip it.
+ */
+const lockChecks = new WeakMap<SubmissionStatusFile, () => Promise<void>>()
+
+/**
+ * Saves the status. First checks that the call still holds the lock: a call that stalled and lost it
+ * rejects with SUBMISSION_LOCKED rather than write its stale copy over the record of the call that
+ * took over.
+ */
 async function saveStatus(
   folder: string,
   statusFile: SubmissionStatusFile,
   status: SubmissionStatusFile['status'],
   issues: SubmissionIssue[]
 ): Promise<void> {
+  await lockChecks.get(statusFile)?.()
   statusFile.status = status
   statusFile.issues = issues
   statusFile.updatedAt = new Date().toISOString()
@@ -1215,6 +1228,7 @@ export function createSubmissionService(transport: SubmissionTransport) {
     const lock = await acquireLock(folder)
     try {
       const { statusFile, documentSizes } = await writeSubmissionCache(folder, submissionId, submission, createdAt)
+      lockChecks.set(statusFile, lock.assertHeld)
       await runFromRules(refreshingLock(transport, lock), {
         folder,
         statusFile,
@@ -1298,6 +1312,7 @@ export function createSubmissionService(transport: SubmissionTransport) {
     try {
       // Read again under the lock: another call may have finished this submission meanwhile.
       const statusFile = await readStatusFile(folder, submissionId)
+      lockChecks.set(statusFile, lock.assertHeld)
       assertResubmittable(statusFile)
 
       if (statusFile.caObjectId !== null) {
