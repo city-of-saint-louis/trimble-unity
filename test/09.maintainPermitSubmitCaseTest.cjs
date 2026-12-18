@@ -887,6 +887,7 @@ describe('09 maintain permit submitCase', function () {
           expect(callsTo(readPath), readPath).to.have.length(1)
         }
         expect(callsTo(ADDRESS_READ_PATH)[0].data).to.deep.equal({ CaObjectId: 42 })
+        expect(callsTo(DETAIL_READ_PATH)[0].data).to.deep.equal({ CaObjectId: 42 })
         expect((await readStatus('rb-ok')).status).to.equal('complete')
       })
 

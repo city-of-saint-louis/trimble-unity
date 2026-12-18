@@ -63,7 +63,7 @@ const ADDRESS_READ_CALL = 'Pll/CaseAddress/ByCaObjectId'
 const PEOPLE_READ_CALL = 'Pll/CasePeople/ByCaObjectId'
 const DOCUMENTS_READ_CALL = 'Pll/CaseRelDocs/ByCaObjectId'
 const DETAIL_READ_CALL = 'Pll/CaseDataDetail/SearchObject'
-/** SearchObject ignores a case filter, so every row comes back; above this many the details are not verified. */
+/** Rows are filtered here too, in case SearchObject ignores its filter; above this many the details are not verified. */
 const DETAIL_READBACK_ROW_LIMIT = 5000
 const PREFERENCE_CALL = 'Ams/Designer/GlobalPreference'
 const TEMPLATE_DEFAULTS_CALL = 'permit.getTemplateDefaults'
@@ -643,11 +643,11 @@ async function documentsStep(transport: SubmissionTransport, folder: string, sta
 
 /**
  * The detail rows saved on one case, or null when they cannot be checked.
- * Kept in one place so the endpoint can change: SearchObject ignores its CaObjectId filter,
- * so all rows are read and filtered here.
+ * Kept in one place so the endpoint can change. SearchObject is sent the CaObjectId filter (a sandbox
+ * probe showed it is applied), and the rows are still filtered here in case a tenant ignores it.
  */
 async function readDetailRows(request: Request, caObjectId: number): Promise<any[] | null> {
-  const response = await request(DETAIL_READ_CALL, {})
+  const response = await request(DETAIL_READ_CALL, { CaObjectId: caObjectId })
   const rows: any[] = Array.isArray(response?.Value) ? response.Value : []
   if (rows.length > DETAIL_READBACK_ROW_LIMIT) {
     return null
