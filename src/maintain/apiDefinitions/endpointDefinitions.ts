@@ -16679,6 +16679,78 @@ export const API = {
 			 * @param {string} FlagDesc
 			 */
 			"Search": function(CaFlagId?: number, Flag?: string, FlagDesc?: string){return Endpoints.getEndpointObject("Search", "CaseFlags", service.Pll, {"CaFlagId": {name: "CaFlagId", type: "number", required: false, description: ""}, "Flag": {name: "Flag", type: "string", required: false, description: ""}, "FlagDesc": {name: "FlagDesc", type: "string", required: false, description: ""}}).run([CaFlagId, Flag, FlagDesc]) as Promise<Responses.SearchResponse>;},
+			/**
+			 * Search for Case Flags, returning the flags
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Searches case flags on every case and returns the flags, each with its CaObjectId and CaseNumber, where Search returns only CaFlagIds.
+			 *
+			 * **Key fields**
+			 *
+			 * - `Flag`: The flag kind's code, as a single string; an array makes the service answer HTTP 500.
+			 * - `FlagDesc`: Matches part of the flag kind's description.
+			 *
+			 * **Returns** The matching case flags. With no search field, every case flag on the tenant.
+			 * 
+			 * @param {number} CaFlagId
+			 * @param {string} Flag - The flag kind's code, as a single string; an array makes the service answer HTTP 500.
+			 * @param {string} FlagDesc - Matches part of the flag kind's description.
+			 * @returns The matching case flags. With no search field, every case flag on the tenant.
+			 */
+			"SearchObject": function(CaFlagId?: number, Flag?: string, FlagDesc?: string){return Endpoints.getEndpointObject("SearchObject", "CaseFlags", service.Pll, {"CaFlagId": {name: "CaFlagId", type: "number", required: false, description: ""}, "Flag": {name: "Flag", type: "string", required: false, description: ""}, "FlagDesc": {name: "FlagDesc", type: "string", required: false, description: ""}}).run([CaFlagId, Flag, FlagDesc]) as Promise<Responses.SearchObjectResponse>;},
+			/**
+			 * Update a Case Flag
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Edits a case flag in place; the flag keeps its CaFlagId. Fields left out keep their values, and so do fields sent as null, so Update cannot undo a completion. The Permit case screen saves flag edits with this call.
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaFlagId`: Required. The flag on the case, from CaseFlags/ByCaObjectId or the value CaseFlags/Add resolved with. An unknown ID is refused with 'Ca Flag Id is null.'
+			 * - `CompletedBy`: Employee SID of the person completing the flag. Send with DateCompleted to complete it.
+			 * - `DateCompleted`: When the flag was completed. A completed flag can no longer be deleted with CaseFlags/Delete.
+			 * - `Notes`: Replaces the flag's notes.
+			 * - `Severity`: A code from FlagSeverity/All; anything else is refused with 'Severity is invalid.'
+			 *
+			 * **Returns** The saved flag.
+			 * 
+			 * @param {number} CaFlagId - Required. The flag on the case, from CaseFlags/ByCaObjectId or the value CaseFlags/Add resolved with. An unknown ID is refused with 'Ca Flag Id is null.'
+			 * @param {number} CompletedBy - Employee SID of the person completing the flag. Send with DateCompleted to complete it.
+			 * @param {string} DateCompleted - When the flag was completed. A completed flag can no longer be deleted with CaseFlags/Delete.
+			 * @param {string} Notes - Replaces the flag's notes.
+			 * @param {string} Severity - A code from FlagSeverity/All; anything else is refused with 'Severity is invalid.'
+			 * @returns The saved flag.
+			 * @example Change a flag's notes, then complete it
+			 * ```ts
+			 * await tu.maintain.API.Pll.CaseFlags.Update(caFlagId, undefined, undefined, 'Owner contacted.')
+			 * const { Value: me } = await tu.maintain.employee.current()
+			 * await tu.maintain.API.Pll.CaseFlags.Update(caFlagId, me.EmployeeSid, new Date().toISOString())
+			 * ```
+			 */
+			"Update": function(CaFlagId: number, CompletedBy?: number, DateCompleted?: string, Notes?: string, Severity?: string){return Endpoints.getEndpointObject("Update", "CaseFlags", service.Pll, {"CaFlagId": {name: "CaFlagId", type: "number", required: true, description: ""}, "CompletedBy": {name: "CompletedBy", type: "number", required: false, description: ""}, "DateCompleted": {name: "DateCompleted", type: "string", required: false, description: ""}, "Notes": {name: "Notes", type: "string", required: false, description: ""}, "Severity": {name: "Severity", type: "string", required: false, description: ""}}).run([CaFlagId, CompletedBy, DateCompleted, Notes, Severity]) as Promise<Responses.UpdateResponse>;},
+			/**
+			 * Mark a Case Flag complete
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Completes a case flag. Prefer CaseFlags/Update with CompletedBy and DateCompleted: this call answers Status 0 even when CaFlagId is unknown, and its response echoes the inputs instead of the saved flag, so read the flag back to confirm.
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaFlagId`: Required. The flag on the case.
+			 * - `CompletedBy`: Employee SID of the person completing the flag.
+			 * - `DateCompleted`: When the flag was completed.
+			 *
+			 * **Returns** The inputs, echoed; other fields are null.
+			 * 
+			 * @param {number} CaFlagId - Required. The flag on the case.
+			 * @param {number} CompletedBy - Employee SID of the person completing the flag.
+			 * @param {string} DateCompleted - When the flag was completed.
+			 * @returns The inputs, echoed; other fields are null.
+			 */
+			"UpdateFlagToComplete": function(CaFlagId: number, CompletedBy?: number, DateCompleted?: string){return Endpoints.getEndpointObject("UpdateFlagToComplete", "CaseFlags", service.Pll, {"CaFlagId": {name: "CaFlagId", type: "number", required: true, description: ""}, "CompletedBy": {name: "CompletedBy", type: "number", required: false, description: ""}, "DateCompleted": {name: "DateCompleted", type: "string", required: false, description: ""}}).run([CaFlagId, CompletedBy, DateCompleted]) as Promise<Responses.UpdateFlagToCompleteResponse>;},
 		},
 		"CaseInspectionRequest": {			
 			/**
@@ -18227,6 +18299,39 @@ export const API = {
 			 * @param {number} FeeTypeId
 			 */
 			"Search": function(AccountCode?: string, FeeCode?: string, FeeDesc?: string, FeeSetupId?: number, FeeTypeId?: number){return Endpoints.getEndpointObject("Search", "FeeSetup", service.Pll, {"AccountCode": {name: "AccountCode", type: "string", required: false, description: ""}, "FeeCode": {name: "FeeCode", type: "string", required: false, description: ""}, "FeeDesc": {name: "FeeDesc", type: "string", required: false, description: ""}, "FeeSetupId": {name: "FeeSetupId", type: "number", required: false, description: ""}, "FeeTypeId": {name: "FeeTypeId", type: "number", required: false, description: ""}}).run([AccountCode, FeeCode, FeeDesc, FeeSetupId, FeeTypeId]) as Promise<Responses.SearchResponse>;},
+		},
+		"FlagSeverity": {			
+			/**
+			 * Get all flag severities
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * CaseFlags/Add and CaseFlags/Update refuse any Severity not in this list (Status 1, 'Severity is invalid.'). A flag may use any listed severity, not only its kind's default.
+			 *
+			 * **Returns** Every severity, each with the `Severity` code to send and its `SeverityDesc`.
+			 * 
+			 * @returns Every severity, each with the `Severity` code to send and its `SeverityDesc`.
+			 */
+			"All": function(){return Endpoints.getEndpointObject("All", "FlagSeverity", service.Pll, {}).run([]) as Promise<Responses.AllResponse>;},
+		},
+		"Flags": {			
+			/**
+			 * Get all flag kinds
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Flag kinds are set up in Permit's admin site; the API has no published way to create them. Use a kind's FlagId with CaseFlags/Add.
+			 *
+			 * **Returns** Every flag kind, each with its FlagId, Flag code, FlagDesc, default Severity and ExpiredFlag. Check `ExpiredFlag !== 'Y'` before using a kind; whether expired kinds are listed was not observed.
+			 * 
+			 * @returns Every flag kind, each with its FlagId, Flag code, FlagDesc, default Severity and ExpiredFlag. Check `ExpiredFlag !== 'Y'` before using a kind; whether expired kinds are listed was not observed.
+			 * @example Find a flag kind by code
+			 * ```ts
+			 * const { Value: kinds } = await tu.maintain.API.Pll.Flags.All()
+			 * const taxesDue = (kinds ?? []).find(kind => kind.Flag === 'TAXES_DUE' && kind.ExpiredFlag !== 'Y')
+			 * ```
+			 */
+			"All": function(){return Endpoints.getEndpointObject("All", "Flags", service.Pll, {}).run([]) as Promise<Responses.AllResponse>;},
 		},
 		"GeneralComments": {			
 			/**

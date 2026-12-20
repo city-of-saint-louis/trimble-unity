@@ -721,6 +721,45 @@ const { Value: codes } = await tu.maintain.API.Ams.Designer.CodeDescriptions('WO
 A code type can be defined with no codes yet. `tu.maintain.API.Ams.Codes.All()`
 returns every code description with its `CodeType`.
 
+#### Case flags (PLL)
+
+Trimble's published contracts let you add, read and delete case flags but not
+list flag kinds or severities, edit a flag, or complete one. The Permit web app
+does all of these with endpoints Trimble has not published, and the wrapper
+exposes them on `tu.maintain.API` like any other method:
+
+| Method | Does |
+| --- | --- |
+| `Pll.Flags.All()` | Lists the flag kinds set up in Permit, with each kind's `FlagId` and default `Severity` |
+| `Pll.FlagSeverity.All()` | Lists the severity codes a flag may use |
+| `Pll.CaseFlags.Update(CaFlagId, CompletedBy?, DateCompleted?, Notes?, Severity?)` | Edits or completes a flag in place, keeping its `CaFlagId` |
+| `Pll.CaseFlags.UpdateFlagToComplete(CaFlagId, CompletedBy?, DateCompleted?)` | Completes a flag |
+| `Pll.CaseFlags.SearchObject(CaFlagId?, Flag?, FlagDesc?)` | Like `Search`, but returns the flags rather than their IDs |
+
+```js
+const { Value: kinds } = await tu.maintain.API.Pll.Flags.All()
+const taxesDue = kinds.find(kind => kind.Flag === 'TAXES_DUE')
+
+const { Value: me } = await tu.maintain.employee.current()
+const { Value: flag } = await tu.maintain.API.Pll.CaseFlags.Add(
+  me.EmployeeSid, caObjectId, new Date().toISOString(), taxesDue.FlagId, taxesDue.Severity
+)
+await tu.maintain.API.Pll.CaseFlags.Update(flag.CaFlagId, undefined, undefined, 'Owner contacted.')
+await tu.maintain.API.Pll.CaseFlags.Update(flag.CaFlagId, me.EmployeeSid, new Date().toISOString())
+```
+
+Their contracts were written by this project from the web app's calls and from
+tests against the City sandbox, so Trimble may change them without notice. Things
+the sandbox showed:
+
+- `Add` and `Update` refuse a `Severity` not listed by `FlagSeverity.All()`.
+- A completed flag cannot be removed with `CaseFlags.Delete` (`Completed Record:
+  cannot be deleted`); `DeleteByCaObjectId` still removes it.
+- `Update` ignores inputs sent as `null`, so it cannot undo a completion.
+- `UpdateFlagToComplete` answers Status 0 for a `CaFlagId` that does not exist, and
+  its response echoes the inputs rather than the saved flag. Prefer `Update`.
+- `SearchObject` takes `Flag` as one string; an array makes the service answer HTTP 500.
+
 ---
 
 ## Error handling
@@ -806,8 +845,10 @@ a local stub server, so they run without credentials. When Trimble publishes a n
 version, refresh the snapshot from the docs page named in its `info.x-source` field and
 re-run `npm test` to see what changed.
 
-`test/contracts/maintain/` holds one snapshot per Trimble controller. Every operation in
-those snapshots is covered automatically:
+`test/contracts/maintain/` holds one snapshot per Trimble controller, plus
+`*.observed.openapi.json` files this project wrote for endpoints Trimble has not
+published (their `info.x-source` is `observed`). `contracts:fetch` never overwrites the
+observed files. Every operation in those snapshots is covered automatically:
 
 - `test/03.maintainContractHarnessTest.cjs` (offline) checks that the operation is exposed
   on `tu.maintain.API`, that its parameters match the contract, that its request body

@@ -98,5 +98,80 @@
         ]
       }
     ]
+  },
+  "/Pll/Flags/All": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Flag kinds are set up in Permit's admin site; the API has no published way to create them. Use a kind's FlagId with CaseFlags/Add."
+    ],
+    "returns": "Every flag kind, each with its FlagId, Flag code, FlagDesc, default Severity and ExpiredFlag. Check `ExpiredFlag !== 'Y'` before using a kind; whether expired kinds are listed was not observed.",
+    "examples": [
+      {
+        "title": "Find a flag kind by code",
+        "code": [
+          "const { Value: kinds } = await tu.maintain.API.Pll.Flags.All()",
+          "const taxesDue = (kinds ?? []).find(kind => kind.Flag === 'TAXES_DUE' && kind.ExpiredFlag !== 'Y')"
+        ]
+      }
+    ]
+  },
+  "/Pll/FlagSeverity/All": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "CaseFlags/Add and CaseFlags/Update refuse any Severity not in this list (Status 1, 'Severity is invalid.'). A flag may use any listed severity, not only its kind's default."
+    ],
+    "returns": "Every severity, each with the `Severity` code to send and its `SeverityDesc`."
+  },
+  "/Pll/CaseFlags/SearchObject": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Searches case flags on every case and returns the flags, each with its CaObjectId and CaseNumber, where Search returns only CaFlagIds."
+    ],
+    "params": {
+      "Flag": "The flag kind's code, as a single string; an array makes the service answer HTTP 500.",
+      "FlagDesc": "Matches part of the flag kind's description."
+    },
+    "returns": "The matching case flags. With no search field, every case flag on the tenant."
+  },
+  "/Pll/CaseFlags/Update": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Edits a case flag in place; the flag keeps its CaFlagId. Fields left out keep their values, and so do fields sent as null, so Update cannot undo a completion. The Permit case screen saves flag edits with this call."
+    ],
+    "params": {
+      "CaFlagId": "Required. The flag on the case, from CaseFlags/ByCaObjectId or the value CaseFlags/Add resolved with. An unknown ID is refused with 'Ca Flag Id is null.'",
+      "CompletedBy": "Employee SID of the person completing the flag. Send with DateCompleted to complete it.",
+      "DateCompleted": "When the flag was completed. A completed flag can no longer be deleted with CaseFlags/Delete.",
+      "Notes": "Replaces the flag's notes.",
+      "Severity": "A code from FlagSeverity/All; anything else is refused with 'Severity is invalid.'"
+    },
+    "returns": "The saved flag.",
+    "examples": [
+      {
+        "title": "Change a flag's notes, then complete it",
+        "code": [
+          "await tu.maintain.API.Pll.CaseFlags.Update(caFlagId, undefined, undefined, 'Owner contacted.')",
+          "const { Value: me } = await tu.maintain.employee.current()",
+          "await tu.maintain.API.Pll.CaseFlags.Update(caFlagId, me.EmployeeSid, new Date().toISOString())"
+        ]
+      }
+    ]
+  },
+  "/Pll/CaseFlags/UpdateFlagToComplete": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Completes a case flag. Prefer CaseFlags/Update with CompletedBy and DateCompleted: this call answers Status 0 even when CaFlagId is unknown, and its response echoes the inputs instead of the saved flag, so read the flag back to confirm."
+    ],
+    "params": {
+      "CaFlagId": "Required. The flag on the case.",
+      "CompletedBy": "Employee SID of the person completing the flag.",
+      "DateCompleted": "When the flag was completed."
+    },
+    "returns": "The inputs, echoed; other fields are null."
   }
 }

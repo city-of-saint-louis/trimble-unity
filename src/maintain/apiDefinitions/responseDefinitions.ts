@@ -659,6 +659,30 @@ export type AllResponse =
 {
 	Value: [Types.TenderTypeItem] | null
 }
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: [Types.FlagSeverityItem] | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: [Types.FlagsItem] | null
+}
 export type AllCCTVCodeDescScoreResponse =
 {
 	Status: number
@@ -2246,6 +2270,18 @@ export type UpdateResponse =
 &
 {
 	Value: Types.ZipItem | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: Types.CaFlagsItem | null
 }
 export type CurrentResponse =
 {
@@ -8230,6 +8266,18 @@ export type SearchObjectResponse =
 &
 {
 	Value: [Types.ContractorTypeItem] | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: [Types.CaFlagsItem] | null
 }
 export type ShopsResponse =
 {
@@ -14654,4 +14702,16 @@ export type TemplatePrioritiesResponse =
 &
 {
 	Value: Types.TemplatePriorityGroupsById | null
+}
+export type UpdateFlagToCompleteResponse =
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: Types.CaFlagsItem | null
 }

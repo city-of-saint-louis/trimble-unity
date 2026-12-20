@@ -210,6 +210,9 @@ const OUTCOMES = {
   'CaseFlags/Delete': serverError(),
   'CaseFlags/DeleteByCaObjectId': accepted(),
   'CaseFlags/Search': accepted(),
+  'CaseFlags/SearchObject': listed(),
+  'CaseFlags/Update': refused('Ca Flag Id is null.'),
+  'CaseFlags/UpdateFlagToComplete': accepted(),
 
   // CaseInspectionRequest
   'CaseInspectionRequest/Add': refused('String or binary data would be truncated in table \'CLIENT_InstanceName.AZTECA.CA_INSPECTION'),
@@ -413,6 +416,12 @@ const OUTCOMES = {
   // FeeSetup
   'FeeSetup/All': accepted(),
   'FeeSetup/Search': listed(),
+
+  // FlagSeverity (observed contract)
+  'FlagSeverity/All': listed(),
+
+  // Flags (observed contract)
+  'Flags/All': listed(),
 
   // GeneralComments
   'GeneralComments/Add': refused('String or binary data would be truncated in column \'COMMENT_CODE\''),
