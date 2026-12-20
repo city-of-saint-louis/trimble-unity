@@ -15957,13 +15957,73 @@ export const API = {
 		},
 		"CaseCondition": {			
 			/**
+			 * Delete a Case Condition
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Deletes one condition. CaseCondition/DeleteByCaObjectId deletes every condition on the case.
+			 *
+			 * A completed condition is refused with 'Completed Record: cannot be deleted'.
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaConditionId`: Required. An unknown ID gets HTTP 500.
+			 *
+			 * **Returns** The deleted condition.
+			 * 
+			 * @param {number} CaConditionId - Required. An unknown ID gets HTTP 500.
+			 * @returns The deleted condition.
+			 */
+			"Delete": function(CaConditionId: number){return Endpoints.getEndpointObject("Delete", "CaseCondition", service.Pll, {"CaConditionId": {name: "CaConditionId", type: "number", required: true, description: ""}}).run([CaConditionId]) as Promise<Responses.DeleteResponse>;},
+			/**
+			 * Update a Case Condition
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Changes a case condition in place. The condition keeps its CaConditionId, and fields left out keep their values.
+			 *
+			 * Send CompletedBy and DateCompleted to complete the condition. A completed condition can no longer be deleted with CaseCondition/Delete.
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaConditionId`: Required. An unknown ID is refused with 'Applied By is null.'
+			 *
+			 * **Returns** The saved condition.
+			 * 
+			 * @param {number} CaConditionId - Required. An unknown ID is refused with 'Applied By is null.'
+			 * @param {number} CompletedBy
+			 * @param {string} DateCompleted
+			 * @param {string} DefaultText
+			 * @param {number} DisciplineId
+			 * @param {string} Notes
+			 * @param {string} PrePostExistFlag
+			 * @param {number} TaskId
+			 * @returns The saved condition.
+			 * @example Complete a condition
+			 * ```ts
+			 * const { Value: me } = await tu.maintain.employee.current()
+			 * await tu.maintain.API.Pll.CaseCondition.Update(caConditionId, me.EmployeeSid, new Date().toISOString())
+			 * ```
+			 */
+			"Update": function(CaConditionId: number, CompletedBy?: number, DateCompleted?: string, DefaultText?: string, DisciplineId?: number, Notes?: string, PrePostExistFlag?: string, TaskId?: number){return Endpoints.getEndpointObject("Update", "CaseCondition", service.Pll, {"CaConditionId": {name: "CaConditionId", type: "number", required: true, description: ""}, "CompletedBy": {name: "CompletedBy", type: "number", required: false, description: ""}, "DateCompleted": {name: "DateCompleted", type: "string", required: false, description: ""}, "DefaultText": {name: "DefaultText", type: "string", required: false, description: ""}, "DisciplineId": {name: "DisciplineId", type: "number", required: false, description: ""}, "Notes": {name: "Notes", type: "string", required: false, description: ""}, "PrePostExistFlag": {name: "PrePostExistFlag", type: "string", required: false, description: ""}, "TaskId": {name: "TaskId", type: "number", required: false, description: ""}}).run([CaConditionId, CompletedBy, DateCompleted, DefaultText, DisciplineId, Notes, PrePostExistFlag, TaskId]) as Promise<Responses.UpdateResponse>;},
+			/**
 			 * Add Case Condition
 			 * 
+			 * A case can hold each condition kind only once. Adding a ConditionId the case already has is refused with a raw database message about the unique index IX_CA_OBJECT_ID_CONDITION_ID, so check CaseCondition/ByCaObjectId first.
+			 *
+			 * Edit or delete one condition with CaseCondition/Update and CaseCondition/Delete.
+			 *
+			 * **Key fields**
+			 *
+			 * - `ConditionId`: From Conditions/All. An unknown one is refused with 'Condition Id is invalid'.
+			 * - `AppliedBy`: Defaults to the caller.
+			 * - `DateApplied`: Defaults to now.
+			 * 
 			 * @param {number} CaObjectId
-			 * @param {number} ConditionId
-			 * @param {number} AppliedBy
+			 * @param {number} ConditionId - From Conditions/All. An unknown one is refused with 'Condition Id is invalid'.
+			 * @param {number} AppliedBy - Defaults to the caller.
 			 * @param {number} CompletedBy
-			 * @param {string} DateApplied
+			 * @param {string} DateApplied - Defaults to now.
 			 * @param {string} DateCompleted
 			 * @param {string} DefaultText
 			 * @param {number} DisciplineId
@@ -15980,6 +16040,8 @@ export const API = {
 			"ByCaObjectId": function(CaObjectId: number){return Endpoints.getEndpointObject("ByCaObjectId", "CaseCondition", service.Pll, {"CaObjectId": {name: "CaObjectId", type: "number", required: true, description: ""}}).run([CaObjectId]) as Promise<Responses.ByCaObjectIdResponse>;},
 			/**
 			 * Delete Case Conditions by Case ObjectId
+			 * 
+			 * Deletes every condition on the case. To delete one, use CaseCondition/Delete.
 			 * 
 			 * @param {number} CaObjectId
 			 */
@@ -16804,12 +16866,41 @@ export const API = {
 		},
 		"CaseInstReleases": {			
 			/**
+			 * Search for Case Instrument Releases, returning the releases
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Returns the matching releases, each with its instrument's Amount and InstType and its case. With no search field it lists every release in the tenant.
+			 *
+			 * **Returns** The matching releases, or **null rather than an empty array** when nothing matches.
+			 * 
+			 * @param {number} AmountReleased
+			 * @param {number} CaInstReleasesId
+			 * @param {number} CaInstrumentId
+			 * @param {string} CommentText
+			 * @param {number} PercentReleased
+			 * @param {number} ReleasedBy
+			 * @returns The matching releases, or **null rather than an empty array** when nothing matches.
+			 * @example List an instrument's releases
+			 * ```ts
+			 * const { Value } = await tu.maintain.API.Pll.CaseInstReleases.SearchObject(undefined, undefined, caInstrumentId)
+			 * const releases = Value ?? []
+			 * ```
+			 */
+			"SearchObject": function(AmountReleased?: number, CaInstReleasesId?: number, CaInstrumentId?: number, CommentText?: string, PercentReleased?: number, ReleasedBy?: number){return Endpoints.getEndpointObject("SearchObject", "CaseInstReleases", service.Pll, {"AmountReleased": {name: "AmountReleased", type: "number", required: false, description: ""}, "CaInstReleasesId": {name: "CaInstReleasesId", type: "number", required: false, description: ""}, "CaInstrumentId": {name: "CaInstrumentId", type: "number", required: false, description: ""}, "CommentText": {name: "CommentText", type: "string", required: false, description: ""}, "PercentReleased": {name: "PercentReleased", type: "number", required: false, description: ""}, "ReleasedBy": {name: "ReleasedBy", type: "number", required: false, description: ""}}).run([AmountReleased, CaInstReleasesId, CaInstrumentId, CommentText, PercentReleased, ReleasedBy]) as Promise<Responses.SearchObjectResponse>;},
+			/**
 			 * Add Case Instrument Release
+			 * 
+			 * Each release adds to the instrument's AmountReleased. A release that would take the total past the instrument's Amount is refused with 'Total Amount Released Exceeds the Amount.'
+			 *
+			 * **Key fields**
+			 *
+			 * - `PercentReleased`: Required by the contract but ignored: Permit works the percentage out from AmountReleased and the instrument's Amount.
 			 * 
 			 * @param {number} AmountReleased
 			 * @param {number} CaInstrumentId
 			 * @param {string} DateReleased
-			 * @param {number} PercentReleased
+			 * @param {number} PercentReleased - Required by the contract but ignored: Permit works the percentage out from AmountReleased and the instrument's Amount.
 			 * @param {number} ReleasedBy
 			 * @param {string} CommentText
 			 */
@@ -16834,12 +16925,57 @@ export const API = {
 		},
 		"CaseInstrument": {			
 			/**
+			 * Update a Case Instrument
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Changes a case instrument in place. The instrument keeps its CaInstrumentId, and fields left out keep their values.
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaInstrumentId`: Required. An unknown ID is refused with 'Case Number is null.'
+			 * - `InstTypeId`: From InstrumentType/All.
+			 *
+			 * **Returns** The saved instrument.
+			 * 
+			 * @param {number} CaInstrumentId - Required. An unknown ID is refused with 'Case Number is null.'
+			 * @param {number} Amount
+			 * @param {string} DateExpire
+			 * @param {number} InstTypeId - From InstrumentType/All.
+			 * @param {string} AddressLine1
+			 * @param {string} AddressLine2
+			 * @param {string} CityName
+			 * @param {string} CommentText
+			 * @param {string} Company
+			 * @param {string} ContactEmail
+			 * @param {string} ContactName
+			 * @param {string} ContactPhone
+			 * @param {string} CountryCode
+			 * @param {string} EffectiveDate
+			 * @param {string} IssueDate
+			 * @param {string} SerialNumber
+			 * @param {string} StateCode
+			 * @param {string} ZipCode
+			 * @returns The saved instrument.
+			 * @example Change an instrument's amount
+			 * ```ts
+			 * await tu.maintain.API.Pll.CaseInstrument.Update(caInstrumentId, 1500)
+			 * ```
+			 */
+			"Update": function(CaInstrumentId: number, Amount?: number, DateExpire?: string, InstTypeId?: number, AddressLine1?: string, AddressLine2?: string, CityName?: string, CommentText?: string, Company?: string, ContactEmail?: string, ContactName?: string, ContactPhone?: string, CountryCode?: string, EffectiveDate?: string, IssueDate?: string, SerialNumber?: string, StateCode?: string, ZipCode?: string){return Endpoints.getEndpointObject("Update", "CaseInstrument", service.Pll, {"CaInstrumentId": {name: "CaInstrumentId", type: "number", required: true, description: ""}, "Amount": {name: "Amount", type: "number", required: false, description: ""}, "DateExpire": {name: "DateExpire", type: "string", required: false, description: ""}, "InstTypeId": {name: "InstTypeId", type: "number", required: false, description: ""}, "AddressLine1": {name: "AddressLine1", type: "string", required: false, description: ""}, "AddressLine2": {name: "AddressLine2", type: "string", required: false, description: ""}, "CityName": {name: "CityName", type: "string", required: false, description: ""}, "CommentText": {name: "CommentText", type: "string", required: false, description: ""}, "Company": {name: "Company", type: "string", required: false, description: ""}, "ContactEmail": {name: "ContactEmail", type: "string", required: false, description: ""}, "ContactName": {name: "ContactName", type: "string", required: false, description: ""}, "ContactPhone": {name: "ContactPhone", type: "string", required: false, description: ""}, "CountryCode": {name: "CountryCode", type: "string", required: false, description: ""}, "EffectiveDate": {name: "EffectiveDate", type: "string", required: false, description: ""}, "IssueDate": {name: "IssueDate", type: "string", required: false, description: ""}, "SerialNumber": {name: "SerialNumber", type: "string", required: false, description: ""}, "StateCode": {name: "StateCode", type: "string", required: false, description: ""}, "ZipCode": {name: "ZipCode", type: "string", required: false, description: ""}}).run([CaInstrumentId, Amount, DateExpire, InstTypeId, AddressLine1, AddressLine2, CityName, CommentText, Company, ContactEmail, ContactName, ContactPhone, CountryCode, EffectiveDate, IssueDate, SerialNumber, StateCode, ZipCode]) as Promise<Responses.UpdateResponse>;},
+			/**
 			 * Add Case Instrument
+			 * 
+			 * A DateExpire in the past is accepted.
+			 *
+			 * **Key fields**
+			 *
+			 * - `InstTypeId`: From InstrumentType/All. An unknown one is refused with 'Inst Type Id is Invalid'.
 			 * 
 			 * @param {number} Amount
 			 * @param {number} CaObjectId
 			 * @param {string} DateExpire
-			 * @param {number} InstTypeId
+			 * @param {number} InstTypeId - From InstrumentType/All. An unknown one is refused with 'Inst Type Id is Invalid'.
 			 * @param {string} AddressLine1
 			 * @param {string} AddressLine2
 			 * @param {string} CityName
@@ -16865,7 +17001,15 @@ export const API = {
 			/**
 			 * Delete a Case Instrument by Id
 			 * 
+			 * An instrument with releases is refused with a foreign-key error. Delete its releases first with CaseInstReleases/Delete.
+			 * 
 			 * @param {number} CaInstrumentId
+			 * @example Delete an instrument and its releases
+			 * ```ts
+			 * const { Value } = await tu.maintain.API.Pll.CaseInstReleases.Search(undefined, undefined, caInstrumentId)
+			 * for (const caInstReleasesId of Value ?? []) await tu.maintain.API.Pll.CaseInstReleases.Delete(caInstReleasesId)
+			 * await tu.maintain.API.Pll.CaseInstrument.Delete(caInstrumentId)
+			 * ```
 			 */
 			"Delete": function(CaInstrumentId: number){return Endpoints.getEndpointObject("Delete", "CaseInstrument", service.Pll, {"CaInstrumentId": {name: "CaInstrumentId", type: "number", required: true, description: ""}}).run([CaInstrumentId]) as Promise<Responses.DeleteResponse>;},
 			/**
@@ -16961,12 +17105,38 @@ export const API = {
 		},
 		"CaseNotes": {			
 			/**
+			 * Update a Case Note
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Changes a case note in place. The note keeps its CaNotesId. The Permit case screen sends all three fields.
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaNotesId`: Required. An unknown ID is refused with 'Case Type could not be identified.'
+			 * - `printOnCase`: 'Y' to print the note on the case, 'N' not to.
+			 *
+			 * **Returns** The saved note.
+			 * 
+			 * @param {number} CaNotesId - Required. An unknown ID is refused with 'Case Type could not be identified.'
+			 * @param {string} Notes
+			 * @param {string} printOnCase - 'Y' to print the note on the case, 'N' not to.
+			 * @returns The saved note.
+			 */
+			"Update": function(CaNotesId: number, Notes?: string, printOnCase?: string){return Endpoints.getEndpointObject("Update", "CaseNotes", service.Pll, {"CaNotesId": {name: "CaNotesId", type: "number", required: true, description: ""}, "Notes": {name: "Notes", type: "string", required: false, description: ""}, "printOnCase": {name: "printOnCase", type: "string", required: false, description: ""}}).run([CaNotesId, Notes, printOnCase]) as Promise<Responses.UpdateResponse>;},
+			/**
 			 * Add Case Note
+			 * 
+			 *
+			 * **Key fields**
+			 *
+			 * - `CommentId`: A predefined comment's ID. An unknown one is refused with 'Comment Id is Invalid'.
+			 * - `printOnCase`: 'Y' to print the note on the case, 'N' not to.
 			 * 
 			 * @param {number} CaObjectId
 			 * @param {string} Notes
-			 * @param {number} CommentId
-			 * @param {string} printOnCase
+			 * @param {number} CommentId - A predefined comment's ID. An unknown one is refused with 'Comment Id is Invalid'.
+			 * @param {string} printOnCase - 'Y' to print the note on the case, 'N' not to.
 			 */
 			"Add": function(CaObjectId: number, Notes: string, CommentId?: number, printOnCase?: string){return Endpoints.getEndpointObject("Add", "CaseNotes", service.Pll, {"CaObjectId": {name: "CaObjectId", type: "number", required: true, description: ""}, "Notes": {name: "Notes", type: "string", required: true, description: ""}, "CommentId": {name: "CommentId", type: "number", required: false, description: ""}, "printOnCase": {name: "printOnCase", type: "string", required: false, description: ""}}).run([CaObjectId, Notes, CommentId, printOnCase]) as Promise<Responses.AddResponse>;},
 			/**
@@ -17165,10 +17335,17 @@ export const API = {
 			/**
 			 * Add for CaseObjectCommentsService
 			 * 
+			 * The CaObjectCommentId in the result is the CommentId that CaseObjectComments/ByCaObjectId reads back. tu.maintain.comment.add is a simpler way to comment on a case.
+			 *
+			 * **Key fields**
+			 *
+			 * - `PAVisibleFlag`: 'Y' shows the comment to the public, 'N' keeps it internal.
+			 * - `ParentCommentId`: Makes the comment a reply. A comment with replies can't be deleted until its replies are.
+			 * 
 			 * @param {number} CaObjectId
 			 * @param {string} CommentText
-			 * @param {number} ParentCommentId
-			 * @param {string} PAVisibleFlag
+			 * @param {number} ParentCommentId - Makes the comment a reply. A comment with replies can't be deleted until its replies are.
+			 * @param {string} PAVisibleFlag - 'Y' shows the comment to the public, 'N' keeps it internal.
 			 */
 			"Add": function(CaObjectId: number, CommentText: string, ParentCommentId?: number, PAVisibleFlag?: string){return Endpoints.getEndpointObject("Add", "CaseObjectComments", service.Pll, {"CaObjectId": {name: "CaObjectId", type: "number", required: true, description: ""}, "CommentText": {name: "CommentText", type: "string", required: true, description: ""}, "ParentCommentId": {name: "ParentCommentId", type: "number", required: false, description: ""}, "PAVisibleFlag": {name: "PAVisibleFlag", type: "string", required: false, description: ""}}).run([CaObjectId, CommentText, ParentCommentId, PAVisibleFlag]) as Promise<Responses.AddResponse>;},
 			/**
@@ -17186,15 +17363,34 @@ export const API = {
 			/**
 			 * Delete Case Object comments
 			 * 
+			 * A comment with replies is refused (ErrorMessages ['CommentHasReplies']), even when its replies are in the same call. Delete the replies in one call, then the parent in another.
+			 *
+			 * Answers Status 0 for unknown IDs.
+			 * 
 			 * @param {[number]} CaObjectCommentIds
+			 * @example Delete a comment and its replies
+			 * ```ts
+			 * await tu.maintain.API.Pll.CaseObjectComments.Delete(replyIds)
+			 * await tu.maintain.API.Pll.CaseObjectComments.Delete([parentId])
+			 * ```
 			 */
 			"Delete": function(CaObjectCommentIds?: [number]){return Endpoints.getEndpointObject("Delete", "CaseObjectComments", service.Pll, {"CaObjectCommentIds": {name: "CaObjectCommentIds", type: "[number]", required: false, description: ""}}).run([CaObjectCommentIds]) as Promise<Responses.DeleteResponse>;},
 			/**
 			 * 
 			 * 
-			 * @param {number} CaObjectCommentId
-			 * @param {string} Commenttext
-			 * @param {string} PAVisibleFlag
+			 * Send PAVisibleFlag every time. Leaving it out is refused with a database error, because the PA_VISIBLE_FLAG column does not allow nulls.
+			 *
+			 * Answers Status 0 for an unknown CaObjectCommentId.
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaObjectCommentId`: The CommentId read back by CaseObjectComments/ByCaObjectId.
+			 * - `Commenttext`: The new text. Lower-case t, as the service spells it.
+			 * - `PAVisibleFlag`: Required in practice: 'Y' for public, 'N' for internal.
+			 * 
+			 * @param {number} CaObjectCommentId - The CommentId read back by CaseObjectComments/ByCaObjectId.
+			 * @param {string} Commenttext - The new text. Lower-case t, as the service spells it.
+			 * @param {string} PAVisibleFlag - Required in practice: 'Y' for public, 'N' for internal.
 			 */
 			"Update": function(CaObjectCommentId?: number, Commenttext?: string, PAVisibleFlag?: string){return Endpoints.getEndpointObject("Update", "CaseObjectComments", service.Pll, {"CaObjectCommentId": {name: "CaObjectCommentId", type: "number", required: false, description: ""}, "Commenttext": {name: "Commenttext", type: "string", required: false, description: ""}, "PAVisibleFlag": {name: "PAVisibleFlag", type: "string", required: false, description: ""}}).run([CaObjectCommentId, Commenttext, PAVisibleFlag]) as Promise<Responses.UpdateResponse>;},
 		},
@@ -17349,17 +17545,33 @@ export const API = {
 		},
 		"CasePeople": {			
 			/**
-			 * Add Case People
+			 * Update a Case Person
 			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Replaces a case person's details. The person keeps its CaPeopleId and its roles; change roles with CasePeople/UpdateRoles. The Permit case screen saves person edits with this call.
+			 *
+			 * **Every field left out is cleared**, including Name and the address. To change one field, read the person and send every field back.
+			 *
+			 * Use the field names CasePeople/Add takes, City and Company. CasePeople/ByCaObjectId reads them back as CityName and CompanyName, and the service ignores those names, so sending a record exactly as it was read clears the city and company.
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaPeopleId`: Required. The person on the case, from CasePeople/ByCaObjectId or CasePeople/Add. An unknown ID gets HTTP 500.
+			 * - `City`: Read back as CityName.
+			 * - `Company`: Read back as CompanyName.
+			 *
+			 * **Returns** The saved person.
+			 * 
+			 * @param {number} CaPeopleId - Required. The person on the case, from CasePeople/ByCaObjectId or CasePeople/Add. An unknown ID gets HTTP 500.
 			 * @param {number} CaObjectId
 			 * @param {string} Name
 			 * @param {string} AddressLine1
 			 * @param {string} AddressLine2
 			 * @param {string} AddressLine3
-			 * @param {boolean} AddToPeople
-			 * @param {string} City
+			 * @param {string} City - Read back as CityName.
 			 * @param {string} CommentText
-			 * @param {string} Company
+			 * @param {string} Company - Read back as CompanyName.
 			 * @param {string} CountryCode
 			 * @param {string} Email
 			 * @param {string} FaxNumber
@@ -17368,7 +17580,78 @@ export const API = {
 			 * @param {string} PhoneMobile
 			 * @param {string} PhoneWork
 			 * @param {string} PhoneWorkExt
-			 * @param {[number]} RoleIds
+			 * @param {string} StateCode
+			 * @param {string} WebSiteUrl
+			 * @param {string} ZipCode
+			 * @returns The saved person.
+			 * @example Change a person's work phone and keep everything else
+			 * ```ts
+			 * const { Value: people } = await tu.maintain.API.Pll.CasePeople.ByCaObjectId(caObjectId)
+			 * const p = people.find(person => person.CaPeopleId === caPeopleId)
+			 * // Every field left out is cleared. City and Company take the CityName and CompanyName read back.
+			 * await tu.maintain.API.Pll.CasePeople.Update(p.CaPeopleId, p.CaObjectId, p.Name, p.AddressLine1, p.AddressLine2, p.AddressLine3,
+			 *   p.CityName, p.CommentText, p.CompanyName, p.CountryCode, p.Email, p.FaxNumber, p.PeopleId, p.PhoneHome, p.PhoneMobile,
+			 *   '314-555-0100', p.PhoneWorkExt, p.StateCode, p.WebSiteUrl, p.ZipCode)
+			 * ```
+			 */
+			"Update": function(CaPeopleId: number, CaObjectId?: number, Name?: string, AddressLine1?: string, AddressLine2?: string, AddressLine3?: string, City?: string, CommentText?: string, Company?: string, CountryCode?: string, Email?: string, FaxNumber?: string, PeopleId?: number, PhoneHome?: string, PhoneMobile?: string, PhoneWork?: string, PhoneWorkExt?: string, StateCode?: string, WebSiteUrl?: string, ZipCode?: string){return Endpoints.getEndpointObject("Update", "CasePeople", service.Pll, {"CaPeopleId": {name: "CaPeopleId", type: "number", required: true, description: ""}, "CaObjectId": {name: "CaObjectId", type: "number", required: false, description: ""}, "Name": {name: "Name", type: "string", required: false, description: ""}, "AddressLine1": {name: "AddressLine1", type: "string", required: false, description: ""}, "AddressLine2": {name: "AddressLine2", type: "string", required: false, description: ""}, "AddressLine3": {name: "AddressLine3", type: "string", required: false, description: ""}, "City": {name: "City", type: "string", required: false, description: ""}, "CommentText": {name: "CommentText", type: "string", required: false, description: ""}, "Company": {name: "Company", type: "string", required: false, description: ""}, "CountryCode": {name: "CountryCode", type: "string", required: false, description: ""}, "Email": {name: "Email", type: "string", required: false, description: ""}, "FaxNumber": {name: "FaxNumber", type: "string", required: false, description: ""}, "PeopleId": {name: "PeopleId", type: "number", required: false, description: ""}, "PhoneHome": {name: "PhoneHome", type: "string", required: false, description: ""}, "PhoneMobile": {name: "PhoneMobile", type: "string", required: false, description: ""}, "PhoneWork": {name: "PhoneWork", type: "string", required: false, description: ""}, "PhoneWorkExt": {name: "PhoneWorkExt", type: "string", required: false, description: ""}, "StateCode": {name: "StateCode", type: "string", required: false, description: ""}, "WebSiteUrl": {name: "WebSiteUrl", type: "string", required: false, description: ""}, "ZipCode": {name: "ZipCode", type: "string", required: false, description: ""}}).run([CaPeopleId, CaObjectId, Name, AddressLine1, AddressLine2, AddressLine3, City, CommentText, Company, CountryCode, Email, FaxNumber, PeopleId, PhoneHome, PhoneMobile, PhoneWork, PhoneWorkExt, StateCode, WebSiteUrl, ZipCode]) as Promise<Responses.UpdateResponse>;},
+			/**
+			 * Replace a Case Person's roles
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Sets the person's roles to exactly the RoleIds given. Roles not listed are removed, and an empty list removes them all.
+			 *
+			 * An unknown RoleId is saved anyway, as a role with no RoleCode. Look IDs up with PeopleRole/All first.
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaPeopleId`: Required. The person on the case. An unknown ID gets HTTP 500.
+			 * - `RoleIds`: Required. Every role the person should have afterwards.
+			 *
+			 * **Returns** The person's roles after the change.
+			 * 
+			 * @param {number} CaPeopleId - Required. The person on the case. An unknown ID gets HTTP 500.
+			 * @param {[number]} RoleIds - Required. Every role the person should have afterwards.
+			 * @returns The person's roles after the change.
+			 * @example Add a role and keep the existing ones
+			 * ```ts
+			 * const roleIds = (person.Roles ?? []).map(role => role.RoleId)
+			 * await tu.maintain.API.Pll.CasePeople.UpdateRoles(person.CaPeopleId, [...roleIds, newRoleId])
+			 * ```
+			 */
+			"UpdateRoles": function(CaPeopleId: number, RoleIds: [number]){return Endpoints.getEndpointObject("UpdateRoles", "CasePeople", service.Pll, {"CaPeopleId": {name: "CaPeopleId", type: "number", required: true, description: ""}, "RoleIds": {name: "RoleIds", type: "[number]", required: true, description: ""}}).run([CaPeopleId, RoleIds]) as Promise<Responses.UpdateRolesResponse>;},
+			/**
+			 * Add Case People
+			 * 
+			 * An unknown RoleId is not refused: the person is saved with a role that has no RoleCode. Look role IDs up with PeopleRole/All first.
+			 *
+			 * In the City sandbox, AddToPeople: true did not create a people-directory record (PeopleId stayed null).
+			 *
+			 * **Key fields**
+			 *
+			 * - `City`: Read back as CityName.
+			 * - `Company`: Read back as CompanyName.
+			 * - `RoleIds`: From PeopleRole/All. Not checked.
+			 * 
+			 * @param {number} CaObjectId
+			 * @param {string} Name
+			 * @param {string} AddressLine1
+			 * @param {string} AddressLine2
+			 * @param {string} AddressLine3
+			 * @param {boolean} AddToPeople
+			 * @param {string} City - Read back as CityName.
+			 * @param {string} CommentText
+			 * @param {string} Company - Read back as CompanyName.
+			 * @param {string} CountryCode
+			 * @param {string} Email
+			 * @param {string} FaxNumber
+			 * @param {number} PeopleId
+			 * @param {string} PhoneHome
+			 * @param {string} PhoneMobile
+			 * @param {string} PhoneWork
+			 * @param {string} PhoneWorkExt
+			 * @param {[number]} RoleIds - From PeopleRole/All. Not checked.
 			 * @param {string} StateCode
 			 * @param {string} WebSiteUrl
 			 * @param {string} ZipCode
@@ -17509,16 +17792,59 @@ export const API = {
 		},
 		"CaseRelDocs": {			
 			/**
+			 * Update a Case Document
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Changes a case document's label, title, description or comment. The file and its CaRelDocId stay, and fields left out keep their values.
+			 *
+			 * Permit only accepts it from a login whose role has the "Related Documents - Edit" permission.
+			 *
+			 * LabelText is not checked against the template's document labels: any text is saved, so match the label exactly.
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaRelDocId`: Required. CaseRelDocs/ByCaObjectId reads it back as ReldocsId. An unknown ID is refused with 'Document is not Uploaded'.
+			 * - `CommentText`: CaseRelDocs/ByCaObjectId reads it back as Comments. Sending a field named Comments does nothing.
+			 *
+			 * **Returns** The saved document record.
+			 * 
+			 * @param {number} CaRelDocId - Required. CaseRelDocs/ByCaObjectId reads it back as ReldocsId. An unknown ID is refused with 'Document is not Uploaded'.
+			 * @param {string} CommentText - CaseRelDocs/ByCaObjectId reads it back as Comments. Sending a field named Comments does nothing.
+			 * @param {string} Description
+			 * @param {string} LabelText
+			 * @param {string} Title
+			 * @returns The saved document record.
+			 * @example Label a document
+			 * ```ts
+			 * await tu.maintain.API.Pll.CaseRelDocs.Update(caRelDocId, undefined, undefined, 'Site Plan')
+			 * ```
+			 */
+			"Update": function(CaRelDocId: number, CommentText?: string, Description?: string, LabelText?: string, Title?: string){return Endpoints.getEndpointObject("Update", "CaseRelDocs", service.Pll, {"CaRelDocId": {name: "CaRelDocId", type: "number", required: true, description: ""}, "CommentText": {name: "CommentText", type: "string", required: false, description: ""}, "Description": {name: "Description", type: "string", required: false, description: ""}, "LabelText": {name: "LabelText", type: "string", required: false, description: ""}, "Title": {name: "Title", type: "string", required: false, description: ""}}).run([CaRelDocId, CommentText, Description, LabelText, Title]) as Promise<Responses.UpdateResponse>;},
+			/**
 			 * Add for CaseRelDocsService
+			 * 
+			 * Sent as JSON, this call was refused with 'File name is required.' even with Filename, Url and Comments filled in, so it could not add a link.
+			 *
+			 * To attach a file, send a multipart upload to the same path with tu.maintain.runUploadRequest: a `file` part and a `data` part holding { CaObjectId, DocName, LocationType: '' }. The upload answers a `files` list (each with reldocsId, name, size and download URL) instead of the usual Value. Some file types, such as .exe, are refused as 'not permitted for security reasons'.
 			 * 
 			 * @param {number} CaObjectId
 			 * @param {string} Comments
 			 * @param {string} Filename
 			 * @param {string} Url
+			 * @example Upload a file to a case
+			 * ```ts
+			 * const form = new FormData()
+			 * form.append('file', new Blob([bytes], { type: 'application/pdf' }), 'site-plan.pdf')
+			 * form.append('data', JSON.stringify({ CaObjectId: caObjectId, DocName: 'site-plan.pdf', LocationType: '' }))
+			 * const { files } = await tu.maintain.runUploadRequest('Pll/CaseRelDocs/Add', form)
+			 * ```
 			 */
 			"Add": function(CaObjectId: number, Comments?: string, Filename?: string, Url?: string){return Endpoints.getEndpointObject("Add", "CaseRelDocs", service.Pll, {"CaObjectId": {name: "CaObjectId", type: "number", required: true, description: ""}, "Comments": {name: "Comments", type: "string", required: false, description: ""}, "Filename": {name: "Filename", type: "string", required: false, description: ""}, "Url": {name: "Url", type: "string", required: false, description: ""}}).run([CaObjectId, Comments, Filename, Url]) as Promise<Responses.AddResponse>;},
 			/**
 			 * ByCaObjectId
+			 * 
+			 * Each document's ID is read back as ReldocsId (other calls name it CaRelDocId), and its comment as Comments. Size read 0 for every file in the City sandbox, so don't rely on it.
 			 * 
 			 * @param {number} CaObjectId
 			 */
@@ -17538,7 +17864,12 @@ export const API = {
 			/**
 			 * Delete
 			 * 
-			 * @param {number} CaRelDocId
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaRelDocId`: The ReldocsId read back by CaseRelDocs/ByCaObjectId.
+			 * 
+			 * @param {number} CaRelDocId - The ReldocsId read back by CaseRelDocs/ByCaObjectId.
 			 */
 			"Delete": function(CaRelDocId?: number){return Endpoints.getEndpointObject("Delete", "CaseRelDocs", service.Pll, {"CaRelDocId": {name: "CaRelDocId", type: "number", required: false, description: ""}}).run([CaRelDocId]) as Promise<Responses.DeleteResponse>;},
 			/**
@@ -17550,8 +17881,21 @@ export const API = {
 			/**
 			 * Download file contents of a case related document
 			 * 
-			 * @param {number} CaRelDocsId
-			 * @param {boolean} Thumbnail - Return related document thumbnail instead of actual file, default is true.
+			 * **Leaving Thumbnail out returns a small PNG preview, not the file.** Pass false to get the file itself.
+			 *
+			 * The file's content is the resolved value; there is no Status envelope.
+			 *
+			 * **Key fields**
+			 *
+			 * - `CaRelDocsId`: The ReldocsId read back by CaseRelDocs/ByCaObjectId.
+			 * - `Thumbnail`: Pass false for the file. Left out or true, a PNG preview comes back.
+			 * 
+			 * @param {number} CaRelDocsId - The ReldocsId read back by CaseRelDocs/ByCaObjectId.
+			 * @param {boolean} Thumbnail - Return related document thumbnail instead of actual file, default is true. Pass false for the file. Left out or true, a PNG preview comes back.
+			 * @example Download a document
+			 * ```ts
+			 * const content = await tu.maintain.API.Pll.CaseRelDocs.DownloadCaRelDocs(caRelDocId, false)
+			 * ```
 			 */
 			"DownloadCaRelDocs": function(CaRelDocsId: number, Thumbnail?: boolean){return Endpoints.getEndpointObject("DownloadCaRelDocs", "CaseRelDocs", service.Pll, {"CaRelDocsId": {name: "CaRelDocsId", type: "number", required: true, description: ""}, "Thumbnail": {name: "Thumbnail", type: "boolean", required: false, description: "Return related document thumbnail instead of actual file, default is true."}}).run([CaRelDocsId, Thumbnail]) as Promise<Responses.DownloadCaRelDocsResponse>;},
 			/**
@@ -17954,14 +18298,21 @@ export const API = {
 			/**
 			 * Add Case Violation
 			 * 
+			 * In the City sandbox, adding a violation kind that has a linked fee setup did not add a fee to the case.
+			 *
+			 * **Key fields**
+			 *
+			 * - `ViolationId`: From Violations/All. An unknown one is refused with 'Violation Id is Invalid'.
+			 * - `Issuedby`: Defaults to the caller.
+			 * 
 			 * @param {number} CaObjectId
 			 * @param {string} DateIssued
-			 * @param {number} ViolationId
+			 * @param {number} ViolationId - From Violations/All. An unknown one is refused with 'Violation Id is Invalid'.
 			 * @param {number} CaFeeId
 			 * @param {number} CaTaskId
 			 * @param {number} CompletedBy
 			 * @param {string} DateCompleted
-			 * @param {number} Issuedby
+			 * @param {number} Issuedby - Defaults to the caller.
 			 * @param {string} RemedialText
 			 * @param {string} ViolationText
 			 */
@@ -17987,6 +18338,10 @@ export const API = {
 			/**
 			 * Complete Violations
 			 * 
+			 * A completed violation can't be deleted or reopened through the API, so complete a violation only when it is really resolved.
+			 *
+			 * Answers Status 0 for an unknown CaViolationId.
+			 * 
 			 * @param {number} CaViolationId
 			 * @param {number} CompletedBy
 			 * @param {string} DateCompleted
@@ -17994,6 +18349,8 @@ export const API = {
 			"CompleteViolations": function(CaViolationId: number, CompletedBy?: number, DateCompleted?: string){return Endpoints.getEndpointObject("CompleteViolations", "CaseViolations", service.Pll, {"CaViolationId": {name: "CaViolationId", type: "number", required: true, description: ""}, "CompletedBy": {name: "CompletedBy", type: "number", required: false, description: ""}, "DateCompleted": {name: "DateCompleted", type: "string", required: false, description: ""}}).run([CaViolationId, CompletedBy, DateCompleted]) as Promise<Responses.CompleteViolationsResponse>;},
 			/**
 			 * Delete a Case Violations by Id
+			 * 
+			 * A completed violation is refused with 'Completed Record: cannot be deleted'. The only other way to remove it is CaseViolations/DeleteByCaObjectId, which deletes every violation on the case.
 			 * 
 			 * @param {number} CaViolationId
 			 */
@@ -18020,6 +18377,8 @@ export const API = {
 			/**
 			 * 
 			 * 
+			 * Fields left out keep their values, and so do fields sent as null or empty, so Update cannot undo a completion.
+			 * 
 			 * @param {number} CaObjectId
 			 * @param {number} CaTaskId
 			 * @param {number} CaViolationId
@@ -18032,6 +18391,20 @@ export const API = {
 			 * @param {string} ViolationText
 			 */
 			"Update": function(CaObjectId?: number, CaTaskId?: number, CaViolationId?: number, CompletedBy?: number, DateCompleted?: string, DateIssued?: string, Issuedby?: number, RemedialText?: string, ViolationId?: number, ViolationText?: string){return Endpoints.getEndpointObject("Update", "CaseViolations", service.Pll, {"CaObjectId": {name: "CaObjectId", type: "number", required: false, description: ""}, "CaTaskId": {name: "CaTaskId", type: "number", required: false, description: ""}, "CaViolationId": {name: "CaViolationId", type: "number", required: false, description: ""}, "CompletedBy": {name: "CompletedBy", type: "number", required: false, description: ""}, "DateCompleted": {name: "DateCompleted", type: "string", required: false, description: ""}, "DateIssued": {name: "DateIssued", type: "string", required: false, description: ""}, "Issuedby": {name: "Issuedby", type: "number", required: false, description: ""}, "RemedialText": {name: "RemedialText", type: "string", required: false, description: ""}, "ViolationId": {name: "ViolationId", type: "number", required: false, description: ""}, "ViolationText": {name: "ViolationText", type: "string", required: false, description: ""}}).run([CaObjectId, CaTaskId, CaViolationId, CompletedBy, DateCompleted, DateIssued, Issuedby, RemedialText, ViolationId, ViolationText]) as Promise<Responses.UpdateResponse>;},
+		},
+		"Conditions": {			
+			/**
+			 * Get all condition kinds
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Condition kinds are set up in Permit's admin site. Use a kind's ConditionId with CaseCondition/Add.
+			 *
+			 * **Returns** Every condition kind, each with its ConditionId, ConditionCode, ConditionDesc, default ConditionDetail and ExpiredFlag.
+			 * 
+			 * @returns Every condition kind, each with its ConditionId, ConditionCode, ConditionDesc, default ConditionDetail and ExpiredFlag.
+			 */
+			"All": function(){return Endpoints.getEndpointObject("All", "Conditions", service.Pll, {}).run([]) as Promise<Responses.AllResponse>;},
 		},
 		"ContractorPll": {			
 			/**
@@ -18388,6 +18761,20 @@ export const API = {
 			 */
 			"Add": function(EndTime: string, LabelText: string, StartTime: string, InspTimeBlocksDetails?: [Types.InspTimeBlocksDetailItem]){return Endpoints.getEndpointObject("Add", "InspectionTimeBlock", service.Pll, {"EndTime": {name: "EndTime", type: "string", required: true, description: ""}, "LabelText": {name: "LabelText", type: "string", required: true, description: ""}, "StartTime": {name: "StartTime", type: "string", required: true, description: ""}, "InspTimeBlocksDetails": {name: "InspTimeBlocksDetails", type: "[Types.InspTimeBlocksDetailItem]", required: false, description: ""}}).run([EndTime, LabelText, StartTime, InspTimeBlocksDetails]) as Promise<Responses.AddResponse>;},
 		},
+		"InstrumentType": {			
+			/**
+			 * Get all instrument types
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Instrument types (bonds, liens and so on) are set up in Permit's admin site. Use a type's InstTypeId with CaseInstrument/Add.
+			 *
+			 * **Returns** Every instrument type, each with its InstTypeId, InstType code, InstDesc and ExpiredFlag.
+			 * 
+			 * @returns Every instrument type, each with its InstTypeId, InstType code, InstDesc and ExpiredFlag.
+			 */
+			"All": function(){return Endpoints.getEndpointObject("All", "InstrumentType", service.Pll, {}).run([]) as Promise<Responses.AllResponse>;},
+		},
 		"MessageBoard": {			
 			/**
 			 * Get Message Board Items with a status of confirmed
@@ -18515,6 +18902,23 @@ export const API = {
 			"Add": function(Name: string, AddressLine1?: string, AddressLine2?: string, AddressLine3?: string, CityName?: string, CommentText?: string, CompanyName?: string, CountryCode?: string, Email?: string, ExpiredFlag?: string, FaxNumber?: string, PhoneHome?: string, PhoneMobile?: string, PhoneNumber?: string, PhoneWork?: string, PhoneWorkExt?: string, RoleIds?: [number], StateCode?: string, TableName?: string, UserId?: number, WebSiteUrl?: string, ZipCode?: string){return Endpoints.getEndpointObject("Add", "People", service.Pll, {"Name": {name: "Name", type: "string", required: true, description: ""}, "AddressLine1": {name: "AddressLine1", type: "string", required: false, description: ""}, "AddressLine2": {name: "AddressLine2", type: "string", required: false, description: ""}, "AddressLine3": {name: "AddressLine3", type: "string", required: false, description: ""}, "CityName": {name: "CityName", type: "string", required: false, description: ""}, "CommentText": {name: "CommentText", type: "string", required: false, description: ""}, "CompanyName": {name: "CompanyName", type: "string", required: false, description: ""}, "CountryCode": {name: "CountryCode", type: "string", required: false, description: ""}, "Email": {name: "Email", type: "string", required: false, description: ""}, "ExpiredFlag": {name: "ExpiredFlag", type: "string", required: false, description: ""}, "FaxNumber": {name: "FaxNumber", type: "string", required: false, description: ""}, "PhoneHome": {name: "PhoneHome", type: "string", required: false, description: ""}, "PhoneMobile": {name: "PhoneMobile", type: "string", required: false, description: ""}, "PhoneNumber": {name: "PhoneNumber", type: "string", required: false, description: ""}, "PhoneWork": {name: "PhoneWork", type: "string", required: false, description: ""}, "PhoneWorkExt": {name: "PhoneWorkExt", type: "string", required: false, description: ""}, "RoleIds": {name: "RoleIds", type: "[number]", required: false, description: ""}, "StateCode": {name: "StateCode", type: "string", required: false, description: ""}, "TableName": {name: "TableName", type: "string", required: false, description: ""}, "UserId": {name: "UserId", type: "number", required: false, description: ""}, "WebSiteUrl": {name: "WebSiteUrl", type: "string", required: false, description: ""}, "ZipCode": {name: "ZipCode", type: "string", required: false, description: ""}}).run([Name, AddressLine1, AddressLine2, AddressLine3, CityName, CommentText, CompanyName, CountryCode, Email, ExpiredFlag, FaxNumber, PhoneHome, PhoneMobile, PhoneNumber, PhoneWork, PhoneWorkExt, RoleIds, StateCode, TableName, UserId, WebSiteUrl, ZipCode]) as Promise<Responses.AddResponse>;},
 		},
 		"PeopleRole": {			
+			/**
+			 * Get all people roles
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Use a role's RoleId in CasePeople/Add and CasePeople/UpdateRoles. Neither checks the ID, so look it up here first.
+			 *
+			 * **Returns** Every people role, each with its RoleId, RoleCode, RoleDesc, ExpiredFlag, and the RequiredFields and PAFields lists (field names joined with |).
+			 * 
+			 * @returns Every people role, each with its RoleId, RoleCode, RoleDesc, ExpiredFlag, and the RequiredFields and PAFields lists (field names joined with |).
+			 * @example Find a role ID by code
+			 * ```ts
+			 * const { Value: roles } = await tu.maintain.API.Pll.PeopleRole.All()
+			 * const applicant = (roles ?? []).find(role => role.RoleCode === 'APPLICANT' && role.ExpiredFlag !== 'Y')
+			 * ```
+			 */
+			"All": function(){return Endpoints.getEndpointObject("All", "PeopleRole", service.Pll, {}).run([]) as Promise<Responses.AllResponse>;},
 			/**
 			 * Add PeopleRole
 			 * 
@@ -18660,6 +19064,20 @@ export const API = {
 			 * @param {number} TenderTypeId
 			 */
 			"Update": function(AccountCode?: string, AnonymousFlag?: string, ExpiredFlag?: string, OrgId?: number, OverPaymentFlag?: string, PaymentGatewayFlag?: string, PaymentGatewayId?: number, RegisteredFlag?: string, TableName?: string, TenderDesc?: string, TenderType?: string, TenderTypeId?: number){return Endpoints.getEndpointObject("Update", "TenderType", service.Pll, {"AccountCode": {name: "AccountCode", type: "string", required: false, description: ""}, "AnonymousFlag": {name: "AnonymousFlag", type: "string", required: false, description: ""}, "ExpiredFlag": {name: "ExpiredFlag", type: "string", required: false, description: ""}, "OrgId": {name: "OrgId", type: "number", required: false, description: ""}, "OverPaymentFlag": {name: "OverPaymentFlag", type: "string", required: false, description: ""}, "PaymentGatewayFlag": {name: "PaymentGatewayFlag", type: "string", required: false, description: ""}, "PaymentGatewayId": {name: "PaymentGatewayId", type: "number", required: false, description: ""}, "RegisteredFlag": {name: "RegisteredFlag", type: "string", required: false, description: ""}, "TableName": {name: "TableName", type: "string", required: false, description: ""}, "TenderDesc": {name: "TenderDesc", type: "string", required: false, description: ""}, "TenderType": {name: "TenderType", type: "string", required: false, description: ""}, "TenderTypeId": {name: "TenderTypeId", type: "number", required: false, description: ""}}).run([AccountCode, AnonymousFlag, ExpiredFlag, OrgId, OverPaymentFlag, PaymentGatewayFlag, PaymentGatewayId, RegisteredFlag, TableName, TenderDesc, TenderType, TenderTypeId]) as Promise<Responses.UpdateResponse>;},
+		},
+		"Violations": {			
+			/**
+			 * Get all violation kinds
+			 * 
+			 * Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.
+			 *
+			 * Violation kinds are set up in Permit's admin site. Use a kind's ViolationId with CaseViolations/Add.
+			 *
+			 * **Returns** Every violation kind, each with its ViolationId, ViolationType code, ViolationDesc, default ViolationText and RemedialText, ExpiredFlag, and the FeeSetupId of any fee linked to it.
+			 * 
+			 * @returns Every violation kind, each with its ViolationId, ViolationType code, ViolationDesc, default ViolationText and RemedialText, ExpiredFlag, and the FeeSetupId of any fee linked to it.
+			 */
+			"All": function(){return Endpoints.getEndpointObject("All", "Violations", service.Pll, {}).run([]) as Promise<Responses.AllResponse>;},
 		},
 		"Zip": {			
 			/**

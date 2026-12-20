@@ -173,5 +173,383 @@
       "DateCompleted": "When the flag was completed."
     },
     "returns": "The inputs, echoed; other fields are null."
+  },
+  "/Pll/Conditions/All": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Condition kinds are set up in Permit's admin site. Use a kind's ConditionId with CaseCondition/Add."
+    ],
+    "returns": "Every condition kind, each with its ConditionId, ConditionCode, ConditionDesc, default ConditionDetail and ExpiredFlag."
+  },
+  "/Pll/Violations/All": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Violation kinds are set up in Permit's admin site. Use a kind's ViolationId with CaseViolations/Add."
+    ],
+    "returns": "Every violation kind, each with its ViolationId, ViolationType code, ViolationDesc, default ViolationText and RemedialText, ExpiredFlag, and the FeeSetupId of any fee linked to it."
+  },
+  "/Pll/InstrumentType/All": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Instrument types (bonds, liens and so on) are set up in Permit's admin site. Use a type's InstTypeId with CaseInstrument/Add."
+    ],
+    "returns": "Every instrument type, each with its InstTypeId, InstType code, InstDesc and ExpiredFlag."
+  },
+  "/Pll/PeopleRole/All": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Use a role's RoleId in CasePeople/Add and CasePeople/UpdateRoles. Neither checks the ID, so look it up here first."
+    ],
+    "returns": "Every people role, each with its RoleId, RoleCode, RoleDesc, ExpiredFlag, and the RequiredFields and PAFields lists (field names joined with |).",
+    "examples": [
+      {
+        "title": "Find a role ID by code",
+        "code": [
+          "const { Value: roles } = await tu.maintain.API.Pll.PeopleRole.All()",
+          "const applicant = (roles ?? []).find(role => role.RoleCode === 'APPLICANT' && role.ExpiredFlag !== 'Y')"
+        ]
+      }
+    ]
+  },
+  "/Pll/CasePeople/Update": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Replaces a case person's details. The person keeps its CaPeopleId and its roles; change roles with CasePeople/UpdateRoles. The Permit case screen saves person edits with this call.",
+      "",
+      "**Every field left out is cleared**, including Name and the address. To change one field, read the person and send every field back.",
+      "",
+      "Use the field names CasePeople/Add takes, City and Company. CasePeople/ByCaObjectId reads them back as CityName and CompanyName, and the service ignores those names, so sending a record exactly as it was read clears the city and company."
+    ],
+    "params": {
+      "CaPeopleId": "Required. The person on the case, from CasePeople/ByCaObjectId or CasePeople/Add. An unknown ID gets HTTP 500.",
+      "City": "Read back as CityName.",
+      "Company": "Read back as CompanyName."
+    },
+    "returns": "The saved person.",
+    "examples": [
+      {
+        "title": "Change a person's work phone and keep everything else",
+        "code": [
+          "const { Value: people } = await tu.maintain.API.Pll.CasePeople.ByCaObjectId(caObjectId)",
+          "const p = people.find(person => person.CaPeopleId === caPeopleId)",
+          "// Every field left out is cleared. City and Company take the CityName and CompanyName read back.",
+          "await tu.maintain.API.Pll.CasePeople.Update(p.CaPeopleId, p.CaObjectId, p.Name, p.AddressLine1, p.AddressLine2, p.AddressLine3,",
+          "  p.CityName, p.CommentText, p.CompanyName, p.CountryCode, p.Email, p.FaxNumber, p.PeopleId, p.PhoneHome, p.PhoneMobile,",
+          "  '314-555-0100', p.PhoneWorkExt, p.StateCode, p.WebSiteUrl, p.ZipCode)"
+        ]
+      }
+    ]
+  },
+  "/Pll/CasePeople/UpdateRoles": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Sets the person's roles to exactly the RoleIds given. Roles not listed are removed, and an empty list removes them all.",
+      "",
+      "An unknown RoleId is saved anyway, as a role with no RoleCode. Look IDs up with PeopleRole/All first."
+    ],
+    "params": {
+      "CaPeopleId": "Required. The person on the case. An unknown ID gets HTTP 500.",
+      "RoleIds": "Required. Every role the person should have afterwards."
+    },
+    "returns": "The person's roles after the change.",
+    "examples": [
+      {
+        "title": "Add a role and keep the existing ones",
+        "code": [
+          "const roleIds = (person.Roles ?? []).map(role => role.RoleId)",
+          "await tu.maintain.API.Pll.CasePeople.UpdateRoles(person.CaPeopleId, [...roleIds, newRoleId])"
+        ]
+      }
+    ]
+  },
+  "/Pll/CaseNotes/Update": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Changes a case note in place. The note keeps its CaNotesId. The Permit case screen sends all three fields."
+    ],
+    "params": {
+      "CaNotesId": "Required. An unknown ID is refused with 'Case Type could not be identified.'",
+      "printOnCase": "'Y' to print the note on the case, 'N' not to."
+    },
+    "returns": "The saved note."
+  },
+  "/Pll/CaseCondition/Update": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Changes a case condition in place. The condition keeps its CaConditionId, and fields left out keep their values.",
+      "",
+      "Send CompletedBy and DateCompleted to complete the condition. A completed condition can no longer be deleted with CaseCondition/Delete."
+    ],
+    "params": {
+      "CaConditionId": "Required. An unknown ID is refused with 'Applied By is null.'"
+    },
+    "returns": "The saved condition.",
+    "examples": [
+      {
+        "title": "Complete a condition",
+        "code": [
+          "const { Value: me } = await tu.maintain.employee.current()",
+          "await tu.maintain.API.Pll.CaseCondition.Update(caConditionId, me.EmployeeSid, new Date().toISOString())"
+        ]
+      }
+    ]
+  },
+  "/Pll/CaseCondition/Delete": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Deletes one condition. CaseCondition/DeleteByCaObjectId deletes every condition on the case.",
+      "",
+      "A completed condition is refused with 'Completed Record: cannot be deleted'."
+    ],
+    "params": {
+      "CaConditionId": "Required. An unknown ID gets HTTP 500."
+    },
+    "returns": "The deleted condition."
+  },
+  "/Pll/CaseInstrument/Update": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Changes a case instrument in place. The instrument keeps its CaInstrumentId, and fields left out keep their values."
+    ],
+    "params": {
+      "CaInstrumentId": "Required. An unknown ID is refused with 'Case Number is null.'",
+      "InstTypeId": "From InstrumentType/All."
+    },
+    "returns": "The saved instrument.",
+    "examples": [
+      {
+        "title": "Change an instrument's amount",
+        "code": [
+          "await tu.maintain.API.Pll.CaseInstrument.Update(caInstrumentId, 1500)"
+        ]
+      }
+    ]
+  },
+  "/Pll/CaseInstReleases/SearchObject": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Returns the matching releases, each with its instrument's Amount and InstType and its case. With no search field it lists every release in the tenant."
+    ],
+    "returns": "The matching releases, or **null rather than an empty array** when nothing matches.",
+    "examples": [
+      {
+        "title": "List an instrument's releases",
+        "code": [
+          "const { Value } = await tu.maintain.API.Pll.CaseInstReleases.SearchObject(undefined, undefined, caInstrumentId)",
+          "const releases = Value ?? []"
+        ]
+      }
+    ]
+  },
+  "/Pll/CaseRelDocs/Update": {
+    "description": [
+      "Not in Trimble's published contract: this project wrote the contract from the calls the Permit web app makes and from tests against the City sandbox (2026-12-19). Trimble may change it without notice.",
+      "",
+      "Changes a case document's label, title, description or comment. The file and its CaRelDocId stay, and fields left out keep their values.",
+      "",
+      "Permit only accepts it from a login whose role has the \"Related Documents - Edit\" permission.",
+      "",
+      "LabelText is not checked against the template's document labels: any text is saved, so match the label exactly."
+    ],
+    "params": {
+      "CaRelDocId": "Required. CaseRelDocs/ByCaObjectId reads it back as ReldocsId. An unknown ID is refused with 'Document is not Uploaded'.",
+      "CommentText": "CaseRelDocs/ByCaObjectId reads it back as Comments. Sending a field named Comments does nothing."
+    },
+    "returns": "The saved document record.",
+    "examples": [
+      {
+        "title": "Label a document",
+        "code": [
+          "await tu.maintain.API.Pll.CaseRelDocs.Update(caRelDocId, undefined, undefined, 'Site Plan')"
+        ]
+      }
+    ]
+  },
+  "/Pll/CasePeople/Add": {
+    "description": [
+      "An unknown RoleId is not refused: the person is saved with a role that has no RoleCode. Look role IDs up with PeopleRole/All first.",
+      "",
+      "In the City sandbox, AddToPeople: true did not create a people-directory record (PeopleId stayed null)."
+    ],
+    "params": {
+      "City": "Read back as CityName.",
+      "Company": "Read back as CompanyName.",
+      "RoleIds": "From PeopleRole/All. Not checked."
+    }
+  },
+  "/Pll/CaseNotes/Add": {
+    "params": {
+      "CommentId": "A predefined comment's ID. An unknown one is refused with 'Comment Id is Invalid'.",
+      "printOnCase": "'Y' to print the note on the case, 'N' not to."
+    }
+  },
+  "/Pll/CaseCondition/Add": {
+    "description": [
+      "A case can hold each condition kind only once. Adding a ConditionId the case already has is refused with a raw database message about the unique index IX_CA_OBJECT_ID_CONDITION_ID, so check CaseCondition/ByCaObjectId first.",
+      "",
+      "Edit or delete one condition with CaseCondition/Update and CaseCondition/Delete."
+    ],
+    "params": {
+      "ConditionId": "From Conditions/All. An unknown one is refused with 'Condition Id is invalid'.",
+      "AppliedBy": "Defaults to the caller.",
+      "DateApplied": "Defaults to now."
+    }
+  },
+  "/Pll/CaseCondition/DeleteByCaObjectId": {
+    "description": [
+      "Deletes every condition on the case. To delete one, use CaseCondition/Delete."
+    ]
+  },
+  "/Pll/CaseInstrument/Add": {
+    "description": [
+      "A DateExpire in the past is accepted."
+    ],
+    "params": {
+      "InstTypeId": "From InstrumentType/All. An unknown one is refused with 'Inst Type Id is Invalid'."
+    }
+  },
+  "/Pll/CaseInstrument/Delete": {
+    "description": [
+      "An instrument with releases is refused with a foreign-key error. Delete its releases first with CaseInstReleases/Delete."
+    ],
+    "examples": [
+      {
+        "title": "Delete an instrument and its releases",
+        "code": [
+          "const { Value } = await tu.maintain.API.Pll.CaseInstReleases.Search(undefined, undefined, caInstrumentId)",
+          "for (const caInstReleasesId of Value ?? []) await tu.maintain.API.Pll.CaseInstReleases.Delete(caInstReleasesId)",
+          "await tu.maintain.API.Pll.CaseInstrument.Delete(caInstrumentId)"
+        ]
+      }
+    ]
+  },
+  "/Pll/CaseInstReleases/Add": {
+    "description": [
+      "Each release adds to the instrument's AmountReleased. A release that would take the total past the instrument's Amount is refused with 'Total Amount Released Exceeds the Amount.'"
+    ],
+    "params": {
+      "PercentReleased": "Required by the contract but ignored: Permit works the percentage out from AmountReleased and the instrument's Amount."
+    }
+  },
+  "/Pll/CaseViolations/Add": {
+    "description": [
+      "In the City sandbox, adding a violation kind that has a linked fee setup did not add a fee to the case."
+    ],
+    "params": {
+      "ViolationId": "From Violations/All. An unknown one is refused with 'Violation Id is Invalid'.",
+      "Issuedby": "Defaults to the caller."
+    }
+  },
+  "/Pll/CaseViolations/Update": {
+    "description": [
+      "Fields left out keep their values, and so do fields sent as null or empty, so Update cannot undo a completion."
+    ]
+  },
+  "/Pll/CaseViolations/CompleteViolations": {
+    "description": [
+      "A completed violation can't be deleted or reopened through the API, so complete a violation only when it is really resolved.",
+      "",
+      "Answers Status 0 for an unknown CaViolationId."
+    ]
+  },
+  "/Pll/CaseViolations/Delete": {
+    "description": [
+      "A completed violation is refused with 'Completed Record: cannot be deleted'. The only other way to remove it is CaseViolations/DeleteByCaObjectId, which deletes every violation on the case."
+    ]
+  },
+  "/Pll/CaseObjectComments/Add": {
+    "description": [
+      "The CaObjectCommentId in the result is the CommentId that CaseObjectComments/ByCaObjectId reads back. tu.maintain.comment.add is a simpler way to comment on a case."
+    ],
+    "params": {
+      "PAVisibleFlag": "'Y' shows the comment to the public, 'N' keeps it internal.",
+      "ParentCommentId": "Makes the comment a reply. A comment with replies can't be deleted until its replies are."
+    }
+  },
+  "/Pll/CaseObjectComments/Update": {
+    "description": [
+      "Send PAVisibleFlag every time. Leaving it out is refused with a database error, because the PA_VISIBLE_FLAG column does not allow nulls.",
+      "",
+      "Answers Status 0 for an unknown CaObjectCommentId."
+    ],
+    "params": {
+      "CaObjectCommentId": "The CommentId read back by CaseObjectComments/ByCaObjectId.",
+      "Commenttext": "The new text. Lower-case t, as the service spells it.",
+      "PAVisibleFlag": "Required in practice: 'Y' for public, 'N' for internal."
+    }
+  },
+  "/Pll/CaseObjectComments/Delete": {
+    "description": [
+      "A comment with replies is refused (ErrorMessages ['CommentHasReplies']), even when its replies are in the same call. Delete the replies in one call, then the parent in another.",
+      "",
+      "Answers Status 0 for unknown IDs."
+    ],
+    "examples": [
+      {
+        "title": "Delete a comment and its replies",
+        "code": [
+          "await tu.maintain.API.Pll.CaseObjectComments.Delete(replyIds)",
+          "await tu.maintain.API.Pll.CaseObjectComments.Delete([parentId])"
+        ]
+      }
+    ]
+  },
+  "/Pll/CaseRelDocs/Add": {
+    "description": [
+      "Sent as JSON, this call was refused with 'File name is required.' even with Filename, Url and Comments filled in, so it could not add a link.",
+      "",
+      "To attach a file, send a multipart upload to the same path with tu.maintain.runUploadRequest: a `file` part and a `data` part holding { CaObjectId, DocName, LocationType: '' }. The upload answers a `files` list (each with reldocsId, name, size and download URL) instead of the usual Value. Some file types, such as .exe, are refused as 'not permitted for security reasons'."
+    ],
+    "examples": [
+      {
+        "title": "Upload a file to a case",
+        "code": [
+          "const form = new FormData()",
+          "form.append('file', new Blob([bytes], { type: 'application/pdf' }), 'site-plan.pdf')",
+          "form.append('data', JSON.stringify({ CaObjectId: caObjectId, DocName: 'site-plan.pdf', LocationType: '' }))",
+          "const { files } = await tu.maintain.runUploadRequest('Pll/CaseRelDocs/Add', form)"
+        ]
+      }
+    ]
+  },
+  "/Pll/CaseRelDocs/ByCaObjectId": {
+    "description": [
+      "Each document's ID is read back as ReldocsId (other calls name it CaRelDocId), and its comment as Comments. Size read 0 for every file in the City sandbox, so don't rely on it."
+    ]
+  },
+  "/Pll/CaseRelDocs/DownloadCaRelDocs": {
+    "description": [
+      "**Leaving Thumbnail out returns a small PNG preview, not the file.** Pass false to get the file itself.",
+      "",
+      "The file's content is the resolved value; there is no Status envelope."
+    ],
+    "params": {
+      "CaRelDocsId": "The ReldocsId read back by CaseRelDocs/ByCaObjectId.",
+      "Thumbnail": "Pass false for the file. Left out or true, a PNG preview comes back."
+    },
+    "examples": [
+      {
+        "title": "Download a document",
+        "code": [
+          "const content = await tu.maintain.API.Pll.CaseRelDocs.DownloadCaRelDocs(caRelDocId, false)"
+        ]
+      }
+    ]
+  },
+  "/Pll/CaseRelDocs/Delete": {
+    "params": {
+      "CaRelDocId": "The ReldocsId read back by CaseRelDocs/ByCaObjectId."
+    }
   }
 }

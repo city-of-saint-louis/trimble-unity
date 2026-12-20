@@ -683,6 +683,54 @@ export type AllResponse =
 {
 	Value: [Types.FlagsItem] | null
 }
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: [Types.ConditionsItem] | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: [Types.InstrumentTypeItem] | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: [Types.PeopleRoleItem] | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: [Types.ViolationsItem] | null
+}
 export type AllCCTVCodeDescScoreResponse =
 {
 	Status: number
@@ -2283,6 +2331,66 @@ export type UpdateResponse =
 {
 	Value: Types.CaFlagsItem | null
 }
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: Types.CaConditionItemBase | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: Types.CaInstrumentItemBase | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: Types.CaNotesItemBase | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: Types.CaPeopleItem | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: Types.CaRelDocsItemBase | null
+}
 export type CurrentResponse =
 {
 	Status: number
@@ -3550,6 +3658,18 @@ export type DeleteResponse =
 &
 {
 	Value: Types.ZipItem | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: Types.CaConditionItemBase | null
 }
 export type DeleteFundSourceResponse =
 {
@@ -8278,6 +8398,18 @@ export type SearchObjectResponse =
 &
 {
 	Value: [Types.CaFlagsItem] | null
+}
+|
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: [Types.CaInstReleasesItemBase] | null
 }
 export type ShopsResponse =
 {
@@ -14714,4 +14846,16 @@ export type UpdateFlagToCompleteResponse =
 &
 {
 	Value: Types.CaFlagsItem | null
+}
+export type UpdateRolesResponse =
+{
+	Status: number
+	Message: string
+	ErrorMessages: [Types.BaseMessageType] | []
+	WarningMessages: [Types.BaseMessageType] | []
+	SuccessMessages: [Types.BaseMessageType] | []
+}
+&
+{
+	Value: [Types.CaPeopleRoleItem] | null
 }

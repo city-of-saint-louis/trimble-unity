@@ -116,9 +116,11 @@ const OUTCOMES = {
   // CaseCondition
   'CaseCondition/Add': refused('Object Id is Invalid. Condition Id is invalid'),
   'CaseCondition/ByCaObjectId': accepted(),
+  'CaseCondition/Delete': serverError(),
   'CaseCondition/DeleteByCaObjectId': accepted(),
   'CaseCondition/Search': accepted(),
   'CaseCondition/SearchObject': accepted(),
+  'CaseCondition/Update': refused('Applied By is null.'),
 
   // CaseContractor
   'CaseContractor/Add': refused('Object Id is Invalid. Contractor Type Id is Invalid.'),
@@ -226,6 +228,7 @@ const OUTCOMES = {
   'CaseInstReleases/Add': serverError(),
   'CaseInstReleases/Delete': accepted(),
   'CaseInstReleases/Search': accepted(),
+  'CaseInstReleases/SearchObject': accepted(),
 
   // CaseInstrument
   'CaseInstrument/Add': refused('Ca Object Id is Invalid.'),
@@ -234,6 +237,7 @@ const OUTCOMES = {
   'CaseInstrument/DeleteByCaObjectId': accepted(),
   'CaseInstrument/GetList': accepted(),
   'CaseInstrument/Search': accepted(),
+  'CaseInstrument/Update': refused('Case Number is null.'),
 
   // CaseLicense
   'CaseLicense/Add': serverError(),
@@ -248,6 +252,7 @@ const OUTCOMES = {
   'CaseNotes/Delete': accepted(),
   'CaseNotes/DeleteByCaObjectId': accepted(),
   'CaseNotes/Search': accepted(),
+  'CaseNotes/Update': refused('Case Type could not be identified.'),
 
   // CaseObject
   'CaseObject/ByIds': accepted(),
@@ -293,6 +298,8 @@ const OUTCOMES = {
   'CasePeople/DeleteByCaObjectId': accepted(),
   'CasePeople/Search': accepted(),
   'CasePeople/SearchObject': accepted(),
+  'CasePeople/Update': serverError(),
+  'CasePeople/UpdateRoles': serverError(),
   'CasePeople/WIPDelete': refused('UnknownError'),
   'CasePeople/WIPInsert': accepted(),
   'CasePeople/WIPSearch': accepted(),
@@ -312,6 +319,7 @@ const OUTCOMES = {
   'CaseRelDocs/DeleteByCaObjectId': accepted(),
   'CaseRelDocs/DownloadCaRelDocs': knownDefect('Answers an empty body for an unknown document instead of an error response.'),
   'CaseRelDocs/Search': accepted(),
+  'CaseRelDocs/Update': refused('Document is not Uploaded'),
   'CaseRelDocs/WIPAdd': refused('InvalidAttachmentFileExtension'),
   'CaseRelDocs/WIPDelete': accepted(),
   'CaseRelDocs/WIPUpdate': refused('UnknownError'),
@@ -368,6 +376,9 @@ const OUTCOMES = {
   'CaseViolations/DeleteByCaObjectId': accepted(),
   'CaseViolations/Search': accepted(),
   'CaseViolations/Update': serverError(),
+
+  // Conditions
+  'Conditions/All': listed(),
 
   // ContractorPll
   'ContractorPll/SearchObject': accepted(),
@@ -437,6 +448,9 @@ const OUTCOMES = {
   // InspectionTimeBlock
   'InspectionTimeBlock/Add': serverError(),
 
+  // InstrumentType
+  'InstrumentType/All': listed(),
+
   // MessageBoard
   'MessageBoard/GetListByUntilDate': accepted(),
 
@@ -461,6 +475,7 @@ const OUTCOMES = {
   'People/Add': refused('String or binary data would be truncated in column \'STATE_CODE\''),
 
   // PeopleRole
+  'PeopleRole/All': listed(),
   'PeopleRole/Add': refused('String or binary data would be truncated in column \'ROLE_CODE\''),
 
   // ScreenFlow
@@ -487,6 +502,9 @@ const OUTCOMES = {
   'TenderType/Add': refused('Payment Gateway Flag is invalid.'),
   'TenderType/All': accepted(),
   'TenderType/Update': serverError(),
+
+  // Violations
+  'Violations/All': listed(),
 
   // Zip
   'Zip/Add': refused('GenericResponseErrorMessage'),
