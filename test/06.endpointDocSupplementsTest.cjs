@@ -51,8 +51,9 @@ describe('Maintain endpoint doc supplements', function () {
       })
 
       it('only documents parameters the endpoint accepts', function () {
-        const contractParams = operation.requestBody.content['application/x-www-form-urlencoded']
-          .schema.properties.data.properties
+        // An endpoint that takes no inputs has no request body.
+        const contractParams = operation.requestBody?.content['application/x-www-form-urlencoded']
+          .schema.properties.data.properties ?? {}
         for (const paramName of Object.keys(supplement.params ?? {})) {
           expect(contractParams, `${paramName} is not a parameter of ${endpointPath}`).to.have.property(paramName)
         }
