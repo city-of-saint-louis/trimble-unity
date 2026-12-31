@@ -170,6 +170,14 @@ requests. Set `MAINTAIN_GATEWAY_ENABLED=true` for a gateway root ending in
 `/vN/{tenant}`, or `false` for a site root; the default is `false`. Maintain has
 no default base URL, so configure it before authenticating or calling API methods.
 
+The base URL must use HTTPS. For a server that only has plain HTTP, pass
+`allowInsecureHttp: true` to `configure`; passwords and tokens then travel
+unencrypted. `localhost`, `127.0.0.1` and `[::1]` don't need it.
+
+Changing the base URL of a configured client drops its token and login, so they
+are never sent to another server or tenant. Authenticate again, or restore a
+token, after `configure`. The Construct client does the same.
+
 Store/restore a token:
 
 ```js
