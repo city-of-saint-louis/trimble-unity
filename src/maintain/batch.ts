@@ -1,10 +1,5 @@
 import { TUError } from '../error'
-
-type MaintainRequest = (
-  servicePath: string,
-  data?: Record<string, unknown>,
-  options?: { timeoutMs?: number }
-) => Promise<any>
+import type { MaintainRequest } from './requestTypes'
 
 /**
  * One call in a batch.

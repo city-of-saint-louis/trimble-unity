@@ -1,5 +1,6 @@
 import type { TemplateDataGroup, TemplateDefaults, TemplateDetail, TemplateRole } from '../permitTemplateDefaults'
 import type { PermitAddressInput, PermitPersonInput, PermitSubmission, SubmissionIssue } from './types'
+import { hasInputValue, isBlank, isPlainObject } from './values'
 
 export type ValidationRules = {
   template: TemplateDefaults
@@ -28,20 +29,6 @@ const issue = (fields: ValidationIssueFields): SubmissionIssue => ({
   severity: 'error',
   ...fields
 })
-
-const isBlank = (value: unknown): boolean =>
-  value === undefined || value === null || (typeof value === 'string' && value.trim() === '')
-
-const isInputMap = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value)
-
-/** An input has a value unless it is blank or an empty list. */
-const hasInputValue = (value: unknown): boolean => {
-  if (Array.isArray(value)) {
-    return value.length > 0
-  }
-  return !isBlank(value)
-}
 
 /** Why a value does not suit its input type, or null when it does. */
 function inputValueProblem(inputName: string, value: unknown, detail: TemplateDetail): string | null {
@@ -73,7 +60,7 @@ function inputValueProblem(inputName: string, value: unknown, detail: TemplateDe
 
 /** Splits a submitted value into one value per input; null means the shape does not fit. */
 function toInputValues(detail: TemplateDetail, value: unknown): Record<string, unknown> | null {
-  if (isInputMap(value)) {
+  if (isPlainObject(value)) {
     return value
   }
   if (detail.inputs.length === 1) {

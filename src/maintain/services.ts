@@ -4,14 +4,12 @@ import { createSubmissionService } from './permitSubmission/submit'
 import { recordNotFoundError, stripCommentHeaders } from './comments'
 import { findCaseObject } from './caseLookup'
 import { getRecordsRelatedToAsset, getRelatedRecords, GetRelatedOptions } from './relatedRecords'
+import type { MaintainRequest, MaintainUpload } from './requestTypes'
 
 type MaintainId = string | number
 type MaintainIdOrIds = MaintainId | readonly MaintainId[]
 type NumericIdOrIds = number | readonly number[]
 type MaintainPayload = Record<string, unknown>
-type MaintainRequestOptions = { timeoutMs?: number }
-type MaintainRequest = (servicePath: string, data?: MaintainPayload, options?: MaintainRequestOptions) => Promise<any>
-type MaintainUpload = (servicePath: string, form: FormData, options?: MaintainRequestOptions) => Promise<any>
 
 const asArray = (value: MaintainIdOrIds): MaintainId[] =>
   typeof value === 'string' || typeof value === 'number' ? [value] : [...value]

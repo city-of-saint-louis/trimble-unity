@@ -1,10 +1,6 @@
 import { CommentActivityType } from './apiDefinitions/enumDefinitions'
 import { findCaseObject } from './caseLookup'
-
-/**
- * Sends a request to a Maintain service path and resolves with the response body.
- */
-export type MaintainRequest = (servicePath: string, data?: Record<string, unknown>) => Promise<any>
+import type { MaintainRequest } from './requestTypes'
 
 /**
  * The kinds of record {@link MaintainComments.add} can comment on.

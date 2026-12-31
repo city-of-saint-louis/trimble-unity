@@ -1,5 +1,6 @@
 import type { IntakePayload } from './intakePayload'
 import type { DocumentState, SubmissionIssue } from './types'
+import { isBlank } from './values'
 
 export type ReadBackExpected = { payload: IntakePayload; documents: DocumentState[] }
 
@@ -24,9 +25,6 @@ const DETAIL_VALUE_FIELDS = [
   'MultiListValue',
   'Value'
 ]
-
-const isBlank = (value: unknown): boolean =>
-  value === undefined || value === null || (typeof value === 'string' && value.trim() === '')
 
 /** 'Y', 'yes', true and their negatives (case-insensitive) become 'Y' or 'N'; anything else is null. */
 function normalizeYesNo(value: unknown): 'Y' | 'N' | null {
