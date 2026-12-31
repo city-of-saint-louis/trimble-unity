@@ -119,6 +119,9 @@ function formatComment(commentText: string, assigneeLogin?: string, email?: stri
 }
 
 const ASSIGNEE_LINE_PATTERN = /^@\S+$/
+// A login name can hold spaces. Only trusted as an assignee line when the commenter line follows it, since a
+// comment's own first line can also start with an @mention.
+const SPACED_ASSIGNEE_LINE_PATTERN = /^@\S.*$/
 const COMMENTER_LINE_PATTERN = /^@[^\s@]+@[^\s@]+\.[^\s@]+ :$/
 
 /**
@@ -127,12 +130,12 @@ const COMMENTER_LINE_PATTERN = /^@[^\s@]+@[^\s@]+\.[^\s@]+ :$/
  */
 export function stripCommentHeaders(savedText: string): string {
   const lines = savedText.split(/\r?\n/)
+  const [firstLine, secondLine = ''] = lines
   let headerLineCount = 0
-  if (ASSIGNEE_LINE_PATTERN.test(lines[headerLineCount] ?? '')) {
-    headerLineCount += 1
-  }
-  if (COMMENTER_LINE_PATTERN.test(lines[headerLineCount] ?? '')) {
-    headerLineCount += 1
+  if (SPACED_ASSIGNEE_LINE_PATTERN.test(firstLine) && COMMENTER_LINE_PATTERN.test(secondLine)) {
+    headerLineCount = 2
+  } else if (ASSIGNEE_LINE_PATTERN.test(firstLine) || COMMENTER_LINE_PATTERN.test(firstLine)) {
+    headerLineCount = 1
   }
   // The header always ends with a blank line; without one, the @ text belongs to the comment itself.
   const hasBody = lines.length > headerLineCount + 1
