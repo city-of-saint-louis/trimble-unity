@@ -234,8 +234,10 @@ async function writeSubmissionCache(
   return { statusFile, documentSizes }
 }
 
+/** What Permit said, taken from its own reply when there is one, so the wrapper's wording never stands in for it. */
 const permitMessageOf = (error: any): string | undefined => {
-  const message = error?.Message ?? error?.message
+  const reply = error?.Response ?? error
+  const message = reply?.Message ?? reply?.message
   return typeof message === 'string' ? message : undefined
 }
 
@@ -310,14 +312,11 @@ async function loadRules(transport: SubmissionTransport, busCaseId: number): Pro
 }
 
 /**
- * A Permit envelope with Status != 0 is a plain object (a refusal): the case was not created.
- * Anything else, including every TUError, leaves it unknown whether the case exists.
+ * An error with a non-zero Status is Permit's own refusal: the case was not created.
+ * Anything else, including every other TUError, leaves it unknown whether the case exists.
  */
 export function classifyFailure(error: unknown): 'failed' | 'unknown' {
-  if (error instanceof TUError || !isPlainObject(error)) {
-    return 'unknown'
-  }
-  const status = (error as { Status?: unknown }).Status
+  const status = (error as { Status?: unknown } | null | undefined)?.Status
   if (typeof status === 'number' && status !== 0) {
     return 'failed'
   }

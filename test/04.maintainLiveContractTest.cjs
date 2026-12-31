@@ -37,10 +37,10 @@ async function runScenario (scenario, context) {
   try {
     return { resolved: true, response: await scenario.run(maintain.API, context) }
   } catch (error) {
-    if (!isServiceResponse(error)) {
+    if (!isServiceResponse(error?.Response)) {
       throw error
     }
-    return { resolved: false, response: error }
+    return { resolved: false, response: error.Response }
   }
 }
 
