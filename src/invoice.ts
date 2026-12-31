@@ -1,6 +1,5 @@
-import { TUError } from './error'
 import { pathSegment } from './path_segment'
-import _ from 'lodash'
+import { assertIdGiven } from './required_id'
 
 /**
  * Invoice module for Trimble Unity Construct
@@ -26,14 +25,8 @@ export class Invoice {
    * @param {Object} [params] - Optional query parameters (e.g., { pageSize, pageNumber })
    * @return {Object} Returns Promise that represents a collection of CommitmentInvoice objects
    */
-  getAll(params?: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('CommitmentInvoices', 'GET', undefined, params).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getAll(params?: Object): Promise<unknown> {
+    return this.tu.runRequest('CommitmentInvoices', 'GET', undefined, params)
   }
 
   /**
@@ -42,18 +35,9 @@ export class Invoice {
    * @param {string} invoiceId - The unique identifier of the invoice
    * @return {Object} Returns Promise that represents a CommitmentInvoice object
    */
-  getById(invoiceId: string) {
-    return new Promise((resolve, reject) => {
-      if (!invoiceId) {
-        reject(new TUError(1, 'invoiceId must be provided.', { provided: invoiceId }))
-        return
-      }
-      this.tu.runRequest(`CommitmentInvoices/${pathSegment(invoiceId)}`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getById(invoiceId: string): Promise<unknown> {
+    assertIdGiven(1, 'invoiceId', invoiceId)
+    return this.tu.runRequest(`CommitmentInvoices/${pathSegment(invoiceId)}`, 'GET')
   }
 
   /**
@@ -62,14 +46,8 @@ export class Invoice {
    * @param {Object} queryData - Query filter object (see API documentation for available fields)
    * @return {Object} Returns Promise that represents a collection of matching CommitmentInvoice objects
    */
-  query(queryData: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('CommitmentInvoices/Query', 'POST', queryData).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async query(queryData: Object): Promise<unknown> {
+    return this.tu.runRequest('CommitmentInvoices/Query', 'POST', queryData)
   }
 
   /**
@@ -78,18 +56,9 @@ export class Invoice {
    * @param {string} invoiceId - The unique identifier of the invoice
    * @return {Object} Returns Promise that represents a collection of invoice line items
    */
-  getLineItems(invoiceId: string) {
-    return new Promise((resolve, reject) => {
-      if (!invoiceId) {
-        reject(new TUError(2, 'invoiceId must be provided.', { provided: invoiceId }))
-        return
-      }
-      this.tu.runRequest(`CommitmentInvoices/${pathSegment(invoiceId)}/lineItems`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getLineItems(invoiceId: string): Promise<unknown> {
+    assertIdGiven(2, 'invoiceId', invoiceId)
+    return this.tu.runRequest(`CommitmentInvoices/${pathSegment(invoiceId)}/lineItems`, 'GET')
   }
 
   /**
@@ -98,18 +67,9 @@ export class Invoice {
    * @param {string} invoiceId - The unique identifier of the invoice
    * @return {Object} Returns Promise that represents a collection of custom field objects
    */
-  getCustomFields(invoiceId: string) {
-    return new Promise((resolve, reject) => {
-      if (!invoiceId) {
-        reject(new TUError(3, 'invoiceId must be provided.', { provided: invoiceId }))
-        return
-      }
-      this.tu.runRequest(`CommitmentInvoices/${pathSegment(invoiceId)}/customfields`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getCustomFields(invoiceId: string): Promise<unknown> {
+    assertIdGiven(3, 'invoiceId', invoiceId)
+    return this.tu.runRequest(`CommitmentInvoices/${pathSegment(invoiceId)}/customfields`, 'GET')
   }
 
   /**
@@ -118,14 +78,8 @@ export class Invoice {
    * @param {Object} [params] - Optional query parameters (e.g., { pageSize, pageNumber })
    * @return {Object} Returns Promise that represents a collection of GeneralInvoice objects
    */
-  getAllGeneral(params?: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('GeneralInvoices', 'GET', undefined, params).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getAllGeneral(params?: Object): Promise<unknown> {
+    return this.tu.runRequest('GeneralInvoices', 'GET', undefined, params)
   }
 
   /**
@@ -134,18 +88,9 @@ export class Invoice {
    * @param {string} invoiceId - The unique identifier of the general invoice
    * @return {Object} Returns Promise that represents a GeneralInvoice object
    */
-  getGeneralById(invoiceId: string) {
-    return new Promise((resolve, reject) => {
-      if (!invoiceId) {
-        reject(new TUError(4, 'invoiceId must be provided.', { provided: invoiceId }))
-        return
-      }
-      this.tu.runRequest(`GeneralInvoices/${pathSegment(invoiceId)}`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getGeneralById(invoiceId: string): Promise<unknown> {
+    assertIdGiven(4, 'invoiceId', invoiceId)
+    return this.tu.runRequest(`GeneralInvoices/${pathSegment(invoiceId)}`, 'GET')
   }
 
   /**
@@ -154,13 +99,7 @@ export class Invoice {
    * @param {Object} queryData - Query filter object (see API documentation for available fields)
    * @return {Object} Returns Promise that represents a collection of matching GeneralInvoice objects
    */
-  queryGeneral(queryData: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('GeneralInvoices/Query', 'POST', queryData).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async queryGeneral(queryData: Object): Promise<unknown> {
+    return this.tu.runRequest('GeneralInvoices/Query', 'POST', queryData)
   }
 }

@@ -1,6 +1,5 @@
-import { TUError } from './error'
 import { pathSegment } from './path_segment'
-import _ from 'lodash'
+import { assertIdGiven } from './required_id'
 
 /**
  * Document module for Trimble Unity Construct
@@ -26,14 +25,8 @@ export class Document {
    * @param {Object} [params] - Optional query parameters (e.g., { pageSize, pageNumber, projectId })
    * @return {Object} Returns Promise that represents a collection of Document objects
    */
-  getAll(params?: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('Documents', 'GET', undefined, params).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getAll(params?: Object): Promise<unknown> {
+    return this.tu.runRequest('Documents', 'GET', undefined, params)
   }
 
   /**
@@ -42,18 +35,9 @@ export class Document {
    * @param {string} documentId - The unique identifier of the document
    * @return {Object} Returns Promise that represents a Document object
    */
-  getById(documentId: string) {
-    return new Promise((resolve, reject) => {
-      if (!documentId) {
-        reject(new TUError(1, 'documentId must be provided.', { provided: documentId }))
-        return
-      }
-      this.tu.runRequest(`Documents/${pathSegment(documentId)}`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getById(documentId: string): Promise<unknown> {
+    assertIdGiven(1, 'documentId', documentId)
+    return this.tu.runRequest(`Documents/${pathSegment(documentId)}`, 'GET')
   }
 
   /**
@@ -62,14 +46,8 @@ export class Document {
    * @param {Object} queryData - Query filter object (see API documentation for available fields)
    * @return {Object} Returns Promise that represents a collection of matching Document objects
    */
-  query(queryData: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('Documents/Query', 'POST', queryData).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async query(queryData: Object): Promise<unknown> {
+    return this.tu.runRequest('Documents/Query', 'POST', queryData)
   }
 
   /**
@@ -79,19 +57,9 @@ export class Document {
    * @param {Object} [params] - Optional additional query parameters
    * @return {Object} Returns Promise that represents a collection of Document objects for the project
    */
-  getByProject(projectId: string, params?: Object) {
-    return new Promise((resolve, reject) => {
-      if (!projectId) {
-        reject(new TUError(2, 'projectId must be provided.', { provided: projectId }))
-        return
-      }
-      const queryParams = _.assign({ projectId }, params)
-      this.tu.runRequest('Documents', 'GET', undefined, queryParams).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getByProject(projectId: string, params?: Object): Promise<unknown> {
+    assertIdGiven(2, 'projectId', projectId)
+    return this.tu.runRequest('Documents', 'GET', undefined, { projectId, ...params })
   }
 
   /**
@@ -100,17 +68,8 @@ export class Document {
    * @param {string} documentId - The unique identifier of the document
    * @return {Object} Returns Promise that represents a collection of document version objects
    */
-  getVersions(documentId: string) {
-    return new Promise((resolve, reject) => {
-      if (!documentId) {
-        reject(new TUError(3, 'documentId must be provided.', { provided: documentId }))
-        return
-      }
-      this.tu.runRequest(`Documents/${pathSegment(documentId)}/versions`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getVersions(documentId: string): Promise<unknown> {
+    assertIdGiven(3, 'documentId', documentId)
+    return this.tu.runRequest(`Documents/${pathSegment(documentId)}/versions`, 'GET')
   }
 }

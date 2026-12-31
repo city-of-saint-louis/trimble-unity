@@ -1,6 +1,5 @@
-import { TUError } from './error'
 import { pathSegment } from './path_segment'
-import _ from 'lodash'
+import { assertIdGiven } from './required_id'
 
 /**
  * Contact module for Trimble Unity Construct
@@ -26,14 +25,8 @@ export class Contact {
    * @param {Object} [params] - Optional query parameters (e.g., { pageSize, pageNumber })
    * @return {Object} Returns Promise that represents a collection of Contact objects
    */
-  getAll(params?: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('Contacts', 'GET', undefined, params).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getAll(params?: Object): Promise<unknown> {
+    return this.tu.runRequest('Contacts', 'GET', undefined, params)
   }
 
   /**
@@ -42,18 +35,9 @@ export class Contact {
    * @param {string} contactId - The unique identifier of the contact
    * @return {Object} Returns Promise that represents a Contact object
    */
-  getById(contactId: string) {
-    return new Promise((resolve, reject) => {
-      if (!contactId) {
-        reject(new TUError(1, 'contactId must be provided.', { provided: contactId }))
-        return
-      }
-      this.tu.runRequest(`Contacts/${pathSegment(contactId)}`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getById(contactId: string): Promise<unknown> {
+    assertIdGiven(1, 'contactId', contactId)
+    return this.tu.runRequest(`Contacts/${pathSegment(contactId)}`, 'GET')
   }
 
   /**
@@ -62,14 +46,8 @@ export class Contact {
    * @param {Object} queryData - Query filter object (see API documentation for available fields)
    * @return {Object} Returns Promise that represents a collection of matching Contact objects
    */
-  query(queryData: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('Contacts/Query', 'POST', queryData).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async query(queryData: Object): Promise<unknown> {
+    return this.tu.runRequest('Contacts/Query', 'POST', queryData)
   }
 
   /**
@@ -78,18 +56,9 @@ export class Contact {
    * @param {string} contactId - The unique identifier of the contact
    * @return {Object} Returns Promise that represents a collection of custom field objects
    */
-  getCustomFields(contactId: string) {
-    return new Promise((resolve, reject) => {
-      if (!contactId) {
-        reject(new TUError(2, 'contactId must be provided.', { provided: contactId }))
-        return
-      }
-      this.tu.runRequest(`Contacts/${pathSegment(contactId)}/customfields`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getCustomFields(contactId: string): Promise<unknown> {
+    assertIdGiven(2, 'contactId', contactId)
+    return this.tu.runRequest(`Contacts/${pathSegment(contactId)}/customfields`, 'GET')
   }
 
   /**
@@ -98,17 +67,8 @@ export class Contact {
    * @param {string} contactId - The unique identifier of the contact
    * @return {Object} Returns Promise that represents a collection of Project objects
    */
-  getProjects(contactId: string) {
-    return new Promise((resolve, reject) => {
-      if (!contactId) {
-        reject(new TUError(3, 'contactId must be provided.', { provided: contactId }))
-        return
-      }
-      this.tu.runRequest(`Contacts/${pathSegment(contactId)}/projects`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getProjects(contactId: string): Promise<unknown> {
+    assertIdGiven(3, 'contactId', contactId)
+    return this.tu.runRequest(`Contacts/${pathSegment(contactId)}/projects`, 'GET')
   }
 }
