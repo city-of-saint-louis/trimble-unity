@@ -516,6 +516,17 @@ describe('Maintain inspection.getRelated', function () {
     expect(idsOf(workOrders)).to.deep.equal([11])
   })
 
+  it('skips its own asset when that has no map feature', async function () {
+    const { client, callsTo } = clientWithTenant({
+      records: { [`${INSPECTION}:20`]: { EntityType: 'TREE', EntityUid: '0', FeatureUid: '' } }
+    })
+
+    const { skippedAssets } = await client.inspection.getRelated(20)
+
+    expect(skippedAssets).to.deep.equal([{ activityType: 'Inspection', activityId: 20, entityUid: '0' }])
+    expect(callsTo(HISTORY)).to.deep.equal([])
+  })
+
   it('rejects when the inspection does not exist', async function () {
     const { client } = clientWithTenant({ records: { [`${INSPECTION}:20`]: null } })
 
@@ -555,6 +566,17 @@ describe('Maintain workorder.getRelated', function () {
       expect(related.assets).to.deep.equal([{ entityType: 'TREE', entityUid: 'T1' }])
     })
   }
+
+  it('applies since', async function () {
+    const { client } = clientWithTenant({
+      links: [link(WORK_ORDER, 10, WORK_ORDER, 11), link(WORK_ORDER, 10, WORK_ORDER, 12)],
+      records: { [`${WORK_ORDER}:11`]: { DateWOClosed: '2020-01-01T00:00:00Z' } }
+    })
+
+    const { workOrders } = await client.workorder.getRelated(10, { since: '2026-01-01' })
+
+    expect(idsOf(workOrders)).to.deep.equal([12])
+  })
 
   it('treats a number as a SID and a string as a WorkOrderId', async function () {
     const { client, batches } = clientWithTenant({ workOrderSids: { 10: 77 } })
@@ -651,6 +673,17 @@ describe('Maintain asset.getRelated', function () {
     const { inspections } = await client.asset.getRelated('tree', '{ab-1}')
 
     expect(idsOf(inspections)).to.deep.equal([20])
+  })
+
+  it('keeps an inspection that cannot be read, and leaves out one with no asset', async function () {
+    const { client } = clientWithTenant({
+      history: [{ type: INSPECTION, Sid: 20, ...tree }, { type: INSPECTION, Sid: 21, ...tree }],
+      records: { [`${INSPECTION}:20`]: null, [`${INSPECTION}:21`]: { EntityType: 'TREE', EntityUid: null } }
+    })
+
+    const { inspections } = await client.asset.getRelated('TREE', 'T1')
+
+    expect(inspections).to.deep.equal([{ id: 20, foundBy: 'asset', record: null }])
   })
 
   it('keeps inspections when the asset is given by its feature type and UID', async function () {
