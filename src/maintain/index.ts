@@ -11,9 +11,12 @@ export type { MaintainGetCommentsOptions } from './services'
 export type {
   GetRelatedOptions,
   RelatedActivity,
+  RelatedActivityStart,
   RelatedAsset,
+  RelatedAssetStart,
   RelatedCase,
   RelatedRecords,
+  RelatedStart,
   SkippedAsset
 } from './relatedRecords'
 export type {

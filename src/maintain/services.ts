@@ -3,7 +3,7 @@ import { buildTemplateDefaults, TemplateDefaults } from './permitTemplateDefault
 import { createSubmissionService } from './permitSubmission/submit'
 import { recordNotFoundError, stripCommentHeaders } from './comments'
 import { findCaseObject } from './caseLookup'
-import { getRelatedRecords, GetRelatedOptions } from './relatedRecords'
+import { getRecordsRelatedToAsset, getRelatedRecords, GetRelatedOptions } from './relatedRecords'
 
 type MaintainId = string | number
 type MaintainIdOrIds = MaintainId | readonly MaintainId[]
@@ -115,6 +115,15 @@ export function createMaintainServiceModules(
       Comments: comment,
       ...(typeof id === 'number' ? { ActivitySid: id } : { ActivityId: id })
     }),
+    /**
+     * Find everything related to a work order. Works like `service_request.getRelated`, and also finds
+     * the work orders and inspections on the work order's own assets.
+     *
+     * @param id - A number is a WorkOrderSid and a string is a WorkOrderId.
+     * @param options - `since` leaves out records closed or cancelled before a date.
+     */
+    getRelated: (id: MaintainId, options?: GetRelatedOptions) =>
+      getRelatedRecords(request, { type: ActivityLinkActivityType.WorkOrder, id }, options),
     getTasks: (ids: MaintainIdOrIds) => request('Ams/Tasks/ByWorkOrder', workOrderReference(ids).data),
     getEntities: (ids: MaintainIdOrIds) => request('Ams/WorkOrder/Entities', workOrderReference(ids).data),
     getEntityTypes: () => request('Ams/Entity/Types', { AllEntityGroups: true })
@@ -128,6 +137,15 @@ export function createMaintainServiceModules(
     update: (data: MaintainPayload) => request('Ams/Inspection/Update', data),
     close: (ids: NumericIdOrIds) => request('Ams/Inspection/Close', { InspectionIds: asNumericArray(ids) }),
     getResults: (id: number) => request('Ams/Inspection/Answers', { InspectionId: id }),
+    /**
+     * Find everything related to an inspection. Works like `service_request.getRelated`, and also
+     * finds the work orders and inspections on the inspection's own asset.
+     *
+     * @param inspectionId - The inspection's InspectionId (a positive integer).
+     * @param options - `since` leaves out records closed or cancelled before a date.
+     */
+    getRelated: (inspectionId: number, options?: GetRelatedOptions) =>
+      getRelatedRecords(request, { type: ActivityLinkActivityType.Inspection, id: inspectionId }, options),
     getComments: (id: MaintainId) => {
       const { path, data } = activityCommentsPath(id, CommentActivityType.Inspection)
       return request(path, data)
@@ -155,7 +173,8 @@ export function createMaintainServiceModules(
      * @param requestId - The service request's RequestId (a positive integer).
      * @param options - `since` leaves out records closed or cancelled before a date.
      */
-    getRelated: (requestId: number, options?: GetRelatedOptions) => getRelatedRecords(request, requestId, options),
+    getRelated: (requestId: number, options?: GetRelatedOptions) =>
+      getRelatedRecords(request, { type: ActivityLinkActivityType.ServiceRequest, id: requestId }, options),
     linkWorkOrder: (requestSid: number, workOrderSid: number) => request('General/ActivityLink/Add', {
       DestSid: workOrderSid,
       DestType: ActivityLinkActivityType.WorkOrder,
@@ -208,6 +227,21 @@ export function createMaintainServiceModules(
       EntityUid: entityUid,
       IncludeServiceRequests: true
     }),
+    /**
+     * Find everything related to an asset: the service requests, work orders and inspections on it, and
+     * the records within three activity links of those. The other assets on that work are not searched.
+     *
+     * Don't pass the UID of an entity row whose FeatureUid is blank. It can be a placeholder that hundreds
+     * of unrelated records share, and all of them would be returned.
+     *
+     * Rejects if Maintain doesn't know the entity type. A UID it doesn't know gives an empty result.
+     *
+     * @param entityType - The asset's EntityType (or FeatureType, which normally has the same value).
+     * @param entityUid - The asset's EntityUid (or FeatureUid, which normally has the same value).
+     * @param options - `since` leaves out records closed or cancelled before a date.
+     */
+    getRelated: (entityType: string, entityUid: string, options?: GetRelatedOptions) =>
+      getRecordsRelatedToAsset(request, entityType, entityUid, options),
     getEntityTypes: () => request('Ams/Entity/Types', { AllEntityGroups: true }),
     getEntityFields: (entityType: string) => request('Ams/Entity/Attributes', { EntityType: entityType }),
     getHistory: (entityType: string, entityUid: string) => request('Ams/Entity/WorkActivityHistory', {
