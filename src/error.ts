@@ -24,6 +24,27 @@ export interface TUErrorInt {
   Info?: string
 }
 
+/** 'WorkOrder' becomes 'Work Order'; anything that is not text is returned as it is. */
+const splitWords = (value: any) =>
+  typeof value === 'string' ? value.replace(/([a-z])([A-Z])/g, '$1 $2') : value
+
+/**
+ * Copies an error message with readable Service and Name. The service may leave either out, or send
+ * null, so nothing here may assume they are text: an exception would hide the error being reported.
+ */
+function readableMessage(message: any) {
+  if (typeof message !== 'object' || message === null) {
+    return message
+  }
+  const readable = { ...message }
+  for (const field of ['Service', 'Name']) {
+    if (field in readable) {
+      readable[field] = splitWords(readable[field])
+    }
+  }
+  return readable
+}
+
 /**
  * TUError implements a custom error class for this codebase with additional information
  *
@@ -64,15 +85,14 @@ export class TUError implements TUErrorInt {
     this.Message = message
     this.Error_messages = []
     if (typeof (info) !== 'undefined') {
-      if (_.has(info, 'ErrorMessages')) {
-        _.forEach(info.ErrorMessages, (v) => {
-          _.set(v, 'Service', v.Service.replace(/([a-z])([A-Z])/g, '$1 $2'))
-          _.set(v, 'Name', v.Name.replace(/([a-z])([A-Z])/g, '$1 $2'))
-          this.Error_messages.push(v)
-        })
+      const errorMessages = _.get(info, 'ErrorMessages')
+      if (Array.isArray(errorMessages)) {
+        this.Error_messages = errorMessages.map(readableMessage)
       }
-      if (_.has(info, 'Message'))
-        this.Message = _.get(info, 'Message')
+      const infoMessage = _.get(info, 'Message')
+      if (typeof infoMessage === 'string' && infoMessage.trim() !== '') {
+        this.Message = infoMessage
+      }
       this.Info = JSON.stringify(info)
     }
   }
