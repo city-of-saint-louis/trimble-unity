@@ -41,7 +41,14 @@ const DEFAULT_UPLOAD_TIMEOUT_MS = 60000
 
 interface TrimbleUnityMaintainConfig {
   gatewayEnabled?: boolean
+  /**
+   * Allows a plain `http:` base URL on another machine, which sends passwords and tokens unencrypted.
+   * Defaults to false. This machine (localhost, 127.0.0.1, [::1]) never needs it.
+   */
+  allowInsecureHttp?: boolean
 }
+
+const LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '[::1]']
 
 /**
  * Core class TrimbleUnityMaintain — wraps the Trimble Unity Maintain (formerly Cityworks) API.
@@ -70,10 +77,6 @@ class TrimbleUnityMaintain {
    * Stores the login username
    */
   private login?: string
-  /**
-   * Stores the login password
-   */
-  private password?: string
   /**
    * Contains all the api calls, sorted by service and group. They use this client's server and login.
    */
@@ -127,8 +130,12 @@ class TrimbleUnityMaintain {
   /**
    * Configure the Unity Maintain instance connection settings
    *
+   * Changing the base URL of a configured client drops its token and login, so a token is never sent to a
+   * server or tenant that did not issue it. Authenticate again, or restore a token, afterwards.
+   *
    * @param {string} [base_url] - A site/gateway root or ProtectedServicesBaseUrl
-   * @param {object} [config] - Optional routing settings
+   * @param {object} [config] - Optional settings: `gatewayEnabled` for routing, and `allowInsecureHttp` to
+   *   accept a plain HTTP URL on another machine
    * @return {boolean} Returns true if successful
    */
   public configure(base_url: string, config?: TrimbleUnityMaintainConfig) {
@@ -142,6 +149,10 @@ class TrimbleUnityMaintain {
     const basePath = parsedBaseUrl.pathname.replace(/\/+$/, '')
     if (!['http:', 'https:'].includes(parsedBaseUrl.protocol) || parsedBaseUrl.search || parsedBaseUrl.hash) {
       throw new Error('Maintain base URL must be an HTTP(S) URL without query or fragment.')
+    }
+    const isLoopback = LOOPBACK_HOSTS.includes(parsedBaseUrl.hostname)
+    if (parsedBaseUrl.protocol === 'http:' && !isLoopback && config?.allowInsecureHttp !== true) {
+      throw new Error('Maintain base URL must use HTTPS. Set allowInsecureHttp to send credentials over plain HTTP anyway.')
     }
 
     if (/(?:^|\/)api\/protected(?:\/[^/]+)?$/.test(basePath)) {
@@ -162,7 +173,13 @@ class TrimbleUnityMaintain {
       }
     }
 
-    this.base_url = `${parsedBaseUrl.origin}${parsedBaseUrl.pathname}`
+    const newBaseUrl = `${parsedBaseUrl.origin}${parsedBaseUrl.pathname}`
+    // A token set before the first configure() is a restored one, meant for the server being configured.
+    if (this.base_url !== undefined && this.base_url !== newBaseUrl) {
+      this.Token = undefined
+      this.login = undefined
+    }
+    this.base_url = newBaseUrl
     return true
   }
 
@@ -286,7 +303,9 @@ class TrimbleUnityMaintain {
 
       axios.post(url, body, {
         headers,
-        timeout
+        timeout,
+        // Public requests can hold a password, which a redirect would send on to an address the caller didn't choose.
+        ...(scope === 'public' && { maxRedirects: 0 })
       }).then((response) => {
         //console.log(response.data);
         const obj = response.data
@@ -332,18 +351,19 @@ class TrimbleUnityMaintain {
    */
   public authenticate(login: string, password: string) {
     return new Promise((resolve, reject) => {
-      this.login = login
-      this.password = password
-
       const service_path = 'General/Authentication/Authenticate'
 
       const data = { LoginName: login, Password: password }
+      const issuingBaseUrl = this.base_url
 
       this.runPublicRequest(service_path, data).then((response: any) => {
         if (response === true) {
           reject(new TUError(100, 'Authentication failed. No token in response.'))
-        } else if (typeof (response.Value) !== 'undefined' && typeof (response.Value.Token) !== 'undefined') {
+        } else if (response.Value?.Token && this.base_url !== issuingBaseUrl) {
+          reject(new TUError(104, 'The server was changed while authenticating. Authenticate again.'))
+        } else if (response.Value?.Token) {
           this.Token = response.Value.Token
+          this.login = login
           resolve(true)
         } else if (response.Status && response.Status > 0) {
           reject(new TUError(101, response.Message || 'Authentication failed.', response))

@@ -43,13 +43,9 @@ class TrimbleUnity {
    */
   private Token?: string
   /**
-   * Stores the login username
+   * Whether a server has been chosen, rather than the default being in place
    */
-  private login?: string
-  /**
-   * Holds the login password
-   */
-  private password?: string
+  private configured = false
   /**
    * Stores settings including path, secure (defaults to true), version (defaults to 2)
    */
@@ -78,12 +74,17 @@ class TrimbleUnity {
   /**
    * Configure a TrimbleUnity instance's domain and other settings
    *
+   * Changing the server, path or protocol of a configured instance drops its token, so a token is never
+   * sent to a server that did not issue it. Authenticate again, or restore a token, afterwards.
+   *
    * @param {string} [base_url] - The base URL of your Trimble Unity instance
    * @param {object} [settings] - The settings for your Trimble Unity site.
-   *   Full list: { path: defaults to '', secure: defaults to true, version: defaults to 2 }
+   *   Full list: { path: defaults to '', secure: defaults to true, version: defaults to 2 }.
+   *   `secure: false` sends passwords and tokens over plain HTTP: use it only for local testing.
    * @return {boolean} Returns true if successful
    */
   configure(base_url?: string, settings?: TrimbleUnityConfig) {
+    const previousRoot = this.buildRoot()
     if (typeof base_url !== 'undefined') {
       this.base_url = base_url
     } else {
@@ -101,7 +102,21 @@ class TrimbleUnity {
         }
       })
     }
+    // A token set before the first configure() is a restored one, meant for the server being configured.
+    if (this.configured && this.buildRoot() !== previousRoot) {
+      this.Token = undefined
+    }
+    this.configured = true
     return true
+  }
+
+  /**
+   * The server address and path that a token belongs to.
+   */
+  private buildRoot(): string {
+    const protocol = this.settings.secure ? 'https' : 'http'
+    const pathPrefix = this.settings.path ? `/${this.settings.path}` : ''
+    return `${protocol}://${this.base_url}${pathPrefix}`
   }
 
   /**
@@ -111,9 +126,7 @@ class TrimbleUnity {
    * @return {string} The full URL
    */
   private buildUrl(endpoint: string): string {
-    const protocol = this.settings.secure ? 'https' : 'http'
-    const pathPrefix = this.settings.path ? `/${this.settings.path}` : ''
-    return `${protocol}://${this.base_url}${pathPrefix}/api/v${this.settings.version}/${endpoint}`
+    return `${this.buildRoot()}/api/v${this.settings.version}/${endpoint}`
   }
 
   /**
@@ -194,9 +207,7 @@ class TrimbleUnity {
    */
   authenticate(login: string, password: string) {
     return new Promise((resolve, reject) => {
-      this.login = login
-      this.password = password
-
+      const issuingRoot = this.buildRoot()
       const url = this.buildUrl('Authenticate')
       const data = {
         userName: login,
@@ -208,14 +219,16 @@ class TrimbleUnity {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
+        // A redirect would send the password on to an address the caller didn't choose.
+        maxRedirects: 0,
         timeout: 30000
       }).then((response) => {
         const responseData = response.data
-        if (typeof (responseData) !== 'undefined' && typeof (responseData.access_token) !== 'undefined') {
-          this.Token = responseData.access_token
-          resolve(true)
-        } else if (typeof (responseData) !== 'undefined' && typeof (responseData.token) !== 'undefined') {
-          this.Token = responseData.token
+        const token = responseData?.access_token ?? responseData?.token
+        if (token && this.buildRoot() !== issuingRoot) {
+          reject(new TUError(104, 'The server was changed while authenticating. Authenticate again.'))
+        } else if (token) {
+          this.storeIssuedToken(token)
           resolve(true)
         } else {
           reject(new TUError(100, 'Authentication failed. No token received in response.', responseData))
@@ -234,6 +247,14 @@ class TrimbleUnity {
         }
       })
     })
+  }
+
+  /**
+   * Stores a token the current server issued, so that configuring another server drops it.
+   */
+  private storeIssuedToken(token: string) {
+    this.Token = token
+    this.configured = true
   }
 
   /**
