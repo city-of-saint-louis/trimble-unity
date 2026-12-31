@@ -430,6 +430,11 @@ The submission:
   `fileName`, and either `content` (a `Buffer` or `Uint8Array`) or `path` (an
   absolute path to a file). `contentType` and `comment` are optional.
 
+  **Never take `path` from user input.** The SDK attaches whatever file it names, so a
+  web request passed straight to `submitCase` would let its sender attach any file the
+  server can read. For uploads, build each document yourself with `content`, copying
+  only the fields you expect.
+
 The call resolves with a result for every outcome except a programming error. It
 rejects for bad arguments (a `TypeError`), when the cache cannot be written, or
 when the submission ID is already cached (`SUBMISSION_EXISTS`) or is being worked
