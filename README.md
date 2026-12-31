@@ -892,6 +892,11 @@ is normalized to `/v1/api/protected/{tenant}`. Do not use the API documentation
 URL. Authentication uses `/api/public`, while attachment downloads use
 `/api-download/protected`.
 
+### Linting
+
+`npm run lint` checks the hand-written code with ESLint. Rules that existing code still
+breaks only warn, so don't add new warnings. The generated API definitions are skipped.
+
 ### Contract tests
 
 Running the test suite needs Node.js 20.19+ or 22.12+ (a requirement of mocha 12). The
