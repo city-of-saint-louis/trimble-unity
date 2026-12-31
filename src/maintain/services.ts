@@ -128,6 +128,15 @@ export function createMaintainServiceModules(
     update: (data: MaintainPayload) => request('Ams/Inspection/Update', data),
     close: (ids: NumericIdOrIds) => request('Ams/Inspection/Close', { InspectionIds: asNumericArray(ids) }),
     getResults: (id: number) => request('Ams/Inspection/Answers', { InspectionId: id }),
+    /**
+     * Find everything related to an inspection. Works like `service_request.getRelated`, and also
+     * finds the work orders and inspections on the inspection's own asset.
+     *
+     * @param inspectionId - The inspection's InspectionId (a positive integer).
+     * @param options - `since` leaves out records closed or cancelled before a date.
+     */
+    getRelated: (inspectionId: number, options?: GetRelatedOptions) =>
+      getRelatedRecords(request, { type: ActivityLinkActivityType.Inspection, id: inspectionId }, options),
     getComments: (id: MaintainId) => {
       const { path, data } = activityCommentsPath(id, CommentActivityType.Inspection)
       return request(path, data)

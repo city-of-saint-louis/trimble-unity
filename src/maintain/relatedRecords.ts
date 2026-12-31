@@ -11,7 +11,7 @@ type MaintainRequest = (
 type LinkSteps = 1 | 2 | 3
 
 /**
- * A service request, work order or inspection related to the starting service request.
+ * A service request, work order or inspection related to the starting record.
  */
 export interface RelatedActivity {
   /** RequestId, WorkOrderSid or InspectionId. */
@@ -25,7 +25,7 @@ export interface RelatedActivity {
 }
 
 /**
- * A Permit case linked to the starting service request. Only its ID is returned.
+ * A Permit case linked to the starting record. Only its ID is returned.
  */
 export interface RelatedCase {
   /** The case's CaObjectId. */
@@ -51,7 +51,7 @@ export interface SkippedAsset {
  * The record the search started from.
  */
 export interface RelatedStart {
-  type: 'ServiceRequest'
+  type: 'ServiceRequest' | 'Inspection'
   id: number
 }
 
@@ -66,7 +66,7 @@ export interface RelatedRecords {
 }
 
 /**
- * Options for `service_request.getRelated`.
+ * Options for the `getRelated` methods.
  */
 export interface GetRelatedOptions {
   /** Leave out records that were closed or cancelled before this date. Open records always stay. */
@@ -82,7 +82,7 @@ const { Case, Inspection, ServiceRequest, WorkOrder, WIPCase } = ActivityLinkAct
 type RecordType = typeof ServiceRequest | typeof WorkOrder | typeof Inspection
 
 const RECORD_SOURCES: Record<RecordType, {
-  name: 'ServiceRequest' | 'WorkOrder' | 'Inspection'
+  name: SkippedAsset['activityType'] | RelatedStart['type']
   method: string
   idsInput: string
   idField: string
@@ -94,7 +94,7 @@ const RECORD_SOURCES: Record<RecordType, {
 }
 
 interface ActivityStart {
-  type: typeof ServiceRequest
+  type: typeof ServiceRequest | typeof Inspection
   id: number
 }
 
@@ -154,7 +154,7 @@ async function loadStart(request: MaintainRequest, start: ActivityStart) {
   if (!record) {
     throw recordNotFoundError(RECORD_SOURCES[start.type].name, start.id)
   }
-  return { links, id: record[RECORD_SOURCES[start.type].idField] as number }
+  return { links, record, id: record[RECORD_SOURCES[start.type].idField] as number }
 }
 
 /**
@@ -263,15 +263,21 @@ function keepInspectionsOnAssets(inspections: RelatedActivity[], uidsByType: Map
 }
 
 /**
- * Finds the work orders and inspections on the given assets that activity links did not already reach.
+ * Finds the work orders and inspections on the given assets, other than the start and those that links reached.
  */
-async function findByAsset(request: MaintainRequest, uidsByType: Map<string, Set<string>>, linkedIds: LinkedIds) {
+async function findByAsset(
+  request: MaintainRequest,
+  uidsByType: Map<string, Set<string>>,
+  startIds: IdsByType,
+  linkedIds: LinkedIds
+) {
   const [workOrderHistory, inspectionHistory] = await fetchRows(request, [
     historyCalls(uidsByType, WorkOrder),
     historyCalls(uidsByType, Inspection)
   ])
   const newIds = (recordType: RecordType, rows: readonly any[]): number[] =>
-    [...new Set<number>(rows.map(row => row.Sid))].filter(sid => sid && !linkedIds.get(recordType)?.has(sid))
+    [...new Set<number>(rows.map(row => row.Sid))].filter(sid =>
+      sid && !linkedIds.get(recordType)?.has(sid) && !startIds.get(recordType)?.includes(sid))
   const workOrderIds = newIds(WorkOrder, workOrderHistory)
   const inspectionIds = newIds(Inspection, inspectionHistory)
 
@@ -308,7 +314,7 @@ function keepSince(activities: RelatedActivity[], recordType: RecordType, sinceD
 }
 
 /**
- * Finds everything related to a record. See `service_request.getRelated`.
+ * Finds everything related to a record. See the `getRelated` methods.
  */
 export async function getRelatedRecords(
   request: MaintainRequest,
@@ -321,8 +327,9 @@ export async function getRelatedRecords(
 
   const sinceDate = parseSince(options.since)
 
-  const { id, links } = await loadStart(request, start)
-  const linkedIds = await followLinks(request, new Map([[start.type, [id]]]), links)
+  const { id, record: startRecord, links } = await loadStart(request, start)
+  const startIds: IdsByType = new Map([[start.type, [id]]])
+  const linkedIds = await followLinks(request, startIds, links)
 
   const workOrderSids = idsOfType(linkedIds, WorkOrder)
   const [requestRows, workOrderRows, inspectionRows, workOrderAssets] = await fetchRows(request, [
@@ -335,11 +342,13 @@ export async function getRelatedRecords(
     }))
   ])
 
+  // An inspection's asset is on its own record. A service request's own assets are deliberately not used.
+  const assetInspections = start.type === Inspection ? [startRecord, ...inspectionRows] : inspectionRows
   const { uidsByType, skippedAssets } = collectAssets([
     ...workOrderAssets.map((row): ActivityAsset => ({ activityType: 'WorkOrder', activityId: row.WorkOrderSid, row })),
-    ...inspectionRows.map((row): ActivityAsset => ({ activityType: 'Inspection', activityId: row.InspectionId, row }))
+    ...assetInspections.map((row): ActivityAsset => ({ activityType: 'Inspection', activityId: row.InspectionId, row }))
   ])
-  const foundByAsset = await findByAsset(request, uidsByType, linkedIds)
+  const foundByAsset = await findByAsset(request, uidsByType, startIds, linkedIds)
 
   const serviceRequests = toLinkedActivities(linkedIds, ServiceRequest, requestRows)
   const workOrders = [...toLinkedActivities(linkedIds, WorkOrder, workOrderRows), ...foundByAsset.workOrders]
@@ -347,7 +356,7 @@ export async function getRelatedRecords(
 
   // Filtering waits until the end, because an old closed record can still lead to a newer one.
   return {
-    start: { type: 'ServiceRequest', id },
+    start: { type: RECORD_SOURCES[start.type].name as RelatedStart['type'], id },
     serviceRequests: keepSince(serviceRequests, ServiceRequest, sinceDate),
     workOrders: keepSince(workOrders, WorkOrder, sinceDate),
     inspections: keepSince(inspections, Inspection, sinceDate),

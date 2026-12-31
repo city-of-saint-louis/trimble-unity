@@ -244,6 +244,7 @@ tu.maintain.inspection.create({
   Entity: { EntityType: 'SEWER_MAIN', EntityUid: 'ABC123' }
 })
 tu.maintain.inspection.getResults(inspId)
+tu.maintain.inspection.getRelated(inspId, { since: '2026-01-01' })   // same result as service_request.getRelated
 tu.maintain.inspection.getEntityTypes()
 ```
 
@@ -288,6 +289,10 @@ It resolves with:
 `since` leaves out records closed or cancelled before that date. Open records always
 stay, and so do `cases`, `assets` and entries whose `record` is `null`. The call
 rejects if any lookup fails, rather than returning a partial result.
+
+The same search can start from other records, with the same options and result:
+
+- `inspection.getRelated(inspId)` also searches the inspection's own asset.
 
 #### Assets (GIS)
 

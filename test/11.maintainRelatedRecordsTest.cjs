@@ -461,3 +461,56 @@ describe('Maintain service_request.getRelated', function () {
     }
   })
 })
+
+describe('Maintain inspection.getRelated', function () {
+  it('finds linked records and does not list the starting inspection', async function () {
+    const { client, batches } = clientWithTenant({
+      links: [link(REQUEST, 1, INSPECTION, 20), link(REQUEST, 1, WORK_ORDER, 10)]
+    })
+
+    const related = await client.inspection.getRelated(20)
+
+    expect(related.start).to.deep.equal({ type: 'Inspection', id: 20 })
+    expect(summarize(related.serviceRequests)).to.deep.equal([{ id: 1, foundBy: 'link', steps: 1 }])
+    expect(summarize(related.workOrders)).to.deep.equal([{ id: 10, foundBy: 'link', steps: 2 }])
+    expect(related.inspections).to.deep.equal([])
+    expect(batches[0].map(call => call.Method)).to.deep.equal([LINKS, 'Ams/Inspection/ByIds'])
+  })
+
+  it('finds work on its own asset even when nothing is linked', async function () {
+    const tree = { EntityType: 'TREE', EntityUid: 'T1' }
+    const { client } = clientWithTenant({
+      records: { [`${INSPECTION}:20`]: tree, [`${INSPECTION}:21`]: tree },
+      history: [
+        { type: INSPECTION, Sid: 20, ...tree },
+        { type: INSPECTION, Sid: 21, ...tree },
+        { type: WORK_ORDER, Sid: 11, ...tree }
+      ]
+    })
+
+    const { inspections, workOrders, assets } = await client.inspection.getRelated(20)
+
+    expect(summarize(inspections)).to.deep.equal([{ id: 21, foundBy: 'asset', steps: undefined }])
+    expect(summarize(workOrders)).to.deep.equal([{ id: 11, foundBy: 'asset', steps: undefined }])
+    expect(assets).to.deep.equal([{ entityType: 'TREE', entityUid: 'T1' }])
+  })
+
+  it('applies since', async function () {
+    const { client } = clientWithTenant({
+      links: [link(INSPECTION, 20, WORK_ORDER, 10), link(INSPECTION, 20, WORK_ORDER, 11)],
+      records: { [`${WORK_ORDER}:10`]: { DateWOClosed: '2020-01-01T00:00:00Z' } }
+    })
+
+    const { workOrders } = await client.inspection.getRelated(20, { since: '2026-01-01' })
+
+    expect(idsOf(workOrders)).to.deep.equal([11])
+  })
+
+  it('rejects when the inspection does not exist', async function () {
+    const { client } = clientWithTenant({ records: { [`${INSPECTION}:20`]: null } })
+
+    const error = await captureRejection(client.inspection.getRelated(20))
+
+    expect(error.message).to.include('Inspection 20 was not found.')
+  })
+})
