@@ -51,7 +51,8 @@ export interface SkippedAsset {
  * The record the search started from.
  */
 export interface RelatedStart {
-  type: 'ServiceRequest' | 'Inspection'
+  type: 'ServiceRequest' | 'WorkOrder' | 'Inspection'
+  /** RequestId, WorkOrderSid or InspectionId. */
   id: number
 }
 
@@ -82,7 +83,7 @@ const { Case, Inspection, ServiceRequest, WorkOrder, WIPCase } = ActivityLinkAct
 type RecordType = typeof ServiceRequest | typeof WorkOrder | typeof Inspection
 
 const RECORD_SOURCES: Record<RecordType, {
-  name: SkippedAsset['activityType'] | RelatedStart['type']
+  name: RelatedStart['type']
   method: string
   idsInput: string
   idField: string
@@ -94,8 +95,9 @@ const RECORD_SOURCES: Record<RecordType, {
 }
 
 interface ActivityStart {
-  type: typeof ServiceRequest | typeof Inspection
-  id: number
+  type: RecordType
+  /** For a work order, a number is a WorkOrderSid and a string is a WorkOrderId. */
+  id: number | string
 }
 
 type IdsByType = Map<ActivityLinkActivityType, number[]>
@@ -143,14 +145,22 @@ const linkEnds = (activityLink: any) => [
 const fetchLinks = async (request: MaintainRequest, idsByType: IdsByType): Promise<any[]> =>
   (await fetchRows(request, [...idsByType].map(([activityType, sids]) => linkCalls(activityType, sids)))).flat()
 
+/** The calls that load the starting record's links and the record itself. */
+function startCalls({ type, id }: ActivityStart): MaintainBatchCall[][] {
+  if (typeof id === 'number') {
+    return [linkCalls(type, [id]), recordCalls(type, [id])]
+  }
+  return [
+    [{ method: 'General/ActivityLink/ByActivityIds', data: { ActivityIds: [id], ActivityType: type } }],
+    [{ method: 'Ams/WorkOrder/ByIds', data: { WorkOrderIds: [id] } }]
+  ]
+}
+
 /**
  * Loads the starting record and its links in one batch.
  */
 async function loadStart(request: MaintainRequest, start: ActivityStart) {
-  const [links, [record]] = await fetchRows(request, [
-    linkCalls(start.type, [start.id]),
-    recordCalls(start.type, [start.id])
-  ])
+  const [links, [record]] = await fetchRows(request, startCalls(start))
   if (!record) {
     throw recordNotFoundError(RECORD_SOURCES[start.type].name, start.id)
   }
@@ -291,6 +301,18 @@ async function findByAsset(
   }
 }
 
+function checkStart({ type, id }: ActivityStart): void {
+  if (type === WorkOrder && typeof id === 'string') {
+    if (!id.trim()) {
+      throw new TypeError('The WorkOrderId must not be blank.')
+    }
+    return
+  }
+  if (!Number.isInteger(id) || Number(id) <= 0) {
+    throw new TypeError('The ID must be a positive integer.')
+  }
+}
+
 function parseSince(since: Date | string | undefined): Date | undefined {
   if (since === undefined) {
     return undefined
@@ -321,9 +343,7 @@ export async function getRelatedRecords(
   start: ActivityStart,
   options: GetRelatedOptions = {}
 ): Promise<RelatedRecords> {
-  if (!Number.isInteger(start.id) || start.id <= 0) {
-    throw new TypeError('The ID must be a positive integer.')
-  }
+  checkStart(start)
 
   const sinceDate = parseSince(options.since)
 
@@ -336,13 +356,13 @@ export async function getRelatedRecords(
     recordCalls(ServiceRequest, idsOfType(linkedIds, ServiceRequest)),
     recordCalls(WorkOrder, workOrderSids),
     recordCalls(Inspection, idsOfType(linkedIds, Inspection)),
-    splitIds(workOrderSids).map(chunk => ({
+    splitIds(start.type === WorkOrder ? [id, ...workOrderSids] : workOrderSids).map(chunk => ({
       method: 'Ams/WorkOrderEntity/ByWorkOrderSids',
       data: { WorkOrderSids: chunk, GetGisData: false }
     }))
   ])
 
-  // An inspection's asset is on its own record. A service request's own assets are deliberately not used.
+  // A starting inspection's asset is on its own record. A service request's own assets are deliberately not used.
   const assetInspections = start.type === Inspection ? [startRecord, ...inspectionRows] : inspectionRows
   const { uidsByType, skippedAssets } = collectAssets([
     ...workOrderAssets.map((row): ActivityAsset => ({ activityType: 'WorkOrder', activityId: row.WorkOrderSid, row })),
@@ -356,7 +376,7 @@ export async function getRelatedRecords(
 
   // Filtering waits until the end, because an old closed record can still lead to a newer one.
   return {
-    start: { type: RECORD_SOURCES[start.type].name as RelatedStart['type'], id },
+    start: { type: RECORD_SOURCES[start.type].name, id },
     serviceRequests: keepSince(serviceRequests, ServiceRequest, sinceDate),
     workOrders: keepSince(workOrders, WorkOrder, sinceDate),
     inspections: keepSince(inspections, Inspection, sinceDate),

@@ -227,6 +227,8 @@ tu.maintain.workorder.update({ WorkOrderId: 'WO-100', Status: 'Closed' })
 tu.maintain.workorder.close(['WO-100'])
 tu.maintain.workorder.getComments(1234)
 tu.maintain.workorder.addComment(1234, 'Work completed.')
+tu.maintain.workorder.getRelated(1234)       // same result as service_request.getRelated
+tu.maintain.workorder.getRelated('WO-100')
 tu.maintain.workorder.getTasks(1234)
 tu.maintain.workorder.getEntities(1234)
 tu.maintain.workorder.getEntityTypes()
@@ -293,6 +295,8 @@ rejects if any lookup fails, rather than returning a partial result.
 The same search can start from other records, with the same options and result:
 
 - `inspection.getRelated(inspId)` also searches the inspection's own asset.
+- `workorder.getRelated(id)` also searches the work order's own assets. A number is a
+  `WorkOrderSid` and a string is a `WorkOrderId`; `start.id` is always the SID.
 
 #### Assets (GIS)
 

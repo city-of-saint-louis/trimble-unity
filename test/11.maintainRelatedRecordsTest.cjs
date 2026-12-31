@@ -8,6 +8,7 @@ const { Case: CASE, Inspection: INSPECTION, ServiceRequest: REQUEST, WorkOrder: 
 
 const LINKS = 'General/ActivityLink/ByActivitySids'
 const HISTORY = 'Ams/Entity/WorkActivityHistory'
+const LINKS_BY_ID = 'General/ActivityLink/ByActivityIds'
 const ENTITIES = 'Ams/WorkOrderEntity/ByWorkOrderSids'
 
 const link = (sourceType, sourceSid, destType, destSid) => ({
@@ -25,9 +26,10 @@ const withFeature = row => (row.EntityUid ? { FeatureUid: row.EntityUid, ...row 
  * - `entities`: work order entity rows. These and inspections get a FeatureUid equal to their EntityUid
  *   unless the test sets one, as real assets do.
  * - `history`: asset history rows, with `type` saying what kind of activity each one is.
+ * - `workOrderSids`: the SID for each text WorkOrderId.
  * - `failMethod`: a method whose calls are refused.
  */
-function clientWithTenant({ links = [], records = {}, entities = [], history = [], failMethod } = {}) {
+function clientWithTenant({ links = [], records = {}, entities = [], history = [], workOrderSids = {}, failMethod } = {}) {
   const loadRecords = (type, idField, ids) => ids
     .filter(id => records[`${type}:${id}`] !== null)
     .map(id => ({ [idField]: id, ...records[`${type}:${id}`] }))
@@ -35,6 +37,10 @@ function clientWithTenant({ links = [], records = {}, entities = [], history = [
   const handlers = {
     [LINKS]: ({ ActivitySids: sids, ActivityType: type }) => links.filter(row =>
       (row.SourceType === type && sids.includes(row.SourceSid)) || (row.DestType === type && sids.includes(row.DestSid))),
+    [LINKS_BY_ID]: ({ ActivityIds: ids, ActivityType: type }) =>
+      handlers[LINKS]({ ActivitySids: ids.map(id => workOrderSids[id]), ActivityType: type }),
+    'Ams/WorkOrder/ByIds': ({ WorkOrderIds: ids }) =>
+      ids.filter(id => workOrderSids[id]).map(id => ({ WorkOrderId: id, WorkOrderSid: workOrderSids[id] })),
     'Ams/ServiceRequest/ByIds': ({ RequestIds: ids }) => loadRecords(REQUEST, 'RequestId', ids),
     'Ams/WorkOrder/BySids': ({ WorkOrderSids: ids }) => loadRecords(WORK_ORDER, 'WorkOrderSid', ids),
     'Ams/Inspection/ByIds': ({ InspectionIds: ids }) => loadRecords(INSPECTION, 'InspectionId', ids).map(withFeature),
@@ -513,4 +519,67 @@ describe('Maintain inspection.getRelated', function () {
 
     expect(error.message).to.include('Inspection 20 was not found.')
   })
+})
+
+describe('Maintain workorder.getRelated', function () {
+  const tree = { EntityType: 'TREE', EntityUid: 'T1' }
+  const tenant = {
+    links: [link(REQUEST, 1, WORK_ORDER, 10), link(REQUEST, 1, INSPECTION, 20)],
+    entities: [{ WorkOrderSid: 10, ...tree }],
+    records: { [`${INSPECTION}:21`]: tree },
+    history: [
+      { type: WORK_ORDER, Sid: 10, ...tree },
+      { type: WORK_ORDER, Sid: 11, ...tree },
+      { type: INSPECTION, Sid: 21, ...tree }
+    ],
+    workOrderSids: { 'WO-100': 10 }
+  }
+
+  for (const reference of [10, 'WO-100']) {
+    it(`finds linked records and work on its own assets from ${JSON.stringify(reference)}`, async function () {
+      const { client } = clientWithTenant(tenant)
+
+      const related = await client.workorder.getRelated(reference)
+
+      expect(related.start).to.deep.equal({ type: 'WorkOrder', id: 10 })
+      expect(summarize(related.serviceRequests)).to.deep.equal([{ id: 1, foundBy: 'link', steps: 1 }])
+      expect(summarize(related.workOrders)).to.deep.equal([{ id: 11, foundBy: 'asset', steps: undefined }])
+      expect(summarize(related.inspections)).to.deep.equal([
+        { id: 20, foundBy: 'link', steps: 2 },
+        { id: 21, foundBy: 'asset', steps: undefined }
+      ])
+      expect(related.assets).to.deep.equal([{ entityType: 'TREE', entityUid: 'T1' }])
+    })
+  }
+
+  it('treats a number as a SID and a string as a WorkOrderId', async function () {
+    const { client, batches } = clientWithTenant({ workOrderSids: { 10: 77 } })
+
+    const bySid = await client.workorder.getRelated(10)
+    const byId = await client.workorder.getRelated('10')
+
+    expect([bySid.start.id, byId.start.id]).to.deep.equal([10, 77])
+    expect(batches[0].map(call => call.Method)).to.deep.equal([LINKS, 'Ams/WorkOrder/BySids'])
+  })
+
+  for (const reference of [999, 'WO-999']) {
+    it(`rejects when work order ${JSON.stringify(reference)} does not exist`, async function () {
+      const { client } = clientWithTenant({ records: { [`${WORK_ORDER}:999`]: null } })
+
+      const error = await captureRejection(client.workorder.getRelated(reference))
+
+      expect(error.message).to.equal(`WorkOrder ${reference} was not found.`)
+    })
+  }
+
+  for (const invalidReference of [0, 1.5, '', '  ', undefined]) {
+    it(`rejects ${JSON.stringify(invalidReference)} before any request`, async function () {
+      const { client, batches } = clientWithTenant()
+
+      const error = await captureRejection(client.workorder.getRelated(invalidReference))
+
+      expect(error).to.be.instanceOf(TypeError)
+      expect(batches).to.deep.equal([])
+    })
+  }
 })

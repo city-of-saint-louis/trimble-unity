@@ -115,6 +115,15 @@ export function createMaintainServiceModules(
       Comments: comment,
       ...(typeof id === 'number' ? { ActivitySid: id } : { ActivityId: id })
     }),
+    /**
+     * Find everything related to a work order. Works like `service_request.getRelated`, and also finds
+     * the work orders and inspections on the work order's own assets.
+     *
+     * @param id - A number is a WorkOrderSid and a string is a WorkOrderId.
+     * @param options - `since` leaves out records closed or cancelled before a date.
+     */
+    getRelated: (id: MaintainId, options?: GetRelatedOptions) =>
+      getRelatedRecords(request, { type: ActivityLinkActivityType.WorkOrder, id }, options),
     getTasks: (ids: MaintainIdOrIds) => request('Ams/Tasks/ByWorkOrder', workOrderReference(ids).data),
     getEntities: (ids: MaintainIdOrIds) => request('Ams/WorkOrder/Entities', workOrderReference(ids).data),
     getEntityTypes: () => request('Ams/Entity/Types', { AllEntityGroups: true })
