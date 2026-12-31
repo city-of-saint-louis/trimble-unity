@@ -16,9 +16,9 @@ type LinkSteps = 1 | 2 | 3
 export interface RelatedActivity {
   /** RequestId, WorkOrderSid or InspectionId. */
   id: number
-  /** `link` when activity links lead to it; `asset` when it only shares an asset with linked work. */
+  /** `link` when activity links lead to it; `asset` when a shared asset does. */
   foundBy: 'link' | 'asset'
-  /** How many links away it is. Only set when `foundBy` is `link`. */
+  /** How many links away it is, counted from the start or, for an asset, from work on it. Only set for `link`. */
   steps?: LinkSteps
   /** The full record, or `null` when Maintain returned none for this ID. */
   record: any | null
@@ -39,7 +39,7 @@ export interface RelatedAsset {
 }
 
 /**
- * An asset on a linked activity that can't be looked up, because it has no type or no map feature.
+ * An asset on the starting or linked work that can't be looked up, because it has no type or no map feature.
  */
 export interface SkippedAsset {
   activityType: 'WorkOrder' | 'Inspection'
@@ -47,14 +47,20 @@ export interface SkippedAsset {
   entityUid: string
 }
 
-/**
- * The record the search started from.
- */
-export interface RelatedStart {
+export interface RelatedActivityStart {
   type: 'ServiceRequest' | 'WorkOrder' | 'Inspection'
   /** RequestId, WorkOrderSid or InspectionId. */
   id: number
 }
+
+export interface RelatedAssetStart extends RelatedAsset {
+  type: 'Asset'
+}
+
+/**
+ * The record or asset the search started from.
+ */
+export type RelatedStart = RelatedActivityStart | RelatedAssetStart
 
 export interface RelatedRecords {
   start: RelatedStart
@@ -83,7 +89,7 @@ const { Case, Inspection, ServiceRequest, WorkOrder, WIPCase } = ActivityLinkAct
 type RecordType = typeof ServiceRequest | typeof WorkOrder | typeof Inspection
 
 const RECORD_SOURCES: Record<RecordType, {
-  name: RelatedStart['type']
+  name: RelatedActivityStart['type']
   method: string
   idsInput: string
   idField: string
@@ -93,6 +99,9 @@ const RECORD_SOURCES: Record<RecordType, {
   [WorkOrder]: { name: 'WorkOrder', method: 'Ams/WorkOrder/BySids', idsInput: 'WorkOrderSids', idField: 'WorkOrderSid', closedField: 'DateWOClosed' },
   [Inspection]: { name: 'Inspection', method: 'Ams/Inspection/ByIds', idsInput: 'InspectionIds', idField: 'InspectionId', closedField: 'DateClosed' }
 }
+
+/** Asset UIDs to look up, by entity type. */
+type UidsByType = Map<string, Set<string>>
 
 interface ActivityStart {
   type: RecordType
@@ -227,7 +236,7 @@ interface ActivityAsset {
  * its EntityUid can be a placeholder shared by hundreds of unrelated records.
  */
 function collectAssets(activityAssets: readonly ActivityAsset[]) {
-  const uidsByType = new Map<string, Set<string>>()
+  const uidsByType: UidsByType = new Map()
   const skippedAssets: SkippedAsset[] = []
 
   for (const { activityType, activityId, row } of activityAssets) {
@@ -246,30 +255,33 @@ function collectAssets(activityAssets: readonly ActivityAsset[]) {
   return { uidsByType, skippedAssets }
 }
 
-// Work orders and inspections are asked for separately, so the call itself says which type its rows are.
-const historyCalls = (uidsByType: Map<string, Set<string>>, recordType: RecordType): MaintainBatchCall[] =>
+// Each record type is asked for separately, so the call itself says which type its rows are.
+const historyCalls = (uidsByType: UidsByType, recordType: RecordType): MaintainBatchCall[] =>
   [...uidsByType].flatMap(([entityType, uids]) => splitIds([...uids]).map(chunk => ({
     method: 'Ams/Entity/WorkActivityHistory',
     data: {
       EntityType: entityType,
       EntityUids: chunk,
-      IncludeServiceRequests: false,
+      IncludeServiceRequests: recordType === ServiceRequest,
       IncludeWorkOrders: recordType === WorkOrder,
       IncludeInspections: recordType === Inspection,
       IncludeStandardInspections: recordType === Inspection
     }
   })))
 
-const assetKey = (entityType: string, entityUid: string) => JSON.stringify([entityType.toUpperCase(), entityUid])
+const assetKey = (entityType: string | null | undefined, entityUid: string | null | undefined) =>
+  JSON.stringify([entityType, entityUid].map(part => (part ?? '').toUpperCase()))
 
 /**
  * Drops inspections whose own asset was not looked up. The history can list other kinds of inspection,
  * whose IDs may match an unrelated standard inspection.
  */
-function keepInspectionsOnAssets(inspections: RelatedActivity[], uidsByType: Map<string, Set<string>>): RelatedActivity[] {
+function keepInspectionsOnAssets(inspections: RelatedActivity[], uidsByType: UidsByType): RelatedActivity[] {
   const assetKeys = new Set([...uidsByType].flatMap(([entityType, uids]) => [...uids].map(uid => assetKey(entityType, uid))))
   return inspections.filter(({ record }) =>
-    !record || assetKeys.has(assetKey(record.EntityType || record.FeatureType || '', record.EntityUid)))
+    !record ||
+    assetKeys.has(assetKey(record.EntityType || record.FeatureType, record.EntityUid)) ||
+    assetKeys.has(assetKey(record.FeatureType, record.FeatureUid)))
 }
 
 /**
@@ -277,7 +289,7 @@ function keepInspectionsOnAssets(inspections: RelatedActivity[], uidsByType: Map
  */
 async function findByAsset(
   request: MaintainRequest,
-  uidsByType: Map<string, Set<string>>,
+  uidsByType: UidsByType,
   startIds: IdsByType,
   linkedIds: LinkedIds
 ) {
@@ -335,6 +347,27 @@ function keepSince(activities: RelatedActivity[], recordType: RecordType, sinceD
   })
 }
 
+interface FoundRecords {
+  serviceRequests: RelatedActivity[]
+  workOrders: RelatedActivity[]
+  inspections: RelatedActivity[]
+  linkedIds: LinkedIds
+  uidsByType: UidsByType
+  skippedAssets: SkippedAsset[]
+}
+
+// Filtering waits until here, because an old closed record can still lead to a newer one.
+const toRelatedRecords = (start: RelatedStart, found: FoundRecords, sinceDate: Date | undefined): RelatedRecords => ({
+  start,
+  serviceRequests: keepSince(found.serviceRequests, ServiceRequest, sinceDate),
+  workOrders: keepSince(found.workOrders, WorkOrder, sinceDate),
+  inspections: keepSince(found.inspections, Inspection, sinceDate),
+  cases: [Case, WIPCase].flatMap(caseType =>
+    [...(found.linkedIds.get(caseType) ?? [])].map(([id, steps]) => ({ id, steps }))),
+  assets: [...found.uidsByType].flatMap(([entityType, uids]) => [...uids].map(entityUid => ({ entityType, entityUid }))),
+  skippedAssets: found.skippedAssets
+})
+
 /**
  * Finds everything related to a record. See the `getRelated` methods.
  */
@@ -370,19 +403,66 @@ export async function getRelatedRecords(
   ])
   const foundByAsset = await findByAsset(request, uidsByType, startIds, linkedIds)
 
-  const serviceRequests = toLinkedActivities(linkedIds, ServiceRequest, requestRows)
-  const workOrders = [...toLinkedActivities(linkedIds, WorkOrder, workOrderRows), ...foundByAsset.workOrders]
-  const inspections = [...toLinkedActivities(linkedIds, Inspection, inspectionRows), ...foundByAsset.inspections]
-
-  // Filtering waits until the end, because an old closed record can still lead to a newer one.
-  return {
-    start: { type: RECORD_SOURCES[start.type].name, id },
-    serviceRequests: keepSince(serviceRequests, ServiceRequest, sinceDate),
-    workOrders: keepSince(workOrders, WorkOrder, sinceDate),
-    inspections: keepSince(inspections, Inspection, sinceDate),
-    cases: [Case, WIPCase].flatMap(caseType =>
-      [...(linkedIds.get(caseType) ?? [])].map(([id, steps]) => ({ id, steps }))),
-    assets: [...uidsByType].flatMap(([entityType, uids]) => [...uids].map(entityUid => ({ entityType, entityUid }))),
+  return toRelatedRecords({ type: RECORD_SOURCES[start.type].name, id }, {
+    serviceRequests: toLinkedActivities(linkedIds, ServiceRequest, requestRows),
+    workOrders: [...toLinkedActivities(linkedIds, WorkOrder, workOrderRows), ...foundByAsset.workOrders],
+    inspections: [...toLinkedActivities(linkedIds, Inspection, inspectionRows), ...foundByAsset.inspections],
+    linkedIds,
+    uidsByType,
     skippedAssets
+  }, sinceDate)
+}
+
+/**
+ * Finds the work on an asset and the records linked to that work. The other assets on that work are not
+ * searched: one work order can cover a whole street of trees, and would bring in every tree's history.
+ */
+export async function getRecordsRelatedToAsset(
+  request: MaintainRequest,
+  entityType: string,
+  entityUid: string,
+  options: GetRelatedOptions = {}
+): Promise<RelatedRecords> {
+  for (const [name, value] of Object.entries({ entityType, entityUid })) {
+    if (typeof value !== 'string' || !value.trim()) {
+      throw new TypeError(`${name} must be a string that is not blank.`)
+    }
   }
+  const sinceDate = parseSince(options.since)
+
+  const recordTypes: readonly RecordType[] = [ServiceRequest, WorkOrder, Inspection]
+  const uidsByType: UidsByType = new Map([[entityType, new Set([entityUid])]])
+  const history = await fetchRows(request, recordTypes.map(recordType => historyCalls(uidsByType, recordType)))
+  const [requestIds, workOrderSids, inspectionIds] = history.map(rows =>
+    [...new Set<number>(rows.map(row => row.Sid))].filter(Boolean))
+  const [requestRows, workOrderRows, inspectionRows] = await fetchRows(request, [
+    recordCalls(ServiceRequest, requestIds),
+    recordCalls(WorkOrder, workOrderSids),
+    recordCalls(Inspection, inspectionIds)
+  ])
+  // Inspections are checked before their links are followed, so an unrelated one can't lead anywhere.
+  const inspectionsOnAsset = keepInspectionsOnAssets(
+    toAssetActivities(inspectionIds, Inspection, inspectionRows),
+    uidsByType
+  )
+
+  const startIds: IdsByType = new Map([
+    [ServiceRequest, requestIds],
+    [WorkOrder, workOrderSids],
+    [Inspection, inspectionsOnAsset.map(inspection => inspection.id)]
+  ])
+  const linkedIds = await followLinks(request, startIds, await fetchLinks(request, startIds))
+  const linkedRows = await fetchRows(request, recordTypes.map(recordType =>
+    recordCalls(recordType, idsOfType(linkedIds, recordType))))
+  const [linkedRequests, linkedWorkOrders, linkedInspections] = recordTypes.map((recordType, index) =>
+    toLinkedActivities(linkedIds, recordType, linkedRows[index]))
+
+  return toRelatedRecords({ type: 'Asset', entityType, entityUid }, {
+    serviceRequests: [...toAssetActivities(requestIds, ServiceRequest, requestRows), ...linkedRequests],
+    workOrders: [...toAssetActivities(workOrderSids, WorkOrder, workOrderRows), ...linkedWorkOrders],
+    inspections: [...inspectionsOnAsset, ...linkedInspections],
+    linkedIds,
+    uidsByType,
+    skippedAssets: []
+  }, sinceDate)
 }

@@ -3,7 +3,7 @@ import { buildTemplateDefaults, TemplateDefaults } from './permitTemplateDefault
 import { createSubmissionService } from './permitSubmission/submit'
 import { recordNotFoundError, stripCommentHeaders } from './comments'
 import { findCaseObject } from './caseLookup'
-import { getRelatedRecords, GetRelatedOptions } from './relatedRecords'
+import { getRecordsRelatedToAsset, getRelatedRecords, GetRelatedOptions } from './relatedRecords'
 
 type MaintainId = string | number
 type MaintainIdOrIds = MaintainId | readonly MaintainId[]
@@ -227,6 +227,21 @@ export function createMaintainServiceModules(
       EntityUid: entityUid,
       IncludeServiceRequests: true
     }),
+    /**
+     * Find everything related to an asset: the service requests, work orders and inspections on it, and
+     * the records within three activity links of those. The other assets on that work are not searched.
+     *
+     * Don't pass the UID of an entity row whose FeatureUid is blank. It can be a placeholder that hundreds
+     * of unrelated records share, and all of them would be returned.
+     *
+     * Rejects if Maintain doesn't know the entity type. A UID it doesn't know gives an empty result.
+     *
+     * @param entityType - The asset's EntityType (or FeatureType, which normally has the same value).
+     * @param entityUid - The asset's EntityUid (or FeatureUid, which normally has the same value).
+     * @param options - `since` leaves out records closed or cancelled before a date.
+     */
+    getRelated: (entityType: string, entityUid: string, options?: GetRelatedOptions) =>
+      getRecordsRelatedToAsset(request, entityType, entityUid, options),
     getEntityTypes: () => request('Ams/Entity/Types', { AllEntityGroups: true }),
     getEntityFields: (entityType: string) => request('Ams/Entity/Attributes', { EntityType: entityType }),
     getHistory: (entityType: string, entityUid: string) => request('Ams/Entity/WorkActivityHistory', {
