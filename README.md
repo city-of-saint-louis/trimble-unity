@@ -129,6 +129,13 @@ tu.funding_source.getDistributions(fundingSourceId)
 tu.funding_source.getTransactions(fundingSourceId)
 ```
 
+#### IDs in URLs
+
+IDs are URL-encoded for you, so pass them as they are. An ID holding `/`, `?` or
+`..` can't reach another endpoint, and `.` or `..` on its own rejects with a
+`TUError` (`Code` 14). `runRequest` sends the path you give it, so encode any
+ID you put in one yourself.
+
 #### Processes
 
 ```js

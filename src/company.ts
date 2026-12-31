@@ -1,4 +1,5 @@
 import { TUError } from './error'
+import { pathSegment } from './path_segment'
 import _ from 'lodash'
 
 /**
@@ -47,7 +48,7 @@ export class Company {
         reject(new TUError(1, 'companyId must be provided.', { provided: companyId }))
         return
       }
-      this.tu.runRequest(`Companies/${companyId}`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Companies/${pathSegment(companyId)}`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -83,7 +84,7 @@ export class Company {
         reject(new TUError(2, 'companyId must be provided.', { provided: companyId }))
         return
       }
-      this.tu.runRequest(`Companies/${companyId}/contacts`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Companies/${pathSegment(companyId)}/contacts`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -103,7 +104,7 @@ export class Company {
         reject(new TUError(3, 'companyId must be provided.', { provided: companyId }))
         return
       }
-      this.tu.runRequest(`Companies/${companyId}/projects`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Companies/${pathSegment(companyId)}/projects`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -123,7 +124,7 @@ export class Company {
         reject(new TUError(4, 'companyId must be provided.', { provided: companyId }))
         return
       }
-      this.tu.runRequest(`Companies/${companyId}/customfields`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Companies/${pathSegment(companyId)}/customfields`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)

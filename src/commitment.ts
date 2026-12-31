@@ -1,4 +1,5 @@
 import { TUError } from './error'
+import { pathSegment } from './path_segment'
 import _ from 'lodash'
 
 /**
@@ -48,7 +49,7 @@ export class Commitment {
         reject(new TUError(1, 'commitmentId must be provided.', { provided: commitmentId }))
         return
       }
-      this.tu.runRequest(`Commitments/${commitmentId}`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Commitments/${pathSegment(commitmentId)}`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -84,7 +85,7 @@ export class Commitment {
         reject(new TUError(2, 'commitmentId must be provided.', { provided: commitmentId }))
         return
       }
-      this.tu.runRequest(`Commitments/${commitmentId}/items`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Commitments/${pathSegment(commitmentId)}/items`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -104,7 +105,7 @@ export class Commitment {
         reject(new TUError(3, 'commitmentId must be provided.', { provided: commitmentId }))
         return
       }
-      this.tu.runRequest(`Commitments/${commitmentId}/changes`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Commitments/${pathSegment(commitmentId)}/changes`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -124,7 +125,7 @@ export class Commitment {
         reject(new TUError(4, 'commitmentId must be provided.', { provided: commitmentId }))
         return
       }
-      this.tu.runRequest(`Commitments/${commitmentId}/customfields`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Commitments/${pathSegment(commitmentId)}/customfields`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -144,7 +145,7 @@ export class Commitment {
         reject(new TUError(5, 'commitmentId must be provided.', { provided: commitmentId }))
         return
       }
-      this.tu.runRequest(`Commitments/${commitmentId}/invoices`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Commitments/${pathSegment(commitmentId)}/invoices`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)

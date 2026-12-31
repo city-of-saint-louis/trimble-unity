@@ -1,4 +1,5 @@
 import { TUError } from './error'
+import { pathSegment } from './path_segment'
 import _ from 'lodash'
 
 /**
@@ -47,7 +48,7 @@ export class Contact {
         reject(new TUError(1, 'contactId must be provided.', { provided: contactId }))
         return
       }
-      this.tu.runRequest(`Contacts/${contactId}`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Contacts/${pathSegment(contactId)}`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -83,7 +84,7 @@ export class Contact {
         reject(new TUError(2, 'contactId must be provided.', { provided: contactId }))
         return
       }
-      this.tu.runRequest(`Contacts/${contactId}/customfields`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Contacts/${pathSegment(contactId)}/customfields`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -103,7 +104,7 @@ export class Contact {
         reject(new TUError(3, 'contactId must be provided.', { provided: contactId }))
         return
       }
-      this.tu.runRequest(`Contacts/${contactId}/projects`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Contacts/${pathSegment(contactId)}/projects`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)

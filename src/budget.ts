@@ -1,4 +1,5 @@
 import { TUError } from './error'
+import { pathSegment } from './path_segment'
 import _ from 'lodash'
 
 /**
@@ -47,7 +48,7 @@ export class Budget {
         reject(new TUError(1, 'budgetId must be provided.', { provided: budgetId }))
         return
       }
-      this.tu.runRequest(`Budgets/${budgetId}`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Budgets/${pathSegment(budgetId)}`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -83,7 +84,7 @@ export class Budget {
         reject(new TUError(2, 'budgetId must be provided.', { provided: budgetId }))
         return
       }
-      this.tu.runRequest(`Budgets/${budgetId}/items`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/items`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -103,7 +104,7 @@ export class Budget {
         reject(new TUError(3, 'budgetId must be provided.', { provided: budgetId }))
         return
       }
-      this.tu.runRequest(`Budgets/${budgetId}/customfields`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/customfields`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -123,7 +124,7 @@ export class Budget {
         reject(new TUError(4, 'budgetId must be provided.', { provided: budgetId }))
         return
       }
-      this.tu.runRequest(`Budgets/${budgetId}/transactions`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/transactions`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -143,7 +144,7 @@ export class Budget {
         reject(new TUError(5, 'budgetId must be provided.', { provided: budgetId }))
         return
       }
-      this.tu.runRequest(`Budgets/${budgetId}/adjustments`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/adjustments`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
