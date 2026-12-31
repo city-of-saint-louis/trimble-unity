@@ -227,6 +227,8 @@ tu.maintain.workorder.update({ WorkOrderId: 'WO-100', Status: 'Closed' })
 tu.maintain.workorder.close(['WO-100'])
 tu.maintain.workorder.getComments(1234)
 tu.maintain.workorder.addComment(1234, 'Work completed.')
+tu.maintain.workorder.getRelated(1234)       // same result as service_request.getRelated
+tu.maintain.workorder.getRelated('WO-100')
 tu.maintain.workorder.getTasks(1234)
 tu.maintain.workorder.getEntities(1234)
 tu.maintain.workorder.getEntityTypes()
@@ -244,6 +246,7 @@ tu.maintain.inspection.create({
   Entity: { EntityType: 'SEWER_MAIN', EntityUid: 'ABC123' }
 })
 tu.maintain.inspection.getResults(inspId)
+tu.maintain.inspection.getRelated(inspId, { since: '2026-01-01' })   // same result as service_request.getRelated
 tu.maintain.inspection.getEntityTypes()
 ```
 
@@ -274,6 +277,7 @@ requests (more when there are many IDs or asset types):
 
 It resolves with:
 
+- `start`: the record it started from, as `{ type, id }`.
 - `serviceRequests`, `workOrders` and `inspections`: lists of
   `{ id, foundBy, steps, record }`. `id` is the `RequestId`, `WorkOrderSid` or
   `InspectionId`. `foundBy` is `'link'` or `'asset'`, and `steps` is how many links
@@ -288,6 +292,19 @@ It resolves with:
 stay, and so do `cases`, `assets` and entries whose `record` is `null`. The call
 rejects if any lookup fails, rather than returning a partial result.
 
+The same search can start from other records, with the same options and result:
+
+- `inspection.getRelated(inspId)` also searches the inspection's own asset.
+- `workorder.getRelated(id)` also searches the work order's own assets. A number is a
+  `WorkOrderSid` and a string is a `WorkOrderId`; `start.id` is always the SID.
+- `asset.getRelated(entityType, entityUid)` finds the service requests, work orders and
+  inspections on the asset (`foundBy: 'asset'`), then follows up to three links from
+  them. It doesn't search the other assets on that work. `FeatureType` and
+  `FeatureUid` normally hold the same values, so you can pass those instead. `start` is
+  `{ type: 'Asset', entityType, entityUid }`. A UID Maintain doesn't know gives an
+  empty result. Don't pass a UID from `skippedAssets`, or from any row with a blank
+  `FeatureUid`: it can be a placeholder that hundreds of unrelated records share.
+
 #### Assets (GIS)
 
 ```js
@@ -296,6 +313,7 @@ tu.maintain.asset.search('WATER_MAIN', ['UID001', 'UID002'])
 tu.maintain.asset.getWorkOrders('WATER_MAIN', 'UID001')
 tu.maintain.asset.getInspections('SEWER_MAIN', 'UID002')
 tu.maintain.asset.getHistory('WATER_MAIN', 'UID001')
+tu.maintain.asset.getRelated('WATER_MAIN', 'UID001')   // same result as service_request.getRelated
 tu.maintain.asset.getEntityTypes()
 ```
 

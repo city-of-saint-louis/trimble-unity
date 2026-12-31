@@ -8,6 +8,7 @@ const { Case: CASE, Inspection: INSPECTION, ServiceRequest: REQUEST, WorkOrder: 
 
 const LINKS = 'General/ActivityLink/ByActivitySids'
 const HISTORY = 'Ams/Entity/WorkActivityHistory'
+const LINKS_BY_ID = 'General/ActivityLink/ByActivityIds'
 const ENTITIES = 'Ams/WorkOrderEntity/ByWorkOrderSids'
 
 const link = (sourceType, sourceSid, destType, destSid) => ({
@@ -25,9 +26,10 @@ const withFeature = row => (row.EntityUid ? { FeatureUid: row.EntityUid, ...row 
  * - `entities`: work order entity rows. These and inspections get a FeatureUid equal to their EntityUid
  *   unless the test sets one, as real assets do.
  * - `history`: asset history rows, with `type` saying what kind of activity each one is.
+ * - `workOrderSids`: the SID for each text WorkOrderId.
  * - `failMethod`: a method whose calls are refused.
  */
-function clientWithTenant({ links = [], records = {}, entities = [], history = [], failMethod } = {}) {
+function clientWithTenant({ links = [], records = {}, entities = [], history = [], workOrderSids = {}, failMethod } = {}) {
   const loadRecords = (type, idField, ids) => ids
     .filter(id => records[`${type}:${id}`] !== null)
     .map(id => ({ [idField]: id, ...records[`${type}:${id}`] }))
@@ -35,13 +37,21 @@ function clientWithTenant({ links = [], records = {}, entities = [], history = [
   const handlers = {
     [LINKS]: ({ ActivitySids: sids, ActivityType: type }) => links.filter(row =>
       (row.SourceType === type && sids.includes(row.SourceSid)) || (row.DestType === type && sids.includes(row.DestSid))),
+    [LINKS_BY_ID]: ({ ActivityIds: ids, ActivityType: type }) =>
+      handlers[LINKS]({ ActivitySids: ids.map(id => workOrderSids[id]), ActivityType: type }),
+    'Ams/WorkOrder/ByIds': ({ WorkOrderIds: ids }) =>
+      ids.filter(id => workOrderSids[id]).map(id => ({ WorkOrderId: id, WorkOrderSid: workOrderSids[id] })),
     'Ams/ServiceRequest/ByIds': ({ RequestIds: ids }) => loadRecords(REQUEST, 'RequestId', ids),
     'Ams/WorkOrder/BySids': ({ WorkOrderSids: ids }) => loadRecords(WORK_ORDER, 'WorkOrderSid', ids),
     'Ams/Inspection/ByIds': ({ InspectionIds: ids }) => loadRecords(INSPECTION, 'InspectionId', ids).map(withFeature),
     [ENTITIES]: ({ WorkOrderSids: ids }) => entities.filter(row => ids.includes(row.WorkOrderSid)).map(withFeature),
     [HISTORY]: data => history
       .filter(row => row.EntityType === data.EntityType && data.EntityUids.includes(row.EntityUid))
-      .filter(row => (row.type === WORK_ORDER ? data.IncludeWorkOrders : data.IncludeInspections))
+      .filter(row => ({
+        [REQUEST]: data.IncludeServiceRequests,
+        [WORK_ORDER]: data.IncludeWorkOrders,
+        [INSPECTION]: data.IncludeInspections
+      })[row.type])
       .map(({ type, ...row }) => row)
   }
 
@@ -90,7 +100,7 @@ describe('Maintain service_request.getRelated', function () {
 
       const related = await client.service_request.getRelated(1)
 
-      expect(related.requestId).to.equal(1)
+      expect(related.start).to.deep.equal({ type: 'ServiceRequest', id: 1 })
       expect(summarize(related.workOrders)).to.deep.equal([
         { id: 10, foundBy: 'link', steps: 1 },
         { id: 30, foundBy: 'link', steps: 3 }
@@ -175,7 +185,7 @@ describe('Maintain service_request.getRelated', function () {
       const { client, batches } = clientWithTenant()
 
       expect(await client.service_request.getRelated(1)).to.deep.equal({
-        requestId: 1, serviceRequests: [], workOrders: [], inspections: [], cases: [], assets: [], skippedAssets: []
+        start: { type: 'ServiceRequest', id: 1 }, serviceRequests: [], workOrders: [], inspections: [], cases: [], assets: [], skippedAssets: []
       })
       expect(batches).to.have.length(1)
     })
@@ -460,4 +470,269 @@ describe('Maintain service_request.getRelated', function () {
       })
     }
   })
+})
+
+describe('Maintain inspection.getRelated', function () {
+  it('finds linked records and does not list the starting inspection', async function () {
+    const { client, batches } = clientWithTenant({
+      links: [link(REQUEST, 1, INSPECTION, 20), link(REQUEST, 1, WORK_ORDER, 10)]
+    })
+
+    const related = await client.inspection.getRelated(20)
+
+    expect(related.start).to.deep.equal({ type: 'Inspection', id: 20 })
+    expect(summarize(related.serviceRequests)).to.deep.equal([{ id: 1, foundBy: 'link', steps: 1 }])
+    expect(summarize(related.workOrders)).to.deep.equal([{ id: 10, foundBy: 'link', steps: 2 }])
+    expect(related.inspections).to.deep.equal([])
+    expect(batches[0].map(call => call.Method)).to.deep.equal([LINKS, 'Ams/Inspection/ByIds'])
+  })
+
+  it('finds work on its own asset even when nothing is linked', async function () {
+    const tree = { EntityType: 'TREE', EntityUid: 'T1' }
+    const { client } = clientWithTenant({
+      records: { [`${INSPECTION}:20`]: tree, [`${INSPECTION}:21`]: tree },
+      history: [
+        { type: INSPECTION, Sid: 20, ...tree },
+        { type: INSPECTION, Sid: 21, ...tree },
+        { type: WORK_ORDER, Sid: 11, ...tree }
+      ]
+    })
+
+    const { inspections, workOrders, assets } = await client.inspection.getRelated(20)
+
+    expect(summarize(inspections)).to.deep.equal([{ id: 21, foundBy: 'asset', steps: undefined }])
+    expect(summarize(workOrders)).to.deep.equal([{ id: 11, foundBy: 'asset', steps: undefined }])
+    expect(assets).to.deep.equal([{ entityType: 'TREE', entityUid: 'T1' }])
+  })
+
+  it('applies since', async function () {
+    const { client } = clientWithTenant({
+      links: [link(INSPECTION, 20, WORK_ORDER, 10), link(INSPECTION, 20, WORK_ORDER, 11)],
+      records: { [`${WORK_ORDER}:10`]: { DateWOClosed: '2020-01-01T00:00:00Z' } }
+    })
+
+    const { workOrders } = await client.inspection.getRelated(20, { since: '2026-01-01' })
+
+    expect(idsOf(workOrders)).to.deep.equal([11])
+  })
+
+  it('skips its own asset when that has no map feature', async function () {
+    const { client, callsTo } = clientWithTenant({
+      records: { [`${INSPECTION}:20`]: { EntityType: 'TREE', EntityUid: '0', FeatureUid: '' } }
+    })
+
+    const { skippedAssets } = await client.inspection.getRelated(20)
+
+    expect(skippedAssets).to.deep.equal([{ activityType: 'Inspection', activityId: 20, entityUid: '0' }])
+    expect(callsTo(HISTORY)).to.deep.equal([])
+  })
+
+  it('rejects when the inspection does not exist', async function () {
+    const { client } = clientWithTenant({ records: { [`${INSPECTION}:20`]: null } })
+
+    const error = await captureRejection(client.inspection.getRelated(20))
+
+    expect(error.message).to.include('Inspection 20 was not found.')
+  })
+})
+
+describe('Maintain workorder.getRelated', function () {
+  const tree = { EntityType: 'TREE', EntityUid: 'T1' }
+  const tenant = {
+    links: [link(REQUEST, 1, WORK_ORDER, 10), link(REQUEST, 1, INSPECTION, 20)],
+    entities: [{ WorkOrderSid: 10, ...tree }],
+    records: { [`${INSPECTION}:21`]: tree },
+    history: [
+      { type: WORK_ORDER, Sid: 10, ...tree },
+      { type: WORK_ORDER, Sid: 11, ...tree },
+      { type: INSPECTION, Sid: 21, ...tree }
+    ],
+    workOrderSids: { 'WO-100': 10 }
+  }
+
+  for (const reference of [10, 'WO-100']) {
+    it(`finds linked records and work on its own assets from ${JSON.stringify(reference)}`, async function () {
+      const { client } = clientWithTenant(tenant)
+
+      const related = await client.workorder.getRelated(reference)
+
+      expect(related.start).to.deep.equal({ type: 'WorkOrder', id: 10 })
+      expect(summarize(related.serviceRequests)).to.deep.equal([{ id: 1, foundBy: 'link', steps: 1 }])
+      expect(summarize(related.workOrders)).to.deep.equal([{ id: 11, foundBy: 'asset', steps: undefined }])
+      expect(summarize(related.inspections)).to.deep.equal([
+        { id: 20, foundBy: 'link', steps: 2 },
+        { id: 21, foundBy: 'asset', steps: undefined }
+      ])
+      expect(related.assets).to.deep.equal([{ entityType: 'TREE', entityUid: 'T1' }])
+    })
+  }
+
+  it('applies since', async function () {
+    const { client } = clientWithTenant({
+      links: [link(WORK_ORDER, 10, WORK_ORDER, 11), link(WORK_ORDER, 10, WORK_ORDER, 12)],
+      records: { [`${WORK_ORDER}:11`]: { DateWOClosed: '2020-01-01T00:00:00Z' } }
+    })
+
+    const { workOrders } = await client.workorder.getRelated(10, { since: '2026-01-01' })
+
+    expect(idsOf(workOrders)).to.deep.equal([12])
+  })
+
+  it('treats a number as a SID and a string as a WorkOrderId', async function () {
+    const { client, batches } = clientWithTenant({ workOrderSids: { 10: 77 } })
+
+    const bySid = await client.workorder.getRelated(10)
+    const byId = await client.workorder.getRelated('10')
+
+    expect([bySid.start.id, byId.start.id]).to.deep.equal([10, 77])
+    expect(batches[0].map(call => call.Method)).to.deep.equal([LINKS, 'Ams/WorkOrder/BySids'])
+  })
+
+  for (const reference of [999, 'WO-999']) {
+    it(`rejects when work order ${JSON.stringify(reference)} does not exist`, async function () {
+      const { client } = clientWithTenant({ records: { [`${WORK_ORDER}:999`]: null } })
+
+      const error = await captureRejection(client.workorder.getRelated(reference))
+
+      expect(error.message).to.equal(`WorkOrder ${reference} was not found.`)
+    })
+  }
+
+  for (const invalidReference of [0, 1.5, '', '  ', undefined]) {
+    it(`rejects ${JSON.stringify(invalidReference)} before any request`, async function () {
+      const { client, batches } = clientWithTenant()
+
+      const error = await captureRejection(client.workorder.getRelated(invalidReference))
+
+      expect(error).to.be.instanceOf(TypeError)
+      expect(batches).to.deep.equal([])
+    })
+  }
+})
+
+describe('Maintain asset.getRelated', function () {
+  const tree = { EntityType: 'TREE', EntityUid: 'T1' }
+
+  it('finds the work on the asset, then the records linked to that work', async function () {
+    const { client } = clientWithTenant({
+      history: [
+        { type: REQUEST, Sid: 1, ...tree },
+        { type: WORK_ORDER, Sid: 10, ...tree },
+        { type: INSPECTION, Sid: 20, ...tree }
+      ],
+      records: { [`${INSPECTION}:20`]: tree },
+      links: [link(REQUEST, 1, WORK_ORDER, 10), link(REQUEST, 2, WORK_ORDER, 10), link(REQUEST, 2, CASE, 50)]
+    })
+
+    const related = await client.asset.getRelated('TREE', 'T1')
+
+    expect(related.start).to.deep.equal({ type: 'Asset', entityType: 'TREE', entityUid: 'T1' })
+    expect(summarize(related.serviceRequests)).to.deep.equal([
+      { id: 1, foundBy: 'asset', steps: undefined },
+      { id: 2, foundBy: 'link', steps: 1 }
+    ])
+    expect(summarize(related.workOrders)).to.deep.equal([{ id: 10, foundBy: 'asset', steps: undefined }])
+    expect(summarize(related.inspections)).to.deep.equal([{ id: 20, foundBy: 'asset', steps: undefined }])
+    expect(related.workOrders[0].record).to.deep.equal({ WorkOrderSid: 10 })
+    expect(related.cases).to.deep.equal([{ id: 50, steps: 2 }])
+    expect(related.assets).to.deep.equal([{ entityType: 'TREE', entityUid: 'T1' }])
+    expect(related.skippedAssets).to.deep.equal([])
+  })
+
+  it('does not search the other assets on that work', async function () {
+    const { client, callsTo } = clientWithTenant({
+      history: [{ type: WORK_ORDER, Sid: 10, ...tree }, { type: WORK_ORDER, Sid: 11, EntityType: 'TREE', EntityUid: 'T2' }],
+      entities: [{ WorkOrderSid: 10, ...tree }, { WorkOrderSid: 10, EntityType: 'TREE', EntityUid: 'T2' }]
+    })
+
+    const { workOrders } = await client.asset.getRelated('TREE', 'T1')
+
+    expect(idsOf(workOrders)).to.deep.equal([10])
+    expect(callsTo(HISTORY).every(call => call.EntityUids.join() === 'T1')).to.equal(true)
+  })
+
+  it('does not follow links from an inspection that is on another asset', async function () {
+    const { client } = clientWithTenant({
+      history: [{ type: INSPECTION, Sid: 20, ...tree }],
+      records: { [`${INSPECTION}:20`]: { EntityType: 'TREE', EntityUid: 'T9' } },
+      links: [link(INSPECTION, 20, WORK_ORDER, 10)]
+    })
+
+    const { inspections, workOrders } = await client.asset.getRelated('TREE', 'T1')
+
+    expect(inspections).to.deep.equal([])
+    expect(workOrders).to.deep.equal([])
+  })
+
+  it('keeps inspections when the type and UID are given in another letter case', async function () {
+    const { client } = clientWithTenant({
+      history: [{ type: INSPECTION, Sid: 20, EntityType: 'tree', EntityUid: '{ab-1}' }],
+      records: { [`${INSPECTION}:20`]: { EntityType: 'TREE', EntityUid: '{AB-1}' } }
+    })
+
+    const { inspections } = await client.asset.getRelated('tree', '{ab-1}')
+
+    expect(idsOf(inspections)).to.deep.equal([20])
+  })
+
+  it('keeps an inspection that cannot be read, and leaves out one with no asset', async function () {
+    const { client } = clientWithTenant({
+      history: [{ type: INSPECTION, Sid: 20, ...tree }, { type: INSPECTION, Sid: 21, ...tree }],
+      records: { [`${INSPECTION}:20`]: null, [`${INSPECTION}:21`]: { EntityType: 'TREE', EntityUid: null } }
+    })
+
+    const { inspections } = await client.asset.getRelated('TREE', 'T1')
+
+    expect(inspections).to.deep.equal([{ id: 20, foundBy: 'asset', record: null }])
+  })
+
+  it('keeps inspections when the asset is given by its feature type and UID', async function () {
+    const { client } = clientWithTenant({
+      history: [{ type: INSPECTION, Sid: 20, EntityType: 'STREET_TREE', EntityUid: 'F1' }],
+      records: { [`${INSPECTION}:20`]: { ...tree, FeatureType: 'STREET_TREE', FeatureUid: 'F1' } }
+    })
+
+    const { inspections } = await client.asset.getRelated('STREET_TREE', 'F1')
+
+    expect(idsOf(inspections)).to.deep.equal([20])
+  })
+
+  it('returns empty lists when the asset has no work', async function () {
+    const { client } = clientWithTenant()
+
+    const related = await client.asset.getRelated('TREE', 'T1')
+
+    expect([...related.serviceRequests, ...related.workOrders, ...related.inspections, ...related.cases]).to.deep.equal([])
+  })
+
+  it('applies since, and still follows links from an old closed record', async function () {
+    const { client } = clientWithTenant({
+      history: [{ type: WORK_ORDER, Sid: 10, ...tree }],
+      records: { [`${WORK_ORDER}:10`]: { DateWOClosed: '2020-01-01T00:00:00Z' } },
+      links: [link(WORK_ORDER, 10, WORK_ORDER, 11)]
+    })
+
+    const { workOrders } = await client.asset.getRelated('TREE', 'T1', { since: '2026-01-01' })
+
+    expect(idsOf(workOrders)).to.deep.equal([11])
+  })
+
+  it('rejects when the asset lookup fails', async function () {
+    const { client } = clientWithTenant({ failMethod: HISTORY })
+
+    const error = await captureRejection(client.asset.getRelated('NOT_A_TYPE', 'T1'))
+
+    expect(error.Code).to.equal(210)
+  })
+
+  for (const [entityType, entityUid] of [['', 'T1'], ['TREE', ' '], ['TREE', undefined], ['TREE', 5]]) {
+    it(`rejects ${JSON.stringify([entityType, entityUid])} before any request`, async function () {
+      const { client, batches } = clientWithTenant()
+
+      const error = await captureRejection(client.asset.getRelated(entityType, entityUid))
+
+      expect(error).to.be.instanceOf(TypeError)
+      expect(batches).to.deep.equal([])
+    })
+  }
 })
