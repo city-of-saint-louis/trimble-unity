@@ -1,6 +1,5 @@
-import { TUError } from './error'
 import { pathSegment } from './path_segment'
-import _ from 'lodash'
+import { assertIdGiven } from './required_id'
 
 /**
  * Company module for Trimble Unity Construct
@@ -26,14 +25,8 @@ export class Company {
    * @param {Object} [params] - Optional query parameters (e.g., { pageSize, pageNumber })
    * @return {Object} Returns Promise that represents a collection of Company objects
    */
-  getAll(params?: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('Companies', 'GET', undefined, params).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getAll(params?: Object): Promise<unknown> {
+    return this.tu.runRequest('Companies', 'GET', undefined, params)
   }
 
   /**
@@ -42,18 +35,9 @@ export class Company {
    * @param {string} companyId - The unique identifier of the company
    * @return {Object} Returns Promise that represents a Company object
    */
-  getById(companyId: string) {
-    return new Promise((resolve, reject) => {
-      if (!companyId) {
-        reject(new TUError(1, 'companyId must be provided.', { provided: companyId }))
-        return
-      }
-      this.tu.runRequest(`Companies/${pathSegment(companyId)}`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getById(companyId: string): Promise<unknown> {
+    assertIdGiven(1, 'companyId', companyId)
+    return this.tu.runRequest(`Companies/${pathSegment(companyId)}`, 'GET')
   }
 
   /**
@@ -62,14 +46,8 @@ export class Company {
    * @param {Object} queryData - Query filter object (see API documentation for available fields)
    * @return {Object} Returns Promise that represents a collection of matching Company objects
    */
-  query(queryData: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('Companies/Query', 'POST', queryData).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async query(queryData: Object): Promise<unknown> {
+    return this.tu.runRequest('Companies/Query', 'POST', queryData)
   }
 
   /**
@@ -78,18 +56,9 @@ export class Company {
    * @param {string} companyId - The unique identifier of the company
    * @return {Object} Returns Promise that represents a collection of Contact objects
    */
-  getContacts(companyId: string) {
-    return new Promise((resolve, reject) => {
-      if (!companyId) {
-        reject(new TUError(2, 'companyId must be provided.', { provided: companyId }))
-        return
-      }
-      this.tu.runRequest(`Companies/${pathSegment(companyId)}/contacts`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getContacts(companyId: string): Promise<unknown> {
+    assertIdGiven(2, 'companyId', companyId)
+    return this.tu.runRequest(`Companies/${pathSegment(companyId)}/contacts`, 'GET')
   }
 
   /**
@@ -98,18 +67,9 @@ export class Company {
    * @param {string} companyId - The unique identifier of the company
    * @return {Object} Returns Promise that represents a collection of Project objects
    */
-  getProjects(companyId: string) {
-    return new Promise((resolve, reject) => {
-      if (!companyId) {
-        reject(new TUError(3, 'companyId must be provided.', { provided: companyId }))
-        return
-      }
-      this.tu.runRequest(`Companies/${pathSegment(companyId)}/projects`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getProjects(companyId: string): Promise<unknown> {
+    assertIdGiven(3, 'companyId', companyId)
+    return this.tu.runRequest(`Companies/${pathSegment(companyId)}/projects`, 'GET')
   }
 
   /**
@@ -118,17 +78,8 @@ export class Company {
    * @param {string} companyId - The unique identifier of the company
    * @return {Object} Returns Promise that represents a collection of custom field objects
    */
-  getCustomFields(companyId: string) {
-    return new Promise((resolve, reject) => {
-      if (!companyId) {
-        reject(new TUError(4, 'companyId must be provided.', { provided: companyId }))
-        return
-      }
-      this.tu.runRequest(`Companies/${pathSegment(companyId)}/customfields`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getCustomFields(companyId: string): Promise<unknown> {
+    assertIdGiven(4, 'companyId', companyId)
+    return this.tu.runRequest(`Companies/${pathSegment(companyId)}/customfields`, 'GET')
   }
 }

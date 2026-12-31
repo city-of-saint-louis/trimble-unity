@@ -1,6 +1,5 @@
-import { TUError } from './error'
 import { pathSegment } from './path_segment'
-import _ from 'lodash'
+import { assertIdGiven } from './required_id'
 
 /**
  * FundingSource module for Trimble Unity Construct
@@ -26,14 +25,8 @@ export class FundingSource {
    * @param {Object} [params] - Optional query parameters (e.g., { pageSize, pageNumber })
    * @return {Object} Returns Promise that represents a collection of AccountFundingSource objects
    */
-  getAll(params?: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('AccountFundingSources', 'GET', undefined, params).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getAll(params?: Object): Promise<unknown> {
+    return this.tu.runRequest('AccountFundingSources', 'GET', undefined, params)
   }
 
   /**
@@ -42,18 +35,9 @@ export class FundingSource {
    * @param {string} fundingSourceId - The unique identifier of the funding source
    * @return {Object} Returns Promise that represents an AccountFundingSource object
    */
-  getById(fundingSourceId: string) {
-    return new Promise((resolve, reject) => {
-      if (!fundingSourceId) {
-        reject(new TUError(1, 'fundingSourceId must be provided.', { provided: fundingSourceId }))
-        return
-      }
-      this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getById(fundingSourceId: string): Promise<unknown> {
+    assertIdGiven(1, 'fundingSourceId', fundingSourceId)
+    return this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}`, 'GET')
   }
 
   /**
@@ -62,18 +46,9 @@ export class FundingSource {
    * @param {string} fundingSourceId - The unique identifier of the funding source
    * @return {Object} Returns Promise that represents a collection of custom field objects
    */
-  getCustomFields(fundingSourceId: string) {
-    return new Promise((resolve, reject) => {
-      if (!fundingSourceId) {
-        reject(new TUError(2, 'fundingSourceId must be provided.', { provided: fundingSourceId }))
-        return
-      }
-      this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/customfields`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getCustomFields(fundingSourceId: string): Promise<unknown> {
+    assertIdGiven(2, 'fundingSourceId', fundingSourceId)
+    return this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/customfields`, 'GET')
   }
 
   /**
@@ -82,18 +57,9 @@ export class FundingSource {
    * @param {string} fundingSourceId - The unique identifier of the funding source
    * @return {Object} Returns Promise that represents a collection of adjustment objects
    */
-  getAdjustments(fundingSourceId: string) {
-    return new Promise((resolve, reject) => {
-      if (!fundingSourceId) {
-        reject(new TUError(3, 'fundingSourceId must be provided.', { provided: fundingSourceId }))
-        return
-      }
-      this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/adjustments`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getAdjustments(fundingSourceId: string): Promise<unknown> {
+    assertIdGiven(3, 'fundingSourceId', fundingSourceId)
+    return this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/adjustments`, 'GET')
   }
 
   /**
@@ -102,18 +68,9 @@ export class FundingSource {
    * @param {string} fundingSourceId - The unique identifier of the funding source
    * @return {Object} Returns Promise that represents a collection of transaction objects
    */
-  getTransactions(fundingSourceId: string) {
-    return new Promise((resolve, reject) => {
-      if (!fundingSourceId) {
-        reject(new TUError(4, 'fundingSourceId must be provided.', { provided: fundingSourceId }))
-        return
-      }
-      this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/transactions`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getTransactions(fundingSourceId: string): Promise<unknown> {
+    assertIdGiven(4, 'fundingSourceId', fundingSourceId)
+    return this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/transactions`, 'GET')
   }
 
   /**
@@ -122,17 +79,8 @@ export class FundingSource {
    * @param {string} fundingSourceId - The unique identifier of the funding source
    * @return {Object} Returns Promise that represents a collection of distribution objects
    */
-  getDistributions(fundingSourceId: string) {
-    return new Promise((resolve, reject) => {
-      if (!fundingSourceId) {
-        reject(new TUError(5, 'fundingSourceId must be provided.', { provided: fundingSourceId }))
-        return
-      }
-      this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/distributions`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getDistributions(fundingSourceId: string): Promise<unknown> {
+    assertIdGiven(5, 'fundingSourceId', fundingSourceId)
+    return this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/distributions`, 'GET')
   }
 }

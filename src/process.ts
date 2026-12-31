@@ -1,6 +1,5 @@
-import { TUError } from './error'
 import { pathSegment } from './path_segment'
-import _ from 'lodash'
+import { assertIdGiven } from './required_id'
 
 /**
  * Process module for Trimble Unity Construct
@@ -27,14 +26,8 @@ export class Process {
    * @param {Object} [params] - Optional query parameters (e.g., { pageSize, pageNumber, projectId })
    * @return {Object} Returns Promise that represents a collection of Process objects
    */
-  getAll(params?: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('Processes', 'GET', undefined, params).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getAll(params?: Object): Promise<unknown> {
+    return this.tu.runRequest('Processes', 'GET', undefined, params)
   }
 
   /**
@@ -43,18 +36,9 @@ export class Process {
    * @param {string} processId - The unique identifier of the process
    * @return {Object} Returns Promise that represents a Process object
    */
-  getById(processId: string) {
-    return new Promise((resolve, reject) => {
-      if (!processId) {
-        reject(new TUError(1, 'processId must be provided.', { provided: processId }))
-        return
-      }
-      this.tu.runRequest(`Processes/${pathSegment(processId)}`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getById(processId: string): Promise<unknown> {
+    assertIdGiven(1, 'processId', processId)
+    return this.tu.runRequest(`Processes/${pathSegment(processId)}`, 'GET')
   }
 
   /**
@@ -63,14 +47,8 @@ export class Process {
    * @param {Object} queryData - Query filter object (see API documentation for available fields)
    * @return {Object} Returns Promise that represents a collection of matching Process objects
    */
-  query(queryData: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('Processes/Query', 'POST', queryData).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async query(queryData: Object): Promise<unknown> {
+    return this.tu.runRequest('Processes/Query', 'POST', queryData)
   }
 
   /**
@@ -80,19 +58,9 @@ export class Process {
    * @param {Object} [params] - Optional additional query parameters
    * @return {Object} Returns Promise that represents a collection of Process objects for the project
    */
-  getByProject(projectId: string, params?: Object) {
-    return new Promise((resolve, reject) => {
-      if (!projectId) {
-        reject(new TUError(2, 'projectId must be provided.', { provided: projectId }))
-        return
-      }
-      const queryParams = _.assign({ projectId }, params)
-      this.tu.runRequest('Processes', 'GET', undefined, queryParams).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getByProject(projectId: string, params?: Object): Promise<unknown> {
+    assertIdGiven(2, 'projectId', projectId)
+    return this.tu.runRequest('Processes', 'GET', undefined, { projectId, ...params })
   }
 
   /**
@@ -101,18 +69,9 @@ export class Process {
    * @param {string} processId - The unique identifier of the process
    * @return {Object} Returns Promise that represents a collection of custom field objects
    */
-  getCustomFields(processId: string) {
-    return new Promise((resolve, reject) => {
-      if (!processId) {
-        reject(new TUError(3, 'processId must be provided.', { provided: processId }))
-        return
-      }
-      this.tu.runRequest(`Processes/${pathSegment(processId)}/customfields`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getCustomFields(processId: string): Promise<unknown> {
+    assertIdGiven(3, 'processId', processId)
+    return this.tu.runRequest(`Processes/${pathSegment(processId)}/customfields`, 'GET')
   }
 
   /**
@@ -121,17 +80,8 @@ export class Process {
    * @param {string} processId - The unique identifier of the process
    * @return {Object} Returns Promise that represents a collection of process step objects
    */
-  getSteps(processId: string) {
-    return new Promise((resolve, reject) => {
-      if (!processId) {
-        reject(new TUError(4, 'processId must be provided.', { provided: processId }))
-        return
-      }
-      this.tu.runRequest(`Processes/${pathSegment(processId)}/steps`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getSteps(processId: string): Promise<unknown> {
+    assertIdGiven(4, 'processId', processId)
+    return this.tu.runRequest(`Processes/${pathSegment(processId)}/steps`, 'GET')
   }
 }

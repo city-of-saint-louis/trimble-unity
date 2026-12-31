@@ -1,6 +1,5 @@
-import { TUError } from './error'
 import { pathSegment } from './path_segment'
-import _ from 'lodash'
+import { assertIdGiven } from './required_id'
 
 /**
  * Budgets module for Trimble Unity Construct
@@ -26,14 +25,8 @@ export class Budget {
    * @param {Object} [params] - Optional query parameters (e.g., { pageSize, pageNumber })
    * @return {Object} Returns Promise that represents a collection of Budget objects
    */
-  getAll(params?: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('Budgets', 'GET', undefined, params).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getAll(params?: Object): Promise<unknown> {
+    return this.tu.runRequest('Budgets', 'GET', undefined, params)
   }
 
   /**
@@ -42,18 +35,9 @@ export class Budget {
    * @param {string} budgetId - The unique identifier of the budget
    * @return {Object} Returns Promise that represents a Budget object
    */
-  getById(budgetId: string) {
-    return new Promise((resolve, reject) => {
-      if (!budgetId) {
-        reject(new TUError(1, 'budgetId must be provided.', { provided: budgetId }))
-        return
-      }
-      this.tu.runRequest(`Budgets/${pathSegment(budgetId)}`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getById(budgetId: string): Promise<unknown> {
+    assertIdGiven(1, 'budgetId', budgetId)
+    return this.tu.runRequest(`Budgets/${pathSegment(budgetId)}`, 'GET')
   }
 
   /**
@@ -62,14 +46,8 @@ export class Budget {
    * @param {Object} queryData - Query filter object (see API documentation for available fields)
    * @return {Object} Returns Promise that represents a collection of matching Budget objects
    */
-  query(queryData: Object) {
-    return new Promise((resolve, reject) => {
-      this.tu.runRequest('Budgets/Query', 'POST', queryData).then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async query(queryData: Object): Promise<unknown> {
+    return this.tu.runRequest('Budgets/Query', 'POST', queryData)
   }
 
   /**
@@ -78,18 +56,9 @@ export class Budget {
    * @param {string} budgetId - The unique identifier of the budget
    * @return {Object} Returns Promise that represents a collection of budget line items
    */
-  getLineItems(budgetId: string) {
-    return new Promise((resolve, reject) => {
-      if (!budgetId) {
-        reject(new TUError(2, 'budgetId must be provided.', { provided: budgetId }))
-        return
-      }
-      this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/items`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getLineItems(budgetId: string): Promise<unknown> {
+    assertIdGiven(2, 'budgetId', budgetId)
+    return this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/items`, 'GET')
   }
 
   /**
@@ -98,18 +67,9 @@ export class Budget {
    * @param {string} budgetId - The unique identifier of the budget
    * @return {Object} Returns Promise that represents a collection of custom field objects
    */
-  getCustomFields(budgetId: string) {
-    return new Promise((resolve, reject) => {
-      if (!budgetId) {
-        reject(new TUError(3, 'budgetId must be provided.', { provided: budgetId }))
-        return
-      }
-      this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/customfields`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getCustomFields(budgetId: string): Promise<unknown> {
+    assertIdGiven(3, 'budgetId', budgetId)
+    return this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/customfields`, 'GET')
   }
 
   /**
@@ -118,18 +78,9 @@ export class Budget {
    * @param {string} budgetId - The unique identifier of the budget
    * @return {Object} Returns Promise that represents a collection of transaction objects
    */
-  getTransactions(budgetId: string) {
-    return new Promise((resolve, reject) => {
-      if (!budgetId) {
-        reject(new TUError(4, 'budgetId must be provided.', { provided: budgetId }))
-        return
-      }
-      this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/transactions`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getTransactions(budgetId: string): Promise<unknown> {
+    assertIdGiven(4, 'budgetId', budgetId)
+    return this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/transactions`, 'GET')
   }
 
   /**
@@ -138,17 +89,8 @@ export class Budget {
    * @param {string} budgetId - The unique identifier of the budget
    * @return {Object} Returns Promise that represents a collection of adjustment objects
    */
-  getAdjustments(budgetId: string) {
-    return new Promise((resolve, reject) => {
-      if (!budgetId) {
-        reject(new TUError(5, 'budgetId must be provided.', { provided: budgetId }))
-        return
-      }
-      this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/adjustments`, 'GET').then((response: any) => {
-        resolve(response)
-      }).catch(e => {
-        reject(e)
-      })
-    })
+  async getAdjustments(budgetId: string): Promise<unknown> {
+    assertIdGiven(5, 'budgetId', budgetId)
+    return this.tu.runRequest(`Budgets/${pathSegment(budgetId)}/adjustments`, 'GET')
   }
 }
