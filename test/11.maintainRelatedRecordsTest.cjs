@@ -323,6 +323,78 @@ describe('Maintain service_request.getRelated', function () {
     })
   })
 
+  describe('since', function () {
+    const SINCE = '2026-01-01'
+    const OLD = '2025-06-01T00:00:00'
+    const RECENT = '2026-06-01T00:00:00'
+
+    /** Links one record of each type to request 1, all with the given fields. */
+    const tenantWithRecords = fields => clientWithTenant({
+      links: [link(REQUEST, 1, REQUEST, 2), link(REQUEST, 1, WORK_ORDER, 10), link(REQUEST, 1, INSPECTION, 20)],
+      records: {
+        [`${REQUEST}:2`]: fields.request,
+        [`${WORK_ORDER}:10`]: fields.workOrder,
+        [`${INSPECTION}:20`]: fields.inspection
+      }
+    })
+    const allIds = related => [related.serviceRequests, related.workOrders, related.inspections].map(idsOf)
+
+    const closedOn = date => ({
+      request: { DateTimeClosed: date }, workOrder: { DateWOClosed: date }, inspection: { DateClosed: date }
+    })
+    const cancelledOn = date => ({
+      request: { DateCancelled: date }, workOrder: { DateCancelled: date }, inspection: { DateCancelled: date }
+    })
+
+    it('leaves out records closed before the date', async function () {
+      const { client } = tenantWithRecords(closedOn(OLD))
+
+      expect(allIds(await client.service_request.getRelated(1, { since: SINCE }))).to.deep.equal([[], [], []])
+    })
+
+    it('leaves out records cancelled before the date', async function () {
+      const { client } = tenantWithRecords(cancelledOn(OLD))
+
+      expect(allIds(await client.service_request.getRelated(1, { since: SINCE }))).to.deep.equal([[], [], []])
+    })
+
+    it('keeps records closed after the date, given as a Date', async function () {
+      const { client } = tenantWithRecords(closedOn(RECENT))
+
+      const related = await client.service_request.getRelated(1, { since: new Date(SINCE) })
+
+      expect(allIds(related)).to.deep.equal([[2], [10], [20]])
+    })
+
+    it('keeps open records however old, and records that cannot be read', async function () {
+      const { client } = tenantWithRecords({
+        request: { DateTimeInit: OLD, DateTimeClosed: null }, workOrder: null, inspection: { InitiateDate: OLD }
+      })
+
+      expect(allIds(await client.service_request.getRelated(1, { since: SINCE }))).to.deep.equal([[2], [10], [20]])
+    })
+
+    it('keeps a newer record reached through an old closed one', async function () {
+      const { client } = clientWithTenant({
+        links: [link(REQUEST, 1, WORK_ORDER, 10), link(WORK_ORDER, 10, WORK_ORDER, 11)],
+        records: { [`${WORK_ORDER}:10`]: { DateWOClosed: OLD } }
+      })
+
+      const { workOrders } = await client.service_request.getRelated(1, { since: SINCE })
+
+      expect(idsOf(workOrders)).to.deep.equal([11])
+    })
+
+    it('rejects an invalid date before any request', async function () {
+      const { client, batches } = clientWithTenant()
+
+      const error = await captureRejection(client.service_request.getRelated(1, { since: 'not a date' }))
+
+      expect(error).to.be.instanceOf(TypeError)
+      expect(batches).to.deep.equal([])
+    })
+  })
+
   describe('invalid requests', function () {
     it('rejects when the service request does not exist', async function () {
       const { client } = clientWithTenant({ records: { [`${REQUEST}:999`]: null } })

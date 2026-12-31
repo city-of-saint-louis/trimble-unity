@@ -57,6 +57,14 @@ export interface RelatedRecords {
   skippedAssets: SkippedAsset[]
 }
 
+/**
+ * Options for `service_request.getRelated`.
+ */
+export interface GetRelatedOptions {
+  /** Leave out records that were closed or cancelled before this date. Open records always stay. */
+  since?: Date | string
+}
+
 const LINK_STEPS: readonly LinkSteps[] = [1, 2, 3]
 const MAX_IDS_PER_CALL = 200
 
@@ -64,10 +72,10 @@ const { Case, Inspection, ServiceRequest, WorkOrder, WIPCase } = ActivityLinkAct
 
 type RecordType = typeof ServiceRequest | typeof WorkOrder | typeof Inspection
 
-const RECORD_SOURCES: Record<RecordType, { method: string; idsInput: string; idField: string }> = {
-  [ServiceRequest]: { method: 'Ams/ServiceRequest/ByIds', idsInput: 'RequestIds', idField: 'RequestId' },
-  [WorkOrder]: { method: 'Ams/WorkOrder/BySids', idsInput: 'WorkOrderSids', idField: 'WorkOrderSid' },
-  [Inspection]: { method: 'Ams/Inspection/ByIds', idsInput: 'InspectionIds', idField: 'InspectionId' }
+const RECORD_SOURCES: Record<RecordType, { method: string; idsInput: string; idField: string; closedField: string }> = {
+  [ServiceRequest]: { method: 'Ams/ServiceRequest/ByIds', idsInput: 'RequestIds', idField: 'RequestId', closedField: 'DateTimeClosed' },
+  [WorkOrder]: { method: 'Ams/WorkOrder/BySids', idsInput: 'WorkOrderSids', idField: 'WorkOrderSid', closedField: 'DateWOClosed' },
+  [Inspection]: { method: 'Ams/Inspection/ByIds', idsInput: 'InspectionIds', idField: 'InspectionId', closedField: 'DateClosed' }
 }
 
 /** Steps to each linked record, by activity type and then ID. */
@@ -233,13 +241,41 @@ async function findByAsset(request: MaintainRequest, uidsByType: Map<string, Set
   }
 }
 
+function parseSince(since: Date | string | undefined): Date | undefined {
+  if (since === undefined) {
+    return undefined
+  }
+  const sinceDate = new Date(since)
+  if (Number.isNaN(sinceDate.getTime())) {
+    throw new TypeError('since must be a valid date.')
+  }
+  return sinceDate
+}
+
+function keepSince(activities: RelatedActivity[], recordType: RecordType, sinceDate: Date | undefined): RelatedActivity[] {
+  if (!sinceDate) {
+    return activities
+  }
+  const { closedField } = RECORD_SOURCES[recordType]
+  return activities.filter(({ record }) => {
+    const endDates = [record?.[closedField], record?.DateCancelled].filter(Boolean)
+    return !endDates.some(endDate => new Date(endDate) < sinceDate)
+  })
+}
+
 /**
  * Finds everything related to a service request. See `service_request.getRelated`.
  */
-export async function getRelatedRecords(request: MaintainRequest, requestId: number): Promise<RelatedRecords> {
+export async function getRelatedRecords(
+  request: MaintainRequest,
+  requestId: number,
+  options: GetRelatedOptions = {}
+): Promise<RelatedRecords> {
   if (!Number.isInteger(requestId) || requestId <= 0) {
     throw new TypeError('requestId must be a positive integer.')
   }
+
+  const sinceDate = parseSince(options.since)
 
   const linkedIds = await findLinkedIds(request, requestId)
 
@@ -260,11 +296,16 @@ export async function getRelatedRecords(request: MaintainRequest, requestId: num
   ])
   const foundByAsset = await findByAsset(request, uidsByType, linkedIds)
 
+  const serviceRequests = toLinkedActivities(linkedIds, ServiceRequest, requestRows)
+  const workOrders = [...toLinkedActivities(linkedIds, WorkOrder, workOrderRows), ...foundByAsset.workOrders]
+  const inspections = [...toLinkedActivities(linkedIds, Inspection, inspectionRows), ...foundByAsset.inspections]
+
+  // Filtering waits until the end, because an old closed record can still lead to a newer one.
   return {
     requestId,
-    serviceRequests: toLinkedActivities(linkedIds, ServiceRequest, requestRows),
-    workOrders: [...toLinkedActivities(linkedIds, WorkOrder, workOrderRows), ...foundByAsset.workOrders],
-    inspections: [...toLinkedActivities(linkedIds, Inspection, inspectionRows), ...foundByAsset.inspections],
+    serviceRequests: keepSince(serviceRequests, ServiceRequest, sinceDate),
+    workOrders: keepSince(workOrders, WorkOrder, sinceDate),
+    inspections: keepSince(inspections, Inspection, sinceDate),
     cases: [Case, WIPCase].flatMap(caseType =>
       [...(linkedIds.get(caseType) ?? [])].map(([id, steps]) => ({ id, steps }))),
     assets: [...uidsByType].flatMap(([entityType, uids]) => [...uids].map(entityUid => ({ entityType, entityUid }))),

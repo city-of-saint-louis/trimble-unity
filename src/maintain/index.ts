@@ -8,7 +8,14 @@ import { executeBatch, MaintainBatchCall } from './batch'
 export type { MaintainBatchCall } from './batch'
 export type { MaintainCommentInput, MaintainCommentRecordType } from './comments'
 export type { MaintainGetCommentsOptions } from './services'
-export type { RelatedActivity, RelatedAsset, RelatedCase, RelatedRecords, SkippedAsset } from './relatedRecords'
+export type {
+  GetRelatedOptions,
+  RelatedActivity,
+  RelatedAsset,
+  RelatedCase,
+  RelatedRecords,
+  SkippedAsset
+} from './relatedRecords'
 export type {
   PermitSubmission,
   SubmitOptions,

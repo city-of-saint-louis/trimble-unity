@@ -3,7 +3,7 @@ import { buildTemplateDefaults, TemplateDefaults } from './permitTemplateDefault
 import { createSubmissionService } from './permitSubmission/submit'
 import { recordNotFoundError, stripCommentHeaders } from './comments'
 import { findCaseObject } from './caseLookup'
-import { getRelatedRecords } from './relatedRecords'
+import { getRelatedRecords, GetRelatedOptions } from './relatedRecords'
 
 type MaintainId = string | number
 type MaintainIdOrIds = MaintainId | readonly MaintainId[]
@@ -144,7 +144,18 @@ export function createMaintainServiceModules(
     getLinkedWorkOrders: (id: number) => request('Ams/ServiceRequest/RequestWorkOrders', {
       RequestIds: [id]
     }),
-    getRelated: (requestId: number) => getRelatedRecords(request, requestId),
+    /**
+     * Find everything related to a service request: the service requests, work orders and inspections
+     * within three activity links of it, and the work orders and inspections that share an asset with
+     * the linked work. An asset is matched on its entity type and UID together.
+     *
+     * Runs up to six batched requests, or more when there are over 200 IDs of one kind. Rejects if any
+     * lookup fails or the service request does not exist.
+     *
+     * @param requestId - The service request's RequestId (a positive integer).
+     * @param options - `since` leaves out records closed or cancelled before a date.
+     */
+    getRelated: (requestId: number, options?: GetRelatedOptions) => getRelatedRecords(request, requestId, options),
     linkWorkOrder: (requestSid: number, workOrderSid: number) => request('General/ActivityLink/Add', {
       DestSid: workOrderSid,
       DestType: ActivityLinkActivityType.WorkOrder,
