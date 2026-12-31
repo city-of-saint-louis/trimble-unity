@@ -39,7 +39,7 @@ export interface RelatedAsset {
 }
 
 /**
- * An asset on a linked activity that has a UID but no type, so it can't be looked up.
+ * An asset on a linked activity that can't be looked up, because it has no type or no map feature.
  */
 export interface SkippedAsset {
   activityType: 'WorkOrder' | 'Inspection'
@@ -181,8 +181,9 @@ interface ActivityAsset {
 }
 
 /**
- * Sorts the assets on linked work into unique ones to look up and ones with no type. A UID is only unique
- * within its entity type, so an asset is always the pair.
+ * Sorts the assets on linked work into unique ones to look up and ones to skip. A UID is only unique
+ * within its entity type, so an asset is always the pair. A row with no FeatureUid isn't a real asset:
+ * its EntityUid can be a placeholder shared by hundreds of unrelated records.
  */
 function collectAssets(activityAssets: readonly ActivityAsset[]) {
   const uidsByType = new Map<string, Set<string>>()
@@ -194,7 +195,7 @@ function collectAssets(activityAssets: readonly ActivityAsset[]) {
       continue
     }
     const entityType = row.EntityType || row.FeatureType
-    if (!entityType) {
+    if (!entityType || !row.FeatureUid) {
       skippedAssets.push({ activityType, activityId, entityUid })
       continue
     }

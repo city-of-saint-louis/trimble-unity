@@ -14,13 +14,16 @@ const link = (sourceType, sourceSid, destType, destSid) => ({
   SourceType: sourceType, SourceSid: sourceSid, DestType: destType, DestSid: destSid
 })
 
+const withFeature = row => (row.EntityUid ? { FeatureUid: row.EntityUid, ...row } : row)
+
 /**
  * Builds a Maintain client that answers batches from a small made-up tenant.
  *
  * - `links`: activity links, built with `link()`.
  * - `records`: record fields keyed by `type:id`. Any other ID gets a record with just its ID;
  *   `null` means the record can't be read.
- * - `entities`: work order entity rows.
+ * - `entities`: work order entity rows. These and inspections get a FeatureUid equal to their EntityUid
+ *   unless the test sets one, as real assets do.
  * - `history`: asset history rows, with `type` saying what kind of activity each one is.
  * - `failMethod`: a method whose calls are refused.
  */
@@ -34,8 +37,8 @@ function clientWithTenant({ links = [], records = {}, entities = [], history = [
       (row.SourceType === type && sids.includes(row.SourceSid)) || (row.DestType === type && sids.includes(row.DestSid))),
     'Ams/ServiceRequest/ByIds': ({ RequestIds: ids }) => loadRecords(REQUEST, 'RequestId', ids),
     'Ams/WorkOrder/BySids': ({ WorkOrderSids: ids }) => loadRecords(WORK_ORDER, 'WorkOrderSid', ids),
-    'Ams/Inspection/ByIds': ({ InspectionIds: ids }) => loadRecords(INSPECTION, 'InspectionId', ids),
-    [ENTITIES]: ({ WorkOrderSids: ids }) => entities.filter(row => ids.includes(row.WorkOrderSid)),
+    'Ams/Inspection/ByIds': ({ InspectionIds: ids }) => loadRecords(INSPECTION, 'InspectionId', ids).map(withFeature),
+    [ENTITIES]: ({ WorkOrderSids: ids }) => entities.filter(row => ids.includes(row.WorkOrderSid)).map(withFeature),
     [HISTORY]: data => history
       .filter(row => row.EntityType === data.EntityType && data.EntityUids.includes(row.EntityUid))
       .filter(row => (row.type === WORK_ORDER ? data.IncludeWorkOrders : data.IncludeInspections))
@@ -310,6 +313,27 @@ describe('Maintain service_request.getRelated', function () {
       expect(skippedAssets).to.deep.equal([
         { activityType: 'WorkOrder', activityId: 10, entityUid: '7' },
         { activityType: 'Inspection', activityId: 20, entityUid: 'H1' }
+      ])
+      expect(callsTo(HISTORY)).to.deep.equal([])
+    })
+
+    it('does not match on a placeholder UID that has no map feature', async function () {
+      // Work with no real asset can share a placeholder EntityUid, which would match hundreds of unrelated records.
+      const placeholder = { EntityType: 'TREE', EntityUid: '0', FeatureUid: '' }
+      const { client, callsTo } = clientWithTenant({
+        links: [link(REQUEST, 1, WORK_ORDER, 10), link(REQUEST, 1, INSPECTION, 20)],
+        records: { [`${INSPECTION}:20`]: { ...placeholder, FeatureUid: null } },
+        entities: [{ WorkOrderSid: 10, ...placeholder }],
+        history: [{ type: WORK_ORDER, Sid: 11, ...placeholder }]
+      })
+
+      const { workOrders, assets, skippedAssets } = await client.service_request.getRelated(1)
+
+      expect(idsOf(workOrders)).to.deep.equal([10])
+      expect(assets).to.deep.equal([])
+      expect(skippedAssets).to.deep.equal([
+        { activityType: 'WorkOrder', activityId: 10, entityUid: '0' },
+        { activityType: 'Inspection', activityId: 20, entityUid: '0' }
       ])
       expect(callsTo(HISTORY)).to.deep.equal([])
     })

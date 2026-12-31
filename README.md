@@ -281,7 +281,8 @@ It resolves with:
   returns none for that ID.
 - `cases`: linked Permit cases, as `{ id, steps }`.
 - `assets`: the `{ entityType, entityUid }` pairs that were looked up.
-- `skippedAssets`: assets that couldn't be looked up because they have no type.
+- `skippedAssets`: assets that weren't looked up, because they have no type or no map
+  feature (a blank `FeatureUid`).
 
 `since` leaves out records closed or cancelled before that date. Open records always
 stay, and so do `cases`, `assets` and entries whose `record` is `null`. The call
