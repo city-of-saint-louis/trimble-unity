@@ -211,7 +211,10 @@ describe('Maintain service_request.getRelated', function () {
     it("finds inspections through a work order's asset and work orders through an inspection's asset", async function () {
       const { client } = clientWithTenant({
         links: [link(REQUEST, 1, WORK_ORDER, 10), link(REQUEST, 1, INSPECTION, 20)],
-        records: { [`${INSPECTION}:20`]: { EntityType: 'HYDRANT', EntityUid: 'H1' } },
+        records: {
+          [`${INSPECTION}:20`]: { EntityType: 'HYDRANT', EntityUid: 'H1' },
+          [`${INSPECTION}:21`]: treeSeven
+        },
         entities: [{ WorkOrderSid: 10, ...treeSeven }],
         history: [
           { type: INSPECTION, Sid: 21, ...treeSeven },
@@ -223,6 +226,24 @@ describe('Maintain service_request.getRelated', function () {
 
       expect(summarize(workOrders)).to.deep.include({ id: 11, foundBy: 'asset', steps: undefined })
       expect(summarize(inspections)).to.deep.include({ id: 21, foundBy: 'asset', steps: undefined })
+    })
+
+    it('leaves out an inspection whose own asset is not one that was looked up', async function () {
+      // Other kinds of inspection may reuse ID numbers, so the ID in the history can load an unrelated record.
+      const { client } = clientWithTenant({
+        links: [link(REQUEST, 1, WORK_ORDER, 10)],
+        records: {
+          [`${INSPECTION}:21`]: { EntityType: 'HYDRANT', EntityUid: '7' },
+          [`${INSPECTION}:22`]: { EntityType: 'Tree', EntityUid: '7' },
+          [`${INSPECTION}:23`]: { EntityType: '', FeatureType: 'TREE', EntityUid: '7' }
+        },
+        entities: [{ WorkOrderSid: 10, ...treeSeven }],
+        history: [21, 22, 23].map(sid => ({ type: INSPECTION, Sid: sid, ...treeSeven }))
+      })
+
+      const { inspections } = await client.service_request.getRelated(1)
+
+      expect(idsOf(inspections)).to.deep.equal([22, 23])
     })
 
     it('does not mix up two asset types with the same UID', async function () {

@@ -266,7 +266,7 @@ tu.maintain.service_request.getComments(reqId)
 ```
 
 `getRelated` finds everything connected to a service request, in up to six batched
-requests (more when there are over 200 IDs of one kind):
+requests (more when there are many IDs or asset types):
 
 - records within three activity links of it, in either direction;
 - work orders and inspections that share an asset with the linked work orders and
@@ -284,8 +284,8 @@ It resolves with:
 - `skippedAssets`: assets that couldn't be looked up because they have no type.
 
 `since` leaves out records closed or cancelled before that date. Open records always
-stay, and so do `cases` and `assets`. The call rejects
-if any lookup fails, rather than returning a partial result.
+stay, and so do `cases`, `assets` and entries whose `record` is `null`. The call
+rejects if any lookup fails, rather than returning a partial result.
 
 #### Assets (GIS)
 

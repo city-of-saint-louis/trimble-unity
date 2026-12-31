@@ -218,6 +218,18 @@ const historyCalls = (uidsByType: Map<string, Set<string>>, recordType: RecordTy
     }
   })))
 
+const assetKey = (entityType: string, entityUid: string) => JSON.stringify([entityType.toUpperCase(), entityUid])
+
+/**
+ * Drops inspections whose own asset was not looked up. The history can list other kinds of inspection,
+ * whose IDs may match an unrelated standard inspection.
+ */
+function keepInspectionsOnAssets(inspections: RelatedActivity[], uidsByType: Map<string, Set<string>>): RelatedActivity[] {
+  const assetKeys = new Set([...uidsByType].flatMap(([entityType, uids]) => [...uids].map(uid => assetKey(entityType, uid))))
+  return inspections.filter(({ record }) =>
+    !record || assetKeys.has(assetKey(record.EntityType || record.FeatureType || '', record.EntityUid)))
+}
+
 /**
  * Finds the work orders and inspections on the given assets that activity links did not already reach.
  */
@@ -237,7 +249,7 @@ async function findByAsset(request: MaintainRequest, uidsByType: Map<string, Set
   ])
   return {
     workOrders: toAssetActivities(workOrderIds, WorkOrder, workOrderRows),
-    inspections: toAssetActivities(inspectionIds, Inspection, inspectionRows)
+    inspections: keepInspectionsOnAssets(toAssetActivities(inspectionIds, Inspection, inspectionRows), uidsByType)
   }
 }
 
