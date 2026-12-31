@@ -177,6 +177,17 @@ const token = tu.maintain.getToken()
 tu.maintain.setToken(token)
 ```
 
+### Several logins or tenants
+
+`tu.maintain` is one shared client. For a second login or tenant, create another.
+Everything on it, including `API`, uses its own base URL and token:
+
+```js
+const publicWorks = new tu.maintain.TrimbleUnityMaintain(process.env.PUBLIC_WORKS_URL)
+await publicWorks.authenticate(login, password)
+await publicWorks.API.Ams.Employee.All(false)
+```
+
 ### Optional inputs
 
 The generated `tu.maintain.API` methods leave an omitted (`undefined`) optional

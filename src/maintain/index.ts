@@ -1,7 +1,8 @@
 import { TUError } from '../error'
 import * as Enums from './apiDefinitions/enumDefinitions'
 import * as Types from "./apiDefinitions/typeDefinitions";
-import { API as MaintainAPI } from './apiDefinitions/endpointDefinitions'
+import { createApi } from './apiDefinitions/endpointDefinitions'
+import { EndpointRegistry } from './endpoints'
 import { createMaintainServiceModules } from './services'
 import { MaintainComments } from './comments'
 import { executeBatch, MaintainBatchCall } from './batch'
@@ -74,9 +75,9 @@ class TrimbleUnityMaintain {
    */
   private password?: string
   /**
-   * Contains all the api calls, sorted by service and group
+   * Contains all the api calls, sorted by service and group. They use this client's server and login.
    */
-  public API = MaintainAPI;
+  public API: ReturnType<typeof createApi>
   public readonly workorder: ReturnType<typeof createMaintainServiceModules>['workorder']
   public readonly inspection: ReturnType<typeof createMaintainServiceModules>['inspection']
   public readonly service_request: ReturnType<typeof createMaintainServiceModules>['service_request']
@@ -112,6 +113,10 @@ class TrimbleUnityMaintain {
     this.cost = serviceModules.cost
     this.permit = serviceModules.permit
     this.case = serviceModules.case
+    this.API = createApi(new EndpointRegistry({
+      runRequest: (servicePath, data) => this.runRequest(servicePath, data),
+      runDownloadRequest: (servicePath, data) => this.runDownloadRequest(servicePath, data)
+    }))
     this.comment = new MaintainComments((servicePath, data) => this.runRequest(servicePath, data))
 
     if (typeof base_url !== 'undefined') {
