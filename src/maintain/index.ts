@@ -4,6 +4,8 @@ import * as Types from "./apiDefinitions/typeDefinitions";
 import { API as MaintainAPI } from './apiDefinitions/endpointDefinitions'
 import { createMaintainServiceModules } from './services'
 import { MaintainComments } from './comments'
+import { executeBatch, MaintainBatchCall } from './batch'
+export type { MaintainBatchCall } from './batch'
 export type { MaintainCommentInput, MaintainCommentRecordType } from './comments'
 export type { MaintainGetCommentsOptions } from './services'
 export type {
@@ -186,6 +188,27 @@ class TrimbleUnityMaintain {
   }
 
   /**
+   * Run several independent calls in one HTTP request, in parallel on the server.
+   *
+   * Rejects if any call fails, and names the one that did. Calls that had already
+   * succeeded are not undone, so be careful batching writes. More than 20 calls are
+   * sent as several batches, one after another.
+   *
+   * ```ts
+   * const [requests, workOrderLinks] = await maintain.runBatch([
+   *   { method: 'Ams/ServiceRequest/ByIds', data: { RequestIds: [reqId] } },
+   *   { method: 'Ams/ServiceRequest/RequestWorkOrders', data: { RequestIds: [reqId] } }
+   * ])
+   * ```
+   *
+   * @param {MaintainBatchCall[]} calls - Each call's service path (`method`) and inputs (`data`)
+   * @return {Promise<any[]>} Each call's `Value`, in the order the calls were given
+   */
+  public runBatch(calls: readonly MaintainBatchCall[]): Promise<any[]> {
+    return executeBatch((servicePath, data, options) => this.runRequest(servicePath, data, options), calls)
+  }
+
+  /**
    * Send a request to an anonymous Unity Maintain endpoint.
    */
   public runPublicRequest(service_path: string, post_data?: any) {
@@ -349,6 +372,7 @@ class TrimbleUnityMaintain {
 const maintainClient = new TrimbleUnityMaintain()
 const configure = maintainClient.configure.bind(maintainClient)
 const runRequest = maintainClient.runRequest.bind(maintainClient)
+const runBatch = maintainClient.runBatch.bind(maintainClient)
 const runPublicRequest = maintainClient.runPublicRequest.bind(maintainClient)
 const runDownloadRequest = maintainClient.runDownloadRequest.bind(maintainClient)
 const runUploadRequest = maintainClient.runUploadRequest.bind(maintainClient)
@@ -365,6 +389,7 @@ export {
   TrimbleUnityMaintain,
   configure,
   runRequest,
+  runBatch,
   runPublicRequest,
   runDownloadRequest,
   runUploadRequest,
