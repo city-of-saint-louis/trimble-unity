@@ -148,14 +148,89 @@ async function findLinkedIds(request: MaintainRequest, requestId: number): Promi
 const idsOfType = (linkedIds: LinkedIds, activityType: ActivityLinkActivityType): number[] =>
   [...(linkedIds.get(activityType)?.keys() ?? [])]
 
+const indexById = (recordType: RecordType, records: readonly any[]): Map<number, any> =>
+  new Map(records.map(record => [record[RECORD_SOURCES[recordType].idField], record]))
+
+function toAssetActivities(ids: readonly number[], recordType: RecordType, records: readonly any[]): RelatedActivity[] {
+  const recordById = indexById(recordType, records)
+  return ids.map(id => ({ id, foundBy: 'asset', record: recordById.get(id) ?? null }))
+}
+
 function toLinkedActivities(linkedIds: LinkedIds, recordType: RecordType, records: readonly any[]): RelatedActivity[] {
-  const recordById = new Map(records.map(record => [record[RECORD_SOURCES[recordType].idField], record]))
+  const recordById = indexById(recordType, records)
   return [...(linkedIds.get(recordType) ?? [])].map(([id, steps]) => ({
     id,
     foundBy: 'link',
     steps,
     record: recordById.get(id) ?? null
   }))
+}
+
+interface ActivityAsset {
+  activityType: SkippedAsset['activityType']
+  activityId: number
+  row: any
+}
+
+/**
+ * Sorts the assets on linked work into unique ones to look up and ones with no type. A UID is only unique
+ * within its entity type, so an asset is always the pair.
+ */
+function collectAssets(activityAssets: readonly ActivityAsset[]) {
+  const uidsByType = new Map<string, Set<string>>()
+  const skippedAssets: SkippedAsset[] = []
+
+  for (const { activityType, activityId, row } of activityAssets) {
+    const entityUid = row.EntityUid
+    if (!entityUid) {
+      continue
+    }
+    const entityType = row.EntityType || row.FeatureType
+    if (!entityType) {
+      skippedAssets.push({ activityType, activityId, entityUid })
+      continue
+    }
+    uidsByType.set(entityType, (uidsByType.get(entityType) ?? new Set<string>()).add(entityUid))
+  }
+
+  return { uidsByType, skippedAssets }
+}
+
+// Work orders and inspections are asked for separately, so the call itself says which type its rows are.
+const historyCalls = (uidsByType: Map<string, Set<string>>, recordType: RecordType): MaintainBatchCall[] =>
+  [...uidsByType].flatMap(([entityType, uids]) => splitIds([...uids]).map(chunk => ({
+    method: 'Ams/Entity/WorkActivityHistory',
+    data: {
+      EntityType: entityType,
+      EntityUids: chunk,
+      IncludeServiceRequests: false,
+      IncludeWorkOrders: recordType === WorkOrder,
+      IncludeInspections: recordType === Inspection,
+      IncludeStandardInspections: recordType === Inspection
+    }
+  })))
+
+/**
+ * Finds the work orders and inspections on the given assets that activity links did not already reach.
+ */
+async function findByAsset(request: MaintainRequest, uidsByType: Map<string, Set<string>>, linkedIds: LinkedIds) {
+  const [workOrderHistory, inspectionHistory] = await fetchRows(request, [
+    historyCalls(uidsByType, WorkOrder),
+    historyCalls(uidsByType, Inspection)
+  ])
+  const newIds = (recordType: RecordType, rows: readonly any[]): number[] =>
+    [...new Set<number>(rows.map(row => row.Sid))].filter(sid => sid && !linkedIds.get(recordType)?.has(sid))
+  const workOrderIds = newIds(WorkOrder, workOrderHistory)
+  const inspectionIds = newIds(Inspection, inspectionHistory)
+
+  const [workOrderRows, inspectionRows] = await fetchRows(request, [
+    recordCalls(WorkOrder, workOrderIds),
+    recordCalls(Inspection, inspectionIds)
+  ])
+  return {
+    workOrders: toAssetActivities(workOrderIds, WorkOrder, workOrderRows),
+    inspections: toAssetActivities(inspectionIds, Inspection, inspectionRows)
+  }
 }
 
 /**
@@ -168,20 +243,31 @@ export async function getRelatedRecords(request: MaintainRequest, requestId: num
 
   const linkedIds = await findLinkedIds(request, requestId)
 
-  const [requestRows, workOrderRows, inspectionRows] = await fetchRows(request, [
+  const workOrderSids = idsOfType(linkedIds, WorkOrder)
+  const [requestRows, workOrderRows, inspectionRows, workOrderAssets] = await fetchRows(request, [
     recordCalls(ServiceRequest, idsOfType(linkedIds, ServiceRequest)),
-    recordCalls(WorkOrder, idsOfType(linkedIds, WorkOrder)),
-    recordCalls(Inspection, idsOfType(linkedIds, Inspection))
+    recordCalls(WorkOrder, workOrderSids),
+    recordCalls(Inspection, idsOfType(linkedIds, Inspection)),
+    splitIds(workOrderSids).map(chunk => ({
+      method: 'Ams/WorkOrderEntity/ByWorkOrderSids',
+      data: { WorkOrderSids: chunk, GetGisData: false }
+    }))
   ])
+
+  const { uidsByType, skippedAssets } = collectAssets([
+    ...workOrderAssets.map((row): ActivityAsset => ({ activityType: 'WorkOrder', activityId: row.WorkOrderSid, row })),
+    ...inspectionRows.map((row): ActivityAsset => ({ activityType: 'Inspection', activityId: row.InspectionId, row }))
+  ])
+  const foundByAsset = await findByAsset(request, uidsByType, linkedIds)
 
   return {
     requestId,
     serviceRequests: toLinkedActivities(linkedIds, ServiceRequest, requestRows),
-    workOrders: toLinkedActivities(linkedIds, WorkOrder, workOrderRows),
-    inspections: toLinkedActivities(linkedIds, Inspection, inspectionRows),
+    workOrders: [...toLinkedActivities(linkedIds, WorkOrder, workOrderRows), ...foundByAsset.workOrders],
+    inspections: [...toLinkedActivities(linkedIds, Inspection, inspectionRows), ...foundByAsset.inspections],
     cases: [Case, WIPCase].flatMap(caseType =>
       [...(linkedIds.get(caseType) ?? [])].map(([id, steps]) => ({ id, steps }))),
-    assets: [],
-    skippedAssets: []
+    assets: [...uidsByType].flatMap(([entityType, uids]) => [...uids].map(entityUid => ({ entityType, entityUid }))),
+    skippedAssets
   }
 }
