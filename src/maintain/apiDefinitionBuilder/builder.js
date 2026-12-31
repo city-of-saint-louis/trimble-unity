@@ -718,7 +718,6 @@ function processErrorFiles()
             {
                 mType = "Warning"
             }
-            var code = data[data.search("message-code") + 14];
 
             const dNameRe = new RegExp('message-name">[^>]*</span', 'g');
             const dNames = [...data.matchAll(dNameRe)];
@@ -736,11 +735,11 @@ function processErrorFiles()
                 for(let k = 0; k < parameterData.length; k++)
                 {
                     const pNameRe = new RegExp('parameter-name">[^>]*</span', 'g');
-                    const pNames = [...data.matchAll(pNameRe)];
+                    const pNames = [...parameterData[k].matchAll(pNameRe)];
                     var pName = pNames[0][0].replaceAll('parameter-name">', "").replaceAll("</span", "");
 
                     const pTypesRe = new RegExp('parameter-type">[^>]*</span', 'g');
-                    const pTypes = [...data.matchAll(pTypesRe)];
+                    const pTypes = [...parameterData[k].matchAll(pTypesRe)];
                     var pType = pTypes[0][0].replaceAll('parameter-type">', "").replaceAll("</span", "");
                     if(TYPESCRIPT_TYPES[pType] != null)
                     {
@@ -770,7 +769,7 @@ function processErrorFiles()
                 errorsByGroup[eName] += " | Errors." + typeName;
             }
 
-            if(mType === "Warning" && errorsByGroup[eName] == null)
+            if(mType === "Warning" && warningsByGroup[eName] == null)
             {
                 warningsByGroup[eName] = "Errors." + typeName;
             }

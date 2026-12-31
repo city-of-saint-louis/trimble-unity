@@ -472,7 +472,7 @@ export type AddCodeDescriptionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -508,7 +508,7 @@ export type AllResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -556,7 +556,7 @@ export type AllResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -780,7 +780,7 @@ export type DeleteCodeDescriptionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -888,7 +888,7 @@ export type UpdateCodeDescriptionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -936,7 +936,7 @@ export type AddResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -996,7 +996,7 @@ export type AddResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -1752,7 +1752,7 @@ export type UpdateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -1800,7 +1800,7 @@ export type UpdateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -1824,7 +1824,7 @@ export type UpdateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -1836,7 +1836,7 @@ export type UpdateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -1872,7 +1872,7 @@ export type UpdateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -1892,7 +1892,7 @@ export type UpdateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -1928,7 +1928,7 @@ export type UpdateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -1940,7 +1940,7 @@ export type UpdateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2432,7 +2432,7 @@ export type AddInvoiceResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2444,7 +2444,7 @@ export type AddInvoiceItemResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2456,7 +2456,7 @@ export type AddLineItemResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2468,7 +2468,7 @@ export type ByIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2504,7 +2504,7 @@ export type ByIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2540,7 +2540,7 @@ export type ByIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2564,7 +2564,7 @@ export type ByIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2600,7 +2600,7 @@ export type ByIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2612,7 +2612,7 @@ export type ByIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2648,7 +2648,7 @@ export type ByIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2768,7 +2768,7 @@ export type ClaimsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2780,7 +2780,7 @@ export type CreateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2792,7 +2792,7 @@ export type CreateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2804,7 +2804,7 @@ export type CreateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2828,7 +2828,7 @@ export type CreateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2840,7 +2840,7 @@ export type CreateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2864,7 +2864,7 @@ export type CreateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2936,7 +2936,7 @@ export type CreateFundSourceResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2948,7 +2948,7 @@ export type CreateSearchDefinitionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2960,7 +2960,7 @@ export type CreateSearchDefinitionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -2996,7 +2996,7 @@ export type CreateSearchDefinitionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3008,7 +3008,7 @@ export type CreateSearchDefinitionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3044,7 +3044,7 @@ export type CreateSearchDefinitionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3068,7 +3068,7 @@ export type CreateSubcontractorResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3080,7 +3080,7 @@ export type CreateSubmittalResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3092,7 +3092,7 @@ export type DeleteResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3136,7 +3136,7 @@ export type DeleteResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3172,7 +3172,7 @@ export type DeleteResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3196,7 +3196,7 @@ export type DeleteResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3216,7 +3216,7 @@ export type DeleteResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3228,7 +3228,7 @@ export type DeleteResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3676,7 +3676,7 @@ export type DeleteFundSourceResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3688,7 +3688,7 @@ export type DeleteInvoiceItemsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3700,7 +3700,7 @@ export type DeleteInvoicesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3712,7 +3712,7 @@ export type DeleteLineItemsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3724,7 +3724,7 @@ export type DeleteSubcontractorResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3736,7 +3736,7 @@ export type DeleteSubmittalResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3748,7 +3748,7 @@ export type FundSourcesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3760,7 +3760,7 @@ export type InvoiceItemsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3772,7 +3772,7 @@ export type InvoicesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3784,7 +3784,7 @@ export type LineItemsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3796,7 +3796,7 @@ export type LineItemSummaryResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3808,7 +3808,7 @@ export type MoveResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3832,7 +3832,7 @@ export type MoveResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3844,7 +3844,7 @@ export type MoveResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3856,7 +3856,7 @@ export type MoveResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3868,7 +3868,7 @@ export type MoveResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3892,7 +3892,7 @@ export type MoveResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3916,7 +3916,7 @@ export type PermitsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3940,7 +3940,7 @@ export type SearchResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3976,7 +3976,7 @@ export type SearchResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -3988,7 +3988,7 @@ export type SearchResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4012,7 +4012,7 @@ export type SearchResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4060,7 +4060,7 @@ export type SearchResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4084,7 +4084,7 @@ export type SearchResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4120,7 +4120,7 @@ export type SearchResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4576,7 +4576,7 @@ export type SubcontractorsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4588,7 +4588,7 @@ export type SubmittalsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4600,7 +4600,7 @@ export type UninvoicedLineItemCostsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4612,7 +4612,7 @@ export type UpdateFundSourceResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4624,7 +4624,7 @@ export type UpdateInvoiceResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4636,7 +4636,7 @@ export type UpdateInvoiceItemResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4648,7 +4648,7 @@ export type UpdateLineItemResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4660,7 +4660,7 @@ export type UpdateSubcontractorResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4672,7 +4672,7 @@ export type UpdateSubmittalResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4684,7 +4684,7 @@ export type UseOpxPermissionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4696,7 +4696,7 @@ export type UseOpxPermissionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4708,7 +4708,7 @@ export type UserResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Contract_UnknownError | Errors.Contract_NotAuthorizedToViewItem | Errors.Contract_NotAuthorizedToCreateItem | Errors.Contract_NotAuthorizedToUpdateItem | Errors.Contract_NotAuthorizedToDeleteItem | Errors.Contract_InvalidField] | []
-	WarningMessages: [undefined | Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Contract_WarningItemNotFound | Errors.Contract_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4804,7 +4804,7 @@ export type ByIdResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4852,7 +4852,7 @@ export type ByIdResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4864,7 +4864,7 @@ export type ByIdResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4900,7 +4900,7 @@ export type ByIdResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4936,7 +4936,7 @@ export type ByIdResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -4948,7 +4948,7 @@ export type ByIdResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5032,7 +5032,7 @@ export type CustomDataFieldsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5136,7 +5136,7 @@ export type ByOtherSystemIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5160,7 +5160,7 @@ export type ByOtherSystemIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5184,7 +5184,7 @@ export type ByOtherSystemIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5348,7 +5348,7 @@ export type AddAttachmentMappingResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5360,7 +5360,7 @@ export type AddCodeDescScoreResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5372,7 +5372,7 @@ export type AddCodeTypeResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5384,7 +5384,7 @@ export type AddDescScoreResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5396,7 +5396,7 @@ export type AddDomainResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5408,7 +5408,7 @@ export type AddEmployeeSkillCodeResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5420,7 +5420,7 @@ export type AddGroupResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5432,7 +5432,7 @@ export type AddRoleResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5444,7 +5444,7 @@ export type AddUsersToRoleResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5456,7 +5456,7 @@ export type AttachmentMappingsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5468,7 +5468,7 @@ export type CctvCodesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5480,7 +5480,7 @@ export type CodeDescriptionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5504,7 +5504,7 @@ export type CodeDescScoresResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5516,7 +5516,7 @@ export type CodeTypesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5528,7 +5528,7 @@ export type CreateUserResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5540,7 +5540,7 @@ export type DeleteAttachmentMappingsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5552,7 +5552,7 @@ export type DeleteCodeTypeResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5564,7 +5564,7 @@ export type DeleteDomainsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5576,7 +5576,7 @@ export type DeleteEmployeeSkillCodesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5588,7 +5588,7 @@ export type DeleteGroupsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5600,7 +5600,7 @@ export type DeleteLoginResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5612,7 +5612,7 @@ export type DeleteRolesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5624,7 +5624,7 @@ export type DescScoresResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5636,7 +5636,7 @@ export type DomainsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5660,7 +5660,7 @@ export type EmployeeGroupsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5672,7 +5672,7 @@ export type FleetResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5684,7 +5684,7 @@ export type GroupMembersResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5696,7 +5696,7 @@ export type GroupsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5708,7 +5708,7 @@ export type GroupsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5720,7 +5720,7 @@ export type GroupsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5744,7 +5744,7 @@ export type PavementExpressResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5756,7 +5756,7 @@ export type RemoveUsersFromRoleResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5768,7 +5768,7 @@ export type RolesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5780,7 +5780,7 @@ export type SaveCctvCodeResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5792,7 +5792,7 @@ export type UnlockUsersResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5804,7 +5804,7 @@ export type UpdateAttachmentMappingResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5816,7 +5816,7 @@ export type UpdateCodeDescScoreResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5828,7 +5828,7 @@ export type UpdateCodeTypeResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5840,7 +5840,7 @@ export type UpdateDescScoreResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5852,7 +5852,7 @@ export type UpdateDomainResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5864,7 +5864,7 @@ export type UpdateGroupResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5876,7 +5876,7 @@ export type UpdateMembershipEmailResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5888,7 +5888,7 @@ export type UpdateMembershipIsApiUserResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5900,7 +5900,7 @@ export type UpdatePreferenceResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5912,7 +5912,7 @@ export type UserRolesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5924,7 +5924,7 @@ export type UsersInRoleResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5936,7 +5936,7 @@ export type UserStatusResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Designer_MustBeUniqueError | Errors.Designer_UnknownError | Errors.Designer_ErrorCannotBeNullOrEmpty | Errors.Designer_ErrorCannotBeNull | Errors.Designer_ErrorPreferenceCannotBeChanged | Errors.Designer_ErrorInvalidPreference | Errors.Designer_ErrorMustBeNumeric | Errors.Designer_ErrorNumericRange | Errors.Designer_ErrorNotInList | Errors.Designer_InvalidField | Errors.Designer_NotAuthorizedToViewPage | Errors.Designer_MustBeCityworksAdministrator | Errors.Designer_MustBeDomainAdministrator | Errors.Designer_ErrorItemAlreadyExists | Errors.Designer_ErrorDuplicateEmail] | []
-	WarningMessages: [undefined | Errors.Designer_WarningItemNotFound] | []
+	WarningMessages: [Errors.Designer_WarningItemNotFound] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5948,7 +5948,7 @@ export type AddLicensedItemsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5960,7 +5960,7 @@ export type ByAdminUnitsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5972,7 +5972,7 @@ export type ByClassCodesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -5996,7 +5996,7 @@ export type ByGroupIdResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6008,7 +6008,7 @@ export type DeleteLicensedItemsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6020,7 +6020,7 @@ export type NamesAreUniqueResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Employee_UnknownError | Errors.Employee_NotAuthorizedToCreateEmployee | Errors.Employee_NotAuthorizedToUpdateDomain | Errors.Employee_UniqueNameIsNotUnique | Errors.Employee_InvalidField | Errors.Employee_ErrorCreatingEmployee | Errors.Employee_ErrorUpdatingEmployee] | []
-	WarningMessages: [undefined | Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.Employee_WarningItemNotFound | Errors.Employee_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6032,7 +6032,7 @@ export type AddAliasResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6044,7 +6044,7 @@ export type AddGroupAliasResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6056,7 +6056,7 @@ export type AddIdentifierResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6068,7 +6068,7 @@ export type AddIdentifiersResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6080,7 +6080,7 @@ export type AddSplitResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6092,7 +6092,7 @@ export type AliasAssetsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6104,7 +6104,7 @@ export type AliasesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6116,7 +6116,7 @@ export type AllAliasesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6128,7 +6128,7 @@ export type AllGroupAliasesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6140,7 +6140,7 @@ export type AssetCostHistoryResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6152,7 +6152,7 @@ export type AttributesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6164,7 +6164,7 @@ export type ChildPathsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6176,7 +6176,7 @@ export type ChildrenResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6188,7 +6188,7 @@ export type CircularParentChildConfigurationsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6200,7 +6200,7 @@ export type CircularParentChildPathsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6212,7 +6212,7 @@ export type CloneWorkOrderEntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6224,7 +6224,7 @@ export type ConfigurationResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6260,7 +6260,7 @@ export type CostHistoryResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6272,7 +6272,7 @@ export type CostTotalResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6284,7 +6284,7 @@ export type DirectParentResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6308,7 +6308,7 @@ export type DistinctValuesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6320,7 +6320,7 @@ export type DomainTypesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6332,7 +6332,7 @@ export type DuplicateAliasesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6344,7 +6344,7 @@ export type EntityUidFieldResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6356,7 +6356,7 @@ export type EntityUrlInfosResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6368,7 +6368,7 @@ export type FilterRecordToWorkOrderEntityResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6380,7 +6380,7 @@ export type FiveNumberSummaryResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6392,7 +6392,7 @@ export type GetByIdentifierResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6404,7 +6404,7 @@ export type GetByIdentifiersResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6416,7 +6416,7 @@ export type GISAttributesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6428,7 +6428,7 @@ export type GroupAliasesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6440,7 +6440,7 @@ export type GroupByTypeResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6452,7 +6452,7 @@ export type InspectionCostHistoryResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6464,7 +6464,7 @@ export type OrphansResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6476,7 +6476,7 @@ export type ParentPathsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6488,7 +6488,7 @@ export type ParentsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6500,7 +6500,7 @@ export type ProcessSplitsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6512,7 +6512,7 @@ export type PwEntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6524,7 +6524,7 @@ export type RemoveAliasResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6536,7 +6536,7 @@ export type RemoveGroupAliasResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6548,7 +6548,7 @@ export type ResolveResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6560,7 +6560,7 @@ export type SearchAsWorkOrderEntityResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6572,7 +6572,7 @@ export type SplitEntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6584,7 +6584,7 @@ export type SplitsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6596,7 +6596,7 @@ export type SubTypesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6608,7 +6608,7 @@ export type TypeRelationshipsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6620,7 +6620,7 @@ export type TypesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6644,7 +6644,7 @@ export type UpdateEntityOidUidByGisLegacyIdResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6656,7 +6656,7 @@ export type UpdateEntityOidUidByGisLegacyIdStatusResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6668,7 +6668,7 @@ export type UpdateEntityUidsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6680,7 +6680,7 @@ export type VisibleFieldsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6692,7 +6692,7 @@ export type WorkActivityHistoryResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Entity_UnknownError | Errors.Entity_ErrorUnknownEntityType | Errors.Entity_NotAuthorizedToUpdateGis | Errors.Entity_ErrorNoWorkHistory | Errors.Entity_ErrorUnknownDestinationEntity | Errors.Entity_ErrorIdentifierAlreadyInUse | Errors.Entity_InvalidField] | []
-	WarningMessages: [undefined | Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
+	WarningMessages: [Errors.Entity_WarningItemNotFound | Errors.Entity_WarningEmptyOrNullField | Errors.Entity_WarningNoUidSetForEntityType | Errors.Entity_WarningNoValidRelationships] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6788,7 +6788,7 @@ export type EntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -6800,7 +6800,7 @@ export type EntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7252,7 +7252,7 @@ export type AddGISServiceDefinitionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.GISService_UnauthorizedUser | Errors.GISService_InvalidServiceName | Errors.GISService_InvalidService | Errors.GISService_InvalidServiceId | Errors.GISService_DatabaseError | Errors.GISService_InvalidServiceIds | Errors.GISService_InvalidSecurityIds | Errors.GISService_InvalidDefinitionName | Errors.GISService_InvalidDefinitionId | Errors.GISService_InvalidDefinitionIds] | []
-	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
+	WarningMessages: [Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7264,7 +7264,7 @@ export type AddGISServiceEndPointSecurityResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.GISService_UnauthorizedUser | Errors.GISService_InvalidServiceName | Errors.GISService_InvalidService | Errors.GISService_InvalidServiceId | Errors.GISService_DatabaseError | Errors.GISService_InvalidServiceIds | Errors.GISService_InvalidSecurityIds | Errors.GISService_InvalidDefinitionName | Errors.GISService_InvalidDefinitionId | Errors.GISService_InvalidDefinitionIds] | []
-	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
+	WarningMessages: [Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7276,7 +7276,7 @@ export type CloneGISServiceDefinitionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.GISService_UnauthorizedUser | Errors.GISService_InvalidServiceName | Errors.GISService_InvalidService | Errors.GISService_InvalidServiceId | Errors.GISService_DatabaseError | Errors.GISService_InvalidServiceIds | Errors.GISService_InvalidSecurityIds | Errors.GISService_InvalidDefinitionName | Errors.GISService_InvalidDefinitionId | Errors.GISService_InvalidDefinitionIds] | []
-	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
+	WarningMessages: [Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7288,7 +7288,7 @@ export type DeleteGISServiceDefinitionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.GISService_UnauthorizedUser | Errors.GISService_InvalidServiceName | Errors.GISService_InvalidService | Errors.GISService_InvalidServiceId | Errors.GISService_DatabaseError | Errors.GISService_InvalidServiceIds | Errors.GISService_InvalidSecurityIds | Errors.GISService_InvalidDefinitionName | Errors.GISService_InvalidDefinitionId | Errors.GISService_InvalidDefinitionIds] | []
-	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
+	WarningMessages: [Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7300,7 +7300,7 @@ export type DeleteGISServiceEndPointSecuritiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.GISService_UnauthorizedUser | Errors.GISService_InvalidServiceName | Errors.GISService_InvalidService | Errors.GISService_InvalidServiceId | Errors.GISService_DatabaseError | Errors.GISService_InvalidServiceIds | Errors.GISService_InvalidSecurityIds | Errors.GISService_InvalidDefinitionName | Errors.GISService_InvalidDefinitionId | Errors.GISService_InvalidDefinitionIds] | []
-	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
+	WarningMessages: [Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7312,7 +7312,7 @@ export type GISServiceDefinitionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.GISService_UnauthorizedUser | Errors.GISService_InvalidServiceName | Errors.GISService_InvalidService | Errors.GISService_InvalidServiceId | Errors.GISService_DatabaseError | Errors.GISService_InvalidServiceIds | Errors.GISService_InvalidSecurityIds | Errors.GISService_InvalidDefinitionName | Errors.GISService_InvalidDefinitionId | Errors.GISService_InvalidDefinitionIds] | []
-	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
+	WarningMessages: [Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7324,7 +7324,7 @@ export type UpdateGISServiceEndPointSecurityResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.GISService_UnauthorizedUser | Errors.GISService_InvalidServiceName | Errors.GISService_InvalidService | Errors.GISService_InvalidServiceId | Errors.GISService_DatabaseError | Errors.GISService_InvalidServiceIds | Errors.GISService_InvalidSecurityIds | Errors.GISService_InvalidDefinitionName | Errors.GISService_InvalidDefinitionId | Errors.GISService_InvalidDefinitionIds] | []
-	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
+	WarningMessages: [Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7336,7 +7336,7 @@ export type ValidateServiceSecurityResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.GISService_UnauthorizedUser | Errors.GISService_InvalidServiceName | Errors.GISService_InvalidService | Errors.GISService_InvalidServiceId | Errors.GISService_DatabaseError | Errors.GISService_InvalidServiceIds | Errors.GISService_InvalidSecurityIds | Errors.GISService_InvalidDefinitionName | Errors.GISService_InvalidDefinitionId | Errors.GISService_InvalidDefinitionIds] | []
-	WarningMessages: [undefined | Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
+	WarningMessages: [Errors.GISService_WarningEmptyOrNullField | Errors.GISService_WarningInvalidField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7600,7 +7600,7 @@ export type AddEntityResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7612,7 +7612,7 @@ export type AnswersResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7624,7 +7624,7 @@ export type AuditLogResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7636,7 +7636,7 @@ export type AuditLogResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7648,7 +7648,7 @@ export type AuditLogResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7660,7 +7660,7 @@ export type AuditLogResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7672,7 +7672,7 @@ export type ByWorkOrderIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7684,7 +7684,7 @@ export type ByWorkOrderIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7708,7 +7708,7 @@ export type CancelResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7720,7 +7720,7 @@ export type CancelResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7732,7 +7732,7 @@ export type CancelResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7744,7 +7744,7 @@ export type CloseResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7756,7 +7756,7 @@ export type CloseResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7768,7 +7768,7 @@ export type CloseResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7780,7 +7780,7 @@ export type CreateFromCaseResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7792,7 +7792,7 @@ export type CreateFromEntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7804,7 +7804,7 @@ export type CreateFromEntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7816,7 +7816,7 @@ export type CreateFromParentResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7828,7 +7828,7 @@ export type CreateFromParentResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7840,7 +7840,7 @@ export type CreateFromServiceRequestResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7852,7 +7852,7 @@ export type CreateFromServiceRequestResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7864,7 +7864,7 @@ export type CreateFromWorkOrderResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7888,7 +7888,7 @@ export type CycleFromResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7900,7 +7900,7 @@ export type CycleFromResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7912,7 +7912,7 @@ export type CycleIntervalsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7924,7 +7924,7 @@ export type CycleIntervalsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7936,7 +7936,7 @@ export type CycleTypesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7948,7 +7948,7 @@ export type CycleTypesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7960,7 +7960,7 @@ export type DistrictsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7972,7 +7972,7 @@ export type InspectionInspectionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7984,7 +7984,7 @@ export type InspectionServiceRequestsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -7996,7 +7996,7 @@ export type InspectionWorkOrdersResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8008,7 +8008,7 @@ export type PrioritiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8020,7 +8020,7 @@ export type PrioritiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8032,7 +8032,7 @@ export type PrioritiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8044,7 +8044,7 @@ export type QAResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8068,7 +8068,7 @@ export type QAResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8092,7 +8092,7 @@ export type QuestionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8104,7 +8104,7 @@ export type RemoveEntityResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8116,7 +8116,7 @@ export type ReopenResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8128,7 +8128,7 @@ export type ReopenResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8140,7 +8140,7 @@ export type ResolutionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8152,7 +8152,7 @@ export type SearchObjectResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8164,7 +8164,7 @@ export type SearchObjectResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8176,7 +8176,7 @@ export type SearchObjectResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8416,7 +8416,7 @@ export type ShopsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8428,7 +8428,7 @@ export type StatusesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8440,7 +8440,7 @@ export type StatusesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8452,7 +8452,7 @@ export type StatusesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8476,7 +8476,7 @@ export type StatusesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8488,7 +8488,7 @@ export type SubmitToEmployeesAndCrewsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8500,7 +8500,7 @@ export type SubmitToEmployeesAndCrewsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8512,7 +8512,7 @@ export type SubmitToEmployeesAndCrewsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8524,7 +8524,7 @@ export type SubmitTosResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8536,7 +8536,7 @@ export type SubmitTosResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8548,7 +8548,7 @@ export type TemplatesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8596,7 +8596,7 @@ export type TemplatesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8608,7 +8608,7 @@ export type UncancelResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Inspection_UnknownError | Errors.Inspection_InvalidInspectionId | Errors.Inspection_NotAuthorizedToViewInspection | Errors.Inspection_NotAuthorizedToUpdateInspection | Errors.Inspection_NotAuthorizedToCreateInspection | Errors.Inspection_NotAuthorizedToCancelInspection | Errors.Inspection_NotAuthorizedToDeleteInspection | Errors.Inspection_NotAuthorizedToCloseInspection | Errors.Inspection_InvalidActivityMapLogicXY | Errors.Inspection_ErrorNoUidSetForEntityType | Errors.Inspection_ErrorProjectedFinishDateBeforeStartDate | Errors.Inspection_ErrorUnknownEntityType | Errors.Inspection_ErrorActivityFieldValidation | Errors.Inspection_InvalidField | Errors.Inspection_ErrorStatusCantBeClosed | Errors.Inspection_ErrorStatusCantBeCanceled | Errors.Inspection_ErrorItemNotFound | Errors.Inspection_ErrorRequiredAttachedAsset | Errors.Inspection_ErrorLinkToParentFailed | Errors.Inspection_ErrorInvalidStatusTransition | Errors.Inspection_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.Inspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.Inspection_WarningItemNotFound | Errors.Inspection_WarningEmptyOrNullField | Errors.Inspection_WarningLinkNotCreated | Errors.Inspection_WarningGeocodeIssue | Errors.Inspection_WarningActivityFieldValidation | Errors.Inspection_WarningSubmitToMissingRequiredSkills | Errors.Inspection_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8620,7 +8620,7 @@ export type UncancelResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8632,7 +8632,7 @@ export type UncancelResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8656,7 +8656,7 @@ export type EntityTypesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8728,7 +8728,7 @@ export type AddImageResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8740,7 +8740,7 @@ export type AddObservationResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8764,7 +8764,7 @@ export type AddPipeObservationResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8776,7 +8776,7 @@ export type ByEntityTypeIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8788,7 +8788,7 @@ export type ByWorkOrdersResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8800,7 +8800,7 @@ export type ChangeCustomFieldCategoryResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8812,7 +8812,7 @@ export type ChangeCustomFieldCategoryResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8836,7 +8836,7 @@ export type ChangeCustomFieldCategoryResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8848,7 +8848,7 @@ export type CloneInspectionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8860,7 +8860,7 @@ export type ImagesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8872,7 +8872,7 @@ export type InspectedByResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8896,7 +8896,7 @@ export type ObservationsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8920,7 +8920,7 @@ export type ObservationsByIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8932,7 +8932,7 @@ export type PipeObservationsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8944,7 +8944,7 @@ export type PipeObservationsByIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8956,7 +8956,7 @@ export type UpdateObservationResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -8980,7 +8980,7 @@ export type UpdatePipeObservationResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ManholeInspection_UnknownError | Errors.ManholeInspection_NotAuthorizedToUpdateInspection | Errors.ManholeInspection_InvalidActivityMapLogicXY | Errors.ManholeInspection_InvalidField | Errors.ManholeInspection_ErrorItemNotFound | Errors.ManholeInspection_MoveInvalidCityworksWkid] | []
-	WarningMessages: [undefined | Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.ManholeInspection_WarningItemNotFound | Errors.ManholeInspection_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9400,7 +9400,7 @@ export type AddEntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9412,7 +9412,7 @@ export type AddEntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9424,7 +9424,7 @@ export type AddEntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9436,7 +9436,7 @@ export type AddToContractIdResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9448,7 +9448,7 @@ export type ByContractIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9460,7 +9460,7 @@ export type CategoriesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9472,7 +9472,7 @@ export type CategoriesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9484,7 +9484,7 @@ export type CircularPathsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9496,7 +9496,7 @@ export type DeleteFromContractIdResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9508,7 +9508,7 @@ export type QuickViewResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9520,7 +9520,7 @@ export type RemoveEntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Projects_UnknownError | Errors.Projects_NotAuthorizedToCreateProject | Errors.Projects_NotAuthorizedToUpdateProject | Errors.Projects_InvalidField | Errors.Projects_ErrorItemNotFound] | []
-	WarningMessages: [undefined | Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
+	WarningMessages: [Errors.Projects_WarningItemNotFound | Errors.Projects_WarningNoPermissionToViewProject] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9532,7 +9532,7 @@ export type RemoveEntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -9544,7 +9544,7 @@ export type RemoveEntitiesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10544,7 +10544,7 @@ export type ContractResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10592,7 +10592,7 @@ export type InspectionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10700,7 +10700,7 @@ export type ProblemsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10736,7 +10736,7 @@ export type ServiceRequestResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10784,7 +10784,7 @@ export type WorkOrderResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10832,7 +10832,7 @@ export type AddCommentsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10844,7 +10844,7 @@ export type AddCommentsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10856,7 +10856,7 @@ export type AllStreetCodeResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10868,7 +10868,7 @@ export type ByIncidentAndEmailResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10880,7 +10880,7 @@ export type ByOtherSystemIdResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10892,7 +10892,7 @@ export type ChangeProblemResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10904,7 +10904,7 @@ export type CombineResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10916,7 +10916,7 @@ export type CombineResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10928,7 +10928,7 @@ export type CommentsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10940,7 +10940,7 @@ export type CommentsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10952,7 +10952,7 @@ export type CommentsByRequestIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10964,7 +10964,7 @@ export type CustomFieldCategoriesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -10976,7 +10976,7 @@ export type CustomFieldCategoriesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11000,7 +11000,7 @@ export type CustomFieldsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11012,7 +11012,7 @@ export type CustomFieldsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11036,7 +11036,7 @@ export type DefaultStatusResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11048,7 +11048,7 @@ export type DispatchToResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11060,7 +11060,7 @@ export type ProblemLeafByOtherSysCodeDescsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11072,7 +11072,7 @@ export type ProblemLeafBySidResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11084,7 +11084,7 @@ export type ProblemNodesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11096,7 +11096,7 @@ export type ProblemsByKeywordsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11108,7 +11108,7 @@ export type RequestInspectionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11120,7 +11120,7 @@ export type RequestWorkOrdersResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11132,7 +11132,7 @@ export type SubmitToResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11144,7 +11144,7 @@ export type TemplateCustomFieldsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.ServiceRequest_UnknownError | Errors.ServiceRequest_InvalidRequestId | Errors.ServiceRequest_NotAuthorizedToViewRequest | Errors.ServiceRequest_NotAuthorizedToUpdateRequest | Errors.ServiceRequest_NotAuthorizedToCreateRequest | Errors.ServiceRequest_NotAuthorizedToCancelRequest | Errors.ServiceRequest_NotAuthorizedToDeleteRequest | Errors.ServiceRequest_InvalidActivityMapLogicXY | Errors.ServiceRequest_ErrorNoUidSetForEntityType | Errors.ServiceRequest_ErrorUnknownEntityType | Errors.ServiceRequest_ErrorProjectedFinishDateBeforeStartDate | Errors.ServiceRequest_ErrorInvalidFleetServiceRequestAnswers | Errors.ServiceRequest_ErrorCurrentUserNotLinkedToFleetUser | Errors.ServiceRequest_InvalidField | Errors.ServiceRequest_ErrorStatusCantBeClosed | Errors.ServiceRequest_ErrorStatusCantBeCanceled | Errors.ServiceRequest_ErrorRequiredFields | Errors.ServiceRequest_ErrorRequiredCustomFields | Errors.ServiceRequest_ErrorItemNotFound | Errors.ServiceRequest_ErrorInvalidStatusTransition | Errors.ServiceRequest_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.ServiceRequest_CannotCombineToClosedRequest | Errors.ServiceRequest_CannotCombineToCanceledRequest | Errors.ServiceRequest_CannotCombineFromClosedRequest] | []
-	WarningMessages: [undefined | Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.ServiceRequest_WarningItemNotFound | Errors.ServiceRequest_WarningEmptyOrNullField | Errors.ServiceRequest_WarningGeocodeIssue | Errors.ServiceRequest_WarningSubmitToMissingRequiredSkills | Errors.ServiceRequest_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11156,7 +11156,7 @@ export type TemplateCustomFieldsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11180,7 +11180,7 @@ export type AccountsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11192,7 +11192,7 @@ export type AddAuditResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11204,7 +11204,7 @@ export type AddIssueResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11216,7 +11216,7 @@ export type AddReceiveResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11228,7 +11228,7 @@ export type AddRequisitionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11240,7 +11240,7 @@ export type AddRequisitionItemResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11252,7 +11252,7 @@ export type AddSupplierResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11264,7 +11264,7 @@ export type AddSupplierMaterialResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11276,7 +11276,7 @@ export type AddTransferResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11288,7 +11288,7 @@ export type AssemblyMaterialResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11300,7 +11300,7 @@ export type BuildAssemblyMaterialResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11312,7 +11312,7 @@ export type MaterialsByEmployeeSidResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11324,7 +11324,7 @@ export type MaterialSearchResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11336,7 +11336,7 @@ export type RequisitionItemsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11348,7 +11348,7 @@ export type RequisitionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11360,7 +11360,7 @@ export type SearchSuppliersByUidResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11372,7 +11372,7 @@ export type StockResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11384,7 +11384,7 @@ export type StoreDomainsByEmployeeResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11396,7 +11396,7 @@ export type StoreroomsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11408,7 +11408,7 @@ export type StoreroomSecurityResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11420,7 +11420,7 @@ export type StoreroomStocksResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11432,7 +11432,7 @@ export type SupplierMaterialResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11444,7 +11444,7 @@ export type SupplierNameIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11456,7 +11456,7 @@ export type SuppliersResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11468,7 +11468,7 @@ export type TransactionsByStoreroomsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11480,7 +11480,7 @@ export type UpdateRequisitionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11492,7 +11492,7 @@ export type UpdateStoreroomStockResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11504,7 +11504,7 @@ export type UpdateSupplierResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11516,7 +11516,7 @@ export type UpdateSupplierBulkResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11528,7 +11528,7 @@ export type UpdateSupplierMaterialResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11540,7 +11540,7 @@ export type UpdateSupplierMaterialBulkResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.Storeroom_ItemError | Errors.Storeroom_UnknownError | Errors.Storeroom_InvalidParameter | Errors.Storeroom_StoreroomDisabled | Errors.Storeroom_Unauthorized | Errors.Storeroom_UserNotLicensed | Errors.Storeroom_InvalidDateRange | Errors.Storeroom_InvalidEmployeeSid | Errors.Storeroom_InvalidRequisitionSid | Errors.Storeroom_InvalidStoreroom | Errors.Storeroom_SupplierMaterialIdRequired | Errors.Storeroom_SupplierNameNotPopulated | Errors.Storeroom_SupplierUidRequired | Errors.Storeroom_IssuesDatedBeforeAuditNotAllowForLifoFifo] | []
-	WarningMessages: [undefined | Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
+	WarningMessages: [Errors.Storeroom_InvalidItemParameter | Errors.Storeroom_StoreroomNotAuthorized | Errors.Storeroom_InvalidStoreroomStock | Errors.Storeroom_InsufficientStock | Errors.Storeroom_MaterialNotSplittable | Errors.Storeroom_MissingIssueTo | Errors.Storeroom_InvalidDestination | Errors.Storeroom_ItemInvalidEmployeeSid | Errors.Storeroom_InvalidMaterialSid | Errors.Storeroom_InvalidMaterialCostId | Errors.Storeroom_InvalidMaterialUsageType | Errors.Storeroom_InvalidParentMaterialSid | Errors.Storeroom_InvalidQuantity | Errors.Storeroom_InvalidItemRequisitionSid | Errors.Storeroom_InvalidRequisitionItemId | Errors.Storeroom_InvalidSource | Errors.Storeroom_InvalidSupplierMaterial | Errors.Storeroom_InvalidSupplierSid | Errors.Storeroom_InvalidTransactionId | Errors.Storeroom_InvalidUnitsRequired | Errors.Storeroom_InvalidWorkOrderId | Errors.Storeroom_CannotReceiveFromCancelledRequisition | Errors.Storeroom_CannotReceiveFromCompletedRequisition | Errors.Storeroom_CannotReceiveFromCancelledRequisitionItem | Errors.Storeroom_CannotReceiveFromCompletedRequisitionItem | Errors.Storeroom_QuantityLargerThanUnitsRequired | Errors.Storeroom_JustificationRequired | Errors.Storeroom_SourceIsDestination | Errors.Storeroom_RequisitionMustHaveAnItem | Errors.Storeroom_MaterialNotViewable | Errors.Storeroom_SerializedMaterialAlreadyInStoreroom | Errors.Storeroom_SerializedMaterialNotAvailable | Errors.Storeroom_SerializedQuantityMustMatchQuantity | Errors.Storeroom_SomeSerializedMaterialsDoNotExist | Errors.Storeroom_SerialNumberRequiredForSerialCostType | Errors.Storeroom_SerialAuditingCannotAdjustQuantityUpward | Errors.Storeroom_SerialAuditingLossRequiresSerialNumbers | Errors.Storeroom_BuildAssemblyChildrenMaterialsRequireSerialNumbers | Errors.Storeroom_BuildAssemblyParentMaterialCannotBeSerial | Errors.Storeroom_SourceDoesNotMatchMaterialSerialStoreroom] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11624,7 +11624,7 @@ export type TemplateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11900,7 +11900,7 @@ export type ByTypeResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11912,7 +11912,7 @@ export type CustomerCallResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11924,7 +11924,7 @@ export type MoveFieldResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11936,7 +11936,7 @@ export type ProjectResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.UniversalCustomField_InvalidField | Errors.UniversalCustomField_UnauthorizedUser | Errors.UniversalCustomField_AddError | Errors.UniversalCustomField_UpdateError] | []
-	WarningMessages: [undefined | Errors.UniversalCustomField_WarningEmptyOrNullField] | []
+	WarningMessages: [Errors.UniversalCustomField_WarningEmptyOrNullField] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11948,7 +11948,7 @@ export type BySidResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11960,7 +11960,7 @@ export type BySidsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11972,7 +11972,7 @@ export type ChangeWOTemplateResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11984,7 +11984,7 @@ export type CommentsByWorkOrderIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -11996,7 +11996,7 @@ export type CreateFromInspectionResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12008,7 +12008,7 @@ export type CustomFieldsByWorkOrderSidsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12020,7 +12020,7 @@ export type ExpenseTypesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12032,7 +12032,7 @@ export type InstructionsByWorkOrderIdsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12044,7 +12044,7 @@ export type InstructionsByWorkOrderSidsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12056,7 +12056,7 @@ export type ReOpenResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12068,7 +12068,7 @@ export type SearchForSidsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12080,7 +12080,7 @@ export type StagesResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12092,7 +12092,7 @@ export type SupervisorsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12104,7 +12104,7 @@ export type UpdateEntityResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12116,7 +12116,7 @@ export type WorkOrderInspectionsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12128,7 +12128,7 @@ export type WorkOrderServiceRequestsResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
@@ -12140,7 +12140,7 @@ export type WorkOrderWorkOrdersResponse =
 	Status: number
 	Message: string
 	ErrorMessages: [Errors.WorkOrder_UnknownError | Errors.WorkOrder_InvalidWorkOrderId | Errors.WorkOrder_NotAuthorizedToViewWorkOrder | Errors.WorkOrder_NotAuthorizedToUpdateWorkOrder | Errors.WorkOrder_NotAuthorizedToCreateWorkOrder | Errors.WorkOrder_NotAuthorizedToCancelWorkOrder | Errors.WorkOrder_NotAuthorizedToDeleteWorkOrder | Errors.WorkOrder_NotAuthorizedToCloseWorkOrder | Errors.WorkOrder_InvalidActivityMapLogicXY | Errors.WorkOrder_WorkOrderIdIsRequired | Errors.WorkOrder_ErrorSearchingForServiceRequests | Errors.WorkOrder_ErrorSearchingForInspections | Errors.WorkOrder_DomainIdIsRequired | Errors.WorkOrder_ErrorNoUidSetForEntityType | Errors.WorkOrder_ErrorProjectedFinishDateBeforeStartDate | Errors.WorkOrder_ErrorActualFinishDateBeforeActualDate | Errors.WorkOrder_ErrorUnknownEntityType | Errors.WorkOrder_ErrorActivityFieldValidation | Errors.WorkOrder_WorkOrderSidIsRequired | Errors.WorkOrder_InvalidField | Errors.WorkOrder_ErrorStatusCantBeClosed | Errors.WorkOrder_ErrorStatusCantBeCanceled | Errors.WorkOrder_ErrorRequiredCustomFields | Errors.WorkOrder_ErrorItemNotFound | Errors.WorkOrder_ErrorIncompleteTasks | Errors.WorkOrder_ErrorRequiredAttachedAsset | Errors.WorkOrder_ErrorInvalidStatusTransition | Errors.WorkOrder_ErrorMultipleStatusesAvailableOneMustBeSpecified | Errors.WorkOrder_MoveInvalidCityworksWkid | Errors.WorkOrder_CannotCombineToClosedWorkOrder | Errors.WorkOrder_CannotCombineFromClosedWorkOrder | Errors.WorkOrder_CannotCombineFromDifferentWoTemplates] | []
-	WarningMessages: [undefined | Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
+	WarningMessages: [Errors.WorkOrder_WarningItemNotFound | Errors.WorkOrder_WarningEmptyOrNullField | Errors.WorkOrder_WarningDeprecatedField | Errors.WorkOrder_WarningSubmitToMissingRequiredSkills | Errors.WorkOrder_WarningCurrentStatusNotInWorkflow] | []
 	SuccessMessages: [Types.BaseMessageType] | []
 }
 &
