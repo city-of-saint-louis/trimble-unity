@@ -1,0 +1,212 @@
+'use strict'
+
+const { expect } = require('chai')
+const tu = require('../dist/index.js')
+
+const { ActivityLinkActivityType } = tu.maintain.tuEnums
+const { Case: CASE, Inspection: INSPECTION, ServiceRequest: REQUEST, WorkOrder: WORK_ORDER } = ActivityLinkActivityType
+
+const LINKS = 'General/ActivityLink/ByActivitySids'
+const HISTORY = 'Ams/Entity/WorkActivityHistory'
+const ENTITIES = 'Ams/WorkOrderEntity/ByWorkOrderSids'
+
+const link = (sourceType, sourceSid, destType, destSid) => ({
+  SourceType: sourceType, SourceSid: sourceSid, DestType: destType, DestSid: destSid
+})
+
+/**
+ * Builds a Maintain client that answers batches from a small made-up tenant.
+ *
+ * - `links`: activity links, built with `link()`.
+ * - `records`: record fields keyed by `type:id`. Any other ID gets a record with just its ID;
+ *   `null` means the record can't be read.
+ * - `entities`: work order entity rows.
+ * - `history`: asset history rows, with `type` saying what kind of activity each one is.
+ * - `failMethod`: a method whose calls are refused.
+ */
+function clientWithTenant({ links = [], records = {}, entities = [], history = [], failMethod } = {}) {
+  const loadRecords = (type, idField, ids) => ids
+    .filter(id => records[`${type}:${id}`] !== null)
+    .map(id => ({ [idField]: id, ...records[`${type}:${id}`] }))
+
+  const handlers = {
+    [LINKS]: ({ ActivitySids: sids, ActivityType: type }) => links.filter(row =>
+      (row.SourceType === type && sids.includes(row.SourceSid)) || (row.DestType === type && sids.includes(row.DestSid))),
+    'Ams/ServiceRequest/ByIds': ({ RequestIds: ids }) => loadRecords(REQUEST, 'RequestId', ids),
+    'Ams/WorkOrder/BySids': ({ WorkOrderSids: ids }) => loadRecords(WORK_ORDER, 'WorkOrderSid', ids),
+    'Ams/Inspection/ByIds': ({ InspectionIds: ids }) => loadRecords(INSPECTION, 'InspectionId', ids),
+    [ENTITIES]: ({ WorkOrderSids: ids }) => entities.filter(row => ids.includes(row.WorkOrderSid)),
+    [HISTORY]: data => history
+      .filter(row => row.EntityType === data.EntityType && data.EntityUids.includes(row.EntityUid))
+      .filter(row => (row.type === WORK_ORDER ? data.IncludeWorkOrders : data.IncludeInspections))
+      .map(({ type, ...row }) => row)
+  }
+
+  const client = new tu.maintain.TrimbleUnityMaintain()
+  const batches = []
+  client.runRequest = async (path, data) => {
+    expect(path).to.equal('General/Batch/Execute')
+    batches.push(data.Requests)
+    return {
+      Status: 0,
+      Value: data.Requests.map(({ Id, Method, Request }) => {
+        if (Method === failMethod) {
+          return { Id, Method, Response: { Status: 1, Message: 'Refused.' } }
+        }
+        return { Id, Method, Response: { Status: 0, Value: handlers[Method](Request) } }
+      })
+    }
+  }
+  const callsTo = method => batches.flat().filter(call => call.Method === method).map(call => call.Request)
+  return { client, batches, callsTo }
+}
+
+const summarize = activities => activities.map(({ id, foundBy, steps }) => ({ id, foundBy, steps }))
+const idsOf = activities => activities.map(activity => activity.id)
+
+async function captureRejection(promise) {
+  try {
+    await promise
+  } catch (error) {
+    return error
+  }
+  throw new Error('Expected the promise to reject.')
+}
+
+describe('Maintain service_request.getRelated', function () {
+  describe('linked records', function () {
+    it('finds records up to three steps away, reading links from either end', async function () {
+      const { client } = clientWithTenant({
+        links: [
+          link(REQUEST, 1, WORK_ORDER, 10),
+          link(INSPECTION, 20, WORK_ORDER, 10),
+          link(INSPECTION, 20, WORK_ORDER, 30),
+          link(WORK_ORDER, 30, WORK_ORDER, 40)
+        ]
+      })
+
+      const related = await client.service_request.getRelated(1)
+
+      expect(related.requestId).to.equal(1)
+      expect(summarize(related.workOrders)).to.deep.equal([
+        { id: 10, foundBy: 'link', steps: 1 },
+        { id: 30, foundBy: 'link', steps: 3 }
+      ])
+      expect(summarize(related.inspections)).to.deep.equal([{ id: 20, foundBy: 'link', steps: 2 }])
+      expect(related.workOrders[0].record).to.deep.equal({ WorkOrderSid: 10 })
+    })
+
+    it('keeps the fewest steps when two routes reach a record', async function () {
+      const { client } = clientWithTenant({
+        links: [
+          link(REQUEST, 1, WORK_ORDER, 10),
+          link(WORK_ORDER, 10, WORK_ORDER, 11),
+          link(REQUEST, 1, WORK_ORDER, 11)
+        ]
+      })
+
+      const { workOrders } = await client.service_request.getRelated(1)
+
+      expect(summarize(workOrders)).to.deep.equal([
+        { id: 10, foundBy: 'link', steps: 1 },
+        { id: 11, foundBy: 'link', steps: 1 }
+      ])
+    })
+
+    it('handles a loop back to the starting request', async function () {
+      const { client } = clientWithTenant({
+        links: [link(REQUEST, 1, REQUEST, 2), link(REQUEST, 2, REQUEST, 3), link(REQUEST, 3, REQUEST, 1)]
+      })
+
+      const { serviceRequests } = await client.service_request.getRelated(1)
+
+      expect(idsOf(serviceRequests)).to.deep.equal([2, 3])
+    })
+
+    it('keeps records of different types with the same number apart', async function () {
+      const { client } = clientWithTenant({
+        links: [link(REQUEST, 1, WORK_ORDER, 10), link(REQUEST, 1, INSPECTION, 10)]
+      })
+
+      const { workOrders, inspections } = await client.service_request.getRelated(1)
+
+      expect(idsOf(workOrders)).to.deep.equal([10])
+      expect(idsOf(inspections)).to.deep.equal([10])
+    })
+
+    it('follows a linked case and returns its ID', async function () {
+      const { client } = clientWithTenant({
+        links: [link(REQUEST, 1, CASE, 50), link(CASE, 50, WORK_ORDER, 10)]
+      })
+
+      const { cases, workOrders } = await client.service_request.getRelated(1)
+
+      expect(cases).to.deep.equal([{ id: 50, steps: 1 }])
+      expect(summarize(workOrders)).to.deep.equal([{ id: 10, foundBy: 'link', steps: 2 }])
+    })
+
+    it('asks for links once per activity type in each step', async function () {
+      const { client, batches } = clientWithTenant({
+        links: [link(REQUEST, 1, WORK_ORDER, 10), link(REQUEST, 1, WORK_ORDER, 11), link(REQUEST, 1, INSPECTION, 20)]
+      })
+
+      await client.service_request.getRelated(1)
+
+      expect(batches[1].map(call => call.Request)).to.have.deep.members([
+        { ActivitySids: [10, 11], ActivityType: WORK_ORDER },
+        { ActivitySids: [20], ActivityType: INSPECTION }
+      ])
+    })
+
+    it('splits more than 200 IDs into several calls', async function () {
+      const links = Array.from({ length: 201 }, (_, index) => link(REQUEST, 1, WORK_ORDER, 100 + index))
+      const { client, batches } = clientWithTenant({ links })
+
+      const { workOrders } = await client.service_request.getRelated(1)
+
+      expect(batches[1].map(call => call.Request.ActivitySids.length)).to.deep.equal([200, 1])
+      expect(workOrders).to.have.length(201)
+    })
+
+    it('returns empty lists after one call when nothing is linked', async function () {
+      const { client, batches } = clientWithTenant()
+
+      expect(await client.service_request.getRelated(1)).to.deep.equal({
+        requestId: 1, serviceRequests: [], workOrders: [], inspections: [], cases: [], assets: [], skippedAssets: []
+      })
+      expect(batches).to.have.length(1)
+    })
+
+    it('keeps a linked record that cannot be read, with a null record', async function () {
+      const { client } = clientWithTenant({
+        links: [link(REQUEST, 1, WORK_ORDER, 10)],
+        records: { [`${WORK_ORDER}:10`]: null }
+      })
+
+      const { workOrders } = await client.service_request.getRelated(1)
+
+      expect(workOrders).to.deep.equal([{ id: 10, foundBy: 'link', steps: 1, record: null }])
+    })
+  })
+
+  describe('invalid requests', function () {
+    it('rejects when the service request does not exist', async function () {
+      const { client } = clientWithTenant({ records: { [`${REQUEST}:999`]: null } })
+
+      const error = await captureRejection(client.service_request.getRelated(999))
+
+      expect(error.message).to.equal('ServiceRequest 999 was not found.')
+    })
+
+    for (const invalidId of [0, 1.5, '5']) {
+      it(`rejects the ID ${JSON.stringify(invalidId)} before any request`, async function () {
+        const { client, batches } = clientWithTenant()
+
+        const error = await captureRejection(client.service_request.getRelated(invalidId))
+
+        expect(error).to.be.instanceOf(TypeError)
+        expect(batches).to.deep.equal([])
+      })
+    }
+  })
+})

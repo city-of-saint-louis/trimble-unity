@@ -1,0 +1,187 @@
+import { ActivityLinkActivityType } from './apiDefinitions/enumDefinitions'
+import { executeBatch, MaintainBatchCall } from './batch'
+import { recordNotFoundError } from './comments'
+
+type MaintainRequest = (
+  servicePath: string,
+  data?: Record<string, unknown>,
+  options?: { timeoutMs?: number }
+) => Promise<any>
+
+type LinkSteps = 1 | 2 | 3
+
+/**
+ * A service request, work order or inspection related to the starting service request.
+ */
+export interface RelatedActivity {
+  /** RequestId, WorkOrderSid or InspectionId. */
+  id: number
+  /** `link` when activity links lead to it; `asset` when it only shares an asset with linked work. */
+  foundBy: 'link' | 'asset'
+  /** How many links away it is. Only set when `foundBy` is `link`. */
+  steps?: LinkSteps
+  /** The full record, or `null` when Maintain returned none for this ID. */
+  record: any | null
+}
+
+/**
+ * A Permit case linked to the starting service request. Only its ID is returned.
+ */
+export interface RelatedCase {
+  /** The case's CaObjectId. */
+  id: number
+  steps: LinkSteps
+}
+
+export interface RelatedAsset {
+  entityType: string
+  entityUid: string
+}
+
+/**
+ * An asset on a linked activity that has a UID but no type, so it can't be looked up.
+ */
+export interface SkippedAsset {
+  activityType: 'WorkOrder' | 'Inspection'
+  activityId: number
+  entityUid: string
+}
+
+export interface RelatedRecords {
+  requestId: number
+  serviceRequests: RelatedActivity[]
+  workOrders: RelatedActivity[]
+  inspections: RelatedActivity[]
+  cases: RelatedCase[]
+  assets: RelatedAsset[]
+  skippedAssets: SkippedAsset[]
+}
+
+const LINK_STEPS: readonly LinkSteps[] = [1, 2, 3]
+const MAX_IDS_PER_CALL = 200
+
+const { Case, Inspection, ServiceRequest, WorkOrder, WIPCase } = ActivityLinkActivityType
+
+type RecordType = typeof ServiceRequest | typeof WorkOrder | typeof Inspection
+
+const RECORD_SOURCES: Record<RecordType, { method: string; idsInput: string; idField: string }> = {
+  [ServiceRequest]: { method: 'Ams/ServiceRequest/ByIds', idsInput: 'RequestIds', idField: 'RequestId' },
+  [WorkOrder]: { method: 'Ams/WorkOrder/BySids', idsInput: 'WorkOrderSids', idField: 'WorkOrderSid' },
+  [Inspection]: { method: 'Ams/Inspection/ByIds', idsInput: 'InspectionIds', idField: 'InspectionId' }
+}
+
+/** Steps to each linked record, by activity type and then ID. */
+type LinkedIds = Map<ActivityLinkActivityType, Map<number, LinkSteps>>
+
+function splitIds<T>(ids: readonly T[]): T[][] {
+  const chunks: T[][] = []
+  for (let start = 0; start < ids.length; start += MAX_IDS_PER_CALL) {
+    chunks.push(ids.slice(start, start + MAX_IDS_PER_CALL))
+  }
+  return chunks
+}
+
+const linkCalls = (activityType: ActivityLinkActivityType, sids: readonly number[]): MaintainBatchCall[] =>
+  splitIds(sids).map(chunk => ({
+    method: 'General/ActivityLink/ByActivitySids',
+    data: { ActivitySids: chunk, ActivityType: activityType }
+  }))
+
+const recordCalls = (recordType: RecordType, ids: readonly number[]): MaintainBatchCall[] => {
+  const { method, idsInput } = RECORD_SOURCES[recordType]
+  return splitIds(ids).map(chunk => ({ method, data: { [idsInput]: chunk } }))
+}
+
+/**
+ * Sends every group's calls in one batch and returns each group's rows as a single list.
+ */
+async function fetchRows(request: MaintainRequest, callGroups: readonly MaintainBatchCall[][]): Promise<any[][]> {
+  const values = await executeBatch(request, callGroups.flat())
+  let nextValue = 0
+  return callGroups.map(calls => {
+    const groupValues = values.slice(nextValue, nextValue + calls.length)
+    nextValue += calls.length
+    return groupValues.flatMap(value => value ?? [])
+  })
+}
+
+const linkEnds = (activityLink: any) => [
+  { type: activityLink.SourceType as ActivityLinkActivityType, sid: activityLink.SourceSid as number },
+  { type: activityLink.DestType as ActivityLinkActivityType, sid: activityLink.DestSid as number }
+]
+
+/**
+ * Follows activity links outward from the request, one batch per step. A record keeps the fewest steps
+ * that reach it, and the starting request is never included.
+ */
+async function findLinkedIds(request: MaintainRequest, requestId: number): Promise<LinkedIds> {
+  const linkedIds: LinkedIds = new Map()
+  let frontier = new Map<ActivityLinkActivityType, number[]>([[ServiceRequest, [requestId]]])
+
+  for (const steps of LINK_STEPS) {
+    const callGroups = [...frontier].map(([activityType, sids]) => linkCalls(activityType, sids))
+    if (steps === 1) {
+      callGroups.push(recordCalls(ServiceRequest, [requestId]))
+    }
+    const rowGroups = await fetchRows(request, callGroups)
+    if (steps === 1 && rowGroups.pop()?.length === 0) {
+      throw recordNotFoundError('ServiceRequest', requestId)
+    }
+
+    frontier = new Map()
+    for (const { type, sid } of rowGroups.flat().flatMap(linkEnds)) {
+      const isStart = type === ServiceRequest && sid === requestId
+      if (!type || !sid || isStart || linkedIds.get(type)?.has(sid)) {
+        continue
+      }
+      linkedIds.set(type, (linkedIds.get(type) ?? new Map()).set(sid, steps))
+      frontier.set(type, [...(frontier.get(type) ?? []), sid])
+    }
+    if (frontier.size === 0) {
+      break
+    }
+  }
+
+  return linkedIds
+}
+
+const idsOfType = (linkedIds: LinkedIds, activityType: ActivityLinkActivityType): number[] =>
+  [...(linkedIds.get(activityType)?.keys() ?? [])]
+
+function toLinkedActivities(linkedIds: LinkedIds, recordType: RecordType, records: readonly any[]): RelatedActivity[] {
+  const recordById = new Map(records.map(record => [record[RECORD_SOURCES[recordType].idField], record]))
+  return [...(linkedIds.get(recordType) ?? [])].map(([id, steps]) => ({
+    id,
+    foundBy: 'link',
+    steps,
+    record: recordById.get(id) ?? null
+  }))
+}
+
+/**
+ * Finds everything related to a service request. See `service_request.getRelated`.
+ */
+export async function getRelatedRecords(request: MaintainRequest, requestId: number): Promise<RelatedRecords> {
+  if (!Number.isInteger(requestId) || requestId <= 0) {
+    throw new TypeError('requestId must be a positive integer.')
+  }
+
+  const linkedIds = await findLinkedIds(request, requestId)
+
+  const [requestRows, workOrderRows, inspectionRows] = await fetchRows(request, [
+    recordCalls(ServiceRequest, idsOfType(linkedIds, ServiceRequest)),
+    recordCalls(WorkOrder, idsOfType(linkedIds, WorkOrder)),
+    recordCalls(Inspection, idsOfType(linkedIds, Inspection))
+  ])
+
+  return {
+    requestId,
+    serviceRequests: toLinkedActivities(linkedIds, ServiceRequest, requestRows),
+    workOrders: toLinkedActivities(linkedIds, WorkOrder, workOrderRows),
+    inspections: toLinkedActivities(linkedIds, Inspection, inspectionRows),
+    cases: [Case, WIPCase].flatMap(caseType =>
+      [...(linkedIds.get(caseType) ?? [])].map(([id, steps]) => ({ id, steps }))),
+    assets: [],
+    skippedAssets: []
+  }
+}

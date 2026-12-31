@@ -3,6 +3,7 @@ import { buildTemplateDefaults, TemplateDefaults } from './permitTemplateDefault
 import { createSubmissionService } from './permitSubmission/submit'
 import { recordNotFoundError, stripCommentHeaders } from './comments'
 import { findCaseObject } from './caseLookup'
+import { getRelatedRecords } from './relatedRecords'
 
 type MaintainId = string | number
 type MaintainIdOrIds = MaintainId | readonly MaintainId[]
@@ -143,6 +144,7 @@ export function createMaintainServiceModules(
     getLinkedWorkOrders: (id: number) => request('Ams/ServiceRequest/RequestWorkOrders', {
       RequestIds: [id]
     }),
+    getRelated: (requestId: number) => getRelatedRecords(request, requestId),
     linkWorkOrder: (requestSid: number, workOrderSid: number) => request('General/ActivityLink/Add', {
       DestSid: workOrderSid,
       DestType: ActivityLinkActivityType.WorkOrder,
