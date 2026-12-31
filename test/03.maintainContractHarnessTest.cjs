@@ -191,11 +191,12 @@ describe('Maintain & Permit: OpenAPI contracts (offline)', function () {
       }
 
       for (const field of required) {
-        it(`refuses to send without required ${field}`, function () {
+        it(`refuses to send without required ${field}`, async function () {
           const sample = sampleFromSchema(operation.dataSchema, operation.document)
           const calls = captureRequests(() => ({ Status: 0, Value: null }))
-          expect(() => wrapperMethod(operation)(...argumentsFor({ ...sample, [field]: undefined })))
-            .to.throw(/Required input is missing/)
+          const error = await wrapperMethod(operation)(...argumentsFor({ ...sample, [field]: undefined }))
+            .then(() => undefined, rejection => rejection)
+          expect(error?.Message).to.match(new RegExp(`^Required input is missing .* needs ${field}\\.$`))
           expect(calls).to.have.length(0)
         })
       }
@@ -236,7 +237,7 @@ describe('Maintain & Permit: OpenAPI contracts (offline)', function () {
         const sample = sampleFromSchema(operation.dataSchema, operation.document)
         const outcome = await wrapperMethod(operation)(...argumentsFor(sample)).then(
           value => ({ resolved: value }),
-          error => ({ rejected: error })
+          error => ({ rejected: error.Response })
         )
         expect(outcome).to.deep.equal({ rejected: ERROR_RESPONSE })
       })

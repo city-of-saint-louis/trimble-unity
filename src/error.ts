@@ -70,6 +70,23 @@ export class TUError implements TUErrorInt {
    * Object stuffed with any other information one wishes to include in the thrown error
    */
   Info?: string
+  /**
+   * Maintain's own response body, set when the service answered with a non-zero Status. Its other fields,
+   * such as Status, ErrorMessages and WarningMessages, are also copied onto the error.
+   */
+  Response?: any
+  /**
+   * Maintain's Status, set when the service answered with a non-zero one
+   */
+  Status?: number
+  /**
+   * Maintain's error messages as sent, set when the service answered with a non-zero Status
+   */
+  ErrorMessages?: any[]
+  /**
+   * Maintain's warning messages as sent, set when the service answered with a non-zero Status
+   */
+  WarningMessages?: any[]
 
   /**
    * TUError implements a custom error class for this codebase with additional information

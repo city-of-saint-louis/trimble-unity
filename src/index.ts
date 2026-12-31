@@ -288,6 +288,7 @@ const funding_source = new FundingSource(tu)
 const process = new Process(tu)
 
 export {
+  TUError,
   tu as TrimbleUnity,
   project,
   budget,

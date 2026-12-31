@@ -213,9 +213,9 @@ export class MaintainComments {
    * @throws Error (as a rejected promise) when the record is not found, before anything is saved, with a
    * message such as `"WorkOrder WO-100 was not found."`. A `CaseNumber` that matches more than one case is
    * also rejected as not found, with the number of matches in the message.
-   * @throws The Maintain error (as a rejected promise) when a lookup or the save fails, exactly as
-   * `runRequest` rejects: the Maintain response body when its `Status` is not `0`, or a `TUError` for
-   * authentication, permission, and network failures. If a lookup fails, the comment is not saved.
+   * @throws TUError (as a rejected promise) when a lookup or the save fails, exactly as `runRequest`
+   * rejects. When Maintain itself refused, the error has its `Status` and `ErrorMessages`. If a lookup
+   * fails, the comment is not saved.
    *
    * @remarks
    * The assignee mention and `@{email} :` line are saved as part of the comment text. To show public

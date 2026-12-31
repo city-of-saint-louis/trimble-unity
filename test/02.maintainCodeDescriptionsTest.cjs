@@ -176,9 +176,11 @@ describe('Maintain: Ams/Designer Code Descriptions', function () {
         })
 
         for (const field of required) {
-          it(`refuses to send without required ${field}`, function () {
+          it(`refuses to send without required ${field}`, async function () {
             const values = { ...ep.sample, [field]: undefined }
-            expect(() => designer()[name](...argsFor(name, values))).to.throw(/Required input is missing/)
+            const error = await designer()[name](...argsFor(name, values)).then(() => undefined, rejection => rejection)
+            expect(error).to.be.instanceOf(tu.TUError)
+            expect(error.Message).to.equal(`Required input is missing for API call: ${ep.path.slice(1)} needs ${field}.`)
             expect(calls).to.have.length(0)
           })
         }
@@ -298,8 +300,9 @@ describe('Maintain: Ams/Designer Code Descriptions', function () {
           } catch (err) {
             caught = err
           }
-          expect(caught).to.deep.equal(ERROR_RESPONSE)
-          expect(validate(responseSchema(contract, ep.path), caught, contract)).to.deep.equal([])
+          expect(caught).to.be.instanceOf(tu.TUError)
+          expect(caught.Response).to.deep.equal(ERROR_RESPONSE)
+          expect(validate(responseSchema(contract, ep.path), caught.Response, contract)).to.deep.equal([])
         })
       })
     }

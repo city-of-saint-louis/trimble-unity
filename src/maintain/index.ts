@@ -5,6 +5,7 @@ import { createApi } from './apiDefinitions/endpointDefinitions'
 import { EndpointRegistry } from './endpoints'
 import { createMaintainServiceModules } from './services'
 import { MaintainComments } from './comments'
+import { refusedError, unexpectedReplyError } from './responseError'
 import { executeBatch, MaintainBatchCall } from './batch'
 export type { MaintainBatchCall } from './batch'
 export type { MaintainCommentInput, MaintainCommentRecordType } from './comments'
@@ -197,7 +198,9 @@ class TrimbleUnityMaintain {
    * @param {string} service_path - The service path (e.g., 'Ams/WorkOrder/ById')
    * @param {any} [post_data] - The data object to be sent to the API
    * @param {object} [options] - Optional `timeoutMs`; defaults to 30000
-   * @return {Object} Returns Promise object that represents the JSON object returned from the API
+   * @return {Object} Returns Promise object that represents the JSON object returned from the API. Rejects
+   *   with a `TUError`: `Code` 11 when Maintain answers with a non-zero `Status` (the error then also has
+   *   the reply's `Status` and `ErrorMessages`), 12 when the reply isn't a service response.
    */
   public runRequest(service_path: string, post_data?: any, options?: MaintainRequestOptions) {
     return this.sendRequest(service_path, post_data, 'protected', options)
@@ -288,19 +291,20 @@ class TrimbleUnityMaintain {
         headers,
         timeout
       }).then((response) => {
-        //console.log(response.data);
         const obj = response.data
         if (typeof (obj) === 'undefined') {
           reject(new TUError(10, 'No response received from Trimble Unity Maintain API.'))
-        } else if (typeof (obj.Status) !== 'undefined' && obj.Status !== 0) {
+        } else if (scope !== 'download' && (typeof (obj) !== 'object' || obj === null)) {
+          // Service replies are always JSON objects; only a download may hold anything else.
+          reject(unexpectedReplyError(url, obj))
+        } else if (typeof (obj?.Status) !== 'undefined' && obj.Status !== 0) {
           // Status 0 is "Ok"; anything else (-1 ConnectionError, 1 Error,
           // 2 Unauthorized, 3 InvalidCredentials) is a failure.
-          reject(obj);
+          reject(refusedError(obj))
         } else {
           resolve(obj)
         }
       }).catch((error) => {
-        //console.log(error);
         if (error.response) {
           const status = error.response.status
           const data = error.response.data

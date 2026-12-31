@@ -40,7 +40,7 @@ tu.TrimbleUnity.configure('api2.e-builder.net')
 tu.TrimbleUnity.authenticate('your@email.com', 'yourpassword').then(() => {
   console.log('Authenticated!')
 }).catch(err => {
-  console.error(err.message)
+  console.error(err.Message)
 })
 ```
 
@@ -758,9 +758,8 @@ await tu.maintain.comment.add({ recordType: 'Case', recordId: 'BLD-2026-0001', c
 - A case number must match the whole `CaseNumber` (letter case and surrounding spaces are ignored).
   Maintain's case search also returns cases whose number only contains the one given, such as
   `000008` for `8`; those are not used.
-- If Maintain refuses a lookup or the save, the promise rejects with the Maintain error, the same way
-  other `tu.maintain` methods do: the response body when `Status` is not `0`, or a `TUError` for
-  authentication, permission, and network failures.
+- If Maintain refuses a lookup or the save, the promise rejects with a `TUError`, the same way
+  other `tu.maintain` methods do. See [Error handling](#error-handling).
 
 To read comments back without those header lines, for example to show them to the public, pass
 `publicOnly: true`. It returns only public comments, with the assignee mention and `@{email} :` line
@@ -837,21 +836,28 @@ the sandbox showed:
 
 ## Error handling
 
-All methods return Promises. HTTP, network and authentication failures reject with a
-`TUError`. It is not an `Error` subclass: its fields are capitalized, `Name` is always
+All methods return Promises. HTTP, network and authentication failures, and requests
+Maintain refuses, reject with a `TUError`, which the package exports. It is not an `Error` subclass: its fields are capitalized, `Name` is always
 `'Trimble Unity Exception'`, `Code` and `Message` describe the failure, and `Info`
 holds the response details as a JSON string.
 
-Maintain also rejects when the service answers with a non-zero `Status`. In that
-case the rejection is Maintain's own response body, with `Status`, `Message` and
-`ErrorMessages`.
+Invalid input to a helper such as `comment.add` or `permit.submitCase` rejects with a
+standard `Error` or `TypeError` instead.
+
+These `Code`s are specific to Maintain requests:
+
+| `Code` | Meaning |
+| ------ | ------- |
+| 11 | Maintain answered with a non-zero `Status`. The error also has `Status`, `ErrorMessages` and `WarningMessages`, and the whole body in `Response`. |
+| 12 | The reply wasn't a service response, for example a sign-in or gateway page. |
+| 13 | A `tu.maintain.API` call left out a required input. `Message` names it, and nothing was sent. |
 
 ```js
 tu.maintain.workorder.search({ Status: ['Open'] }).catch(err => {
-  if (err.Name === 'Trimble Unity Exception') {
-    console.error(`Error ${err.Code}: ${err.Message}`)
+  if (err instanceof tu.TUError) {
+    console.error(`Error ${err.Code}: ${err.Message}`, err.ErrorMessages ?? [])
   } else {
-    console.error(`Maintain status ${err.Status}: ${err.Message}`)
+    throw err
   }
 })
 ```

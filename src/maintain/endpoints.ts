@@ -1,3 +1,4 @@
+import { TUError } from '../error'
 import * as Types from './apiDefinitions/typeDefinitions'
 import * as Enums from './apiDefinitions/enumDefinitions'
 
@@ -89,6 +90,7 @@ class endpoint
         //Run through the inputs
         //The inputs are always guaranteed to be in the same order as the parameters in this.parameters
         const paramKeys: string[] = Object.keys(this.parameters);
+        const missingInputs: string[] = [];
         for(let i = 0; i < paramKeys.length; i++)
         {
             const currentParam: parameter = this.parameters[paramKeys[i]];
@@ -99,7 +101,8 @@ class endpoint
             && (currentValue == undefined
             || currentValue == null))
             {
-                throw "Required input is missing for API call: " + this.getPath();
+                missingInputs.push(currentParam.name);
+                continue;
             }
 
             //Build the data object that will get fed into the api call.
@@ -111,6 +114,11 @@ class endpoint
                 continue;
             }
             post_data[currentParam.name] = currentValue;
+        }
+
+        if (missingInputs.length > 0)
+        {
+            return Promise.reject(new TUError(13, "Required input is missing for API call: " + this.getPath() + " needs " + missingInputs.join(", ") + "."));
         }
 
         //run the api request through our Trimble unity object
