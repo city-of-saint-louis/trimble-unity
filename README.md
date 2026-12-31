@@ -5,6 +5,8 @@ A JavaScript/TypeScript API wrapper for the **Trimble Unity** SaaS platform, cov
 - **Trimble Unity Construct** (formerly e-Builder) — capital project management
 - **Trimble Unity Maintain** (formerly Cityworks) — asset and work order management
 
+This application is ALL about convenience.
+
 ---
 
 ## Installation
