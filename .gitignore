@@ -147,5 +147,6 @@ vite.config.ts.timestamp-*
 .vite/
 
 # openAPI definition files and enum files
-./src/maintain/apiDefinitionBuilder/enumTypeFiles/*.mhtml
-./src/maintain/apiDefinitionBuilder/openApiDocs/*.json
+src/maintain/apiDefinitionBuilder/enumTypeFiles/*.mhtml
+src/maintain/apiDefinitionBuilder/errorMessageFiles/*.mhtml
+src/maintain/apiDefinitionBuilder/openApiDocs/*.json

@@ -141,17 +141,7 @@ function checkType(service, group, name, paramName, param)
         return "any | null";
     }
 
-    /*if(param.description != 'Type: BaseMessageType' && param.description != 'Base message type')
-    {
-        console.log("-------------------------------");
-        console.log(param);
-    }*/
     param = replaceReferences(param);
-    /*if(param.description != 'Type: BaseMessageType' && param.description != 'Base message type')
-    {
-        console.log(param);
-        console.log("-------------------------------");
-    }*/
     
     //Handle custom Enums and Types
     var paramType = checkCustomType(service, group, name, paramName, param);
@@ -272,8 +262,6 @@ function generateCustomEnum(service, group, name, paramName, paramType, param)
         //Generate the type declaration
         enumsOutput[paramType] = 'export enum ' + paramType + '\n{';
 
-        //console.log(param.enum);
-        //console.log(typeof(param.enum))
         if(Array.isArray(param.enum))
         {
             for(let i = 0; i < param.enum.length; i ++)
@@ -369,7 +357,6 @@ function processOpenAPIFiles()
                 referenceComponents[keys[j]] = data.components.schemas[keys[j]];
             }
         }
-        //console.log(referenceComponents);
 
         //Loop through all the endpoints in this file
         const keys = Object.keys(data.paths);
@@ -534,11 +521,6 @@ function processOpenAPIFiles()
 
                     for(let m = 0; m < responseList.length; m++)
                     {
-                        /*if(responseName == "AddCodeDescriptionResponse")
-                        {
-                            console.log("-------------------------")
-                            console.log(responseList[m]);
-                        }*/
                         const currentResponse = responseList[m];
                         if(m > 0)
                         {
@@ -551,7 +533,6 @@ function processOpenAPIFiles()
                         {
                             responseOutput[responseName] += '\n{';
 
-                            //console.log(currentResponse);
                             const value = currentResponse.properties.Value;
                             const valueType = checkType(service, group, name, "response value", value);
 
@@ -561,13 +542,11 @@ function processOpenAPIFiles()
                         {
                             responseOutput[responseName] += '\n{';
 
-                            //console.log(currentResponse.properties);
                             const subpropertyKeys = Object.keys(currentResponse.properties);
                             for(let n = 0; n < subpropertyKeys.length; n++)
                             {
                                 const subpropertyName = subpropertyKeys[n];
                                 const subproperty = currentResponse.properties[subpropertyName];
-                                //console.log(subproperty);
                                 const subpropertyType = checkType(service, group, name, "baseSubProperty", subproperty);
 
                                 var byGroup = null;
@@ -582,7 +561,6 @@ function processOpenAPIFiles()
 
                                 if(subpropertyType === "[Types.BaseMessageType]")
                                 {
-                                    //console.log(group);
                                     if(byGroup != null && byGroup[group] != null)
                                     {
                                         responseOutput[responseName] += '\n\t' + subpropertyName + ': ' + "[" + byGroup[group] + "]";
@@ -603,11 +581,6 @@ function processOpenAPIFiles()
 
                         responseOutput[responseName] += '\n}';
 
-                        /*if(responseName == "AddCodeDescriptionResponse")
-                        {
-                            console.log(responseOutput[responseName]);
-                            console.log("-------------------------")
-                        }*/
                     }
 
                     //responseOutput[responseName] += '\n}';
@@ -706,13 +679,10 @@ function processErrorFiles()
         var eData = errorArray[i];
         var errors = eData.split("message-item").slice(1);
 
-        //console.log("-----------------------------------")
-        //console.log(eName);
 
         for(let j = 0; j < errors.length; j++)
         {
             var data = errors[j];
-            //console.log(data);
             var mType = "Error";
             if(data.search("message-type danger") === -1)
             {
@@ -731,7 +701,6 @@ function processErrorFiles()
             if(data.search("parameter-item") != -1)
             {
                 const parameterData = data.split("parameter-item").slice(1);
-                //console.log(parameterData);
                 for(let k = 0; k < parameterData.length; k++)
                 {
                     const pNameRe = new RegExp('parameter-name">[^>]*</span', 'g');
@@ -862,13 +831,6 @@ function writeResponses()
     const responseKeys = Object.keys(responseOutput);
     for(let i = 0; i < responseKeys.length; i++)
     {
-        if(responseOutput[responseKeys[i]].includes("AddCodeDescriptionResponse"))
-        {
-            //console.log(responseKeys[i]);
-            //console.log(responseOutput[responseKeys[i]]);
-            //console.log("-----------------------------");
-        }
-
         fs.appendFileSync(outputLocation, '\n' + responseOutput[responseKeys[i]]);
     }
 }
