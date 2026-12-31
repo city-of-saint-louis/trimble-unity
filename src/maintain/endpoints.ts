@@ -1,8 +1,14 @@
 import * as Types from './apiDefinitions/typeDefinitions'
 import * as Enums from './apiDefinitions/enumDefinitions'
-import { runDownloadRequest, runRequest } from './index'
-import * as Responses from './apiDefinitions/responseDefinitions'
-import * as Errors from './apiDefinitions/errorDefinitions'
+
+/**
+ * The client functions that endpoints send their requests through
+ */
+export interface EndpointTransport
+{
+    runRequest: (servicePath: string, postData?: any) => Promise<any>;
+    runDownloadRequest: (servicePath: string, postData?: any) => Promise<any>;
+}
 
 /**
  * Definition for inputs to endpoints
@@ -36,6 +42,10 @@ class endpoint
      */
     private parameters: {[id:string]: parameter};
     /**
+     * The client that sends this endpoint's requests
+     */
+    private transport: EndpointTransport;
+    /**
      * Dictionary of endpoint's possible responses
      */
     //private responses: {[id:string]: response} = {};
@@ -46,13 +56,15 @@ class endpoint
      * @param {string} group 
      * @param {Enums.Service} service 
      * @param {{[id:string]: parameter}} parameters 
+     * @param {EndpointTransport} transport 
      */
-    public constructor(name: string, group: string, service: Enums.Service, parameters: {[id:string]: parameter})//, outputs: [Output])
+    public constructor(name: string, group: string, service: Enums.Service, parameters: {[id:string]: parameter}, transport: EndpointTransport)//, outputs: [Output])
     {
         this.name = name;
         this.group = group;
         this.service = service;
         this.parameters = parameters;
+        this.transport = transport;
     }
 
     /**
@@ -72,7 +84,6 @@ class endpoint
     public run(...inputs: [Types.anyMaintainType])
     {
         inputs = inputs[0];
-        //console.log(inputs);
         var post_data = {};
 
         //Run through the inputs
@@ -105,14 +116,24 @@ class endpoint
         //run the api request through our Trimble unity object
         if (this.name.startsWith("Download"))
         {
-            return runDownloadRequest(this.getPath(), post_data);
+            return this.transport.runDownloadRequest(this.getPath(), post_data);
         }
-        return runRequest(this.getPath(), post_data);
+        return this.transport.runRequest(this.getPath(), post_data);
     }
 }
 
-class endpoints
+/**
+ * One client's endpoint objects. Each client has its own, so its API calls use its own server and login.
+ */
+export class EndpointRegistry
 {
+    private transport: EndpointTransport;
+
+    public constructor(transport: EndpointTransport)
+    {
+        this.transport = transport;
+    }
+
     /**
      * A private collection of all the endpoint objects, which are made on demand
      */
@@ -143,17 +164,10 @@ class endpoints
         //Create the endpoint if needed
         if(this.endpointObjects[serv][group][name] == null)
         {
-            this.endpointObjects[serv][group][name] = new endpoint(name, group, serv, parameters);
+            this.endpointObjects[serv][group][name] = new endpoint(name, group, serv, parameters, this.transport);
         }
 
         //Retrieve the endpoint
         return this.endpointObjects[serv][group][name];
     }
-}
-
-const Endpoints = new endpoints();
-
-export
-{
-    Endpoints,
 }
