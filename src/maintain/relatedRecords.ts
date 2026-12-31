@@ -47,8 +47,16 @@ export interface SkippedAsset {
   entityUid: string
 }
 
+/**
+ * The record the search started from.
+ */
+export interface RelatedStart {
+  type: 'ServiceRequest'
+  id: number
+}
+
 export interface RelatedRecords {
-  requestId: number
+  start: RelatedStart
   serviceRequests: RelatedActivity[]
   workOrders: RelatedActivity[]
   inspections: RelatedActivity[]
@@ -66,17 +74,31 @@ export interface GetRelatedOptions {
 }
 
 const LINK_STEPS: readonly LinkSteps[] = [1, 2, 3]
+const MAX_LINK_STEPS = 3
 const MAX_IDS_PER_CALL = 200
 
 const { Case, Inspection, ServiceRequest, WorkOrder, WIPCase } = ActivityLinkActivityType
 
 type RecordType = typeof ServiceRequest | typeof WorkOrder | typeof Inspection
 
-const RECORD_SOURCES: Record<RecordType, { method: string; idsInput: string; idField: string; closedField: string }> = {
-  [ServiceRequest]: { method: 'Ams/ServiceRequest/ByIds', idsInput: 'RequestIds', idField: 'RequestId', closedField: 'DateTimeClosed' },
-  [WorkOrder]: { method: 'Ams/WorkOrder/BySids', idsInput: 'WorkOrderSids', idField: 'WorkOrderSid', closedField: 'DateWOClosed' },
-  [Inspection]: { method: 'Ams/Inspection/ByIds', idsInput: 'InspectionIds', idField: 'InspectionId', closedField: 'DateClosed' }
+const RECORD_SOURCES: Record<RecordType, {
+  name: 'ServiceRequest' | 'WorkOrder' | 'Inspection'
+  method: string
+  idsInput: string
+  idField: string
+  closedField: string
+}> = {
+  [ServiceRequest]: { name: 'ServiceRequest', method: 'Ams/ServiceRequest/ByIds', idsInput: 'RequestIds', idField: 'RequestId', closedField: 'DateTimeClosed' },
+  [WorkOrder]: { name: 'WorkOrder', method: 'Ams/WorkOrder/BySids', idsInput: 'WorkOrderSids', idField: 'WorkOrderSid', closedField: 'DateWOClosed' },
+  [Inspection]: { name: 'Inspection', method: 'Ams/Inspection/ByIds', idsInput: 'InspectionIds', idField: 'InspectionId', closedField: 'DateClosed' }
 }
+
+interface ActivityStart {
+  type: typeof ServiceRequest
+  id: number
+}
+
+type IdsByType = Map<ActivityLinkActivityType, number[]>
 
 /** Steps to each linked record, by activity type and then ID. */
 type LinkedIds = Map<ActivityLinkActivityType, Map<number, LinkSteps>>
@@ -118,36 +140,45 @@ const linkEnds = (activityLink: any) => [
   { type: activityLink.DestType as ActivityLinkActivityType, sid: activityLink.DestSid as number }
 ]
 
+const fetchLinks = async (request: MaintainRequest, idsByType: IdsByType): Promise<any[]> =>
+  (await fetchRows(request, [...idsByType].map(([activityType, sids]) => linkCalls(activityType, sids)))).flat()
+
 /**
- * Follows activity links outward from the request, one batch per step. A record keeps the fewest steps
- * that reach it, and the starting request is never included.
+ * Loads the starting record and its links in one batch.
  */
-async function findLinkedIds(request: MaintainRequest, requestId: number): Promise<LinkedIds> {
+async function loadStart(request: MaintainRequest, start: ActivityStart) {
+  const [links, [record]] = await fetchRows(request, [
+    linkCalls(start.type, [start.id]),
+    recordCalls(start.type, [start.id])
+  ])
+  if (!record) {
+    throw recordNotFoundError(RECORD_SOURCES[start.type].name, start.id)
+  }
+  return { links, id: record[RECORD_SOURCES[start.type].idField] as number }
+}
+
+/**
+ * Follows activity links outward from the starting records, one batch per step. A record keeps the fewest
+ * steps that reach it, and the starting records are never included.
+ */
+async function followLinks(request: MaintainRequest, startIds: IdsByType, firstLinks: any[]): Promise<LinkedIds> {
   const linkedIds: LinkedIds = new Map()
-  let frontier = new Map<ActivityLinkActivityType, number[]>([[ServiceRequest, [requestId]]])
+  const starts = new Map([...startIds].map(([activityType, sids]) => [activityType, new Set(sids)]))
+  let links = firstLinks
 
   for (const steps of LINK_STEPS) {
-    const callGroups = [...frontier].map(([activityType, sids]) => linkCalls(activityType, sids))
-    if (steps === 1) {
-      callGroups.push(recordCalls(ServiceRequest, [requestId]))
-    }
-    const rowGroups = await fetchRows(request, callGroups)
-    if (steps === 1 && rowGroups.pop()?.length === 0) {
-      throw recordNotFoundError('ServiceRequest', requestId)
-    }
-
-    frontier = new Map()
-    for (const { type, sid } of rowGroups.flat().flatMap(linkEnds)) {
-      const isStart = type === ServiceRequest && sid === requestId
-      if (!type || !sid || isStart || linkedIds.get(type)?.has(sid)) {
+    const frontier: IdsByType = new Map()
+    for (const { type, sid } of links.flatMap(linkEnds)) {
+      if (!type || !sid || starts.get(type)?.has(sid) || linkedIds.get(type)?.has(sid)) {
         continue
       }
       linkedIds.set(type, (linkedIds.get(type) ?? new Map()).set(sid, steps))
       frontier.set(type, [...(frontier.get(type) ?? []), sid])
     }
-    if (frontier.size === 0) {
+    if (frontier.size === 0 || steps === MAX_LINK_STEPS) {
       break
     }
+    links = await fetchLinks(request, frontier)
   }
 
   return linkedIds
@@ -277,20 +308,21 @@ function keepSince(activities: RelatedActivity[], recordType: RecordType, sinceD
 }
 
 /**
- * Finds everything related to a service request. See `service_request.getRelated`.
+ * Finds everything related to a record. See `service_request.getRelated`.
  */
 export async function getRelatedRecords(
   request: MaintainRequest,
-  requestId: number,
+  start: ActivityStart,
   options: GetRelatedOptions = {}
 ): Promise<RelatedRecords> {
-  if (!Number.isInteger(requestId) || requestId <= 0) {
-    throw new TypeError('requestId must be a positive integer.')
+  if (!Number.isInteger(start.id) || start.id <= 0) {
+    throw new TypeError('The ID must be a positive integer.')
   }
 
   const sinceDate = parseSince(options.since)
 
-  const linkedIds = await findLinkedIds(request, requestId)
+  const { id, links } = await loadStart(request, start)
+  const linkedIds = await followLinks(request, new Map([[start.type, [id]]]), links)
 
   const workOrderSids = idsOfType(linkedIds, WorkOrder)
   const [requestRows, workOrderRows, inspectionRows, workOrderAssets] = await fetchRows(request, [
@@ -315,7 +347,7 @@ export async function getRelatedRecords(
 
   // Filtering waits until the end, because an old closed record can still lead to a newer one.
   return {
-    requestId,
+    start: { type: 'ServiceRequest', id },
     serviceRequests: keepSince(serviceRequests, ServiceRequest, sinceDate),
     workOrders: keepSince(workOrders, WorkOrder, sinceDate),
     inspections: keepSince(inspections, Inspection, sinceDate),

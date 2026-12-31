@@ -14,6 +14,7 @@ export type {
   RelatedAsset,
   RelatedCase,
   RelatedRecords,
+  RelatedStart,
   SkippedAsset
 } from './relatedRecords'
 export type {

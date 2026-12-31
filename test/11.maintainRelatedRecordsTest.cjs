@@ -90,7 +90,7 @@ describe('Maintain service_request.getRelated', function () {
 
       const related = await client.service_request.getRelated(1)
 
-      expect(related.requestId).to.equal(1)
+      expect(related.start).to.deep.equal({ type: 'ServiceRequest', id: 1 })
       expect(summarize(related.workOrders)).to.deep.equal([
         { id: 10, foundBy: 'link', steps: 1 },
         { id: 30, foundBy: 'link', steps: 3 }
@@ -175,7 +175,7 @@ describe('Maintain service_request.getRelated', function () {
       const { client, batches } = clientWithTenant()
 
       expect(await client.service_request.getRelated(1)).to.deep.equal({
-        requestId: 1, serviceRequests: [], workOrders: [], inspections: [], cases: [], assets: [], skippedAssets: []
+        start: { type: 'ServiceRequest', id: 1 }, serviceRequests: [], workOrders: [], inspections: [], cases: [], assets: [], skippedAssets: []
       })
       expect(batches).to.have.length(1)
     })

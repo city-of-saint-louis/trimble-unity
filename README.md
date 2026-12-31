@@ -274,6 +274,7 @@ requests (more when there are many IDs or asset types):
 
 It resolves with:
 
+- `start`: the record it started from, as `{ type, id }`.
 - `serviceRequests`, `workOrders` and `inspections`: lists of
   `{ id, foundBy, steps, record }`. `id` is the `RequestId`, `WorkOrderSid` or
   `InspectionId`. `foundBy` is `'link'` or `'asset'`, and `steps` is how many links

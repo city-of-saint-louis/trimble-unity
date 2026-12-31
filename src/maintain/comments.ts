@@ -54,7 +54,7 @@ const CASE_COMMENT_VISIBILITY = { public: 'Y', private: 'N' } as const
 /**
  * The error a comment method rejects with when its record does not exist.
  */
-export function recordNotFoundError(recordType: MaintainCommentRecordType, recordId: number | string): Error {
+export function recordNotFoundError(recordType: string, recordId: number | string): Error {
   return new Error(`${recordType} ${recordId} was not found.`)
 }
 

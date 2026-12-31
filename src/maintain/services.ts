@@ -155,7 +155,8 @@ export function createMaintainServiceModules(
      * @param requestId - The service request's RequestId (a positive integer).
      * @param options - `since` leaves out records closed or cancelled before a date.
      */
-    getRelated: (requestId: number, options?: GetRelatedOptions) => getRelatedRecords(request, requestId, options),
+    getRelated: (requestId: number, options?: GetRelatedOptions) =>
+      getRelatedRecords(request, { type: ActivityLinkActivityType.ServiceRequest, id: requestId }, options),
     linkWorkOrder: (requestSid: number, workOrderSid: number) => request('General/ActivityLink/Add', {
       DestSid: workOrderSid,
       DestType: ActivityLinkActivityType.WorkOrder,
