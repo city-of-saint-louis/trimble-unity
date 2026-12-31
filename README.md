@@ -191,6 +191,26 @@ tu.maintain.API.Ams.Designer.UpdateCodeDescription(
 )
 ```
 
+### Batch several calls
+
+`runBatch` sends independent calls in one HTTP request and resolves with each
+call's `Value`, in the order you gave them:
+
+```js
+const [requests, workOrderLinks] = await tu.maintain.runBatch([
+  { method: 'Ams/ServiceRequest/ByIds', data: { RequestIds: [reqId] } },
+  { method: 'Ams/ServiceRequest/RequestWorkOrders', data: { RequestIds: [reqId] } }
+])
+```
+
+The calls run in parallel, so one can't use another's result. More than 20 calls
+are sent as several batches, one after another.
+
+If any call fails, `runBatch` rejects with a `TUError` (`Code` 210) naming the
+first failed call, with Maintain's response to it in `Info`. The other calls in
+that batch may still have succeeded and are not undone; later batches are not
+sent. Check what was saved before you retry a batch of writes.
+
 ### Maintain modules
 
 #### Work Orders (AMS)
