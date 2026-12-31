@@ -138,13 +138,22 @@ class TrimbleUnity {
    * `tu.runRequest(endpoint_path, method, post_data, query_params)`
    *
    * @param {string} endpoint - The path to the particular endpoint (e.g., 'Projects', 'Budgets/{id}')
-   * @param {string} [method] - HTTP method: 'GET' or 'POST' (defaults to 'GET')
-   * @param {any} [post_data] - The JSON data object to be sent in the request body (for POST)
-   * @param {Object} [query_params] - Query string parameters for GET requests
+   * @param {string} [method] - HTTP method, such as 'GET', 'POST', 'PUT', 'PATCH' or 'DELETE' (defaults to 'GET')
+   * @param {any} [post_data] - The JSON data object to be sent in the request body. A GET request with one is refused.
+   * @param {Object} [query_params] - Query string parameters, for any method
    * @return {Object} Returns Promise object that represents the JSON object returned from the API
    */
   runRequest(endpoint: string, method: string = 'GET', post_data?: any, query_params?: Object) {
     return new Promise((resolve, reject) => {
+      const isGet = method.toUpperCase() === 'GET'
+      // Callers may pass null or {} to reach query_params, and neither holds anything to send.
+      const isPlaceholder = isGet && (post_data === null || _.isEqual(post_data, {}))
+      const hasBody = typeof (post_data) !== 'undefined' && !isPlaceholder
+      if (hasBody && isGet) {
+        reject(new TUError(9, 'A GET request cannot have a body. Use query_params instead.'))
+        return
+      }
+
       const url = this.buildUrl(endpoint)
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
@@ -162,11 +171,11 @@ class TrimbleUnity {
         timeout: 30000
       }
 
-      if (method.toUpperCase() === 'GET' && query_params && !_.isEmpty(query_params)) {
+      if (query_params && !_.isEmpty(query_params)) {
         config.params = query_params
       }
 
-      if (method.toUpperCase() === 'POST' && typeof (post_data) !== 'undefined') {
+      if (hasBody) {
         config.data = post_data
       }
 
