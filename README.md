@@ -259,10 +259,34 @@ tu.maintain.service_request.create({
   CallerComments: 'Large pothole in the right lane.'
 })
 tu.maintain.service_request.getLinkedWorkOrders(reqId)
+tu.maintain.service_request.getRelated(reqId, { since: '2026-01-01' })
 tu.maintain.service_request.linkWorkOrder(reqId, woSid)
 tu.maintain.service_request.getProblemCodes()
 tu.maintain.service_request.getComments(reqId)
 ```
+
+`getRelated` finds everything connected to a service request, in up to six batched
+requests (more when there are many IDs or asset types):
+
+- records within three activity links of it, in either direction;
+- work orders and inspections that share an asset with the linked work orders and
+  inspections. An asset is matched on its entity type and UID together.
+
+It resolves with:
+
+- `serviceRequests`, `workOrders` and `inspections`: lists of
+  `{ id, foundBy, steps, record }`. `id` is the `RequestId`, `WorkOrderSid` or
+  `InspectionId`. `foundBy` is `'link'` or `'asset'`, and `steps` is how many links
+  away a linked record is. `record` is the full record, or `null` when Maintain
+  returns none for that ID.
+- `cases`: linked Permit cases, as `{ id, steps }`.
+- `assets`: the `{ entityType, entityUid }` pairs that were looked up.
+- `skippedAssets`: assets that weren't looked up, because they have no type or no map
+  feature (a blank `FeatureUid`).
+
+`since` leaves out records closed or cancelled before that date. Open records always
+stay, and so do `cases`, `assets` and entries whose `record` is `null`. The call
+rejects if any lookup fails, rather than returning a partial result.
 
 #### Assets (GIS)
 
