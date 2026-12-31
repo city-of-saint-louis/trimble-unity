@@ -1,4 +1,5 @@
 import { TUError } from './error'
+import { pathSegment } from './path_segment'
 import _ from 'lodash'
 
 /**
@@ -47,7 +48,7 @@ export class FundingSource {
         reject(new TUError(1, 'fundingSourceId must be provided.', { provided: fundingSourceId }))
         return
       }
-      this.tu.runRequest(`AccountFundingSources/${fundingSourceId}`, 'GET').then((response: any) => {
+      this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -67,7 +68,7 @@ export class FundingSource {
         reject(new TUError(2, 'fundingSourceId must be provided.', { provided: fundingSourceId }))
         return
       }
-      this.tu.runRequest(`AccountFundingSources/${fundingSourceId}/customfields`, 'GET').then((response: any) => {
+      this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/customfields`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -87,7 +88,7 @@ export class FundingSource {
         reject(new TUError(3, 'fundingSourceId must be provided.', { provided: fundingSourceId }))
         return
       }
-      this.tu.runRequest(`AccountFundingSources/${fundingSourceId}/adjustments`, 'GET').then((response: any) => {
+      this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/adjustments`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -107,7 +108,7 @@ export class FundingSource {
         reject(new TUError(4, 'fundingSourceId must be provided.', { provided: fundingSourceId }))
         return
       }
-      this.tu.runRequest(`AccountFundingSources/${fundingSourceId}/transactions`, 'GET').then((response: any) => {
+      this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/transactions`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -127,7 +128,7 @@ export class FundingSource {
         reject(new TUError(5, 'fundingSourceId must be provided.', { provided: fundingSourceId }))
         return
       }
-      this.tu.runRequest(`AccountFundingSources/${fundingSourceId}/distributions`, 'GET').then((response: any) => {
+      this.tu.runRequest(`AccountFundingSources/${pathSegment(fundingSourceId)}/distributions`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)

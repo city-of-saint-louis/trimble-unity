@@ -1,4 +1,5 @@
 import { TUError } from './error'
+import { pathSegment } from './path_segment'
 import _ from 'lodash'
 
 /**
@@ -47,7 +48,7 @@ export class Project {
         reject(new TUError(1, 'projectId must be provided.', { provided: projectId }))
         return
       }
-      this.tu.runRequest(`Projects/${projectId}`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Projects/${pathSegment(projectId)}`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -83,7 +84,7 @@ export class Project {
         reject(new TUError(2, 'projectId must be provided.', { provided: projectId }))
         return
       }
-      this.tu.runRequest(`Projects/${projectId}/customfields`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Projects/${pathSegment(projectId)}/customfields`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -103,7 +104,7 @@ export class Project {
         reject(new TUError(3, 'projectId must be provided.', { provided: projectId }))
         return
       }
-      this.tu.runRequest(`Projects/${projectId}/budgetlineitems`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Projects/${pathSegment(projectId)}/budgetlineitems`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -123,7 +124,7 @@ export class Project {
         reject(new TUError(4, 'projectId must be provided.', { provided: projectId }))
         return
       }
-      this.tu.runRequest(`Projects/${projectId}/commitments`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Projects/${pathSegment(projectId)}/commitments`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -143,7 +144,7 @@ export class Project {
         reject(new TUError(5, 'projectId must be provided.', { provided: projectId }))
         return
       }
-      this.tu.runRequest(`Projects/${projectId}/contacts`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Projects/${pathSegment(projectId)}/contacts`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -163,7 +164,7 @@ export class Project {
         reject(new TUError(6, 'projectId must be provided.', { provided: projectId }))
         return
       }
-      this.tu.runRequest(`Projects/${projectId}/companies`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Projects/${pathSegment(projectId)}/companies`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -183,7 +184,7 @@ export class Project {
         reject(new TUError(7, 'projectId must be provided.', { provided: projectId }))
         return
       }
-      this.tu.runRequest(`Projects/${projectId}/processes`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Projects/${pathSegment(projectId)}/processes`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -203,7 +204,7 @@ export class Project {
         reject(new TUError(8, 'projectId must be provided.', { provided: projectId }))
         return
       }
-      this.tu.runRequest(`Projects/${projectId}/documents`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Projects/${pathSegment(projectId)}/documents`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)

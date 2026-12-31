@@ -1,4 +1,5 @@
 import { TUError } from './error'
+import { pathSegment } from './path_segment'
 import _ from 'lodash'
 
 /**
@@ -47,7 +48,7 @@ export class Invoice {
         reject(new TUError(1, 'invoiceId must be provided.', { provided: invoiceId }))
         return
       }
-      this.tu.runRequest(`CommitmentInvoices/${invoiceId}`, 'GET').then((response: any) => {
+      this.tu.runRequest(`CommitmentInvoices/${pathSegment(invoiceId)}`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -83,7 +84,7 @@ export class Invoice {
         reject(new TUError(2, 'invoiceId must be provided.', { provided: invoiceId }))
         return
       }
-      this.tu.runRequest(`CommitmentInvoices/${invoiceId}/lineItems`, 'GET').then((response: any) => {
+      this.tu.runRequest(`CommitmentInvoices/${pathSegment(invoiceId)}/lineItems`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -103,7 +104,7 @@ export class Invoice {
         reject(new TUError(3, 'invoiceId must be provided.', { provided: invoiceId }))
         return
       }
-      this.tu.runRequest(`CommitmentInvoices/${invoiceId}/customfields`, 'GET').then((response: any) => {
+      this.tu.runRequest(`CommitmentInvoices/${pathSegment(invoiceId)}/customfields`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -139,7 +140,7 @@ export class Invoice {
         reject(new TUError(4, 'invoiceId must be provided.', { provided: invoiceId }))
         return
       }
-      this.tu.runRequest(`GeneralInvoices/${invoiceId}`, 'GET').then((response: any) => {
+      this.tu.runRequest(`GeneralInvoices/${pathSegment(invoiceId)}`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)

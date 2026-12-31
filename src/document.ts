@@ -1,4 +1,5 @@
 import { TUError } from './error'
+import { pathSegment } from './path_segment'
 import _ from 'lodash'
 
 /**
@@ -47,7 +48,7 @@ export class Document {
         reject(new TUError(1, 'documentId must be provided.', { provided: documentId }))
         return
       }
-      this.tu.runRequest(`Documents/${documentId}`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Documents/${pathSegment(documentId)}`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -105,7 +106,7 @@ export class Document {
         reject(new TUError(3, 'documentId must be provided.', { provided: documentId }))
         return
       }
-      this.tu.runRequest(`Documents/${documentId}/versions`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Documents/${pathSegment(documentId)}/versions`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)

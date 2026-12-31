@@ -1,4 +1,5 @@
 import { TUError } from './error'
+import { pathSegment } from './path_segment'
 import _ from 'lodash'
 
 /**
@@ -48,7 +49,7 @@ export class Process {
         reject(new TUError(1, 'processId must be provided.', { provided: processId }))
         return
       }
-      this.tu.runRequest(`Processes/${processId}`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Processes/${pathSegment(processId)}`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -106,7 +107,7 @@ export class Process {
         reject(new TUError(3, 'processId must be provided.', { provided: processId }))
         return
       }
-      this.tu.runRequest(`Processes/${processId}/customfields`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Processes/${pathSegment(processId)}/customfields`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
@@ -126,7 +127,7 @@ export class Process {
         reject(new TUError(4, 'processId must be provided.', { provided: processId }))
         return
       }
-      this.tu.runRequest(`Processes/${processId}/steps`, 'GET').then((response: any) => {
+      this.tu.runRequest(`Processes/${pathSegment(processId)}/steps`, 'GET').then((response: any) => {
         resolve(response)
       }).catch(e => {
         reject(e)
