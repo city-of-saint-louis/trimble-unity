@@ -56,6 +56,10 @@ export type PermitDocumentInput = {
   label: string
   fileName: string
   content?: Buffer | Uint8Array
+  /**
+   * Absolute path of a file to attach instead of `content`. Never take it from user input: whatever file it
+   * names is attached to the case, so a user could read any file the server can.
+   */
   path?: string
   contentType?: string
   comment?: string
