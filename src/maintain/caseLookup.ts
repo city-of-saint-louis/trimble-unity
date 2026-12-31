@@ -1,7 +1,4 @@
-/**
- * Sends a request to a Maintain service path and resolves with the response body.
- */
-type MaintainRequest = (servicePath: string, data?: Record<string, unknown>) => Promise<any>
+import type { MaintainRequest } from './requestTypes'
 
 /**
  * Returns the case with the given CaObjectId, or the one case whose CaseNumber equals the given string

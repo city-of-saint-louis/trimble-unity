@@ -3,11 +3,12 @@
  */
 
 import type { TemplateDefaults } from '../permitTemplateDefaults'
+import type { MaintainRequest } from '../requestTypes'
 import { documentsStep } from './documents'
 import { classifyFailure, createFailureMessageOf, permitMessageOf, tagCall } from './errors'
 import { buildIntakePayload } from './intakePayload'
 import { CREATE_CALL, hasBlockingIssue, saveStatus } from './status'
-import type { Request, SubmissionTransport } from './transport'
+import type { SubmissionTransport } from './transport'
 import type { PermitSubmission, SubmissionIssue, SubmissionStatusFile } from './types'
 import { validateSubmission, type ValidationRules } from './validate'
 import { isPlainObject } from './values'
@@ -108,7 +109,7 @@ const createIssue = (code: 'CREATE_FAILED' | 'CREATE_UNKNOWN', message: string, 
  * Writes `sending` first, so a crash during the call is later treated as unknown.
  * On success the status is left at `partial`; read-back then sets the final status.
  */
-async function createCaseStep(request: Request, input: CreateStepInput): Promise<void> {
+async function createCaseStep(request: MaintainRequest, input: CreateStepInput): Promise<void> {
   const { folder, statusFile, submission, template, issues, createTimeoutMs, assertLockHeld } = input
 
   // Outside any catch: a call that lost its lock (it stalled and another call took over) must not

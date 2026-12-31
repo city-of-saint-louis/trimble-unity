@@ -4,9 +4,10 @@
 
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import type { MaintainRequest, MaintainUpload } from '../requestTypes'
 import { classifyFailure, permitMessageOf } from './errors'
 import { saveStatus } from './status'
-import type { Request, SubmissionTransport, Upload } from './transport'
+import type { SubmissionTransport } from './transport'
 import type { DocumentState, PermitSubmission, SubmissionIssue, SubmissionStatusFile } from './types'
 
 const UPLOAD_CALL = 'Pll/CaseRelDocs/Add'
@@ -35,7 +36,7 @@ const documentIssue = (
  * Returns the issue it raised, or null when the upload is ok. Never throws for a Permit or network error.
  */
 export async function uploadDocument(
-  upload: Upload,
+  upload: MaintainUpload,
   caObjectId: number,
   document: DocumentState,
   bytes: Buffer,
@@ -83,7 +84,7 @@ export async function uploadDocument(
  * Gives an uploaded document its label and records the outcome on `document`.
  * Returns the issue it raised, or null when the label is ok.
  */
-export async function labelDocument(request: Request, document: DocumentState): Promise<SubmissionIssue | null> {
+export async function labelDocument(request: MaintainRequest, document: DocumentState): Promise<SubmissionIssue | null> {
   try {
     await request(LABEL_CALL, { CaRelDocId: document.caRelDocId, LabelText: document.labelText })
   } catch (error) {
@@ -153,7 +154,7 @@ async function adoptLandedUpload(
  * Returns the issue it raised, or null when the upload is ok.
  */
 async function uploadCachedDocument(
-  upload: Upload,
+  upload: MaintainUpload,
   folder: string,
   statusFile: SubmissionStatusFile,
   document: DocumentState,

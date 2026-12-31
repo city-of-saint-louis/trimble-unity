@@ -1,5 +1,6 @@
 import type { TemplateDataGroup, TemplateDefaults, TemplateDetail, TemplateRole } from '../permitTemplateDefaults'
 import type { PermitAddressInput, PermitPersonInput, PermitSubmission } from './types'
+import { hasInputValue, isPlainObject } from './values'
 
 export type IntakePayload = {
   CaseObject: Record<string, unknown>
@@ -54,13 +55,6 @@ const INPUT_FIELDS: Record<string, string> = {
   value: 'Value'
 }
 
-const isInputMap = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value)
-
-const isBlank = (value: unknown): boolean =>
-  value === undefined || value === null || (typeof value === 'string' && value.trim() === '') ||
-  (Array.isArray(value) && value.length === 0)
-
 function mapFields(source: Record<string, unknown>, fieldNames: Record<string, string>): Record<string, unknown> {
   const mapped: Record<string, unknown> = {}
   for (const [inputName, permitName] of Object.entries(fieldNames)) {
@@ -82,7 +76,7 @@ function resolveRole(role: string | number, roles: TemplateRole[]): { RoleId: nu
 
 /** One value per input name: an object is used as given, a plain value goes to a one-input detail. */
 function inputValuesOf(detail: TemplateDetail, value: unknown): Record<string, unknown> {
-  if (isInputMap(value)) {
+  if (isPlainObject(value)) {
     return value
   }
   if (detail.inputs.length === 1) {
@@ -108,7 +102,7 @@ function buildDetailRow(detail: TemplateDetail, submittedValue: unknown): Record
   }
   for (const [inputName, value] of Object.entries(inputValuesOf(detail, submittedValue))) {
     const fieldName = INPUT_FIELDS[inputName]
-    if (fieldName !== undefined && !isBlank(value)) {
+    if (fieldName !== undefined && hasInputValue(value)) {
       row[fieldName] = toPermitValue(inputName, value)
     }
   }
@@ -116,7 +110,7 @@ function buildDetailRow(detail: TemplateDetail, submittedValue: unknown): Record
 }
 
 const detailHasValue = (detail: TemplateDetail, submittedValue: unknown): boolean =>
-  Object.values(inputValuesOf(detail, submittedValue)).some(value => !isBlank(value))
+  Object.values(inputValuesOf(detail, submittedValue)).some(hasInputValue)
 
 /** Every row of the group, or for a radio group only the chosen row (none when nothing is chosen). */
 function detailsToSend(group: TemplateDataGroup, submitted: Record<string, unknown>): TemplateDetail[] {
@@ -146,10 +140,10 @@ export function buildIntakePayload(submission: PermitSubmission, template: Templ
   const CaseAddresses = (submission.addresses ?? []).map((address, index) => {
     const mapped = mapFields(address as Record<string, unknown>, ADDRESS_FIELDS)
     // The feature fields usually hold the same values as the asset fields, so they default to them.
-    if (isBlank(address.featureAssetId) && !isBlank(address.assetId)) {
+    if (!hasInputValue(address.featureAssetId) && hasInputValue(address.assetId)) {
       mapped.FeatureAssetId = address.assetId
     }
-    if (isBlank(address.featureClass) && !isBlank(address.assetType)) {
+    if (!hasInputValue(address.featureClass) && hasInputValue(address.assetType)) {
       mapped.FeatureClass = address.assetType
     }
     if (index === 0) {

@@ -3,13 +3,14 @@
  */
 
 import type { TemplateDefaults } from '../permitTemplateDefaults'
+import type { MaintainRequest } from '../requestTypes'
 import { LOCK_STALE_MS } from './cache'
 import { TEMPLATE_DEFAULTS_CALL } from './createCase'
 import { documentsStep } from './documents'
 import { permitMessageOf, tagCall } from './errors'
 import { buildIntakePayload } from './intakePayload'
 import { finalStatusOf, saveStatus } from './status'
-import type { Request, SubmissionTransport } from './transport'
+import type { SubmissionTransport } from './transport'
 import type { PermitSubmission, SubmissionIssue, SubmissionStatusFile } from './types'
 import { readBackStep } from './verifyCase'
 
@@ -82,7 +83,7 @@ const checkFailed = (message: string, call?: string, permitMessage?: string): Ea
  * `failed` and the case is never sent blind. Only a result that cannot be told apart is ambiguous.
  */
 async function findEarlierCase(
-  request: Request,
+  request: MaintainRequest,
   submission: PermitSubmission,
   attemptStartedAt: string | null
 ): Promise<EarlierCaseCheck> {

@@ -1,12 +1,7 @@
 import { ActivityLinkActivityType } from './apiDefinitions/enumDefinitions'
 import { executeBatch, MaintainBatchCall } from './batch'
 import { recordNotFoundError } from './comments'
-
-type MaintainRequest = (
-  servicePath: string,
-  data?: Record<string, unknown>,
-  options?: { timeoutMs?: number }
-) => Promise<any>
+import type { MaintainRequest } from './requestTypes'
 
 type LinkSteps = 1 | 2 | 3
 
