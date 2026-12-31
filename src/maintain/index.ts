@@ -190,9 +190,10 @@ class TrimbleUnityMaintain {
   /**
    * Run several independent calls in one HTTP request, in parallel on the server.
    *
-   * Rejects if any call fails, and names the one that did. Calls that had already
-   * succeeded are not undone, so be careful batching writes. More than 20 calls are
-   * sent as several batches, one after another.
+   * Rejects if any call fails, naming the first that did. Other calls in the same batch
+   * may still have succeeded and are not undone, so check what was saved before retrying
+   * writes. More than 20 calls are sent as several batches, one after another; batches
+   * after a failed one are not sent.
    *
    * ```ts
    * const [requests, workOrderLinks] = await maintain.runBatch([
