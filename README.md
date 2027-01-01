@@ -997,3 +997,7 @@ contract; without it they are reported as known defects (pending).
 the tenant. Its lookup and error checks run with the credentials alone and save nothing.
 Its save checks also need `MAINTAIN_ALLOW_WRITES=true` and `MAINTAIN_TEST_CASE_ID`: they
 add a public and two private comments to that case, read them back, and delete them.
+
+`test/13.maintainHolidayLiveTest.cjs` adds holidays through `General/Holidays` and
+`Pll/Holiday`, checks that they were saved, and deletes them. It needs the credentials and
+`MAINTAIN_ALLOW_WRITES=true`.
