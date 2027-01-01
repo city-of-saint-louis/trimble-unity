@@ -49,15 +49,28 @@ export interface MaintainGetCommentsOptions {
 const stripCommentRecord = (record: any) =>
   typeof record?.Comments === 'string' ? { ...record, Comments: stripCommentHeaders(record.Comments) } : record
 
+const keepPublicComments = (comments: unknown) => {
+  if (!Array.isArray(comments)) {
+    // Anything else can't be checked, so it isn't passed on.
+    return []
+  }
+  return comments.filter(comment => comment?.IsPublic === true).map(stripCommentRecord)
+}
+
 // Comment/ByActivitySids and Comment/ByActivityIds return comments grouped by activity: { [activity]: comment[] }.
-const stripPublicComments = (response: any) => {
+// The request already asks for public comments only. Checking again here means a private comment is never
+// shown to the public if the service ignores that filter.
+const keepPublicActivityComments = (response: any) => {
   const groupedComments = response?.Value
   if (!groupedComments || typeof groupedComments !== 'object') {
     return response
   }
+  if (Array.isArray(groupedComments)) {
+    return { ...response, Value: keepPublicComments(groupedComments) }
+  }
   const strippedGroups: Record<string, unknown> = {}
   for (const [activity, comments] of Object.entries(groupedComments)) {
-    strippedGroups[activity] = Array.isArray(comments) ? comments.map(stripCommentRecord) : comments
+    strippedGroups[activity] = keepPublicComments(comments)
   }
   return { ...response, Value: strippedGroups }
 }
@@ -69,8 +82,7 @@ const keepPublicCaseComments = (response: any) => {
   if (!Array.isArray(comments)) {
     return response
   }
-  const publicComments = comments.filter(comment => comment?.IsPublic === true).map(stripCommentRecord)
-  return { ...response, Value: publicComments }
+  return { ...response, Value: keepPublicComments(comments) }
 }
 
 const getActivityComments = async (
@@ -83,7 +95,7 @@ const getActivityComments = async (
   if (!options.publicOnly) {
     return request(path, data)
   }
-  return stripPublicComments(await request(path, { ...data, IsPublic: true }))
+  return keepPublicActivityComments(await request(path, { ...data, IsPublic: true }))
 }
 
 export function createMaintainServiceModules(
