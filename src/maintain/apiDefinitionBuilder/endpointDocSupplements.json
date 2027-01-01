@@ -551,5 +551,41 @@
     "params": {
       "CaRelDocId": "The ReldocsId read back by CaseRelDocs/ByCaObjectId."
     }
+  },
+  "/General/Holidays/Add": {
+    "description": [
+      "General/Holidays and Pll/Holiday share one list of holidays. A date that already has a holiday is refused with DuplicateHolidayDate."
+    ],
+    "params": {
+      "Holiday": "Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis."
+    }
+  },
+  "/General/Holidays/ByDate": {
+    "params": {
+      "Date": "Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis."
+    },
+    "returns": "A ByDateResponse. Value is the holiday, or null when the date has none."
+  },
+  "/General/Holidays/Delete": {
+    "params": {
+      "Holidays": "The dates to delete, as an array even for one date. Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis."
+    },
+    "returns": "A DeleteResponse. Value lists the holidays that were deleted. Status is 0 even when no holiday matched, so check that Value lists the holidays you meant to delete."
+  },
+  "/Pll/Holiday/Add": {
+    "description": [
+      "General/Holidays and Pll/Holiday share one list of holidays. A date that already has a holiday answers HTTP 500."
+    ],
+    "params": {
+      "HolidayDate": "Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis."
+    }
+  },
+  "/Pll/Holiday/Delete": {
+    "description": [
+      "General/Holidays/Delete deletes the same holidays by date. An unknown HolidayId answers HTTP 500."
+    ],
+    "params": {
+      "HolidayId": "The HolidayId returned by Holiday/Add."
+    }
   }
 }

@@ -14636,8 +14636,14 @@ export const createApi = (Endpoints: EndpointRegistry) => ({
 			/**
 			 * Add a new holiday.
 			 * 
+			 * General/Holidays and Pll/Holiday share one list of holidays. A date that already has a holiday is refused with DuplicateHolidayDate.
+			 *
+			 * **Key fields**
+			 *
+			 * - `Holiday`: Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis.
+			 * 
 			 * @param {string} Description
-			 * @param {string} Holiday
+			 * @param {string} Holiday - Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis.
 			 */
 			"Add": function(Description: string, Holiday: string){return Endpoints.getEndpointObject("Add", "Holidays", service.General, {"Description": {name: "Description", type: "string", required: true, description: ""}, "Holiday": {name: "Holiday", type: "string", required: true, description: ""}}).run([Description, Holiday]) as Promise<Responses.AddResponse>;},
 			/**
@@ -14650,13 +14656,29 @@ export const createApi = (Endpoints: EndpointRegistry) => ({
 			/**
 			 * Get a defined holiday by date.
 			 * 
-			 * @param {string} Date
+			 *
+			 * **Key fields**
+			 *
+			 * - `Date`: Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis.
+			 *
+			 * **Returns** A ByDateResponse. Value is the holiday, or null when the date has none.
+			 * 
+			 * @param {string} Date - Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis.
+			 * @returns A ByDateResponse. Value is the holiday, or null when the date has none.
 			 */
 			"ByDate": function(Date: string){return Endpoints.getEndpointObject("ByDate", "Holidays", service.General, {"Date": {name: "Date", type: "string", required: true, description: ""}}).run([Date]) as Promise<Responses.ByDateResponse>;},
 			/**
 			 * Delete holidays by date.
 			 * 
-			 * @param {[string]} Holidays
+			 *
+			 * **Key fields**
+			 *
+			 * - `Holidays`: The dates to delete, as an array even for one date. Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis.
+			 *
+			 * **Returns** A DeleteResponse. Value lists the holidays that were deleted. Status is 0 even when no holiday matched, so check that Value lists the holidays you meant to delete.
+			 * 
+			 * @param {[string]} Holidays - The dates to delete, as an array even for one date. Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis.
+			 * @returns A DeleteResponse. Value lists the holidays that were deleted. Status is 0 even when no holiday matched, so check that Value lists the holidays you meant to delete.
 			 */
 			"Delete": function(Holidays: [string]){return Endpoints.getEndpointObject("Delete", "Holidays", service.General, {"Holidays": {name: "Holidays", type: "[string]", required: true, description: ""}}).run([Holidays]) as Promise<Responses.DeleteResponse>;},
 		},
@@ -18738,15 +18760,27 @@ export const createApi = (Endpoints: EndpointRegistry) => ({
 			/**
 			 * Add Holiday
 			 * 
+			 * General/Holidays and Pll/Holiday share one list of holidays. A date that already has a holiday answers HTTP 500.
+			 *
+			 * **Key fields**
+			 *
+			 * - `HolidayDate`: Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis.
+			 * 
 			 * @param {string} HalfDayFlag
-			 * @param {string} HolidayDate
+			 * @param {string} HolidayDate - Send the date without an offset, such as '2099-07-15T00:00:00'. A date ending in Z is converted to the tenant's time zone first, so midnight UTC means the day before in St. Louis.
 			 * @param {string} HolidayDesc
 			 */
 			"Add": function(HalfDayFlag?: string, HolidayDate?: string, HolidayDesc?: string){return Endpoints.getEndpointObject("Add", "Holiday", service.Pll, {"HalfDayFlag": {name: "HalfDayFlag", type: "string", required: false, description: ""}, "HolidayDate": {name: "HolidayDate", type: "string", required: false, description: ""}, "HolidayDesc": {name: "HolidayDesc", type: "string", required: false, description: ""}}).run([HalfDayFlag, HolidayDate, HolidayDesc]) as Promise<Responses.AddResponse>;},
 			/**
 			 * Delete a Holiday by Id
 			 * 
-			 * @param {number} HolidayId
+			 * General/Holidays/Delete deletes the same holidays by date. An unknown HolidayId answers HTTP 500.
+			 *
+			 * **Key fields**
+			 *
+			 * - `HolidayId`: The HolidayId returned by Holiday/Add.
+			 * 
+			 * @param {number} HolidayId - The HolidayId returned by Holiday/Add.
 			 */
 			"Delete": function(HolidayId: number){return Endpoints.getEndpointObject("Delete", "Holiday", service.Pll, {"HolidayId": {name: "HolidayId", type: "number", required: true, description: ""}}).run([HolidayId]) as Promise<Responses.DeleteResponse>;},
 		},

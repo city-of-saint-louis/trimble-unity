@@ -9,7 +9,7 @@ const { contractInputs } = require('./contractInputs.cjs')
  *
  * The sandbox test user holds a Permit license and its group has most Permit
  * permissions (not case corrections). The tenant has a little TU-TEST configuration (a case type, a
- * template, case statuses, a fee setup) but no cases. Every scenario calls its
+ * template, case statuses, a fee setup) but no cases. Except for holidays, every scenario calls its
  * operation with inputs built from the contract (contractInputs): required
  * properties are filled, IDs point at a record that does not exist, and text
  * carries the run tag. Updates and deletes also fill every optional ID, so they
@@ -441,10 +441,6 @@ const OUTCOMES = {
   // GuidedAccess
   'GuidedAccess/GetList': accepted(),
 
-  // Holiday
-  'Holiday/Add': refused('HolidayDate is required.'),
-  'Holiday/Delete': serverError(),
-
   // InspectionTimeBlock
   'InspectionTimeBlock/Add': serverError(),
 
@@ -532,6 +528,38 @@ function scenarioFor (shortPath, outcome) {
   }
 }
 
-module.exports = Object.fromEntries(
-  Object.entries(OUTCOMES).map(([shortPath, outcome]) => ['/Pll/' + shortPath, scenarioFor(shortPath, outcome)])
-)
+const PERMIT_HOLIDAY_DATE = '2099-07-15T00:00:00'
+
+/** Add a tagged permit holiday and delete it, returning both responses. */
+async function addAndDeleteHoliday (api, context) {
+  const added = await callNamed(api.Pll.Holiday.Add, {
+    HalfDayFlag: 'N',
+    HolidayDate: PERMIT_HOLIDAY_DATE,
+    HolidayDesc: context.tag
+  })
+  const deleted = await callNamed(api.Pll.Holiday.Delete, { HolidayId: added.Value.HolidayId })
+  return { added, deleted }
+}
+
+// Holidays need no other records, so unlike the table above they run a full lifecycle.
+const HOLIDAY = {
+  '/Pll/Holiday/Add': {
+    kind: 'write',
+    expect: 'ok',
+    note: 'Adds a tagged permit holiday in 2099, then deletes it.',
+    run: async (api, context) => (await addAndDeleteHoliday(api, context)).added
+  },
+  '/Pll/Holiday/Delete': {
+    kind: 'write',
+    expect: 'ok',
+    note: 'Deletes a permit holiday it added. An unknown HolidayId answers HTTP 500.',
+    run: async (api, context) => (await addAndDeleteHoliday(api, context)).deleted
+  }
+}
+
+module.exports = {
+  ...Object.fromEntries(
+    Object.entries(OUTCOMES).map(([shortPath, outcome]) => ['/Pll/' + shortPath, scenarioFor(shortPath, outcome)])
+  ),
+  ...HOLIDAY
+}
